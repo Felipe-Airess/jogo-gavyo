@@ -671,3 +671,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Senha da grade: lousa da sala vizinha ao 3º Informática.
 - As 3 chaves ficam no térreo.
 - Nova sequência desenhada para aprovação: `docs/FLUXO-CAPITULO1.md`.
+
+### Decisões de Felipe — formulário 28, 09/11/2026
+- As 3 chaves: Secretaria, Coordenação e Sala dos professores (térreo).
+  Todas calmas: só achar a chave na sala.
+- Biblioteca e laboratório continuam opcionais (pistas da ave).
+- Fluxograma (`docs/FLUXO-CAPITULO1.md`) ainda não revisado por Felipe.
+- Felipe encerrou a rodada de perguntas aqui. Nada implementado; aguardar
+  ordem para começar (prioridade: celular/menus).

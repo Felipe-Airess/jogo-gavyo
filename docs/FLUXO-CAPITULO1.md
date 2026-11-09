@@ -9,9 +9,9 @@ flowchart TD
   B --> C[Cozinha<br/>cultista cortando · timing nas paredes]
   C -->|chave da cozinha| D[Perseguidor observa de longe]
   D --> E{Molho de chaves<br/>3 salas do térreo}
-  E --> E1[Chave 1 · sala ?]
-  E --> E2[Chave 2 · sala ?]
-  E --> E3[Chave 3 · sala ?]
+  E --> E1[Chave 1 · Secretaria]
+  E --> E2[Chave 2 · Coordenação]
+  E --> E3[Chave 3 · Sala dos professores]
   E1 & E2 & E3 --> F[Escada principal:<br/>grade com cadeado — fechada]
   F --> G[Porta dos fundos da cantina<br/>abre com a chave da cozinha]
   G --> H[Escala pela lateral da cantina<br/>parkour até a janela de cima]
@@ -40,8 +40,8 @@ flowchart TD
 2. **Cozinha** (já existe): fome; cultista cortando; passar pelas paredes no
    timing; pega a **chave da cozinha**. O perseguidor aparece observando.
 3. **Molho de chaves (térreo):** 3 chaves em 3 salas do térreo, todas
-   obrigatórias. **?** Quais salas do mapa (secretaria, sala dos professores,
-   coordenação existem na planta?). Puzzles calmos, com dica do Miguel após 1 min.
+   obrigatórias: **Secretaria, Coordenação e Sala dos professores**. Todas
+   calmas (achar a chave em gavetas/quadro de chaves), com dica do Miguel após 1 min.
 4. **Escada principal bloqueada:** grade de ferro com cadeado (não abre ainda).
 5. **Cantina:** a chave da cozinha abre a porta dos fundos → **escalada por
    fora** pela lateral da cantina (telhado) até uma janela do andar de cima.
@@ -52,7 +52,6 @@ flowchart TD
 10. **Fuga final** → **portão 1** → **final** → **créditos no celular**.
 
 ## Pontos em aberto
-- Quais são as 3 salas das chaves no mapa do térreo.
-- Biblioteca e laboratório continuam opcionais (pistas da ave), ou viram parte
-  do caminho das chaves?
+- Biblioteca e laboratório continuam opcionais (pistas da ave) — decidido.
+- Fluxograma ainda não revisado por Felipe.
 - Onde exatamente fica a janela de entrada no andar de cima.
