@@ -477,3 +477,14 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   reduzir efeitos (tremor/visão turva) e legendas.
 - Layout: menus e legendas hoje são "textos jogados"; precisam de arte de
   interface (painéis, hierarquia, tipografia).
+
+### Decisões de Felipe — formulário 3, 09/11/2026
+- Interface: tela de celular inspirada no do GTA 5 (só a ideia, arte própria),
+  pixelada no estilo do jogo, com papel de parede de um empanado.
+- Auditório: ~1,40 m de altura (a confirmar se é piso elevado) e comprimento
+  do refeitório até a parede; sofá velho preto no meio.
+- Sofá: o jogador pode se sentar; ao sentar toca uma música. Felipe citou "a do
+  Verity, do mod de terror do Minecraft" — música de terceiros: precisa de
+  licença ou ser substituída por uma composição própria no mesmo clima.
+- Legendas: rosto do personagem ao lado do texto (estilo Hotline Miami),
+  feito a partir das fotos de Felipe, Bola e Miguel com o filtro do jogo.
