@@ -602,3 +602,8 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Sons do Miguel a gravar: respiração ofegante (substitui a provisória),
   grito de susto/morte, esforço (pular/escalar) e sussurros nervosos.
 - Murmúrio/canto dos cultistas: gravado por eles (voz grave, em grupo).
+
+### Decisões de Felipe — formulário 18, 09/11/2026
+- Quando Felipe mandar começar: celular/menus primeiro.
+- Entregas: tudo seguido (vários blocos e mostra no fim).
+- Felipe consegue testar no Mac todo dia.
