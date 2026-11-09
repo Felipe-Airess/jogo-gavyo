@@ -585,3 +585,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Teto cinza com lâmpadas comuns (não tubulares).
 - Sem cobertura metálica: só lajes; pátios descobertos.
 - Nenhum outro lugar especial além dos já descritos.
+
+### Decisões de Felipe — formulário 16, 09/11/2026
+- Mensagens do celular e pensamentos do Miguel: Claude propõe rascunhos
+  marcados [PROVISÓRIO] e Felipe aprova ou reescreve (muda a regra antiga de
+  só deixar espaço vazio; nada vira texto aprovado sem Felipe).
+- Jeito do Miguel: gírias do Nordeste, pode falar palavrão, faz piada
+  nervosa mesmo com medo.
+- Vozes: serão gravadas por eles (Felipe, Bola e quem fizer o Miguel).
