@@ -765,3 +765,23 @@ Felipe trouxe um texto sobre terror psicológico (Silent Hill 2, Amnesia, SOMA,
 Visage) e decidiu: observação como mecânica central; observadores só observam
 e somem; só 2–3 caçadores de verdade; primeiros minutos sem cultista visível.
 Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
+
+### Plano de trabalho atualizado — 09/11/2026 (após a direção do terror)
+1. **Mapa** (em andamento): cores e revestimento ✓, móveis ✓, palco e rua ✓;
+   falta o pátio do ritual (velas, gavião no chão, altar, neblina vermelha).
+2. **Fluxo novo + estrutura**: 3 chaves (secretaria, coordenação, professores),
+   grade com cadeado na escada, telhado da cantina quebrável, senha na lousa.
+3. **Terror por observação** (substitui "IA dos cultistas" e "cultistas do
+   pátio só depois da cozinha"): até a cozinha nenhum cultista visível, só
+   anomalias; observadores que só observam e somem; só 2–3 caçadores, com IA
+   melhor (não travar, não ser injusto, procurar de verdade); sons que mentem
+   às vezes; salinha que deixa de ser segura; perseguidor só no ritual e fuga.
+4. **Cutscenes refeitas no mapa novo**: abertura, cozinha com mais suspense
+   (luz fria, silêncio antes de virar, "quase pega", closes), final mais vivo.
+5. **Celular e menus** (estilo GTA pixelado, empanado de fundo, apps, game
+   over trincado, opções, legendas com rosto).
+6. **Ritual**: zona proibida e morte direta.
+7. **Câmera** (balanço ao correr, braços em primeira pessoa).
+8. **Animações e extras**: portão (U_Portao), 4 animações restantes, morte com
+   punhal e cutscene, empanados com dança, sofá com música, conquistas,
+   controle, seleção de cena, flash da câmera.
