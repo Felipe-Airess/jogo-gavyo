@@ -517,3 +517,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Cultistas patrulhando: murmúrio/canto baixo (ajuda a localizar).
 - Cultista vê o Miguel e começa a caçar: estínger musical (acorde de terror) e
   bordas da tela pulsando vermelho por um instante.
+
+### Decisões de Felipe — formulário 7, 09/11/2026
+- Flash: recarga de 20 s, uso ilimitado.
+- Flash no perseguidor: ele cobre o rosto e atrasa ~1 s, depois continua.
+- Itens: mantém a faca. O empanado como cura não foi marcado (confirmar se sai).
+- Lanterna: como está (sem bateria, falha quando a tensão sobe).
