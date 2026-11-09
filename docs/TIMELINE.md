@@ -509,3 +509,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   tirar fotos livres (o flash pode chamar atenção).
 - Seleção de cena: só checkpoints já alcançados.
 - Dificuldade: continua única.
+
+### Decisões de Felipe — formulário 6, 09/11/2026
+- Flash da câmera: atordoa o cultista por ~2 s (ferramenta de fuga), mas ele
+  nota o Miguel.
+- Refeitório: mesas compridas com bancos (além do palco e do sofá).
+- Cultistas patrulhando: murmúrio/canto baixo (ajuda a localizar).
+- Cultista vê o Miguel e começa a caçar: estínger musical (acorde de terror) e
+  bordas da tela pulsando vermelho por um instante.
