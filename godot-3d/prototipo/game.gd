@@ -1030,6 +1030,12 @@ func _build_paths() -> void:
 func _navigate(actor: CharacterBody3D, target: Vector3, speed: float, dt: float) -> void:
  var next =target
  var direct =visible_between(actor.position+Vector3(0,.6,0),target+Vector3(0,.6,0))
+ # Caminho direto só se o CORPO passa: além da linha central, duas linhas
+ # nas laterais (±0,3 m). Linha fina só fazia o ator roçar quinas e batentes.
+ if direct:
+  var lado: Vector3=((target-actor.position)*Vector3(1,0,1)).normalized().cross(Vector3.UP)*.3
+  if lado.length()>.01:
+   direct=visible_between(actor.position+lado+Vector3(0,.6,0),target+lado+Vector3(0,.6,0)) and visible_between(actor.position-lado+Vector3(0,.6,0),target-lado+Vector3(0,.6,0))
  if path_grid!=null and not direct:
   var start =Vector2i(roundi(actor.position.x*2),roundi(actor.position.z*2))
   var end =Vector2i(roundi(target.x*2),roundi(target.z*2))

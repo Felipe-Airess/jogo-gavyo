@@ -848,3 +848,20 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
   `capitulo1_observacao_test.gd` (14) liga o Diretor.
 - [ ] IA dos caçadores (não travar, não ser injusto, procurar de verdade):
   próxima etapa.
+
+### IA dos caçadores — 09/11/2026 (Claude)
+Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de verdade".
+- [x] **Não travar:** sem avançar 12 cm em 1 s, desvia de lado; três vezes
+  seguidas, desiste daquele destino. O "caminho direto" agora confere a
+  largura do corpo (linhas laterais ±0,3 m), não só uma linha fina.
+- [x] **Justo:** só testemunha o armário quem já caçava, estava bem
+  desconfiado ou estava a menos de 5 m olhando; o distante e distraído não
+  "adivinha" mais. Reação notar → gritar de 0,4 s para 0,9 s.
+- [x] **Patrulha viva:** pontos livres perto do posto com pausas olhando em
+  volta (sem espaço: sentinela parada), em vez de ir e voltar 1,7 m.
+- [x] **Procurar de verdade:** ao perder Miguel, chama o caçador mais próximo
+  para o último ponto; confere o armário mais perto: se Miguel está dentro sem
+  ter sido visto, para na porta escutando 2,5 s e só acha se ele se mexer;
+  vazio, abre e fecha.
+- Teste novo `capitulo1_ia_test.gd` (6); `capitulo1_caca_test.gd` lê o tempo
+  de reação do código.

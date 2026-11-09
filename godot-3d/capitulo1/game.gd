@@ -1185,8 +1185,11 @@ func enemy_sees(actor: CharacterBody3D,ignore_facing:=false) -> bool:
 
 var hide_witnesses: Dictionary={}
 func _record_hide_witnesses() -> void:
+ # Justo (Felipe: "acham o Miguel escondido do nada"): só testemunha quem já
+ # caçava ou estava bem desconfiado, não quem patrulhava distraído.
  for e in enemies:
-  if not e.dead and not e.down and enemy_sees(e): hide_witnesses[e.get_instance_id()]=true
+  if e.has_meta("repouso"): continue
+  if not e.dead and not e.down and (e.aware or e.suspicion>=.5 or e.position.distance_to(player.position)<5.0) and enemy_sees(e): hide_witnesses[e.get_instance_id()]=true
  if is_instance_valid(pursuer) and enemy_sees(pursuer): hide_witnesses[pursuer.get_instance_id()]=true
 
 func _enter_hide(index: int) -> void:

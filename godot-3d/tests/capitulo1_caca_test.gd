@@ -53,8 +53,8 @@ func run() -> void:
  check(e.hunt.mode=="notice" and perceber>.3,"de frente e perto, percebe Miguel depois de alguns instantes")
  var at: Vector3=e.position
  check(e.velocity==Vector3.ZERO,"ser visto interrompe a caminhada e inicia aviso")
- game._enemy_ticks(.39)
- check(e.hunt.mode=="notice" and e.hunt.shout_count==0 and e.position==at,"cultista permanece parado durante 0,4 s")
+ game._enemy_ticks(e.hunt.NOTICE-.01)
+ check(e.hunt.mode=="notice" and e.hunt.shout_count==0 and e.position==at,"cultista permanece parado durante a reação (%.1f s)"%e.hunt.NOTICE)
  game._enemy_ticks(.02)
  check(e.hunt.mode=="chase" and e.hunt.shout_count==1 and is_instance_valid(e.hunt_voice),"após pausa, grita e começa perseguição")
  check(game.alert_spread,"grito espalha o alerta")
