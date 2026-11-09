@@ -3,8 +3,9 @@
 **Baixar:** página **Releases** do repositório → "APK de teste (Android)" →
 `gaviao-teste.apk`. Gerado automaticamente pelo GitHub Actions
 (`.github/workflows/godot-apk.yml`) a cada push na branch do protótipo.
-Chave de teste fixa em `tools/android/teste.keystore` (androiddebugkey /
-android): toda versão atualiza por cima da anterior. Não serve para loja.
+Chave de teste fixa em `tools/android/teste.keystore` (alias `gaviao`,
+senha `123456`, escolhida por Felipe): toda versão atualiza por cima da
+anterior. Não serve para loja.
 
 - Gerar: `GODOT=/caminho/Godot_v4.5.1 bash scripts/exportar-apk.sh` →
   `build/gaviao.apk` (fora do Git; ~90 MB).

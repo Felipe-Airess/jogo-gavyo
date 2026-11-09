@@ -2,7 +2,7 @@ name: APK Android (teste)
 
 # Gera o APK de teste a cada push na branch do protótipo e publica na Release
 # "apk-teste" (página Releases do repositório). Chave de assinatura de TESTE
-# versionada em tools/android/teste.keystore: mesma chave em toda build, para o
+# versionada em tools/android/teste.keystore (alias gaviao, senha 123456): mesma chave em toda build, para o
 # celular aceitar a atualização por cima. Não serve para loja.
 on:
   push:
@@ -54,8 +54,8 @@ jobs:
           export/android/android_sdk_path = "$sdk"
           export/android/java_sdk_path = "$java_home"
           export/android/debug_keystore = "$GITHUB_WORKSPACE/tools/android/teste.keystore"
-          export/android/debug_keystore_user = "androiddebugkey"
-          export/android/debug_keystore_pass = "android"
+          export/android/debug_keystore_user = "gaviao"
+          export/android/debug_keystore_pass = "123456"
           EOF
           sed -i 's/^          //' "$HOME/.config/godot/editor_settings-4.5.tres"
       - name: Importar e exportar o APK

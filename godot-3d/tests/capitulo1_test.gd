@@ -26,7 +26,9 @@ func run() -> void:
  check(comuns.size()==7 and comuns.all(func(e):return e.home in game.school.postos),"sete comuns ocupam os postos da grade (o leitor patrulha a biblioteca)")
  check(game.player.anim.has_animation("novo/Sprint"),"ciclo novo de corrida importado")
  game.player.velocity=Vector3(0,0,3.8); game.player.face(game.player.position+Vector3.BACK)
- game.player.play("correr"); game.player.animate(.1)
+ # No título Miguel está deitado (ação): a transição para a corrida leva alguns quadros.
+ game.player.play("correr")
+ for i in 12: game.player.animate(.05)
  check(game.player.motion.active_clip=="novo/Sprint" and game.player.motion.playback.get_current_node()=="Correr","corrida seleciona estado próprio com crossfade")
  for i in 240:
   game.player.play("correr"); game.player.animate(1.0/60)
