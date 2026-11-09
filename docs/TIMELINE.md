@@ -555,3 +555,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Aparecem como notificação no topo do celular + app "Conquistas".
 - Modo cabeça grande: todos os personagens.
 - Personagens: Miguel, Felipe e Bola (confirmado).
+
+### Decisões de Felipe — formulário 12, 09/11/2026
+- Pátio de química (ritual): círculo de velas, símbolo da ave no chão, altar
+  (mesa de laboratório virada de altar) e neblina/luz vermelha só no pátio.
+- A ave do culto é um gavião.
+- Corredores: murais e cartazes, armários de aço, bebedouro e extintor,
+  janelas com grade para o pátio.
+- Salas de aula: arrumadas (carteiras em fileiras, lousa com matéria).
