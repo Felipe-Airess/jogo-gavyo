@@ -533,3 +533,8 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   do Miguel sendo levado para o ritual + tela de GAME OVER.
 - Animações novas da morte e da dança: Uthana de novo (Claude escreve os
   prompts do Miguel e do cultista; Felipe gera).
+
+### Decisões de Felipe — formulário 9, 09/11/2026
+- 5 empanados colecionáveis; uma dança só, que dá para pular com [Espaço].
+- Achar os 5 desbloqueia algo (o quê: a definir).
+- Cutscene "levado ao ritual" + GAME OVER em toda morte, pulável.
