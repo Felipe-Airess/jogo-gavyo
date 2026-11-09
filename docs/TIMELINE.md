@@ -691,3 +691,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Fluxo novo do capítulo (`docs/FLUXO-CAPITULO1.md`) **aprovado** por Felipe.
 - Pedido: arrumar a cena da cozinha com MAIS SUSPENSE e o cultista mais
   visível ("quase não dá pra ver o cultista").
+- Cozinha (fazer DEPOIS do celular/menus):
+  - suspense: entrada mais lenta (ouve o corte e o cantarolar antes de ver;
+    câmera revela aos poucos), silêncio total antes de ele virar a cabeça
+    devagar, "ele quase pega" (anda até perto da parede de Miguel, para,
+    cheira o ar e volta) e closes rápidos no rosto encapuzado, na faca e no
+    sangue da mesa;
+  - visibilidade: luz mais forte e fria em cima, recortando a silhueta.
+  - junto: cultistas do pátio só aparecem depois da cozinha.
