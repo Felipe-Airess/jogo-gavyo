@@ -8,8 +8,9 @@ const ALIASES={"prototype/sit":"novo/Sitting_Idle","prototype/relaxed":"novo/Idl
 const LOCOMOTION={"Locomocao":"Idle","Andar":"Walk","Correr":"Sprint",
  "AgachadoParado":"Crouch_Idle","Agachado":"Crouch_Fwd","Recuar":"Walking_Backwards",
  "Subir":"Ascending_Stairs","SubirCorrendo":"Running_Up_Stairs",
- "Descer":"Descending_Stairs","DescerB":"Descending_Stairs"}
-const FLAT=["Locomocao","Andar","Correr","AgachadoParado","Agachado","Recuar"]
+ "Descer":"Descending_Stairs","DescerB":"Descending_Stairs",
+ "ParadoMedo":"U_Armario","AndarMedo":"U_AndarMedo"}
+const FLAT=["Locomocao","Andar","Correr","AgachadoParado","Agachado","Recuar","ParadoMedo","AndarMedo"]
 var actor: CharacterBody3D
 var tree: AnimationTree
 var machine:=AnimationNodeStateMachine.new()
@@ -117,21 +118,26 @@ func stair_direction() -> int:
 func _desired_state() -> String:
  var flat=Vector2(actor.velocity.x,actor.velocity.z).length()
  if actor.crouched: return "Agachado" if flat>.03 else "AgachadoParado"
- if flat<=.03: return "Locomocao"
+ # Tensão alta (medo.gd): parado tremendo e andar curvado (Uthana).
+ var medo: bool=bool(actor.get("com_medo"))
+ if flat<=.03: return "ParadoMedo" if medo else "Locomocao"
  var stairs=stair_direction()
  if stairs>0: return "SubirCorrendo" if requested=="correr" else "Subir"
  if stairs<0: return "Descer"
  if actor.velocity.dot(actor.facing)<-.1: return "Recuar"
- return "Correr" if requested=="correr" else "Andar"
+ if requested=="correr": return "Correr"
+ return "AndarMedo" if medo else "Andar"
 
 func advance(dt: float) -> void:
  if travelling:
   var flat=Vector2(actor.velocity.x,actor.velocity.z).length()
   for state in LOCOMOTION:
    var clip=String(LOCOMOTION[state])
-   var rate=1.0 if clip in ["Idle","Crouch_Idle"] else flat/maxf(.01,float(strides[clip]["native_speed"]))
+   var rate=1.0 if clip in ["Idle","Crouch_Idle","U_Armario"] else flat/maxf(.01,float(strides[clip]["native_speed"]))
    # Clipes de escada têm passo curto: acima de ~2× as pernas viram borrão.
    if clip.contains("Stairs"): rate=minf(rate,2.2)
+   # Andar com medo tem passo curto: acima de ~2,2× vira trote nervoso.
+   if clip=="U_AndarMedo": rate=minf(rate,2.2)
    _parameter("parameters/"+state+"/Ritmo/scale",rate)
   var desired=_desired_state()
   var current=String(playback.get_current_node())

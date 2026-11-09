@@ -34,6 +34,8 @@ var tampa: Node3D
 var caixa_aberta:=false
 var ave: Node3D
 var ave_clock:=-1.0
+const MEDO_LIGA:=.5
+const MEDO_DESLIGA:=.3
 var tensao:=0.0             # suavizada; lida pela câmera e pelo shader
 var batida:=0.0             # fase do coração (0–1) para a vinheta pulsar
 var flash:=0.0
@@ -142,6 +144,11 @@ func _coracao(dt: float) -> void:
  var alvo: float=alvo_tensao()
  # Sobe rápido, desce devagar (o corpo demora a se acalmar).
  tensao=move_toward(tensao,alvo,dt*(3.0 if alvo>tensao else .25))
+ # Corpo com medo (U_Armario parado, U_AndarMedo andando), com folga para não piscar.
+ var p=game.player
+ if game.phase!="investigate" or p.dead: p.com_medo=false
+ elif tensao>MEDO_LIGA: p.com_medo=true
+ elif tensao<MEDO_DESLIGA: p.com_medo=false
  batida=fmod(batida+dt*lerpf(1.0,2.1,tensao),1.0)
  if tensao>.08:
   if not coracao.playing: coracao.play()

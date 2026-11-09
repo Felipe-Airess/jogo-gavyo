@@ -7,6 +7,7 @@ var bleed := 0.0
 var help_clock := 0.0
 var knocked_before := false
 var tool_pose := false
+var com_medo := false   # medo.gd liga com tensão alta (parado tremendo / andar curvado)
 var alert_attempt := false
 var cinematic_friend:=false
 var activity:=""

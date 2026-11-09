@@ -931,3 +931,10 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   sobe rente à grade, passa por cima e cai do lado de fora (2,6 s).
 - Testes: animação 70/70 (mão toca a grade no evento); `capitulo1_test`
   espera o fim do clipe novo; 30 suítes; percurso 21/21.
+
+### Corpo com medo (Uthana) — 09/11/2026 (Claude)
+- [x] Tensão alta (> 0,5; desliga < 0,3): parado vira U_Armario (tremendo) e
+  andar vira U_AndarMedo (curvado), a 65% da velocidade; correr não muda.
+- U_Espiar segue sem uso: ao espiar pela porta ou dentro do armário a câmera
+  fica no lugar dos olhos e o corpo não aparece.
+- Teste `capitulo1_medo_test.gd` (+5).

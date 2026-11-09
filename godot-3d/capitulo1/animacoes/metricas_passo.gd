@@ -6,7 +6,7 @@ static func measure(rig: Skeleton3D,library: AnimationLibrary) -> Dictionary:
  var cache_key=str(rig.get_parent().get_parent().get_meta("modelo_definitivo","legacy"))
  if cache.has(cache_key): return cache[cache_key].duplicate(true)
  var measured: Dictionary={}
- for name in ["Walk","Sprint","Crouch_Fwd","Walking_Backwards","Ascending_Stairs","Running_Up_Stairs","Descending_Stairs","Roll"]:
+ for name in ["Walk","Sprint","Crouch_Fwd","Walking_Backwards","Ascending_Stairs","Running_Up_Stairs","Descending_Stairs","Roll","U_AndarMedo"]:
   var clip=library.get_animation(name)
   var frames: Array=[]
   for frame in SAMPLES+1: frames.append(feet(rig,clip,clip.length*frame/SAMPLES,name=="Roll"))

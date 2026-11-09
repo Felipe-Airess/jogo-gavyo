@@ -384,8 +384,12 @@ func end_intro() -> void:
  player.face(player.position+view.direction())
  hud.say(objectives.text("fome"),7)
 
+const ANDAR_MEDO:=.65   # com medo, o andar fica curvado e mais lento (U_AndarMedo)
 func _multiplicador_velocidade() -> float:
- return medo.multiplicador_velocidade() if medo!=null else 1.0
+ var m: float=medo.multiplicador_velocidade() if medo!=null else 1.0
+ # Correr (Shift, ou o joystick de toque no fim do curso) continua igual.
+ if player.com_medo and not player.crouched and not Input.is_physical_key_pressed(KEY_SHIFT): m*=ANDAR_MEDO
+ return m
 
 ## Pular a abertura (Espaço/Enter/toque): mesmo estado do fim natural.
 func skip_intro() -> void:

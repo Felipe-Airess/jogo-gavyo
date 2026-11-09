@@ -39,5 +39,9 @@ animações convertidas para o esqueleto do Miguel.
 - U_Morte: morte (agarrão, cozinha, laboratório), antes da tela preta
 - U_Encurralado: colado na parede da cozinha e atrás da bancada do laboratório
 - U_Rastejar: entrando e saindo da ventilação
-- Ainda sem uso: U_Portao (falta alinhar a mão com a grade), U_Espiar,
-  U_Armario, U_AndarMedo, U_Celular.
+- U_Portao: pular o portão 1 (pegada alinhada com o topo da grade)
+- U_Celular: gravar (braços em 1ª pessoa) e enviar o vídeo no final
+- U_Armario (parado tremendo) e U_AndarMedo: corpo com medo quando a tensão
+  passa de 0,5 (desliga abaixo de 0,3); andar com medo a 65% da velocidade
+- Ainda sem uso: U_Espiar (espiar pela porta e o armário são vistos de
+  dentro, com o corpo fora do quadro).

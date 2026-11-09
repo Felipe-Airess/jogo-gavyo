@@ -46,6 +46,20 @@ func run() -> void:
  falou=game.hud.toast.text if "toast" in game.hud else ""
  check(m.ultimo_pensamento>0,"sem avançar por 1 min, Miguel pensa em voz alta")
  check(game.objectives.text("pensamento_"+m.objetivo()).begins_with("[PROVISÓRIO]"),"pensamento provisório até Felipe escrever")
+ # Corpo com medo (Uthana): tensão alta → parado tremendo e andar curvado e lento.
+ var p=game.player
+ game.phase="investigate"; m.tensao=0.0; m.tick(.016)
+ check(not p.com_medo,"calmo: corpo normal")
+ m.tensao=.9; m.tick(.016)
+ check(p.com_medo,"tensão alta liga o corpo com medo")
+ p.play("guarda")
+ for i in 30: p.velocity=Vector3.ZERO; p.animate(1.0/60)
+ check(p.motion.active_clip=="novo/U_Armario","com medo, parado tremendo (U_Armario)")
+ p.play("andaFrente")
+ for i in 40: p.velocity=Vector3(0,0,.95); p.facing=Vector3(0,0,1); p.animate(1.0/60)
+ check(p.motion.active_clip=="novo/U_AndarMedo","com medo, andar curvado (U_AndarMedo)")
+ check(absf(game._multiplicador_velocidade()-game.ANDAR_MEDO*m.multiplicador_velocidade())<.01,"andar com medo é mais lento")
+ p.com_medo=false
  print("CAPITULO1_MEDO: %d passed, %d failed"%[passed,failed])
  game.queue_free()
  for i in 3: await process_frame
