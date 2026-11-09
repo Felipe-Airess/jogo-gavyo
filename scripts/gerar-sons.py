@@ -4,6 +4,7 @@
 Uso: python3 scripts/gerar-sons.py
 Gera em godot-3d/capitulo1/assets/sons/gerados/:
   cantarolar.wav  voz grave de boca fechada ("hmm"), melodia lenta em loop.
+  susto.wav       estalo de susto: pancada grave + cluster dissonante + chiado.
 """
 import os
 import wave
@@ -63,6 +64,29 @@ def cantarolar():
     return voz * .8
 
 
+def susto():
+    dur = 1.8
+    n = int(dur * TAXA)
+    t = np.arange(n) / TAXA
+    rng = np.random.default_rng(13)
+    # Pancada grave que cai de 70 para 38 Hz.
+    f = 38 + 32 * np.exp(-t * 9)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / TAXA) * np.exp(-t * 3.2)
+    # Cluster dissonante (segundas menores) em dente de serra, ataque seco.
+    cluster = np.zeros(n)
+    for base in (233.1, 246.9, 261.6, 349.2, 370.0, 523.3, 554.4):
+        fase = 2 * np.pi * base * t * (1 + .004 * rng.standard_normal())
+        cluster += 2 * ((fase / (2 * np.pi)) % 1) - 1
+    cluster *= np.exp(-t * 2.4) * (1 - np.exp(-t * 400)) / 7
+    # Chiado agudo (arco raspando): ruído em ressonância alta, decai rápido.
+    chiado = ressonancia(rng.standard_normal(n), 3100, 700) * np.exp(-t * 5)
+    chiado /= np.max(np.abs(chiado)) + 1e-9
+    sinal = boom * 1.0 + cluster * .9 + chiado * .45
+    sinal = np.tanh(sinal * 1.6)
+    sinal[-int(.05 * TAXA):] *= np.linspace(1, 0, int(.05 * TAXA))
+    return sinal / (np.max(np.abs(sinal)) + 1e-9) * .95
+
+
 def salvar(nome, sinal):
     os.makedirs(DESTINO, exist_ok=True)
     caminho = os.path.join(DESTINO, nome)
@@ -77,3 +101,4 @@ def salvar(nome, sinal):
 
 if __name__ == "__main__":
     salvar("cantarolar.wav", cantarolar())
+    salvar("susto.wav", susto())

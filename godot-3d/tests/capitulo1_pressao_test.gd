@@ -44,7 +44,9 @@ func run() -> void:
  var offset=step.volume_db-float(game.sound.LEVELS[game.sound.last_file]["gain_db"])
  check(offset>0 and step.playing and step.max_distance==10,"reforço chega ao emissor 3D dos passos novos")
  check(game.breathing.pitch_scale>base_pitch+.25 and game.breathing.volume_db>base_db+10,"respiração acelera e cresce quando caçador chega perto")
- check(max_shake>.001 and max_shake<=.0046,"tremor óptico é perceptível e limitado a 4,5 mm")
+ # Felipe (09/11) pediu tremor forte quando Miguel está muito tenso: o teto do
+ # tremor contínuo passou de 4,5 mm para 3,5 cm (só desvio óptico).
+ check(max_shake>.001 and max_shake<=.036,"tremor contínuo por tensão é perceptível e limitado a 3,5 cm")
  check(game.player.position==player_at,"pressão não move o corpo de Miguel")
  print("PRESSAO longe=%.3f perto=%.3f reforco_passo=%.2f dB tremor=%.5f m"%[far,near,near_boost,max_shake])
  # A própria máquina de caça define quando a pressão acaba.

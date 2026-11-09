@@ -669,6 +669,7 @@ func _story_tick(dt: float) -> void:
  if bag_found and not scare_played and player.position.distance_to(NIVEL.ponto(school,"susto")+Vector3(0,0,posmod(death_count,3)))<3:
   scare_played=true; scare_time=0; silhouette.visible=true
   view.trauma=.25
+  if medo!=null: medo.susto(.5)
   sound.emit_at("grito",silhouette.global_position,-9)
 
 ## Não salva com um cultista em cima: voltar do checkpoint seria morrer de novo.
@@ -738,6 +739,7 @@ func start_chase() -> void:
  fuga.iniciar(self)
  hud.say("Um cultista o encontra e chama alguém. Passos pesados se aproximam.",4)
  view.trauma=.35
+ if medo!=null: medo.susto(.7)
 
 func end_discovery() -> void:
  phase="chase"
@@ -892,6 +894,7 @@ func _ritual_watch(dt: float) -> void:
    f.face(player.position)
    hud.say("Um dos encapuzados interrompe o canto e aponta para você.",4)
    view.trauma=.35
+   if medo!=null: medo.susto(.6)
    _spread_alert(f)
    for e in enemies:
     if not e.dead: e.last_seen=player.position; e.memory=30

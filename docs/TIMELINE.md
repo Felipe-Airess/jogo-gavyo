@@ -366,3 +366,26 @@ Felipe: "tu literalmente não consegue ver se o cara tá olhando pra tu ou não"
   ◌ DE COSTAS — AGORA (verde) · ◐ VAI VIRAR… (âmbar).
 - Teste: +5 verificações em `tests/capitulo1_correcoes_test.gd` (13).
 - Captura: [capturas/cozinha-legivel-20261109.jpg](capturas/cozinha-legivel-20261109.jpg).
+
+### Bloco 3 — medo: tela tremer, visão turva, sustos — 09/11/2026 (Claude)
+Felipe: "a tela tremer quando o Miguel tá muito tenso, a visão ficar meio
+turva"; "os sustos não tão dando susto".
+- [x] **Tensão suavizada** (0–1; sobe rápido, desce devagar) a partir da
+  pressão, da vigilância, da fuga e dos sustos (`medo.gd`).
+- [x] **Tremor:** contínuo e fino acima de ~35% de tensão (até 3,5 cm) e forte
+  no susto (até 22 cm + rolagem da lente, ~0,8 s). Só desvio óptico: não move
+  corpo, ossos nem colisão da câmera (`camera.gd`).
+- [x] **Visão turva** (`retro.gdshader`): acima de 45% de tensão as bordas
+  borram, a cor perde saturação, a aberração cresce e a vinheta aperta pulsando
+  no ritmo do coração. O centro continua nítido para jogar.
+- [x] **Susto** (`medo.susto()`): estalo alto sintetizado (`gerados/susto.wav`),
+  flash branco curto, soco de FOV, tremor forte, lentidão e ambiente abafado
+  logo depois. Usado na ave da caixa, no rosto da ventilação, na silhueta,
+  quando o ritual nota Miguel, na fuga e no grito perto do portão.
+- [x] **Silêncio antes:** a tampa da caixa agora range devagar (0,6 s) com o
+  ambiente sumindo antes de a ave sair; no duto do susto o ambiente some no
+  último 1,6 s antes do rosto.
+- Testes: +4 em `capitulo1_correcoes_test.gd` (17); `capitulo1_medo_test.gd`
+  ajustado (11); teto do tremor contínuo em `capitulo1_pressao_test.gd`
+  passou de 4,5 mm para 3,5 cm, conforme o pedido.
+- Captura (calmo · tenso · susto): [capturas/medo-visao-20261109.jpg](capturas/medo-visao-20261109.jpg).

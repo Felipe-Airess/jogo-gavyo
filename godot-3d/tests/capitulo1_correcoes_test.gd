@@ -1,6 +1,6 @@
 extends SceneTree
 ## Correções do teste de Felipe (09/11): porta da abertura, escada, brilho,
-## ventilação e cozinha legível.
+## ventilação, cozinha legível e medo (tremor, visão turva, sustos).
 var passed:=0
 var failed:=0
 var game
@@ -57,6 +57,26 @@ func run() -> void:
   if ordem.size()>=5: break
  check(ordem==["perto","desvirando","longe","virando","perto"],"fases: olhando → vira de costas → janela → aviso → olhando "+str(ordem))
  check(cantou_longe and calou_virando,"cantarola de costas e para de cantar antes de virar")
+ # Medo: tremor e visão turva.
+ game.phase="investigate"; game.player.state="idle"
+ var m=game.medo; var cam: Camera3D=game.view.camera
+ game.view.trauma=0.0; game.pressure.value=0.0; m.tensao=0.0; m.susto_lento=0.0
+ tick(.3)
+ var calmo: float=absf(cam.h_offset)+absf(cam.v_offset)
+ m.susto(1.0); tick(1.0/60.0)
+ var mat: ShaderMaterial=game.filter_rect.material
+ var maior:=0.0
+ for i in 20:
+  tick(1.0/60.0); maior=maxf(maior,absf(cam.h_offset)+absf(cam.v_offset))
+ check(calmo<.005 and maior>.04,"susto treme a tela de verdade (%.3f → %.3f m)"%[calmo,maior])
+ check(float(mat.get_shader_parameter("turvo"))>.5,"susto turva a visão")
+ tick(3.0); m.susto_lento=0.0
+ for i in 120:
+  game.pressure.value=1.0; tick(1.0/60.0)
+ check(m.tensao>.8 and float(mat.get_shader_parameter("turvo"))>.6,"tensão alta: visão turva contínua")
+ game.pressure.value=0.0
+ for i in 600: tick(1.0/60.0)
+ check(float(mat.get_shader_parameter("turvo"))<.05,"acalmando, a visão volta ao normal")
  print("CAPITULO1_CORRECOES: %d passed, %d failed"%[passed,failed])
  game.queue_free()
  for i in 3: await process_frame

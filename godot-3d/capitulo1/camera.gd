@@ -1,13 +1,35 @@
 extends "res://prototipo/camera.gd"
 ## Enquadramentos próprios do capítulo; ombro/fuga/frestas continuam compartilhados.
+var _ruido:=FastNoiseLite.new()
+var _tempo:=0.0
 func update(dt: float) -> void:
  camera.h_offset=0; camera.v_offset=0
+ var trauma_antes: float=trauma
  _update_chapter(dt)
- if game.pressure.value>0 and not game.paused and game.phase in ["investigate","chase"]:
-  # Desvio óptico de até 4,5 mm; nunca move corpo, ossos ou colisão da câmera.
-  var amplitude=game.pressure.value*.0045
-  camera.h_offset+=sin(game.elapsed*19.3)*amplitude
-  camera.v_offset=sin(game.elapsed*23.1+.7)*amplitude*.65
+ # O trauma decai mais devagar que no protótipo (o susto dura ~0,8 s).
+ trauma=maxf(0,trauma_antes-dt*1.3)
+ _tremer(dt)
+
+## Tremor (pedido de Felipe, 09/11): susto = trauma forte e curto; tensão =
+## tremor contínuo e fino. Só desvio óptico (h/v_offset) e rolagem da lente:
+## nunca move corpo, ossos ou a colisão da câmera.
+func _tremer(dt: float) -> void:
+ _tempo+=dt
+ if game.paused or not game.started: return
+ _ruido.frequency=.45   # ~12 tremidas por segundo com t a 26/s
+ var tensao: float=0.0
+ if game.medo!=null: tensao=game.medo.tensao
+ elif game.phase in ["investigate","chase"]: tensao=game.pressure.value
+ var forte: float=trauma*trauma
+ var fino: float=pow(clampf((tensao-.35)/.65,0,1),1.5)
+ var amp: float=forte*.22+fino*.035
+ var rol: float=forte*.07+fino*.012
+ if amp<=.0001: return
+ var t: float=_tempo*(26.0+forte*14.0)
+ camera.h_offset+=_ruido.get_noise_2d(t,0)*amp
+ camera.v_offset+=_ruido.get_noise_2d(0,t)*amp*.8
+ camera.rotate_object_local(Vector3.FORWARD,_ruido.get_noise_2d(t,77.0)*rol)
+ if game.medo!=null and game.medo.fov_soco>0: camera.fov-=game.medo.fov_soco*dt*6.0
 
 func _update_chapter(dt: float) -> void:
  if not game.started:

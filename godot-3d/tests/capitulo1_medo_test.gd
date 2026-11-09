@@ -20,13 +20,16 @@ func run() -> void:
  game.view.yaw=atan2(-d.x,-d.z); game.view.pitch=asin(d.normalized().y)
  check(game.context_text()=="[Espaço] Abrir caixa de materiais","olhar a caixa mostra o convite")
  game.interact()
- check(m.caixa_aberta and is_instance_valid(m.ave) and m.susto_lento>0,"abrir a caixa solta a ave e assusta")
+ check(m.caixa_aberta and m.silencio>0 and not is_instance_valid(m.ave),"abrir a caixa: silêncio antes, a tampa range devagar")
+ await create_timer(.75).timeout
+ check(is_instance_valid(m.ave) and m.susto_lento>0 and m.flash>0 and game.view.trauma>.7,"a ave sai com estalo, flash e tremor forte")
  check(m.multiplicador_velocidade()<1.0 and game._multiplicador_velocidade()<1.0,"depois do susto, Miguel fica lento")
  for i in 120: m.tick(1.0/60.0)
  check(m.multiplicador_velocidade()==1.0,"a lentidão passa em pouco mais de 1 s")
  check(not m.perto_da_caixa(),"a caixa não assusta de novo")
  # Coração acelera com a tensão.
- m.susto_lento=1.0; m.tick(.1)
+ m.susto_lento=1.0
+ for i in 24: m.tick(1.0/60.0)
  var rapido: float=m.coracao.pitch_scale
  check(m.coracao.playing and rapido>1.5,"coração bate rápido sob tensão")
  # Parado por muito tempo: um cultista vem rondar.

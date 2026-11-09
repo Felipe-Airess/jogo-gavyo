@@ -108,6 +108,8 @@ func tick(dt: float) -> void:
   if _som<=0: _som=.55; game.sound.emit_at("roupa",p.position,-14)
   # Miguel "rasteja" pelo duto: posição acompanha (para som e câmera).
   p.position=de["pos"].lerp(para["pos"],clampf(clock/duracao,0,1))*Vector3(1,0,1)+Vector3.UP*p.position.y
+  # Antes do rosto: o ambiente some no fim do duto.
+  if para["susto"] and not susto_usado and clock>duracao-1.6 and game.medo!=null: game.medo.silenciar(.15)
   if clock>=duracao:
    p.position=Vector3(para["pos"].x,para["pos"].y-.45,para["pos"].z)+para["normal"]*.6
    if para["susto"] and not susto_usado: _iniciar_susto()
@@ -146,8 +148,8 @@ func _iniciar_susto() -> void:
  rosto.position=fora; rosto.visible=true; rosto.face(para["pos"],1.0)
  luz_rosto.global_position=para["pos"]+Vector3.UP*.2; luz_rosto.visible=true
  game.sound.emit_at("grito",fora+Vector3.UP*1.6,-2)
- game.view.trauma=maxf(game.view.trauma,.6)
- if game.medo!=null: game.medo.assustar()
+ if game.medo!=null: game.medo.susto(1.0)
+ else: game.view.trauma=maxf(game.view.trauma,.6)
 
 ## Enquadramento: [posição, alvo, fov].
 func shot() -> Array:

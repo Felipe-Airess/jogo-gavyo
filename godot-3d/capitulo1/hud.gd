@@ -12,7 +12,7 @@ var olho: Label      # cozinha: OLHANDO / DE COSTAS / AGORA, grande e central
 var titulo: Label
 var creditos_painel: Panel
 var creditos_texto: RichTextLabel
-const CREDITOS:="[b]GAVIÃO — CAPÍTULO 1[/b]\n\n[b]Criação[/b]\nFelipe — história, direção, personagens e testes\n\n[b]Animações[/b]\nQuaternius — Universal Animation Library (CC0)\nMixamo (Adobe)\n\n[b]Sons[/b]\nKenney — Impact Sounds, RPG Audio, Interface Sounds (CC0)\nartisticdude — OpenGameArt (CC0)\nTinyWorlds — OpenGameArt (CC0)\nCoração e cantarolar: gerados no projeto\n\n[b]Fonte[/b]\nWork Sans — SIL Open Font License 1.1\n\n[b]Motor[/b]\nGodot Engine — licença MIT\n\n[K] fechar"
+const CREDITOS:="[b]GAVIÃO — CAPÍTULO 1[/b]\n\n[b]Criação[/b]\nFelipe — história, direção, personagens e testes\n\n[b]Animações[/b]\nQuaternius — Universal Animation Library (CC0)\nMixamo (Adobe)\n\n[b]Sons[/b]\nKenney — Impact Sounds, RPG Audio, Interface Sounds (CC0)\nartisticdude — OpenGameArt (CC0)\nTinyWorlds — OpenGameArt (CC0)\nCoração, cantarolar e estalo de susto: gerados no projeto\n\n[b]Fonte[/b]\nWork Sans — SIL Open Font License 1.1\n\n[b]Motor[/b]\nGodot Engine — licença MIT\n\n[K] fechar"
 func alternar_creditos() -> void:
  if creditos_painel==null:
   creditos_painel=Panel.new(); root.add_child(creditos_painel)

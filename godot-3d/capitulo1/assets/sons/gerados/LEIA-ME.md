@@ -7,3 +7,6 @@
   menor (6 s, loop), sintetizada por `scripts/gerar-sons.py` em 09/11/2026.
   Criação própria. O cultista da cozinha cantarola enquanto está de costas e
   para logo antes de virar. [PROVISÓRIO] até a trilha/sons de Felipe.
+- `susto.wav`: estalo de susto (pancada grave, cluster dissonante e chiado
+  agudo, 1,8 s), sintetizado por `scripts/gerar-sons.py` em 09/11/2026.
+  Criação própria. [PROVISÓRIO] até os sons de Felipe.
