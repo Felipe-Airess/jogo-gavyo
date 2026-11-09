@@ -628,3 +628,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   o cultista mexe nos frascos; a mensagem é do Bola.
 - O jogador pode silenciar rápido (QTE curto, ~2 s); se falhar, é notado.
 - [Esc] abre e fecha o celular; [Backspace] volta um app.
+
+### Decisões de Felipe — formulário 22, 09/11/2026
+- Final: mantém a estrutura, mas reforça o terror e a vida das cenas: Miguel
+  mais ofegante e assustado; Felipe e Bola mais dinâmicos (reagem, se mexem,
+  não ficam parados).
+- Créditos no app Créditos do celular, com a dança do empanado ao lado.
+- Duração alvo do capítulo 1: 30–40 min jogando normal.
+- Sem gancho para o capítulo 2 (confirmado).
