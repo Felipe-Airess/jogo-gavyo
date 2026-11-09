@@ -681,3 +681,4 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   ordem para começar (prioridade: celular/menus).
 - Entrada no andar de cima (Felipe): Miguel sobe no telhado pela lateral da
   cantina e dá um chute no telhado, quebrando e entrando (no lugar da janela).
+- Ao quebrar o telhado, Miguel cai no corredor do andar de cima.
