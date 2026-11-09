@@ -593,3 +593,12 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Jeito do Miguel: gírias do Nordeste, pode falar palavrão, faz piada
   nervosa mesmo com medo.
 - Vozes: serão gravadas por eles (Felipe, Bola e quem fizer o Miguel).
+
+### Decisões de Felipe — formulário 17, 09/11/2026
+- Vozes enviadas como áudio do WhatsApp/celular; Claude limpa ruído e
+  normaliza volume.
+- Claude prepara um roteiro completo de gravação: fala, quem diz, emoção e
+  nome do arquivo.
+- Sons do Miguel a gravar: respiração ofegante (substitui a provisória),
+  grito de susto/morte, esforço (pular/escalar) e sussurros nervosos.
+- Murmúrio/canto dos cultistas: gravado por eles (voz grave, em grupo).
