@@ -942,9 +942,25 @@ const RITUAL_SIGHT:=7.5
 const RITUAL_RATE:=.42
 var ritual_noticed:=false
 
+## Zona proibida (Felipe, 09/11): chegar perto do círculo (fora da sombra da
+## escada) é ser notado na hora — morte direta. Gravar só de longe, da sombra.
+const ZONA_PROIBIDA:=4.0     # círculo de velas (~2 m) + a luz delas (2,65 m) + margem
+func dentro_da_zona_proibida(p: Vector3) -> bool:
+ if school.na_sombra_da_escada(p) or absf(p.y-school.ritual_center.y)>1.5: return false
+ return Vector2(p.x-school.ritual_center.x,p.z-school.ritual_center.z).length()<ZONA_PROIBIDA
+
 func _ritual_watch(dt: float) -> void:
  if walk_mode: return
- if ritual_noticed or player.hidden: return
+ if ritual_noticed or player.hidden or player.dead: return
+ if not video_recorded and dentro_da_zona_proibida(player.position):
+  ritual_noticed=true
+  var f=school.ritual_figures[0] if not school.ritual_figures.is_empty() else null
+  for x in school.ritual_figures: if x.position.distance_to(player.position)<f.position.distance_to(player.position): f=x
+  if f!=null: f.activity=""; f.face(player.position)
+  hud.say("Um dos encapuzados interrompe o canto e aponta para você.",3)
+  if medo!=null: medo.susto(1.0)
+  morte_direta()
+  return
  for f in school.ritual_figures:
   var seen:=false
   if f.position.distance_to(player.position)<RITUAL_SIGHT and enemy_sees(f):

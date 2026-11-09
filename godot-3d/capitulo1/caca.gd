@@ -189,7 +189,8 @@ func tick(game,e,dt: float) -> void:
  var sees: bool=game.enemy_sees(e) if e.aware else game.percepcao.tick(game,e,dt)
  if sees:
   e.last_seen=game.player.position; e.memory=SEARCH; e.suspicion=1
-  if mode in ["patrol","return"]:
+  # Surpresa só para quem ainda não caçava; quem já caçava parte direto.
+  if mode in ["patrol","return"] and not e.aware:
    _notice(e); return
   e.aware=true
   if mode!="notice": mode="chase"

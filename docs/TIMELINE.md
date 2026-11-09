@@ -877,3 +877,13 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   virando devagar; uma vez, a partir da 3ª parede, ele "quase pega": anda até
   ~1,6 m da parede de Miguel, para farejando ~2,5 s e volta.
 - Testes da abertura/cozinha (23) e correções (22) passando.
+
+### Zona proibida do ritual — 09/11/2026 (Claude)
+- [x] Chegar a menos de 4 m do centro do ritual (círculo de velas ~2 m + luz
+  delas 2,65 m + margem), fora da sombra da escada e antes de gravar: o
+  encapuzado interrompe o canto e aponta → susto → morte direta (cena de
+  morte + GAME OVER) e volta ao checkpoint. Fora da zona, continua a
+  percepção gradual. Gravar com segurança só da sombra da escada (espiar, 8 m).
+- Teste `capitulo1_zona_ritual_test.gd` (4).
+- Ajuste da IA: cultista que já caçava e reencontra Miguel parte direto, sem a
+  pausa de surpresa de 0,9 s (só quem ainda não sabia "nota").
