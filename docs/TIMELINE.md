@@ -699,3 +699,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
     sangue da mesa;
   - visibilidade: luz mais forte e fria em cima, recortando a silhueta.
   - junto: cultistas do pátio só aparecem depois da cozinha.
+- Ritual (Felipe: "passar sem ser notado é estranho"). Hoje: visão de 7,5 m,
+  cone virado para o centro do círculo, ~8 s agachado para notar e só espalha
+  alerta. Decidido (fazer quando Felipe mandar, ainda não):
+  - **zona proibida:** entrar na luz das velas / perto do círculo = notado na
+    hora; só dá para gravar de longe, da sombra da escada;
+  - **notado = morte direta** (como na cozinha), volta ao checkpoint.
