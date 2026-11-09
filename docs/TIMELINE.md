@@ -817,3 +817,15 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
   proporcional à largura da tela (arrastar a tela inteira = meia volta),
   suavizado, ignora saltos absurdos e respeita a sensibilidade do app Opções.
   Teste `capitulo1_toque_test.gd` (11) atualizado e incluído na suíte local.
+
+### Pátio do ritual + fluxo novo — 09/11/2026 (outro agente no Mac; conferido na nuvem)
+- [x] Pátio do ritual (`capitulo1/mapa/patio_ritual.gd`, `patio_neblina.gdshader`):
+  gavião no chão, círculo de velas, altar, neblina/luz vermelha só no pátio.
+- [x] Fluxo novo (`docs/FLUXO-CAPITULO1.md`): chave da cozinha abre os fundos;
+  3 chaves (Secretaria, Coordenação, Sala dos professores); sala da bolsa com
+  3 fechaduras; escalada pela cantina, chute no telhado e queda no corredor de
+  cima; senha na lousa da sala vizinha; grade com cadeado na escada (atalho de
+  volta); pensamentos-dica [PROVISÓRIO].
+- Testes novos: `capitulo1_patio_test`, `capitulo1_fluxo_test`,
+  `capitulo1_fluxo_chaves_test`; percurso automático refeito pelo fluxo novo.
+- Conferência na nuvem: 26 suítes sem falha e percurso 21/21.
