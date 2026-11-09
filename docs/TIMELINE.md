@@ -493,3 +493,12 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   feito a partir das fotos de Felipe, Bola e Miguel que já estão no projeto,
   com o filtro do jogo.
 - O celular estilo GTA é TUDO: menu inicial, pausa, mensagens, mapa e opções.
+
+### Decisões de Felipe — formulário 4, 09/11/2026
+- Apps do celular: Mensagens, Câmera/Galeria, Mapa (muda a decisão antiga
+  "sem mapa": o mapa fica no celular) e Notas.
+- Controle (Xbox/PlayStation) suportado além de teclado e mouse, com as dicas
+  mostrando os botões certos.
+- Salvar: menu para escolher capítulo/cena já jogada.
+- Perseguidor na fuga: passos pesados (tremor leve), respiração/rosnado grave
+  que cresce com a proximidade e música de perseguição só na fuga.
