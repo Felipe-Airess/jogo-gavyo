@@ -705,3 +705,15 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   - **zona proibida:** entrar na luz das velas / perto do círculo = notado na
     hora; só dá para gravar de longe, da sombra da escada;
   - **notado = morte direta** (como na cozinha), volta ao checkpoint.
+
+### Decisões de Felipe — IA e câmera, 09/11/2026
+- IA dos cultistas/perseguidores está ruim: **travam** (presos em parede,
+  porta, móvel, andam em círculo), são **injustos** (veem através de parede,
+  acham o Miguel escondido, pegam do nada) e **parecem robôs** (linha reta,
+  giro duro, patrulha previsível, sem reação).
+- Ao perder o Miguel de vista: **procurar de verdade** (último lugar visto,
+  olhar em volta, abrir armários perto, chamar outro).
+- Câmera: balanço **forte** ao correr (sensação de fuga), leve andando, nada
+  parado.
+- Primeira pessoa (fuga): braços do Miguel balançando na parte de baixo da
+  tela ao correr; a mão com o celular quando grava.
