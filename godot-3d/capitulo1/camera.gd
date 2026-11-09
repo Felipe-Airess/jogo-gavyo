@@ -30,36 +30,36 @@ func _balancar(dt: float) -> void:
  camera.h_offset+=sin(_fase_passo*.5)*a*.8
  camera.rotate_object_local(Vector3.FORWARD,sin(_fase_passo*.5)*_bob*r*.014)
 
-## Braços em primeira pessoa (fuga) e mão com o celular ao gravar. Peça à
-## parte presa à câmera: não mexe em nenhum osso do modelo de Miguel.
-var bracos: Node3D
-var _braco: Array=[]
+## Corpo em primeira pessoa (fuga) e celular na mão ao gravar (Felipe, 09/11:
+## "use o modelo do miguel"). Uma segunda cópia do modelo aprovado de Miguel
+## acompanha a câmera, só com braços e mãos (malha derivada em memória), e toca
+## os clipes de verdade (Sprint/Walk/Idle pela velocidade; U_Celular ao gravar).
+## Nenhum osso é escrito: o código só lê ombros/mão para ancorar na lente.
+const OMBROS:=Vector3(0,.18,.04)   # meio dos ombros em relação à lente (espaço da câmera)
+const INCLINA_CORRENDO:=.0       # braços inclinados à frente (rad) para entrarem no quadro
+const MAO_GRAVANDO:=Vector3(.11,-.14,-.40)  # celular no canto de baixo à direita (espaço da câmera)
+var bracos: CharacterBody3D   # a cópia de Miguel (nome mantido pelos testes)
 var _celular_mao: Node3D
 func _montar_bracos() -> void:
- bracos=Node3D.new(); bracos.name="BracosPrimeiraPessoa"; camera.add_child(bracos)
- var manga:=StandardMaterial3D.new(); manga.albedo_color=Color(.88,.88,.85)
- var verde:=StandardMaterial3D.new(); verde.albedo_color=Color(.16,.42,.28)
- var pele:=StandardMaterial3D.new(); pele.albedo_color=Color(.45,.30,.21)
- # Leve emissão: lê no escuro como a lanterna iluminando de perto.
- for m in [manga,verde,pele]: m.emission_enabled=true; m.emission=m.albedo_color; m.emission_energy_multiplier=.35
- for lado in [-1.0,1.0]:
-  var ombro:=Node3D.new(); ombro.position=Vector3(lado*.24,-.34,-.10); bracos.add_child(ombro)
-  # Em primeira pessoa só se vê o fim da manga, o antebraço e a mão.
-  for parte in [[Vector3(.1,.1,.12),Vector3(0,0,-.04),manga],[Vector3(.105,.105,.03),Vector3(0,0,-.11),verde],
-   [Vector3(.072,.072,.2),Vector3(0,0,-.22),pele],[Vector3(.085,.04,.09),Vector3(0,-.005,-.36),pele]]:
-   var m:=MeshInstance3D.new(); var b:=BoxMesh.new(); b.size=parte[0]; m.mesh=b; m.material_override=parte[2]
-   m.position=parte[1]; m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ombro.add_child(m)
-  _braco.append(ombro)
- # Celular na mão direita (aparece ao gravar).
- _celular_mao=Node3D.new(); _braco[1].add_child(_celular_mao); _celular_mao.position=Vector3(-.02,.04,-.52)
- var corpo:=MeshInstance3D.new(); var cb:=BoxMesh.new(); cb.size=Vector3(.075,.145,.01); corpo.mesh=cb
+ bracos=game.PERSON.new(); bracos.name="MiguelPrimeiraPessoa"; bracos.cinematic_friend=true
+ bracos.model_role="miguel"
+ game.add_child(bracos); bracos.setup(game,game.player.position,false)
+ bracos.collision_layer=0; bracos.collision_mask=0
+ _escala=bracos.model.scale
+ for area in bracos.hurt_areas: area.collision_layer=0; area.collision_mask=0; area.monitoring=false; area.monitorable=false
+ for m in bracos.model.find_children("*","MeshInstance3D",true,false):
+  m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  if m.skin!=null: m.mesh=_so_bracos(m)
+ # Celular preso à mão direita (só lê o osso).
+ var mao:=BoneAttachment3D.new(); mao.bone_name="RightHand"; bracos.rig.add_child(mao)
+ _celular_mao=Node3D.new(); _celular_mao.visible=false; mao.add_child(_celular_mao)
+ var corpo:=MeshInstance3D.new(); var cb:=BoxMesh.new(); cb.size=Vector3(.075,.012,.145); corpo.mesh=cb
  var preto:=StandardMaterial3D.new(); preto.albedo_color=Color(.04,.04,.05); corpo.material_override=preto
  _celular_mao.add_child(corpo)
- var tela:=MeshInstance3D.new(); var tb:=BoxMesh.new(); tb.size=Vector3(.066,.128,.002); tela.mesh=tb
- var luz:=StandardMaterial3D.new(); luz.albedo_color=Color(.85,.9,1); luz.emission_enabled=true; luz.emission=Color(.7,.8,1); luz.emission_energy_multiplier=1.5
- tela.material_override=luz; tela.position=Vector3(0,0,.006); _celular_mao.add_child(tela)
- # Tela virada para a câmera (o antebraço já vem inclinado para cima).
- _celular_mao.rotation=Vector3(-.65,-.3,0)
+ var tela:=MeshInstance3D.new(); var tb:=BoxMesh.new(); tb.size=Vector3(.066,.002,.128); tela.mesh=tb
+ var luz:=StandardMaterial3D.new(); luz.albedo_color=Color(.85,.9,1); luz.emission_enabled=true; luz.emission=Color(.45,.55,.75); luz.emission_energy_multiplier=.6
+ tela.material_override=luz; tela.position=Vector3(0,-.007,0); _celular_mao.add_child(tela)
+ _celular_mao.position=Vector3(0,.09,.03)
 
 func _atualizar_bracos(dt: float) -> void:
  var mostrar: bool=game.started and not game.player.dead and mode in ["first_person","recording"]
@@ -71,23 +71,75 @@ func _atualizar_bracos(dt: float) -> void:
  var gravando: bool=mode=="recording"
  _celular_mao.visible=gravando
  var p=game.player
+ var frente: Vector3=-camera.global_basis.z; frente.y=0
+ if frente.length()<.01: frente=p.facing
+ frente=frente.normalized()
+ # O clipe segue o movimento real de Miguel.
+ bracos.velocity=Vector3(p.velocity.x,0,p.velocity.z)
+ bracos.crouched=p.crouched
+ bracos.facing=frente
+ var yaw: float=atan2(frente.x,frente.z)
  var v: float=Vector2(p.velocity.x,p.velocity.z).length()
- var corre: float=clampf(v/3.8,0,1)
- for i in 2:
-  var ombro: Node3D=_braco[i]
-  var lado: float=-1.0 if i==0 else 1.0
-  if gravando and i==1:
-   # Celular erguido à frente, tremendo um pouco.
-   ombro.position=Vector3(.10,-.26,-.06); ombro.rotation=Vector3(.65+sin(_tempo*9.0)*.01,.35,0)
-  elif gravando:
-   ombro.position=Vector3(-.30,-.42,-.15); ombro.rotation=Vector3(-.2,0,0)
-  else:
-   # Correndo: braços balançam em oposição, no ritmo do passo.
-   # Correndo: antebraços vêm dos cantos de baixo, inclinados para o centro,
-   # e balançam em oposição no ritmo do passo.
-   var bal: float=sin(_fase_passo*.5+(0.0 if i==0 else PI))
-   ombro.position=Vector3(lado*(.24-.03*bal*corre),-.34+bal*.06*corre,-.10-bal*.06*corre)
-   ombro.rotation=Vector3(.45+bal*.3*corre,-lado*.45,lado*.15)
+ _inclina=move_toward(_inclina,0.0 if gravando else INCLINA_CORRENDO*clampf(.45+v/3.8*.55,0,1),dt*2.0)
+ bracos.model.basis=Basis(Vector3.UP,yaw)*Basis(Vector3.RIGHT,-_inclina)*Basis.from_scale(_escala)
+ if gravando:
+  if bracos.motion.requested!="novo/U_Celular" or _fim_celular(): bracos.start_action("novo/U_Celular",1.0)
+ else:
+  bracos.play("correr" if v>2.5 else "andaFrente")
+ bracos.animate(dt)
+ # O corpo acompanha a lente: ao gravar, ancorado na mão (celular no quadro);
+ # senão, nos ombros (os braços do clipe balançam de baixo para o quadro).
+ var alvo: Vector3; var ancora: Vector3
+ if gravando:
+  alvo=camera.global_transform*MAO_GRAVANDO; ancora=bracos.bone_point("RightHand")
+ else:
+  alvo=camera.global_transform*OMBROS
+  ancora=(bracos.bone_point("LeftUpperArm")+bracos.bone_point("RightUpperArm"))*.5
+ bracos.global_position+=alvo-ancora
+
+var _inclina:=0.0
+## Malha derivada em memória só com braços e mãos (o arquivo aprovado não muda):
+## mantém os triângulos cujos vértices pesam mais nos ossos do braço.
+func _so_bracos(m: MeshInstance3D) -> ArrayMesh:
+ var rig: Skeleton3D=bracos.rig
+ var braco: Array[bool]=[]
+ for i in m.skin.get_bind_count():
+  var nome: String=m.skin.get_bind_name(i)
+  if nome.is_empty(): nome=rig.get_bone_name(m.skin.get_bind_bone(i))
+  braco.append(nome.contains("Arm") or nome.contains("Hand") or nome.contains("Thumb") or nome.contains("Index")
+   or nome.contains("Middle") or nome.contains("Ring") or nome.contains("Little"))
+ var saida:=ArrayMesh.new()
+ for sup in m.mesh.get_surface_count():
+  var arr: Array=m.mesh.surface_get_arrays(sup)
+  var ossos=arr[Mesh.ARRAY_BONES]; var pesos=arr[Mesh.ARRAY_WEIGHTS]
+  var n: int=arr[Mesh.ARRAY_VERTEX].size()
+  var por: int=ossos.size()/maxi(n,1)
+  var ok:=PackedByteArray(); ok.resize(n)
+  for v in n:
+   var soma:=0.0
+   for k in por:
+    if braco[int(ossos[v*por+k])]: soma+=float(pesos[v*por+k])
+   ok[v]=1 if soma>.5 else 0
+  var idx=arr[Mesh.ARRAY_INDEX]
+  if idx==null: idx=PackedInt32Array(range(n))
+  var novos:=PackedInt32Array()
+  for t in range(0,idx.size(),3):
+   if ok[idx[t]] and ok[idx[t+1]] and ok[idx[t+2]]: novos.append_array([idx[t],idx[t+1],idx[t+2]])
+  arr[Mesh.ARRAY_INDEX]=novos
+  saida.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr,[],{},m.mesh.surface_get_format(sup) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+  var mat=m.get_active_material(sup)
+  if mat is BaseMaterial3D:
+   # Leve emissão da própria textura: lê no escuro como a lanterna de perto.
+   mat=mat.duplicate(); mat.emission_enabled=true; mat.emission=Color(1,1,1)
+   mat.emission_texture=mat.albedo_texture; mat.emission_energy_multiplier=.06
+  saida.surface_set_material(sup,mat)
+ return saida
+var _escala:=Vector3.ONE
+## U_Celular não é cíclico: reinicia pouco antes do fim para segurar o celular.
+func _fim_celular() -> bool:
+ var no=String(bracos.motion.playback.get_current_node())
+ if not no.begins_with("novo__U_Celular"): return true
+ return bracos.motion.playback.get_current_play_position()>bracos.anim.get_animation("novo/U_Celular").length-.3
 
 ## Tremor (pedido de Felipe, 09/11): susto = trauma forte e curto; tensão =
 ## tremor contínuo e fino. Só desvio óptico (h/v_offset) e rolagem da lente:

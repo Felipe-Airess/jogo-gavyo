@@ -163,6 +163,7 @@ func _update_occluders() -> void:
  if mode in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]: return
  for actor in game.find_children("*","CharacterBody3D",true,false):
   if actor==game.player or not "model" in actor or actor.model==null: continue
+  if actor.name=="MiguelPrimeiraPessoa": continue   # corpo do próprio jogador em 1ª pessoa
   var height=2.15 if actor.pursuer else 1.85
   var point=Vector3(actor.global_position.x,clampf(camera.global_position.y,actor.global_position.y+.1,actor.global_position.y+height),actor.global_position.z)
   if camera.global_position.distance_to(point)<.85:

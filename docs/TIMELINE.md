@@ -892,10 +892,14 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
 - [x] Balanço da câmera no ritmo dos passos: nada parado, leve andando
   (~2,4 cm), forte correndo (~6,7 cm) com leve rolagem; "reduzir efeitos"
   atenua. Só desvio óptico.
-- [x] Braços em primeira pessoa (fuga): antebraço e mão low poly com a manga
-  branca e a faixa verde da camisa, vindo dos cantos e balançando em oposição
-  no ritmo da corrida; ao gravar, a mão segura o celular com a tela acesa.
-  Peça à parte presa à câmera: nenhum osso do modelo de Miguel é tocado.
+- [x] ~~Braços de caixa~~ trocados pelo modelo de Miguel (Felipe: "use o
+  modelo do miguel"): uma segunda cópia do modelo aprovado acompanha a câmera
+  só com braços e mãos (malha derivada em memória, o arquivo não muda) e toca
+  os clipes reais — Sprint/Walk pela velocidade na fuga, U_Celular ao gravar,
+  com o celular preso ao osso da mão direita. Ombros ancorados logo acima da
+  lente para os antebraços entrarem pelos cantos de baixo no balanço da
+  corrida. Nenhum osso escrito; só leitura de ombros/mão. Captura:
+  [capturas/miguel-primeira-pessoa-20261109.jpg](capturas/miguel-primeira-pessoa-20261109.jpg).
 - [x] `begin()` fecha o celular do título (segurança).
 - Teste `capitulo1_camera_test.gd` (7). Captura:
   [capturas/bracos-primeira-pessoa-20261109.jpg](capturas/bracos-primeira-pessoa-20261109.jpg).
