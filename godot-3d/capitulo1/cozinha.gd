@@ -14,15 +14,18 @@ extends RefCounted
 ## OLHANDO / DE COSTAS / AGORA.
 ## Só posiciona atores e toca clipes existentes; nunca escreve pose de osso.
 
-const Q1:=1.8
-const Q2:=3.8
-const Q3:=5.4
-const Q4:=7.4
+## Suspense (Felipe, 09/11): ouvir antes de ver → revelação lenta → closes
+## (faca, sangue, rosto) → silêncio → ele vira devagar → vem verificar.
+const Q0:=3.0      # só som: Miguel na porta escutando o corte e o cantarolar
+const Q1:=5.5      # revelação lenta por cima do ombro
+const Q2:=7.5      # closes rápidos: faca/sangue, rosto
+const Q3:=9.0      # silêncio; ele para e vira a cabeça devagar
+const Q4:=12.0     # vem verificar; Miguel se encosta na parede
 const JANELA_INICIAL:=1.15
 const JANELA_FINAL:=.75
 const OLHAR_PERTO:=Vector2(1.5,2.3)  # tempo olhando para o lado de Miguel
 const PASSO_TEMPO:=.85
-const VIRAR:=.45       # aviso: para de cantar e gira para Miguel
+const VIRAR:=.8        # aviso: para de cantar, silêncio, gira devagar
 const DESVIRAR:=.3     # gira de volta para a mesa antes de abrir a janela
 const GIRO:=12.0       # velocidade do giro do corpo (antes .5: ilegível)
 
@@ -45,6 +48,9 @@ var corte:=0.0
 var olhar:="perto"          # perto · desvirando · longe · virando
 var cantarolar: AudioStreamPlayer3D
 var lampada: OmniLight3D
+var luz_fria: OmniLight3D
+var quase_feito:=false
+var quase_clock:=0.0
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -94,6 +100,14 @@ func _montar_lampada() -> void:
  lampada=OmniLight3D.new(); lampada.light_color=Color(1,.8,.55); lampada.light_energy=2.6
  lampada.omni_range=5.5; lampada.omni_attenuation=1.2; lampada.shadow_enabled=false
  lampada.position=Vector3.DOWN*.15; no.add_child(lampada)
+ # Luz fria por cima, recortando a silhueta do cultista (Felipe: "quase não dá
+ # pra ver o cultista").
+ luz_fria=OmniLight3D.new(); luz_fria.light_color=Color(.6,.74,1.0); luz_fria.light_energy=1.5
+ luz_fria.omni_range=4.5; luz_fria.shadow_enabled=false
+ s.add_child(luz_fria); luz_fria.position=mesa+Vector3(.4,2.5,1.4)
+ # Sangue na mesa (close da faca).
+ for k in [[Vector3(.0,.0,.0),Vector3(.5,.012,.32)],[Vector3(.32,.0,.18),Vector3(.12,.012,.09)],[Vector3(-.28,.0,-.1),Vector3(.09,.012,.14)]]:
+  s.box(k[1],mesa+Vector3(0,s.KIT.BLOCO+.006,0)+k[0],"red",false)
 
 func entrou() -> bool:
  return estado=="espera" and game.player.position.distance_to(porta)<1.7 and game.player.position.y<1.0
@@ -105,7 +119,9 @@ func iniciar() -> void:
  p.position=Vector3(porta.x,0,porta.z-.6)
  p.face(mesa,1.0)
  cultista.position=mesa+Vector3(0,0,.75); cultista.face(mesa,1.0)
- olhar="perto"
+ olhar="perto"; quase_feito=false
+ # Miguel começa um pouco antes da porta: ouve antes de ver.
+ p.position=Vector3(porta.x,0,porta.z-1.6)
  # Ensina a regra na cena: cantarola cortando, para de cantar quando desconfia.
  cantarolar.play()
 
@@ -113,23 +129,26 @@ func tick(dt: float) -> void:
  clock+=dt
  var p=game.player
  if estado=="cena":
-  if clock<Q1:
-   p.velocity=Vector3(0,0,.7); p.position+=p.velocity*dt; p.play("andaFrente")
+  if clock<Q0:
+   # Devagar até o batente, escutando.
+   p.velocity=Vector3(0,0,.35); p.position+=p.velocity*dt; p.play("andaFrente")
   elif clock<Q3:
    p.velocity=Vector3.ZERO; p.play("guarda")
   if clock<Q3:
    _cortar(dt)
   elif clock<Q4:
-   # Para, desconfiado, e vem verificar.
-   if clock-dt<Q3: cultista.play("guarda"); cantarolar.stop()
+   # Silêncio: o corte e o cantarolar param; ele vira devagar e vem verificar.
+   if clock-dt<Q3:
+    cultista.play("guarda"); cantarolar.stop()
+    if game.medo!=null: game.medo.silenciar(Q4-Q3)
    var alvo: Vector3=Vector3(porta.x,0,porta.z+2.0)
-   if clock>Q3+.7:
+   if clock>Q3+1.6:
     var dir: Vector3=alvo-cultista.position; dir.y=0
     cultista.velocity=dir.normalized()*.9 if dir.length()>.2 else Vector3.ZERO
     cultista.position+=cultista.velocity*dt
     cultista.play("andaFrente" if cultista.velocity!=Vector3.ZERO else "guarda")
-   cultista.face(p.position,dt)
-   if clock>Q3+.9 and p.position.distance_to(coberturas[0])>.05:
+   cultista.face(p.position,dt*(.9 if clock<Q3+1.6 else 3.0))
+   if clock>Q3+2.0 and p.position.distance_to(coberturas[0])>.05:
     p.position=coberturas[0]; p.crouched=true; p.velocity=Vector3.ZERO
     p.face(p.position+Vector3(0,0,1),1.0)
   else:
@@ -139,7 +158,12 @@ func tick(dt: float) -> void:
   if ciclo>=ciclo_fim: _proxima_fase()
   var de_costas: bool=olhar in ["longe","virando"]
   cultista.velocity=Vector3.ZERO
-  if de_costas and olhar=="longe": _cortar(dt)
+  if olhar=="quase": _quase(dt)
+  elif de_costas and olhar=="longe": _cortar(dt)
+  elif olhar=="virando":
+   # Silêncio primeiro (de costas, parado), depois a cabeça vira devagar.
+   cultista.play("guarda")
+   if ciclo>VIRAR*.5: cultista.face(p.position,dt*GIRO*.35)
   else: cultista.play("guarda"); cultista.face(p.position if not de_costas else mesa,dt*GIRO)
   if passo>=0:
    passo+=dt
@@ -234,8 +258,10 @@ func _cortar(dt: float) -> void:
   game.sound.emit_at("impacto_madeira",mesa+Vector3.UP,-6)
 
 ## perto → desvirando → longe (janela, cantarolando) → virando (aviso) → perto.
+## Uma vez, a partir da 3ª parede: "quase pega" no lugar de um "perto".
 func _proxima_fase() -> void:
  match olhar:
+  "quase": _fase("perto")
   "perto": _fase("desvirando")
   "desvirando": _fase("longe")
   "longe": _fase("virando")
@@ -246,7 +272,9 @@ func _fase(nova: String) -> void:
  olhando_longe=nova=="longe"
  var progresso=float(indice)/maxf(1,coberturas.size()-1)
  match nova:
-  "perto": ciclo_fim=randf_range(OLHAR_PERTO.x,OLHAR_PERTO.y)
+  "perto":
+   ciclo_fim=randf_range(OLHAR_PERTO.x,OLHAR_PERTO.y)
+   if not quase_feito and indice>=2: olhar="quase"; olhando_longe=false; ciclo_fim=7.0; quase_clock=0.0; quase_feito=true
   "desvirando": ciclo_fim=DESVIRAR
   "longe":
    ciclo_fim=lerpf(JANELA_INICIAL,JANELA_FINAL,progresso)
@@ -255,7 +283,29 @@ func _fase(nova: String) -> void:
   "virando":
    ciclo_fim=VIRAR
    if is_instance_valid(cantarolar): cantarolar.stop()
+   if game.medo!=null: game.medo.silenciar(VIRAR)
    game.sound.emit_at("roupa",cultista.position+Vector3.UP*1.2,-4)
+  "quase":
+   ciclo_fim=7.0; quase_clock=0.0; quase_feito=true
+
+## Ele anda até perto da parede de Miguel, para farejando e volta.
+func _quase(dt: float) -> void:
+ quase_clock+=dt
+ var base: Vector3=mesa+Vector3(0,0,.75)
+ var p=game.player
+ var perto: Vector3=p.position+((base-p.position)*Vector3(1,0,1)).normalized()*1.6
+ var alvo: Vector3=perto if quase_clock<4.6 else base
+ var dir: Vector3=alvo-cultista.position; dir.y=0
+ if quase_clock>=2.0 and quase_clock<4.6 and dir.length()<.25:
+  # Parado, farejando.
+  cultista.velocity=Vector3.ZERO; cultista.play("guarda"); cultista.face(p.position,dt*2.0)
+  if int(quase_clock*2)!=int((quase_clock-dt)*2): game.sound.emit_at("roupa",cultista.position+Vector3.UP*1.6,-10)
+  if game.view!=null: game.view.trauma=maxf(game.view.trauma,.12)
+ elif dir.length()>.2:
+  cultista.velocity=dir.normalized()*.8; cultista.position+=cultista.velocity*dt
+  cultista.play("andaFrente"); cultista.face(alvo,dt*3.0)
+ else:
+  cultista.velocity=Vector3.ZERO; cultista.play("guarda")
 
 func _novo_ciclo(longe: bool) -> void:
  _fase("longe" if longe else "perto")
@@ -291,10 +341,19 @@ func shot() -> Array:
  var head: Vector3=p.bone_point("Head")
  var ch: Vector3=cultista.bone_point("Head")
  if estado=="cena":
-  if clock<Q1: return [p.position+Vector3(0,1.55,-1.6),p.position+Vector3(0,1.2,1.5),52.0]
-  if clock<Q2: return [head+Vector3(-.5,.12,-.45),ch,40.0]
+  # Ouvir: close lateral em Miguel no batente; o cultista não aparece.
+  if clock<Q0: return [head+Vector3(.75,.05,.35),head+Vector3(0,-.05,0),45.0]
+  # Revelação lenta por cima do ombro (desliza do batente para o vão).
+  if clock<Q1:
+   var u: float=smoothstep(Q0,Q1,clock)
+   return [head+Vector3(lerpf(-.9,-.45,u),.12,lerpf(-.2,-.45,u)),(head+Vector3(0,0,2)).lerp(ch,u),lerpf(50.0,38.0,u)]
+  # Closes rápidos: faca e sangue na mesa; depois o rosto.
+  if clock<Q1+1.0: return [mesa+Vector3(.55,game.school.KIT.BLOCO+.55,.55),mesa+Vector3(0,game.school.KIT.BLOCO,0),40.0]
+  if clock<Q2: return [ch+Vector3(.35,-.05,.85),ch,34.0]
+  # Silêncio e virada da cabeça: plano baixo (contra-plongée).
   if clock<Q3: return [mesa+Vector3(1.5,.25,2.3),ch,48.0]
-  if clock<Q3+.9: return [cultista.position+Vector3(-1.2,1.6,1.8),ch,50.0]
+  if clock<Q3+1.6: return [cultista.position+Vector3(.6,.35,1.4),ch,46.0]
+  if clock<Q3+2.0: return [cultista.position+Vector3(-1.2,1.6,1.8),ch,50.0]
  if estado=="visto" and is_instance_valid(observador):
   var oh: Vector3=observador.position+Vector3.UP*2.2
   if clock<2.0: return [head+(head-oh).normalized()*.9+Vector3(.35,.15,0),oh,50.0]

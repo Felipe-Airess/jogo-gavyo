@@ -865,3 +865,15 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   vazio, abre e fecha.
 - Teste novo `capitulo1_ia_test.gd` (6); `capitulo1_caca_test.gd` lê o tempo
   de reação do código.
+
+### Cozinha com mais suspense — 09/11/2026 (Claude)
+- [x] Cena nova (12 s): ouvir antes de ver (close em Miguel no batente, só o
+  corte e o cantarolar) → revelação lenta por cima do ombro → closes rápidos
+  (faca e sangue na mesa, rosto encapuzado) → silêncio (corte, cantarolar e
+  ambiente param) → ele vira a cabeça devagar em contra-plongée → vem verificar.
+- [x] Luz fria por cima recortando a silhueta (além da lâmpada quente) e
+  sangue na mesa.
+- [x] Minigame: aviso antes de virar mais longo (0,8 s) e em silêncio, cabeça
+  virando devagar; uma vez, a partir da 3ª parede, ele "quase pega": anda até
+  ~1,6 m da parede de Miguel, para farejando ~2,5 s e volta.
+- Testes da abertura/cozinha (23) e correções (22) passando.
