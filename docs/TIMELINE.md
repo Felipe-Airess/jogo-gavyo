@@ -481,10 +481,15 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 ### Decisões de Felipe — formulário 3, 09/11/2026
 - Interface: tela de celular inspirada no do GTA 5 (só a ideia, arte própria),
   pixelada no estilo do jogo, com papel de parede de um empanado.
-- Auditório: ~1,40 m de altura (a confirmar se é piso elevado) e comprimento
-  do refeitório até a parede; sofá velho preto no meio.
-- Sofá: o jogador pode se sentar; ao sentar toca uma música. Felipe citou "a do
-  Verity, do mod de terror do Minecraft" — música de terceiros: precisa de
-  licença ou ser substituída por uma composição própria no mesmo clima.
+- "Auditório" na verdade é um PALCO no refeitório: um bloco de ~1,40 m de
+  altura, comprido do refeitório até a parede, com uma escadinha atrás e um
+  sofá velho preto no meio.
+- Sofá: o jogador pode se sentar; ao sentar toca a música do Verity (mod de
+  terror do Minecraft). Felipe: o jogo é só para jogar entre amigos, não será
+  publicado comercialmente. Cuidado: o site (GitHub Pages) é público, então o
+  arquivo da música fica fora do repositório público/exportação web, ou o
+  site fica privado.
 - Legendas: rosto do personagem ao lado do texto (estilo Hotline Miami),
-  feito a partir das fotos de Felipe, Bola e Miguel com o filtro do jogo.
+  feito a partir das fotos de Felipe, Bola e Miguel que já estão no projeto,
+  com o filtro do jogo.
+- O celular estilo GTA é TUDO: menu inicial, pausa, mensagens, mapa e opções.
