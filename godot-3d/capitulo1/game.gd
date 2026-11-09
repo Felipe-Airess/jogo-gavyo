@@ -76,6 +76,7 @@ const MEDO=preload("res://capitulo1/medo.gd")
 var medo: RefCounted
 const CAMINHO=preload("res://capitulo1/caminho.gd")
 var caminho: RefCounted
+var mobilia: RefCounted
 const PARKOUR=preload("res://capitulo1/parkour.gd")
 var parkour: RefCounted
 var _ctrl_antes:=false
@@ -169,6 +170,9 @@ func _ready() -> void:
  ventilacao=VENTILACAO.new(); ventilacao.setup(self)
  laboratorio=LABORATORIO.new(); laboratorio.setup(self)
  medo=MEDO.new(); medo.setup(self)
+ # Arte (Felipe, 09/11): móveis por tipo de sala, depois de tudo montado
+ # (para desviar de portas, esconderijos, itens e ventilação).
+ mobilia=preload("res://capitulo1/mapa/mobilia.gd").new(); mobilia.montar(self)
  caminho=CAMINHO.new(); caminho.setup(self)
  parkour=PARKOUR.new(); parkour.setup(self)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")

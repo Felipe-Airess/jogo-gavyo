@@ -737,3 +737,25 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   barrado escuro; demais salas em reboco branco; fachadas em concreto claro.
 - Captura (luz neutra em cima, noite real embaixo):
   [capturas/arte-fase-a-20261109.jpg](capturas/arte-fase-a-20261109.jpg).
+
+### Arte do mapa — fases B e C (móveis, palco, rua) — 09/11/2026 (Claude)
+- [x] `capitulo1/mapa/mobilia.gd`: modelos Kenney normalizados para medidas
+  reais e recoloridos numa paleta escura de escola antiga (madeira marrom,
+  metal cinza, assento azul-marinho); visual mesclado por região e material.
+  - salas de aula: lousa verde com moldura na parede sem porta, mesa do
+    professor e fileiras de carteiras viradas para a lousa;
+  - cozinha: geladeira, armários, fogões e pia na parede oposta à porta;
+  - secretaria, coordenação, planejamento: mesas com monitor e cadeira, estantes;
+  - sala dos professores: mesa grande com cadeiras; salinha e estoque: caixas e banco.
+  - Nada perto de portas, esconderijos, itens de objetivo (linha de visão),
+    ventilação, caixa da ave, postos dos cultistas e o caminho de cada posto
+    até o esconderijo.
+- [x] **Palco do refeitório** (Felipe): bloco de 1,40 m, 13 × 3 m mais a faixa
+  de trás, com escadinha atrás (degraus + rampa de colisão) e 2 m livres até a
+  porta da salinha; **sofá velho preto** no meio. Sentar + música: a fazer.
+- [x] **Rua** além do portão 1: 2 postes com luz amarela, carros estacionados
+  e casas Kenney atrás do muro do fundo (aparecem por cima).
+- [ ] Carteira, lousa, armário de aço, mesa de refeitório etc. definitivos:
+  modelos do Tripo (`docs/PROMPTS-TRIPO-MOVEIS.md`).
+- Capturas: [móveis (luz neutra)](capturas/arte-fase-b-moveis-20261109.jpg) ·
+  [rua e palco (noite)](capturas/arte-fase-c-rua-palco-20261109.jpg).

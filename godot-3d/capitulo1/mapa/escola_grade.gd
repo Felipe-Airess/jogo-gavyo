@@ -109,6 +109,7 @@ func build(owner_game: Node3D) -> void:
  _colisoes()
  _escada()
  _ambientes()
+ _escadinha_palco()
  # Arte (Felipe, 09/11): revestimento das paredes por ambiente.
  REVESTIMENTO.montar(self,visual_mesclado)
  _marcas()
@@ -795,3 +796,33 @@ func update(dt: float,time: float) -> void:
   var n2=sin(time*11.7+f)+sin(time*5.3+f*1.9)+sin(time*1.7+f*.4)
   var luz: OmniLight3D=l["luz"]
   luz.light_energy=0.0 if n2>1.55 else (l["energia"]*(.35 if n2>1.1 else 1.0))
+
+## Palco do refeitório (Felipe, 09/11/2026): bloco de ~1,40 m com uma
+## escadinha atrás. Degraus na faixa de trás (linha mais ao norte do palco),
+## subindo de oeste para leste; colisão em rampa por baixo (a cápsula sobe).
+var palco_topo:=Vector3.ZERO
+func _escadinha_palco() -> void:
+ var g=andares[0]
+ var celulas: Array=g.celulas("_")
+ if celulas.is_empty(): return
+ var tras:=999; var c0:=999
+ var lo:=Vector2i(999,999); var hi:=Vector2i(-1,-1)
+ for v in celulas:
+  tras=mini(tras,v.y)
+  lo=Vector2i(mini(lo.x,v.x),mini(lo.y,v.y)); hi=Vector2i(maxi(hi.x,v.x),maxi(hi.y,v.y))
+ for v in celulas: if v.y==tras: c0=mini(c0,v.x)
+ palco_topo=Vector3((lo.x+hi.x+1)*.5+ORIGEM.x,KIT.PALCO,(lo.y+hi.y+1)*.5+ORIGEM.z)
+ var n:=5
+ for k in n:
+  var altura: float=KIT.PALCO*float(k+1)/float(n+1)
+  var c: int=c0-n+k
+  var a:=Vector3(c+ORIGEM.x,0,tras+ORIGEM.z)
+  box(Vector3(1,altura,1),a+Vector3(.5,altura*.5,.5),"tile",false)
+ # Rampa de colisão: do chão (c0-n) até o topo (c0), na largura da faixa.
+ var x0: float=c0-n+ORIGEM.x; var x1: float=c0+ORIGEM.x
+ var comp:=Vector2(x1-x0,KIT.PALCO).length()
+ var rampa:=StaticBody3D.new(); rampa.name="RampaPalco"; rampa.collision_layer=1; rampa.collision_mask=2
+ var cs:=CollisionShape3D.new(); var b:=BoxShape3D.new(); b.size=Vector3(comp,.1,.9); cs.shape=b; rampa.add_child(cs)
+ add_child(rampa)
+ rampa.position=Vector3((x0+x1)*.5,KIT.PALCO*.5-.05,tras+.5+ORIGEM.z)
+ rampa.rotation.z=atan2(KIT.PALCO,x1-x0)
