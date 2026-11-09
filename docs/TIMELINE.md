@@ -650,3 +650,10 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   outro acesso ao andar de cima.
 - Dicas: pensamentos do Miguel depois de ~1 min travado.
 - Puzzles calmos (respiro entre os trechos tensos).
+
+### Decisões de Felipe — formulário 25, 09/11/2026
+- Escada principal bloqueada por um portão de grade trancado com cadeado.
+- Outro acesso ao andar de cima: escalar por fora (parkour até uma janela).
+- Molho de chaves em partes: espalhadas em 3 salas (ex.: secretaria, sala dos
+  professores, coordenação — confirmar se existem no mapa).
+- Senha do cadeado: rabiscada na lousa de uma sala, entre a matéria.
