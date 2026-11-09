@@ -24,9 +24,14 @@ func run() -> void:
  for i in 3: await physics_frame
  var t=game.TOUCH.new(); game.add_child(t); t.setup(game); game.touch=t
  check(not Input.emulate_mouse_from_touch,"toque não vira clique de mouse sozinho")
- touch(t,0,Vector2(500,300),true)
+ # Título (Felipe, 09/11): o celular é o menu. Toque destrava; "Jogar" começa.
+ var cel=game.celular
+ var ev:=InputEventScreenTouch.new(); ev.index=0; ev.position=cel.vista.get_global_rect().get_center(); ev.pressed=true
+ cel.toque(ev); ev.pressed=false; ev.position+=Vector2(0,-60); cel.toque(ev)
+ check(cel.app=="inicio","deslizar para cima no celular destrava")
+ cel._abrir_app("jogar")
  await process_frame
- check(game.started,"tocar na tela inicial começa")
+ check(game.started,"tocar em Jogar no celular começa")
  game.end_intro(); await physics_frame
  var size: Vector2=root.get_visible_rect().size
  var left:=Vector2(size.x*.15,size.y*.7)
@@ -38,7 +43,10 @@ func run() -> void:
  var yaw: float=game.view.yaw
  touch(t,1,Vector2(size.x*.6,size.y*.3),true)
  drag(t,1,Vector2(size.x*.6+40,size.y*.3),Vector2(40,0))
+ for i in 6: await process_frame
  check(not is_equal_approx(yaw,game.view.yaw),"arrastar à direita gira a câmera, ao mesmo tempo que anda")
+ var giro: float=absf(angle_difference(yaw,game.view.yaw))
+ check(giro>.05 and giro<.6,"giro proporcional à largura da tela (40 px ≈ %.2f rad)"%giro)
  touch(t,1,Vector2.ZERO,false)
  touch(t,0,Vector2.ZERO,false)
  check(not Input.is_physical_key_pressed(KEY_W) and not Input.is_physical_key_pressed(KEY_SHIFT),"soltar o dedo para de andar")

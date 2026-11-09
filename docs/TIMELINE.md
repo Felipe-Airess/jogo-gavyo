@@ -808,3 +808,12 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
   - Toque: o botão "CEL" abre o celular; toques na tela dele navegam,
     deslizar para cima destrava.
 - Captura: [capturas/celular-20261109.jpg](capturas/celular-20261109.jpg).
+- [x] **APK pelo GitHub:** workflow `.github/workflows/godot-apk.yml` gera o
+  APK a cada push na branch e publica na Release **"APK de teste (Android)"**
+  (`gaviao-teste.apk`). Chave de teste fixa (`tools/android/teste.keystore`):
+  cada versão atualiza por cima da anterior.
+- [x] **Câmera no toque** (Felipe: "toda bugada" na versão web): o giro era por
+  pixel (hipersensível em tela de alta densidade, aos saltos); agora é
+  proporcional à largura da tela (arrastar a tela inteira = meia volta),
+  suavizado, ignora saltos absurdos e respeita a sensibilidade do app Opções.
+  Teste `capitulo1_toque_test.gd` (11) atualizado e incluído na suíte local.

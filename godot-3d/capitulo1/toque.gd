@@ -23,6 +23,7 @@ var buttons: Array[Dictionary]=[]
 var escape_buttons: Array[Dictionary]=[]
 var escape_controls:=false
 var crouch_on:=false
+var look_alvo:=Vector2.ZERO   # giro pendente (suavizado em _process)
 var font: Font
 
 static func wanted() -> bool:
@@ -132,7 +133,15 @@ func _drag(event: InputEventScreenDrag) -> void:
   _apply_stick(v)
   root.queue_redraw()
  elif event.index==look_finger:
-  game.view.look_mouse(event.relative*LOOK_SPEED)
+  # Giro proporcional à largura da tela (antes era por pixel: em celular de
+  # alta densidade ficava hipersensível e aos saltos). Arrastar a tela
+  # inteira = meia volta. Saltos absurdos (toque perdido/reaproveitado) são
+  # ignorados; a sensibilidade do app Opções vale aqui também (look_mouse).
+  var largura: float=maxf(1.0,get_viewport().get_visible_rect().size.x)
+  var rel: Vector2=event.relative
+  if rel.length()>largura*.25: return
+  look_alvo+=rel/largura*(PI/.0025)
+
 
 ## Direção digital (o jogo lê WASD); borda do analógico também corre.
 func _apply_stick(v: Vector2) -> void:
@@ -173,13 +182,19 @@ func _send_key(code: Key,pressed: bool) -> void:
 func release_all() -> void:
  for code in held_keys.keys(): _hold(code,false)
  crouch_on=false
- stick_finger=-1; look_finger=-1; button_fingers.clear()
+ stick_finger=-1; look_finger=-1; button_fingers.clear(); look_alvo=Vector2.ZERO
  root.queue_redraw()
 
 func _notification(what: int) -> void:
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT or what==NOTIFICATION_APPLICATION_PAUSED: release_all()
 
 func _process(_dt: float) -> void:
+ # Suaviza o giro do toque: aplica ~60% do pendente por quadro.
+ if look_alvo.length_squared()>.0001:
+  var passo: Vector2=look_alvo*minf(1.0,_dt*18.0)
+  look_alvo-=passo
+  game.view.look_mouse(passo)
+ if look_finger<0 and look_alvo.length_squared()<1.0: look_alvo=Vector2.ZERO
  if escape_controls!=game.escape.active:
   escape_controls=game.escape.active; root.queue_redraw()
  var playing: bool=game.started and not game.paused and not game.player.dead and game.phase in ["investigate","chase","sighting"]
