@@ -1,5 +1,6 @@
 extends SceneTree
-## Correções do teste de Felipe (09/11): porta da abertura, escada, brilho, ventilação.
+## Correções do teste de Felipe (09/11): porta da abertura, escada, brilho,
+## ventilação e cozinha legível.
 var passed:=0
 var failed:=0
 var game
@@ -40,6 +41,22 @@ func run() -> void:
  # Ventilação maior.
  var grade=game.ventilacao.grades[0]["no"].get_child(0)
  check(grade.mesh.size.x>=.85,"grade da ventilação maior (90 cm)")
+ # Cozinha legível.
+ var cz=game.cozinha
+ check(is_instance_valid(cz.lampada) and cz.lampada.light_energy>=2.0,"lâmpada quente sobre a mesa da cozinha")
+ game.player.position=cz.porta+Vector3(0,0,-1.3); tick(.2)
+ check(game.phase=="cozinha" and cz.cantarolar.playing,"na cena ele cantarola cortando (ensina a regra)")
+ tick(cz.Q4+.2)
+ check(cz.estado=="jogo" and cz.olhar=="perto" and not cz.cantarolar.playing,"no jogo começa olhando, em silêncio")
+ var ordem:=[]; var cantou_longe:=true; var calou_virando:=true
+ for i in 900:
+  tick(1.0/60.0); cz.vigilancia=0.0
+  if ordem.is_empty() or ordem[-1]!=cz.olhar: ordem.append(cz.olhar)
+  if cz.olhar=="longe" and cz.ciclo>.05 and not cz.cantarolar.playing: cantou_longe=false
+  if cz.olhar=="virando" and cz.cantarolar.playing: calou_virando=false
+  if ordem.size()>=5: break
+ check(ordem==["perto","desvirando","longe","virando","perto"],"fases: olhando → vira de costas → janela → aviso → olhando "+str(ordem))
+ check(cantou_longe and calou_virando,"cantarola de costas e para de cantar antes de virar")
  print("CAPITULO1_CORRECOES: %d passed, %d failed"%[passed,failed])
  game.queue_free()
  for i in 3: await process_frame

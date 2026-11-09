@@ -8,10 +8,11 @@ var escape_row: Control
 var escape_black: ColorRect
 
 var luz_label: Label
+var olho: Label      # cozinha: OLHANDO / DE COSTAS / AGORA, grande e central
 var titulo: Label
 var creditos_painel: Panel
 var creditos_texto: RichTextLabel
-const CREDITOS:="[b]GAVIÃO — CAPÍTULO 1[/b]\n\n[b]Criação[/b]\nFelipe — história, direção, personagens e testes\n\n[b]Animações[/b]\nQuaternius — Universal Animation Library (CC0)\nMixamo (Adobe)\n\n[b]Sons[/b]\nKenney — Impact Sounds, RPG Audio, Interface Sounds (CC0)\nartisticdude — OpenGameArt (CC0)\nTinyWorlds — OpenGameArt (CC0)\nCoração: gerado no projeto\n\n[b]Fonte[/b]\nWork Sans — SIL Open Font License 1.1\n\n[b]Motor[/b]\nGodot Engine — licença MIT\n\n[K] fechar"
+const CREDITOS:="[b]GAVIÃO — CAPÍTULO 1[/b]\n\n[b]Criação[/b]\nFelipe — história, direção, personagens e testes\n\n[b]Animações[/b]\nQuaternius — Universal Animation Library (CC0)\nMixamo (Adobe)\n\n[b]Sons[/b]\nKenney — Impact Sounds, RPG Audio, Interface Sounds (CC0)\nartisticdude — OpenGameArt (CC0)\nTinyWorlds — OpenGameArt (CC0)\nCoração e cantarolar: gerados no projeto\n\n[b]Fonte[/b]\nWork Sans — SIL Open Font License 1.1\n\n[b]Motor[/b]\nGodot Engine — licença MIT\n\n[K] fechar"
 func alternar_creditos() -> void:
  if creditos_painel==null:
   creditos_painel=Panel.new(); root.add_child(creditos_painel)
@@ -37,6 +38,8 @@ func setup(owner_game: Node3D) -> void:
   gallery_button.pressed.connect(game.open_gallery)
  suspicion=label(root,18)
  luz_label=label(root,15)
+ olho=label(root,40); olho.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; olho.visible=false
+ olho.add_theme_color_override("font_outline_color",Color(0,0,0,.9)); olho.add_theme_constant_override("outline_size",10)
  titulo=label(root,72); titulo.text="G A V I Ã O"; titulo.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  titulo.add_theme_color_override("font_color",Color(.86,.88,.92))
  titulo.add_theme_color_override("font_outline_color",Color(0,0,0,.8)); titulo.add_theme_constant_override("outline_size",8)
@@ -79,6 +82,7 @@ func update(dt: float) -> void:
    message.text=game.objectives.text("cozinha_agora") if cz.janela_aberta() else game.objectives.text("cozinha_espera")
    message.modulate=Color(1,.95,.55) if cz.janela_aberta() else Color(.7,.7,.72)
   else: message.text=""
+  _olho(cz,size)
  elif game.phase=="laboratorio" and game.laboratorio!=null:
   var lab=game.laboratorio
   if lab.estado=="esconder": message.text=game.objectives.text("lab_esconder"); message.modulate=Color(1,.85,.45)
@@ -92,6 +96,7 @@ func update(dt: float) -> void:
   if t>=3.5 and t<6.5: message.text="Enviando vídeo…  %d%%"%int(clampf((t-3.5)/2.6,0,1)*100)
   elif t>=16.0: message.text="CAPÍTULO 1 CONCLUÍDO"
   else: message.text=""
+ if game.phase!="cozinha" and olho!=null: olho.visible=false
  suspicion.position=Vector2(18,70)
  var level=game.vigilance_level()
  suspicion.visible=level>.10
@@ -199,3 +204,20 @@ func touch_text(text: String) -> String:
  for key in TOUCH_NAMES: text=text.replace(key,TOUCH_NAMES[key])
  return text
 
+
+## Indicador grande da cozinha: o jogador sempre sabe para onde ele olha.
+func _olho(cz,size: Vector2) -> void:
+ olho.visible=cz.estado=="jogo" and not game.paused
+ if not olho.visible: return
+ olho.size=Vector2(size.x,60); olho.position=Vector2(0,size.y*.16)
+ var pulso:=.75+.25*sin(Time.get_ticks_msec()*.012)
+ match cz.olhar:
+  "longe":
+   olho.text="◌  DE COSTAS — AGORA  ◌" if cz.passo<0 else "◌  DE COSTAS  ◌"
+   olho.add_theme_color_override("font_color",Color(.55,1,.55).lerp(Color.WHITE,.35*pulso))
+  "virando":
+   olho.text="◐  VAI VIRAR…  ◐"
+   olho.add_theme_color_override("font_color",Color(1,.75,.3))
+  _:
+   olho.text="◉  OLHANDO  ◉"
+   olho.add_theme_color_override("font_color",Color(1,.3,.25,pulso))

@@ -8,6 +8,10 @@ extends RefCounted
 ## olha para longe abre uma janela curta e o jogador aperta para passar à
 ## próxima parede. Fora da janela, a vigilância sobe. Vigilância cheia na
 ## cozinha = morte direta (decisão de Felipe) e volta ao checkpoint da porta.
+## Legibilidade (pedido de Felipe, 09/11/2026: "não dá pra ver se ele está
+## olhando"): luz quente pendurada sobre a mesa; de costas ele CANTAROLA e para
+## de cantar logo antes de virar (o aviso); o corpo gira rápido; o HUD mostra
+## OLHANDO / DE COSTAS / AGORA.
 ## Só posiciona atores e toca clipes existentes; nunca escreve pose de osso.
 
 const Q1:=1.8
@@ -18,6 +22,9 @@ const JANELA_INICIAL:=1.15
 const JANELA_FINAL:=.75
 const OLHAR_PERTO:=Vector2(1.5,2.3)  # tempo olhando para o lado de Miguel
 const PASSO_TEMPO:=.85
+const VIRAR:=.45       # aviso: para de cantar e gira para Miguel
+const DESVIRAR:=.3     # gira de volta para a mesa antes de abrir a janela
+const GIRO:=12.0       # velocidade do giro do corpo (antes .5: ilegível)
 
 var game: Node3D
 var estado:="espera"        # espera · cena · jogo · saida · feito
@@ -35,6 +42,9 @@ var passo:=-1.0
 var passo_de: Vector3
 var bipe:=0.0
 var corte:=0.0
+var olhar:="perto"          # perto · desvirando · longe · virando
+var cantarolar: AudioStreamPlayer3D
+var lampada: OmniLight3D
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -47,6 +57,7 @@ func setup(owner_game: Node3D) -> void:
  mesa=s.cel(rect.get_center().x,rect.get_center().y)
  for v in s.andares[0].celulas("%"):
   if rect.has_point(Vector2(v)): mesa=s.cel(v.x,v.y); break
+ _montar_lampada()
  # Coberturas ao longo da parede da porta, do batente até o canto.
  var dentro: Vector3=Vector3(porta.x,0,porta.z+.95)
  # Para longe da mesa: Miguel se afasta do cultista, colado na parede da porta.
@@ -61,6 +72,28 @@ func setup(owner_game: Node3D) -> void:
  cultista.collision_layer=0; cultista.collision_mask=0
  for area in cultista.hurt_areas: area.collision_layer=0; area.collision_mask=0
  cultista.face(mesa,1.0)
+ cantarolar=AudioStreamPlayer3D.new(); cantarolar.bus="CapituloVoz"
+ var wav: AudioStreamWAV=load("res://capitulo1/assets/sons/gerados/cantarolar.wav").duplicate()
+ wav.loop_mode=AudioStreamWAV.LOOP_FORWARD; wav.loop_end=int(wav.get_length()*wav.mix_rate)
+ cantarolar.stream=wav; cantarolar.unit_size=4.0; cantarolar.max_distance=14.0; cantarolar.volume_db=-4
+ cantarolar.position=Vector3.UP*1.6; cultista.add_child(cantarolar)
+
+## Lâmpada pendurada sobre a mesa: o cultista fica sempre bem iluminado.
+func _montar_lampada() -> void:
+ var s=game.school
+ var no=Node3D.new(); no.position=mesa+Vector3.UP*2.15; s.add_child(no)
+ var fio=MeshInstance3D.new(); var fm=CylinderMesh.new(); fm.top_radius=.008; fm.bottom_radius=.008; fm.height=.8
+ fio.mesh=fm; fio.position=Vector3.UP*.45; no.add_child(fio)
+ var cupula=MeshInstance3D.new(); var cm=CylinderMesh.new(); cm.top_radius=.06; cm.bottom_radius=.24; cm.height=.16
+ var metal=StandardMaterial3D.new(); metal.albedo_color=Color(.16,.17,.16); cupula.material_override=metal
+ cupula.mesh=cm; no.add_child(cupula)
+ var bulbo=MeshInstance3D.new(); var bm=SphereMesh.new(); bm.radius=.06; bm.height=.12; bulbo.mesh=bm
+ var luz=StandardMaterial3D.new(); luz.albedo_color=Color(1,.85,.6); luz.emission_enabled=true
+ luz.emission=Color(1,.8,.5); luz.emission_energy_multiplier=4.0; bulbo.material_override=luz
+ bulbo.position=Vector3.DOWN*.07; no.add_child(bulbo)
+ lampada=OmniLight3D.new(); lampada.light_color=Color(1,.8,.55); lampada.light_energy=2.6
+ lampada.omni_range=5.5; lampada.omni_attenuation=1.2; lampada.shadow_enabled=false
+ lampada.position=Vector3.DOWN*.15; no.add_child(lampada)
 
 func entrou() -> bool:
  return estado=="espera" and game.player.position.distance_to(porta)<1.7 and game.player.position.y<1.0
@@ -72,6 +105,9 @@ func iniciar() -> void:
  p.position=Vector3(porta.x,0,porta.z-.6)
  p.face(mesa,1.0)
  cultista.position=mesa+Vector3(0,0,.75); cultista.face(mesa,1.0)
+ olhar="perto"
+ # Ensina a regra na cena: cantarola cortando, para de cantar quando desconfia.
+ cantarolar.play()
 
 func tick(dt: float) -> void:
  clock+=dt
@@ -85,7 +121,7 @@ func tick(dt: float) -> void:
    _cortar(dt)
   elif clock<Q4:
    # Para, desconfiado, e vem verificar.
-   if clock-dt<Q3: cultista.play("guarda")
+   if clock-dt<Q3: cultista.play("guarda"); cantarolar.stop()
    var alvo: Vector3=Vector3(porta.x,0,porta.z+2.0)
    if clock>Q3+.7:
     var dir: Vector3=alvo-cultista.position; dir.y=0
@@ -100,18 +136,19 @@ func tick(dt: float) -> void:
    estado="jogo"; clock=0.0; _novo_ciclo(false)
  elif estado=="jogo":
   ciclo+=dt
-  if ciclo>=ciclo_fim: _novo_ciclo(not olhando_longe)
-  var foco: Vector3=coberturas[indice]+Vector3(-3.0 if olhando_longe else 0.0,0,0)
-  if not olhando_longe: foco=p.position
-  cultista.velocity=Vector3.ZERO; cultista.play("guarda")
-  cultista.face(foco if not olhando_longe else cultista.position+(cultista.position-p.position)*Vector3(1,0,1),dt*.5)
+  if ciclo>=ciclo_fim: _proxima_fase()
+  var de_costas: bool=olhar in ["longe","virando"]
+  cultista.velocity=Vector3.ZERO
+  if de_costas and olhar=="longe": _cortar(dt)
+  else: cultista.play("guarda"); cultista.face(p.position if not de_costas else mesa,dt*GIRO)
   if passo>=0:
    passo+=dt
    var u=clampf(passo/PASSO_TEMPO,0,1)
    p.position=passo_de.lerp(coberturas[mini(indice,coberturas.size()-1)],u)
    p.velocity=(coberturas[mini(indice,coberturas.size()-1)]-passo_de)/PASSO_TEMPO
    p.play("andaFrente")
-   if not olhando_longe: vigilancia+=dt*.9
+   # Passo começado na janela termina em paz durante o aviso (virando).
+   if olhar in ["perto","desvirando"]: vigilancia+=dt*.9
    if u>=1.0:
     passo=-1.0; p.velocity=Vector3.ZERO; p.play("guarda")
     if indice>=coberturas.size()-1:
@@ -120,7 +157,7 @@ func tick(dt: float) -> void:
      game.objectives.pegar_na_cena("chave")
   else:
    p.velocity=Vector3.ZERO
-   if not olhando_longe: vigilancia+=dt*.05
+   if olhar=="perto": vigilancia+=dt*.05
    else: vigilancia=maxf(0,vigilancia-dt*.12)
   _bipar(dt)
   if vigilancia>=1.0: _morrer()
@@ -133,8 +170,9 @@ func tick(dt: float) -> void:
   else:
    cultista.velocity=Vector3.ZERO; _cortar(dt)
   vigilancia=maxf(0,vigilancia-dt*.5)
+  if clock>.6 and not cantarolar.playing: cantarolar.play()
   if clock>3.0:
-   estado="visto"; clock=0.0
+   estado="visto"; clock=0.0; cantarolar.stop()
    p.crouched=false
    p.position=Vector3(porta.x,0,porta.z-1.1)
    _mostrar_perseguidor()
@@ -188,17 +226,39 @@ func _mostrar_perseguidor() -> void:
 
 func _cortar(dt: float) -> void:
  corte-=dt
- cultista.face(mesa,dt)
+ cultista.face(mesa,dt*6.0)
  if corte<=0:
   var clipe: Animation=cultista.anim.get_animation("novo/TreeChopping")
   corte=clipe.length/1.4 if clipe else .9
   cultista.start_action("novo/TreeChopping",1.4)
   game.sound.emit_at("impacto_madeira",mesa+Vector3.UP,-6)
 
-func _novo_ciclo(longe: bool) -> void:
- olhando_longe=longe; ciclo=0.0
+## perto → desvirando → longe (janela, cantarolando) → virando (aviso) → perto.
+func _proxima_fase() -> void:
+ match olhar:
+  "perto": _fase("desvirando")
+  "desvirando": _fase("longe")
+  "longe": _fase("virando")
+  _: _fase("perto")
+
+func _fase(nova: String) -> void:
+ olhar=nova; ciclo=0.0
+ olhando_longe=nova=="longe"
  var progresso=float(indice)/maxf(1,coberturas.size()-1)
- ciclo_fim=lerpf(JANELA_INICIAL,JANELA_FINAL,progresso) if longe else randf_range(OLHAR_PERTO.x,OLHAR_PERTO.y)
+ match nova:
+  "perto": ciclo_fim=randf_range(OLHAR_PERTO.x,OLHAR_PERTO.y)
+  "desvirando": ciclo_fim=DESVIRAR
+  "longe":
+   ciclo_fim=lerpf(JANELA_INICIAL,JANELA_FINAL,progresso)
+   corte=0.0
+   if is_instance_valid(cantarolar) and not cantarolar.playing: cantarolar.play(randf()*5.0)
+  "virando":
+   ciclo_fim=VIRAR
+   if is_instance_valid(cantarolar): cantarolar.stop()
+   game.sound.emit_at("roupa",cultista.position+Vector3.UP*1.2,-4)
+
+func _novo_ciclo(longe: bool) -> void:
+ _fase("longe" if longe else "perto")
 
 ## Espaço/toque: só passa se ele estiver olhando para longe.
 func apertar() -> void:
@@ -219,6 +279,7 @@ func _bipar(dt: float) -> void:
 
 func _morrer() -> void:
  estado="espera"; vigilancia=0.0
+ if is_instance_valid(cantarolar): cantarolar.stop()
  game.morte_direta()
 
 func janela_aberta() -> bool:

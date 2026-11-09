@@ -350,3 +350,19 @@ caminho → parkour → animações → arte do mapa.
 - Teste novo: `tests/capitulo1_correcoes_test.gd` (8). Testes de escada passam a
   contar só os quadros em que Miguel ainda está nos degraus.
 - Captura: [capturas/brilho-20261109.jpg](capturas/brilho-20261109.jpg).
+
+### Bloco 2 — cozinha legível — 09/11/2026 (Claude)
+Felipe: "tu literalmente não consegue ver se o cara tá olhando pra tu ou não".
+- [x] **Lâmpada pendurada** sobre a mesa (fio, cúpula, bulbo aceso e luz quente):
+  o cultista fica sempre iluminado.
+- [x] **Cantarolar:** de costas, cortando na mesa, ele cantarola; para de
+  cantar ~0,45 s antes de virar (o aviso). A cena de abertura já ensina a regra:
+  ele cantarola cortando e se cala quando desconfia. Som sintetizado no projeto
+  (`scripts/gerar-sons.py`, `gerados/cantarolar.wav`) [PROVISÓRIO].
+- [x] **Giro rápido do corpo** (antes girava devagar e ficava ambíguo), com fases
+  claras: olhando → vira de costas (0,3 s) → janela → aviso (0,45 s) → olhando.
+  Um passo começado dentro da janela termina em paz durante o aviso.
+- [x] **Indicador grande** no centro: ◉ OLHANDO (vermelho pulsando) ·
+  ◌ DE COSTAS — AGORA (verde) · ◐ VAI VIRAR… (âmbar).
+- Teste: +5 verificações em `tests/capitulo1_correcoes_test.gd` (13).
+- Captura: [capturas/cozinha-legivel-20261109.jpg](capturas/cozinha-legivel-20261109.jpg).
