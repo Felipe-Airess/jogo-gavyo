@@ -41,7 +41,7 @@ func run() -> void:
   var bag=game.bag_found; game.interact()
   check(game.bag_found==bag and game.interaction.is_empty(),"passeio não coleta bolsa nem inicia roteiro")
   f9(game)
-  check(not game.walk_mode and game.enemies.all(func(actor):return actor.visible and actor.collision_layer==2),"F9 sai e restaura os inimigos do checkpoint")
+  check(not game.walk_mode and game.enemies.all(func(actor):return actor.has_meta("repouso") or (actor.visible and actor.collision_layer==2)),"F9 sai e restaura os inimigos do checkpoint (os fora de cena, pelo Diretor, continuam fora)")
   check(game.player.position.distance_to(game.school.spawn)<.1,"saída retoma o checkpoint sem salvar o passeio")
  print("CAPITULO1_PASSEIO: %d passed, %d failed"%[passed,failed])
  quit(1 if failed else 0)
