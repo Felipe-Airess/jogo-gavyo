@@ -397,6 +397,9 @@ func _telhados() -> void:
  for r in u.altura:
   for c in u.largura:
    if not u.e_vazio(c,r): alto[Vector2i(c,r)]="telhado"
+ # Cobertura removível da cantina é um corpo separado no fluxo, não parte da malha mesclada.
+ for cell in alto.keys():
+  if preload("res://capitulo1/fluxo.gd").PAINEL.has_point(cell): alto.erase(cell)
  _placas(1,baixo,"")
  _placas(2,alto,"")
  telhado_celulas=[baixo,alto]
@@ -739,30 +742,7 @@ func topo(celula: Vector2,andar:=0) -> Vector3:
 # --------------------------------------------------------------------------- ritual (elementos de jogo)
 
 func _ritual() -> void:
- for i in 5:
-  var a=ritual_center+Vector3(sin(i*TAU/5)*1.3,.018,cos(i*TAU/5)*1.3)
-  var b=ritual_center+Vector3(sin((i+2)*TAU/5)*1.3,.018,cos((i+2)*TAU/5)*1.3)
-  var line=box(Vector3(.055,.012,a.distance_to(b)),(a+b)*.5,"red",false)
-  line.look_at(b)
- for i in 10:
-  candle(ritual_center+Vector3(sin(i*TAU/10)*2.0,0,cos(i*TAU/10)*1.45),i%3==0)
- # Ave viva, pousada; nenhum destino/sacrifício presumido.
- var bird=Node3D.new()
- hawk=bird
- bird.position=ritual_center+Vector3.UP*.32
- add_child(bird)
- var body=MeshInstance3D.new()
- var mesh=SphereMesh.new()
- mesh.radius=.15; mesh.height=.40; mesh.radial_segments=10; mesh.rings=5
- body.mesh=mesh
- body.material_override=mats["wood"]
- bird.add_child(body)
- var head=box(Vector3(.17,.15,.18),bird.position+Vector3(0,.25,.04),"wood",false)
- var beak=box(Vector3(.08,.06,.14),head.position+Vector3(0,-.02,.13),"paper",false)
- for x in [-.075,.075]:
-  var eye=box(Vector3(.025,.025,.025),head.position+Vector3(x,.02,.07),"dark",false)
-  eye.reparent(bird)
- head.reparent(bird); beak.reparent(bird)
+ preload("res://capitulo1/mapa/patio_ritual.gd").montar(self)
 
 func sign_at(text: String,at: Vector3,yaw:=0.0) -> void:
  var label=Label3D.new()

@@ -9,7 +9,7 @@ var failed:=0
 var game: Node3D
 var frame_count:=0
 var last_health:=100.0
-## "rota": inimigos patrulham e bloqueiam fisicamente, mas não percebem Miguel;
+## "rota": comuns não percebem nem bloqueiam Miguel;
 ## valida geometria e fluxo até o fim. "real": percepção ativa, só observacional.
 ## "patio": corredores passivos, cultistas do ritual atentos e Miguel agachado
 ## dentro do pátio de química — testa a passagem escondida.
@@ -68,11 +68,15 @@ func aim(at: Vector3) -> void:
  var d: Vector3=at-game.player.position
  game.view.yaw=atan2(-d.x,-d.z)
 
-## Rota no térreo pela grade do jogo; no andar superior, linha reta (a grade só
-## representa o térreo, como no código de navegação dos inimigos).
+## Rotas pelas grades físicas do jogo: térreo e superior incluem o mobiliário.
+## A caminhada/interação continua resolvida pela colisão real, sem teleporte.
 func route(to: Vector3) -> Array[Vector3]:
  var out: Array[Vector3]=[]
  var from: Vector3=game.player.position
+ if from.y>=3.0 and from.y<=4.0 and to.y>=3.0 and to.y<=4.0:
+  for point in game.caminho.rota_superior(from,to): out.append(point)
+  out.append(to)
+  return out
  var grid: AStarGrid2D=nav_grid if nav_grid!=null else game.path_grid
  if from.y<1 and to.y<1 and grid!=null:
   var a:=Vector2i(roundi(from.x*2),roundi(from.z*2))
@@ -161,6 +165,19 @@ func walk(to: Vector3,label: String,tolerance:=.6,limit:=60*90) -> bool:
  note("%s: chegou em %s após %.1f s" % [label,game.player.position,(frame_count-start_frame)/60.0])
  return true
 
+## Mesma direção usada por interações PC/toque: o olho mira o objeto real.
+func look_at_target(at: Vector3) -> void:
+ var delta=at-(game.player.position+Vector3.UP*.9)
+ game.view.yaw=atan2(-delta.x,-delta.z)
+ game.view.pitch=asin(delta.normalized().y)
+
+func wait_flow(limit:=60*20) -> bool:
+ for frame in limit:
+  if game.phase!="fluxo": return game.phase=="investigate" and not game.player.dead
+  await step()
+ note("fluxo não terminou: modo=%s posição=%s"%[game.fluxo.modo,game.player.position])
+ return false
+
 func run() -> void:
  if "--real" in OS.get_cmdline_user_args(): mode="real"
  if "--patio" in OS.get_cmdline_user_args(): mode="patio"
@@ -173,13 +190,16 @@ func run() -> void:
  for i in 5: await step()
  # A grade de rotas considera portas abertas (o robô as abre ao chegar).
  # Abre só para construir a grade de planejamento; a porta física volta trancada.
- game.objectives.bag_door.locked=false
- for door in game.school.doors: door.set_open(true,true)
+ var original_locks: Array[bool]=[]
+ for door in game.school.doors:
+  original_locks.append(door.locked)
+  door.locked=false;door.set_open(true,true)
  await step()
  game._build_paths()
  nav_grid=game.path_grid
- for door in game.school.doors: door.set_open(false,true)
- game.objectives.bag_door.locked=true
+ for index in game.school.doors.size():
+  var door=game.school.doors[index]
+  door.set_open(false,true);door.locked=original_locks[index]
  await step()
  game._build_paths()
  var enemy_grid=game.path_grid
@@ -192,25 +212,42 @@ func run() -> void:
  var entrance: Vector3=NIVEL.ponto(s,"entrada_escada")
  var landing: Vector3=NIVEL.ponto(s,"patamar")
  var ok:=true
- # O trecho cinematográfico/cozinha do Prompt C ainda não existe nesta base.
- # Este percurso mede o fluxo implementado, incluindo a chave obrigatória.
+ # A cozinha é obrigatória; o próprio jogo entrega sua chave no fim do timing.
  var key_at: Vector3=game.objectives.position_of("chave")
- ok=await walk(key_at*Vector3(1,0,1)+Vector3(0,0,-.65),"estoque da cozinha: chave",.2)
+ ok=await walk(key_at*Vector3(1,0,1)+Vector3(0,0,-.65),"cozinha: chave dos fundos",.2)
+ check(game.objectives.has_key(),"cozinha vencida por timing entrega a chave dos fundos")
+ # Três salas calmas, todos os itens obtidos por alcance/olhar e interact reais.
+ for id in ["chave_secretaria","chave_coordenacao","chave_professores"]:
+  if ok:
+   var item_at: Vector3=game.objectives.position_of(id)
+   ok=await walk(Vector3(item_at.x,0,item_at.z-.7),id,.28)
+   if ok:
+    look_at_target(item_at);await step();game.interact();await step();game.view.pitch=-.12
+  check(id in game.objectives.collected,"coleta "+id+" por percurso contínuo")
+ check(game.objectives.has_bag_keys(),"três chaves obrigatórias no inventário")
+ # A grade continua fechada; o acesso superior vem somente da cantina.
+ check(not game.fluxo.grade_aberta,"grade da escada permanece fechada antes da senha")
+ var back: Vector3=game.fluxo.fundos.position
+ if ok: ok=await walk(back+Vector3(0,0,-1.2),"porta dos fundos por dentro",.3)
  if ok:
-  var key_delta=key_at-(game.player.position+Vector3.UP*.9)
-  game.view.yaw=atan2(-key_delta.x,-key_delta.z); game.view.pitch=asin(key_delta.normalized().y)
-  game.interact(); await step(); game.view.pitch=-.12
- check(game.objectives.has_key(),"pega chave por percurso contínuo sem item e sem notas")
- if mode=="furtivo":
-  # Rota norte do level design, agachado depois de ver o primeiro cultista.
-  for wp in NIVEL.ROUTE_NORTH:
-   if ok: ok=await walk(s.cel(wp.x,wp.y),"rota norte",1.0)
- if ok: ok=await walk(entrance,"entrada da escada no pátio de química")
- if ok: ok=await walk(s.stairs_bottom,"pé da escada",.4)
+  look_at_target(game.fluxo.fundos.center());await step();game.interact()
+  for w in 60: await step()
+ check(game.fluxo.fundos_abertos and not game.fluxo.fundos.locked,"chave da cozinha abre os fundos da cantina")
+ if ok: ok=await walk(s.cel(88,42),"pátio de serviço",.45)
+ if ok: ok=await walk(game.fluxo.degraus[0],"começo da escalada lateral",.35)
+ if ok:
+  game.interact();await step();ok=await wait_flow()
+ check(ok and game.player.position.y>6.6,"escalada lateral alcança o telhado pela animação")
+ if ok: ok=await walk(s.cel(92,39.2,6.8),"apoio antes do painel",.3)
+ if ok: ok=await walk(game.fluxo.ponto_chute(),"painel quebrável",.3)
+ if ok:
+  game.interact();await step();ok=await wait_flow()
+ check(ok and game.fluxo.telhado_quebrado and absf(game.player.position.y-s.LEVEL)<.2,"chuta a cobertura e cai fisicamente no corredor de cima")
+ # O corredor é contínuo entre alas; sem pular coordenadas de um prédio ao outro.
+ for at in [Vector2(88,37),Vector2(88,13),Vector2(25,13),Vector2(21,12)]:
+  if ok: ok=await walk(s.cel(at.x,at.y,s.LEVEL),"corredor superior da cantina",.4)
+ check(ok and game.player.position.y>3,"chega ao núcleo superior pelo corredor contínuo")
  game.path_grid=enemy_grid
- if ok: ok=await walk(s.stairs_top,"subir escada",.5)
- if ok: ok=await walk(landing,"patamar",.5)
- check(ok and game.player.position.y>3,"chega ao andar superior andando")
  if ok: ok=await walk(NIVEL.ponto(s,"corredor_superior"),"corredor superior")
  if ok: ok=await walk(NIVEL.ponto(s,"frente_3_informatica"),"porta do 3 Informática")
  if ok: ok=await walk(NIVEL.ponto(s,"dentro_3_informatica"),"dentro do 3 Informática")
@@ -225,8 +262,28 @@ func run() -> void:
  note("alerta=%s fase=%s" % [game.alert_spread,game.phase])
  if ok: ok=await walk(NIVEL.ponto(s,"dentro_3_informatica"),"voltar à porta")
  if ok: ok=await walk(NIVEL.ponto(s,"frente_3_informatica"),"sair da sala")
+ # Sala vizinha à bolsa: lê a senha que está escrita na lousa real.
+ if ok: ok=await walk(s.cel(7.5,12,s.LEVEL),"porta da sala vizinha",.4)
+ if ok: ok=await walk(s.cel(7.5,9,s.LEVEL),"sala vizinha à bolsa",.4)
+ if ok: ok=await walk(s.cel(7,6.2,s.LEVEL),"lousa com senha",.3)
+ if ok:
+  look_at_target(game.fluxo.lousa.position);await step();game.interact();await step();game.view.pitch=-.12
+ check(game.fluxo.senha_lida,"lê o código rabiscado na lousa da sala vizinha")
+ if ok: ok=await walk(s.cel(7.5,9,s.LEVEL),"voltar da lousa",.4)
+ if ok: ok=await walk(s.cel(7.5,12,s.LEVEL),"sair da sala vizinha",.4)
  if ok: ok=await walk(NIVEL.ponto(s,"corredor_superior"),"corredor na volta")
  if ok: ok=await walk(landing,"patamar na volta",.5)
+ if ok:
+  look_at_target(game.fluxo.ponto_grade());await step();game.interact();await step()
+  check(game.fluxo.modal,"cadeado pode ser operado pelo lado superior")
+  var escrita: String=game.fluxo.lousa.get_child(1).text
+  var code: String=game.fluxo.CODIGO
+  check(escrita.contains(code),"código usado no cadeado existe na lousa do cenário")
+  for digit in code:
+   var event=InputEventKey.new();event.keycode=KEY_0+digit.to_int();event.pressed=true;game._unhandled_input(event)
+  var enter=InputEventKey.new();enter.keycode=KEY_ENTER;enter.pressed=true;game._unhandled_input(enter)
+  await step();game.view.pitch=-.12
+ check(game.fluxo.grade_aberta,"senha digitada abre o atalho da escada")
  if ok: ok=await walk(s.stairs_top,"topo da escada",.5)
  if ok: ok=await walk(s.stairs_bottom,"descer escada",.6)
  check(ok and game.player.position.y<.6,"desce ao térreo andando")
@@ -270,5 +327,6 @@ func run() -> void:
   check(not game.ritual_noticed,"agachado, passa pelo pátio sem o ritual notar")
  print("CAPITULO1_PERCURSO[%s]: %d passed, %d failed" % [mode,passed,failed])
  # Modo real é observacional: falhas viram registro, não reprovação.
+ key(KEY_W,false);key(KEY_SHIFT,false);key(KEY_CTRL,false)
  note("alerta=%s ritual_notou=%s sighting=%s" % [game.alert_spread,game.ritual_noticed,game.sighting_seen])
  quit(1 if failed and mode=="rota" else 0)

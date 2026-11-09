@@ -89,6 +89,7 @@ var ventilacao: RefCounted
 var percepcao: RefCounted
 var abertura: RefCounted
 var titulo_audio: AudioStreamPlayer
+var fluxo: RefCounted
 var cozinha: RefCounted
 
 func _ready() -> void:
@@ -145,6 +146,7 @@ func _ready() -> void:
  ending_set.setup(self)
  objectives=preload("res://capitulo1/objetivos.gd").new()
  add_child(objectives); objectives.setup(self)
+ fluxo=preload("res://capitulo1/fluxo.gd").new(); fluxo.setup(self)
  if touch!=null: touch._layout()
  if qa_mode:
   var qa=load("res://capitulo1/qa.gd").new()
@@ -323,6 +325,7 @@ func set_walk_mode(on: bool) -> void:
  if not OS.is_debug_build() or on==walk_mode: return
  if on:
   restore_checkpoint(); begin(); walk_mode=true
+  if fluxo!=null: fluxo.grade_pivo.rotation.y=PI*.5; fluxo.grade_corpo.collision_layer=0
   for actor in find_children("*","CharacterBody3D",true,false):
    if actor==player or not "hurt_areas" in actor: continue
    var areas: Array=[]
@@ -357,11 +360,13 @@ func begin() -> void:
   phase="intro"
   intro_clock=0
   player.state="intro"
+  if fluxo!=null: fluxo.grade_pivo.rotation.y=PI*.5; fluxo.grade_corpo.collision_layer=0
   abertura=ABERTURA.new(); abertura.start(self)
 
 func end_intro() -> void:
  if abertura!=null: abertura.finish(); abertura=null
  intro_seen=true
+ if fluxo!=null and not fluxo.grade_aberta: fluxo.grade_pivo.rotation.y=0; fluxo.grade_corpo.collision_layer=1
  phase="investigate"
  player.state="idle"
  player.position=school.spawn
@@ -465,6 +470,7 @@ func mudar_brilho(passo: float) -> void:
  hud.say("Brilho: %d%%"%roundi(brilho*100),1.5)
 
 func _unhandled_input(event: InputEvent) -> void:
+ if fluxo!=null and fluxo.handle_key(event): return
  if is_instance_valid(gallery): return
  # Brilho: [-] e [+] no título e na pausa.
  if event is InputEventKey and event.pressed and (not started or paused) and event.keycode in [KEY_MINUS,KEY_KP_SUBTRACT,KEY_EQUAL,KEY_PLUS,KEY_KP_ADD]:
@@ -635,6 +641,8 @@ func _physics_process(dt: float) -> void:
    pursuer.animate(dt)
   if discovery_clock>7.2: end_discovery()
   return
+ if phase=="fluxo":
+  fluxo.tick(dt); return
  if phase=="gate_jump":
   story_clock+=dt
   player.clock=story_clock
@@ -978,6 +986,8 @@ func hurt_player(damage: float) -> void:
 const DODGE_AVAILABLE:=false
 
 func _player_tick(dt: float) -> void:
+ if fluxo!=null and fluxo.modal:
+  player.velocity=Vector3.ZERO; player.animate(dt); return
  if objectives!=null and objectives.modal:
   player.velocity=Vector3.ZERO; player.animate(dt); return
  # Desliga só o temporizador legado; sons.tick mede deslocamento real e piso.
@@ -1111,11 +1121,12 @@ func interact() -> void:
  if player.state=="hang":
   vault["climb"]=true; player.clock=float(vault["hang_clock"]); player.state="vault"; return
  if player.state not in ["idle","heal","hang"] and not player.hidden: return
+ if fluxo!=null and fluxo.interact(): return
  if objectives.interact(): return
  if medo!=null and medo.abrir_caixa(): return
  if ventilacao!=null and ventilacao.tentar_entrar(): return
  if not bag_found and player.position.distance_to(school.bag_at)<1.7 and player.position.y>2.5:
-  if not objectives.has_key(): hud.say(objectives.text("porta_trancada"),4); return
+  if not objectives.has_bag_keys() and not (fluxo!=null and fluxo.legado_concluido): hud.say(objectives.text("porta_trancada"),4); return
   _begin_interaction("bag",school.bag,school.bag_at,Vector3.ZERO,"novo/PickUp_Table"); return
  if video_recorded and player.position.distance_to(school.gate_at)<3:
   _jump_gate(); return
@@ -1137,6 +1148,7 @@ func interact() -> void:
   if _near_looking(door.center(),1.8):
    if door.moving: return
    if not objectives.unlock(door): return
+   if fluxo!=null: fluxo.atualizar_trancas()
    var side=1.0 if (player.position-door.global_position).dot(door.normal)>0 else -1.0
    var handle: Vector3=door.handle_point(side)
    _begin_interaction("door",door,handle,-door.normal*side,"novo/Interact"); return
@@ -1201,13 +1213,14 @@ func _cultist_shout(e: CharacterBody3D) -> void:
  hud.say("Um cultista gritou. Corra!",2)
 
 func context_text() -> String:
+ if fluxo!=null and not fluxo.prompt().is_empty(): return fluxo.prompt()
  if escape.active or escape_blackout>0: return ""
  if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]: return ""
  if objectives!=null:
   var nearby=objectives.prompt()
   if not nearby.is_empty(): return nearby
   if objectives.bag_door.locked and _near_looking(objectives.bag_door.center(),1.8):
-   return objectives.text("destrancar" if objectives.has_key() else "porta_trancada")
+   return objectives.text("destrancar" if objectives.has_bag_keys() else "porta_trancada")
  if not tool_active.is_empty(): return "USANDO FERRAMENTA · mover ou sofrer dano interrompe"
  if recording: return "● REC  %02d s · mantenha o ritual enquadrado"%int(record_time)
  if not bag_found and _near_looking(school.bag_at,1.7): return "[Espaço] Pegar bolsa e celular"
@@ -1393,7 +1406,8 @@ func _build_paths() -> void:
 
 func _snapshot(persist:=true) -> void:
  super._snapshot(false)
- checkpoint["version"]=5 # 5: inventário e registros (03/11)
+ checkpoint["version"]=6 # 6: três chaves, acesso cantina e atalho
+ if fluxo!=null: checkpoint["fluxo"]=fluxo.save_state()
  if objectives!=null: checkpoint["objectives"]=objectives.save_state()
  checkpoint["bag"]=bag_found
  checkpoint["alert"]=alert_spread
@@ -1418,12 +1432,19 @@ func _save_path() -> String:
 func load_checkpoint() -> bool:
  if not FileAccess.file_exists(_save_path()): return false
  var saved=JSON.parse_string(FileAccess.get_file_as_string(_save_path()))
- if not saved is Dictionary or saved.get("version") not in [4,5] or saved.get("enemies",[]).size()!=enemies.size(): return false
+ if not saved is Dictionary or saved.get("version") not in [4,5,6] or saved.get("enemies",[]).size()!=enemies.size(): return false
  if not saved.has("objectives") and bool(saved.get("bag",false)):
   saved["objectives"]={"collected":["chave"],"unlocked":true}
+ if int(saved.get("version",4))<6:
+  if bool(saved.get("bag",false)):
+   saved["fluxo"]={"fundos":true,"telhado":true,"senha":true,"grade":true,"legado":true}
+  elif float(saved.get("position",[0,0,0])[1])>2.5:
+   saved["position"]=[school.spawn.x,school.spawn.y,school.spawn.z]
+  saved["version"]=6
  checkpoint=saved; restore_checkpoint(); return true
 
 func restore_checkpoint() -> void:
+ if fluxo!=null: fluxo.cancelar()
  if parkour!=null: parkour.cancelar()
  if walk_mode: _restore_walk_actors(); walk_mode=false
  pressure.reset(self)
@@ -1484,6 +1505,7 @@ func restore_checkpoint() -> void:
  hide_witnesses.clear()
  phone_light=false
  objectives.restore_state(checkpoint.get("objectives",{}))
+ if fluxo!=null: fluxo.restore_state(checkpoint.get("fluxo",{}))
  view.yaw=PI/2
  _build_paths()
 

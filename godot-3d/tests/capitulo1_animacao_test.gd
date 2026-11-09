@@ -185,6 +185,9 @@ func interaction_case(kind: String,object: Node3D,contact: Vector3,forward: Vect
  game.phase="investigate"
 
 func stair_case(up: bool) -> void:
+ # Fixture de clipe: mede a escada depois de liberar o atalho da história.
+ var flow_state: Dictionary=game.fluxo.save_state(); flow_state["grade"]=true
+ game.fluxo.restore_state(flow_state)
  var actor=game.player
  var bottom: Vector3=game.school.stairs_bottom
  var top: Vector3=game.school.stairs_top

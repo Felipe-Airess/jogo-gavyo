@@ -16,6 +16,7 @@ const PLACA_A_CADA:=11.0
 const VERDE:=Color(.2,1.0,.45)
 
 var game: Node3D
+var grade_superior: AStarGrid2D
 var grade: AStarGrid2D
 var rotas: Dictionary={}      # etapa → PackedVector3Array (térreo)
 var placas: Array[Node3D]=[]
@@ -38,14 +39,19 @@ func setup(owner_game: Node3D) -> void:
 ## Grade do térreo (células de 0,5 m). Portas contam como passagem.
 func _montar_grade() -> void:
  var s=game.school
- grade=AStarGrid2D.new()
+ grade=_grade_do_andar(0.0)
+ grade_superior=_grade_do_andar(s.LEVEL)
+
+func _grade_do_andar(altura: float) -> AStarGrid2D:
+ var s=game.school
+ var grid=AStarGrid2D.new()
  var area: Rect2=s.limites().grow(2)
- grade.region=Rect2i(floori(area.position.x*2),floori(area.position.y*2),ceili(area.size.x*2),ceili(area.size.y*2))
- grade.cell_size=Vector2(.5,.5)
- grade.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
- grade.update()
+ grid.region=Rect2i(floori(area.position.x*2),floori(area.position.y*2),ceili(area.size.x*2),ceili(area.size.y*2))
+ grid.cell_size=Vector2(.5,.5)
+ grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+ grid.update()
  for body in s.find_children("*","StaticBody3D",true,false):
-  if body.has_meta("door"): continue
+  if body.has_meta("door") or (body.collision_layer & 1)==0: continue
   var shape: CollisionShape3D=null
   for child in body.get_children():
    if child is CollisionShape3D: shape=child; break
@@ -53,29 +59,41 @@ func _montar_grade() -> void:
   var size: Vector3=shape.shape.size
   var mundo: Vector3=body.global_basis.x.abs()*size.x+body.global_basis.y.abs()*size.y+body.global_basis.z.abs()*size.z
   var at: Vector3=body.to_global(shape.position)
-  if at.y+mundo.y*.5<.3 or at.y-mundo.y*.5>1.7: continue
+  if at.y+mundo.y*.5<altura+.3 or at.y-mundo.y*.5>altura+1.7: continue
   for x in range(ceili((at.x-mundo.x*.5-.2)*2),floori((at.x+mundo.x*.5+.2)*2)+1):
    for z in range(ceili((at.z-mundo.z*.5-.2)*2),floori((at.z+mundo.z*.5+.2)*2)+1):
     var c:=Vector2i(x,z)
-    if grade.is_in_boundsv(c): grade.set_point_solid(c,true)
+    if grid.is_in_boundsv(c): grid.set_point_solid(c,true)
 
-func _celula(p: Vector3) -> Vector2i:
+ if altura>1.0:
+  for x in range(grid.region.position.x,grid.region.end.x):
+   for z in range(grid.region.position.y,grid.region.end.y):
+    var cell=s.celula_de(Vector3(x*.5,altura,z*.5))
+    if s.andares[1].e_vazio(cell.x,cell.y):grid.set_point_solid(Vector2i(x,z),true)
+ return grid
+
+func _celula(p: Vector3,grid: AStarGrid2D=null) -> Vector2i:
+ if grid==null:grid=grade
  var c:=Vector2i(roundi(p.x*2),roundi(p.z*2))
- if not grade.is_in_boundsv(c) or not grade.is_point_solid(c): return c
+ if not grid.is_in_boundsv(c) or not grid.is_point_solid(c): return c
  # Ponto dentro de algo sólido: a célula livre mais próxima.
  for r in range(1,6):
   for dx in range(-r,r+1):
    for dz in [-r,r]:
     for v in [Vector2i(c.x+dx,c.y+dz),Vector2i(c.x+dz,c.y+dx)]:
-     if grade.is_in_boundsv(v) and not grade.is_point_solid(v): return v
+     if grid.is_in_boundsv(v) and not grid.is_point_solid(v): return v
  return c
 
 ## Rota no térreo entre dois pontos (pontos a cada 0,5 m).
 func rota(a: Vector3,b: Vector3) -> PackedVector3Array:
+ return _rota_no_andar(a,b,grade,0.0)
+func rota_superior(a: Vector3,b: Vector3) -> PackedVector3Array:
+ return _rota_no_andar(a,b,grade_superior,game.school.LEVEL)
+func _rota_no_andar(a: Vector3,b: Vector3,grid: AStarGrid2D,altura: float) -> PackedVector3Array:
  var saida:=PackedVector3Array()
- var ca:=_celula(a); var cb:=_celula(b)
- if not grade.is_in_boundsv(ca) or not grade.is_in_boundsv(cb): return saida
- for p in grade.get_point_path(ca,cb,true): saida.append(Vector3(p.x,0,p.y))
+ var ca:=_celula(a,grid); var cb:=_celula(b,grid)
+ if not grid.is_in_boundsv(ca) or not grid.is_in_boundsv(cb): return saida
+ for p in grid.get_point_path(ca,cb,true): saida.append(Vector3(p.x,altura,p.y))
  return saida
 
 func _perto_da_rota(p: Vector3,raio: float) -> bool:
@@ -152,6 +170,7 @@ func _placa(at: Vector3,frente: Vector3,texto: String) -> Node3D:
 
 ## Onde fica o objetivo atual (posição final).
 func alvo() -> Vector3:
+ if game.fluxo!=null: return game.fluxo.alvo()
  var s=game.school
  match _objetivo():
   "cozinha": return game.cozinha.porta
@@ -163,6 +182,8 @@ func _objetivo() -> String:
  return game.medo.objetivo() if game.medo!=null else "portao"
 
 func nome_objetivo() -> String:
+ if game.fluxo!=null:
+  return game.fluxo.objetivo()
  match _objetivo():
   "cozinha": return "Cozinha"
   "bolsa": return "Sala do 3º Informática"
@@ -177,8 +198,17 @@ func proximo_ponto() -> Vector3:
  var final: Vector3=alvo()
  var em_cima: bool=p.y>s.LEVEL*.5
  var alvo_em_cima: bool=final.y>s.LEVEL*.5
- if em_cima!=alvo_em_cima: final=s.stairs_top if em_cima else s.stairs_bottom
- if em_cima: return final   # andar de cima: corredor curto, aponta direto
+ if em_cima!=alvo_em_cima:
+  if game.fluxo!=null and not game.fluxo.grade_aberta and not em_cima: return game.fluxo.degraus[0]
+  final=s.stairs_top if em_cima else s.stairs_bottom
+ if em_cima:
+  if p.y>6:return final
+  var superior:=rota_superior(p,final)
+  var total:=0.0
+  for i in range(1,superior.size()):
+   total+=superior[i-1].distance_to(superior[i])
+   if total>=6:return superior[i]
+  return final
  var obj:=_objetivo()
  if obj==_cache_obj and game.elapsed<_cache_ate: return _cache
  var r:=rota(p,final)

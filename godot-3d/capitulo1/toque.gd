@@ -67,6 +67,7 @@ func _layout() -> void:
  root.queue_redraw()
 
 func _input(event: InputEvent) -> void:
+ if game.fluxo!=null and game.fluxo.handle_touch(event): get_viewport().set_input_as_handled(); return
  if is_instance_valid(game.gallery): return
  if event is InputEventScreenTouch and event.pressed and is_instance_valid(game.hud.gallery_button):
   var button=game.hud.gallery_button

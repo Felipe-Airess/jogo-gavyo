@@ -1,7 +1,11 @@
 extends Node
 ## Itens do bloqueio cinza, registros e estado de checkpoint. Não altera ossos.
 const TEXT_PATH="res://capitulo1/textos/objetivos.json"
+## Chaves do molho: cada origem abre uma das três fechaduras da sala da bolsa.
+const BAG_KEYS: Array[String]=["chave_secretaria","chave_coordenacao","chave_professores"]
 const PLACES={
+ "chave_secretaria":[Vector2(85,51),0], "chave_coordenacao":[Vector2(66,37),0],
+ "chave_professores":[Vector2(64,52),0],
  "chave":[Vector2(83,38),0], "finalizador":[Vector2(10,7),0],
  "nota_1":[Vector2(98,31),0], "nota_2":[Vector2(49,36),0],
  "nota_3":[Vector2(86,11),0], "nota_4":[Vector2(73,51),0],
@@ -40,14 +44,18 @@ func setup(owner_game: Node3D) -> void:
  bag_door.locked=true
  for id in PLACES:
   var spec=PLACES[id]
-  var node=MeshInstance3D.new(); var mesh=BoxMesh.new()
-  mesh.size=Vector3(.17,.035,.07) if id in ["chave","finalizador"] else Vector3(.28,.012,.22)
-  node.mesh=mesh
-  var material=StandardMaterial3D.new(); material.albedo_color=Color(.52,.52,.48)
-  if id=="finalizador":
-   material.emission_enabled=true; material.emission=Color(.2,.2,.17); material.emission_energy_multiplier=.15
-  node.material_override=material
-  node.position=game.school.cel(spec[0].x,spec[0].y,spec[1]*game.school.LEVEL+.035)
+  var node: Node3D
+  if id in BAG_KEYS:
+   node=_key_pickup(BAG_KEYS.find(id))
+  else:
+   var visual=MeshInstance3D.new(); var mesh=BoxMesh.new()
+   mesh.size=Vector3(.17,.035,.07) if id in ["chave","finalizador"] else Vector3(.28,.012,.22)
+   visual.mesh=mesh
+   var material=StandardMaterial3D.new(); material.albedo_color=Color(.52,.52,.48)
+   if id=="finalizador":
+    material.emission_enabled=true; material.emission=Color(.2,.2,.17); material.emission_energy_multiplier=.15
+   visual.material_override=material; node=visual
+  node.position=game.school.cel(spec[0].x,spec[0].y,spec[1]*game.school.LEVEL+(.90 if id in BAG_KEYS else .035))
   node.name=id; game.school.add_child(node); props[id]=node
  layer=CanvasLayer.new(); layer.layer=60; add_child(layer)
  panel=Panel.new(); panel.visible=false; layer.add_child(panel)
@@ -65,9 +73,37 @@ func setup(owner_game: Node3D) -> void:
  get_viewport().size_changed.connect(layout)
  layout()
 
+## Suporte pequeno, chave dourada e etiqueta de cor: o item é legível na sala
+## calma sem depender de brilho que atravesse paredes. Não muda malhas de personagem.
+func _key_pickup(index: int) -> Node3D:
+ var root=Node3D.new()
+ var gold=StandardMaterial3D.new(); gold.albedo_color=Color(.78,.61,.20); gold.metallic=.45; gold.roughness=.4
+ var dark=StandardMaterial3D.new(); dark.albedo_color=Color(.19,.21,.20)
+ var tag=StandardMaterial3D.new(); tag.albedo_color=[Color(.28,.46,.70),Color(.62,.30,.24),Color(.38,.55,.32)][index]
+ for part in [[Vector3(.015,.14,.015),Vector3(0,-.02,.04),gold],
+  [Vector3(.045,.018,.015),Vector3(.015,-.075,.04),gold],
+  [Vector3(.045,.018,.015),Vector3(.015,-.04,.04),gold],
+  [Vector3(.08,.055,.012),Vector3(0,.10,.04),tag],
+  [Vector3(.24,.30,.025),Vector3(0,0,0),dark],
+  [Vector3(.16,.035,.18),Vector3(0,-.88,0),dark],
+  [Vector3(.025,.75,.025),Vector3(0,-.48,-.025),dark]]:
+  var visual=MeshInstance3D.new(); var mesh=BoxMesh.new(); mesh.size=part[0]
+  visual.mesh=mesh; visual.position=part[1]; visual.material_override=part[2]; root.add_child(visual)
+ var head=MeshInstance3D.new(); var ring=CylinderMesh.new()
+ ring.top_radius=.035; ring.bottom_radius=.035; ring.height=.014; ring.radial_segments=12
+ head.mesh=ring; head.rotation.x=PI*.5; head.position=Vector3(0,.052,.04); head.material_override=gold; root.add_child(head)
+ return root
+
 func text(id: String) -> String: return String(texts[id]["texto"])
 func title(id: String) -> String: return String(texts[id]["titulo"])
+## A chave da cozinha é independente das três chaves da bolsa.
 func has_key() -> bool: return "chave" in collected
+func has_bag_keys() -> bool: return bag_keys_count()==BAG_KEYS.size()
+func bag_keys_count() -> int:
+ var amount:=0
+ for id in BAG_KEYS:
+  if id in collected: amount+=1
+ return amount
 func count(prefix: String) -> int:
  var amount=0
  for id in collected:
@@ -98,7 +134,7 @@ func collect(id: String) -> bool:
  # A ação exige alcance e olhar reais, inclusive quando chamada por teste.
  if not can_collect(id): return false
  collected.append(id); props[id].visible=false
- if id=="chave":
+ if id=="chave" or id in BAG_KEYS:
   game._snapshot(); game.hud.say(text(id),4)
  elif id=="finalizador":
   game.finisher_item_available=true; game.hud.say(text(id),4)
@@ -106,7 +142,7 @@ func collect(id: String) -> bool:
  return true
 func unlock(door: Node3D) -> bool:
  if door!=bag_door or not door.locked: return true
- if not has_key(): game.hud.say(text("porta_trancada"),4); return false
+ if not has_bag_keys(): game.hud.say(text("porta_trancada"),4); return false
  door.locked=false; unlocked=true
  return true
 func finish(actor: CharacterBody3D) -> bool:
@@ -138,7 +174,8 @@ func restore_state(state: Dictionary) -> void:
  close_screen()
  collected.assign(state.get("collected",[])); defeated.assign(state.get("defeated",[]))
  mensagens.assign(state.get("mensagens",[]))
- unlocked=bool(state.get("unlocked",false)); spent=bool(state.get("spent",false))
+ # Um save v5 com a antiga chave da cozinha não ganha as três chaves.
+ unlocked=bool(state.get("unlocked",false)) and has_bag_keys(); spent=bool(state.get("spent",false))
  bag_door.locked=not unlocked
  if bag_door.locked: bag_door.set_open(false,true)
  game.finisher_item_available="finalizador" in collected and not spent
@@ -183,6 +220,7 @@ func open_screen(id: String) -> void:
   label(title(id)); label(text(id))
  else:
   label(title("celular"))
+  label(text("molho_inventario")%[bag_keys_count(),BAG_KEYS.size()])
   label(text("mensagens")+" (%d)"%mensagens.size())
   for i in range(mensagens.size()-1,-1,-1):
    label("· "+title(mensagens[i])+": "+text(mensagens[i]))

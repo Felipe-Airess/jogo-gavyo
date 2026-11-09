@@ -98,6 +98,9 @@ func native_cycle(actor,speed: float,crouched: bool,label: String) -> void:
  if worst>.03 or support_frames==0: print("AVISO ",label,": deriva/contato original registrado; nenhuma correção de pose")
  actor.health=100; actor.tool_pose=false; actor.activity=""
 func stairs(up: bool,running: bool) -> void:
+ # Fixture de clipe: mede a escada depois de liberar o atalho da história.
+ var flow_state: Dictionary=game.fluxo.save_state(); flow_state["grade"]=true
+ game.fluxo.restore_state(flow_state)
  var actor=game.player
  var a: Vector3=game.school.stairs_bottom; var b: Vector3=game.school.stairs_top
  var direction=((b-a)*Vector3(1,0,1)).normalized()*(1 if up else -1)

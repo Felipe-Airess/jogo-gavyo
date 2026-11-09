@@ -46,6 +46,7 @@ func run() -> void:
  var blocked: Array[String]=[]
  # Isola geometria dos vãos; a tranca é coberta pelo teste de objetivos.
  game.objectives.bag_door.locked=false
+ game.fluxo.fundos.locked=false
  for door in game.school.doors:
   door.set_open(true,true)
  await frames(2)
@@ -58,11 +59,16 @@ func run() -> void:
  game.begin()
  check(game.phase=="intro","abertura integrada sem pular para sala de testes")
  game.end_intro()
- # A chave passa pelo mesmo alcance e interação do jogador.
- game.player.position=game.objectives.position_of("chave")+Vector3(0,-.035,-.7)
- var key_delta=game.objectives.position_of("chave")-(game.player.position+Vector3.UP*.9)
- game.view.yaw=atan2(-key_delta.x,-key_delta.z); game.view.pitch=asin(key_delta.normalized().y)
- game.interact()
+ # As três chaves passam pelo mesmo alcance, olhar e interação do jogador.
+ # A coleta e o bloqueio com molho incompleto têm suíte de fluxo própria.
+ for id in game.objectives.BAG_KEYS:
+  var at: Vector3=game.objectives.position_of(id)
+  game.player.position=Vector3(at.x,0,at.z-.7)
+  var key_delta=at-(game.player.position+Vector3.UP*.9)
+  game.view.yaw=atan2(-key_delta.x,-key_delta.z); game.view.pitch=asin(key_delta.normalized().y)
+  game.interact()
+ check(game.objectives.has_bag_keys(),"fluxo da bolsa recolhe as três chaves por interação real")
+ game.objectives.unlock(game.objectives.bag_door)
  game.player.position=game.school.bag_at-Vector3.UP*1.01+Vector3(0,0,-.95)
  game.interact()
  for i in 180:
@@ -139,6 +145,9 @@ func run() -> void:
  check(game.food==1,"dano cancela cura sem consumir item")
  # Escada atravessável com a cápsula real, sem teletransporte para o andar superior.
  # A escada fica no pátio de química (fechada), não na quadra.
+ # Isola locomoção em uma escada cujo atalho já foi liberado; o cadeado fechado,
+ # a leitura da senha e sua combinação são cobertos pela suíte do novo fluxo.
+ game.fluxo.restore_state({"grade":true})
  var climb: Vector3=(game.school.stairs_top-game.school.stairs_bottom)*Vector3(1,0,1)
  climb=climb.normalized()
  var saida_escada: Vector3=game.school.stairs_bottom-climb*2.5

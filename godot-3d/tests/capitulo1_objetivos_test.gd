@@ -10,7 +10,8 @@ func look_at(at: Vector3) -> void:
  var delta=at-(game.player.position+Vector3.UP*.9)
  game.view.yaw=atan2(-delta.x,-delta.z); game.view.pitch=asin(delta.normalized().y)
 func reach(id: String) -> void:
- game.player.position=game.objectives.position_of(id)+Vector3(0,-.035,.7)
+ var at: Vector3=game.objectives.position_of(id)
+ game.player.position=Vector3(at.x,floorf(at.y/game.school.LEVEL)*game.school.LEVEL,at.z+.7)
  look_at(game.objectives.position_of(id))
 func press(code: Key) -> void:
  var key=InputEventKey.new(); key.keycode=code; key.pressed=true
@@ -25,16 +26,21 @@ func run() -> void:
  var provisional=true
  for entry in objectives.texts.values(): provisional=provisional and entry["texto"].begins_with("[PROVISÓRIO]") and entry["titulo"].begins_with("[PROVISÓRIO]")
  check(provisional,"todo texto e título novo está marcado PROVISÓRIO")
- check(door.locked and game.school.doors.filter(func(d):return d.locked).size()==1,"só o acesso da bolsa tem tranca")
+ check(door.locked and game.fluxo.fundos.locked and game.school.doors.filter(func(d):return d.locked).size()==2,"só bolsa e fundos da cantina têm portas trancadas no fluxo aprovado")
  door.set_open(true,true)
  check(not door.opened and not objectives.unlock(door),"sem chave, nem abertura direta nem interação destrancam")
  game.player.position=game.school.bag_at-Vector3.UP*1.01+Vector3(0,0,-.95); game.interact()
- check(not game.bag_found and game.interaction.is_empty(),"não pega a bolsa sem obter a chave")
+ check(not game.bag_found and game.interaction.is_empty(),"não pega a bolsa sem obter as três chaves")
  check(not objectives.collect("chave"),"não coleta chave à distância")
  reach("chave"); game.interact()
  check(objectives.has_key() and not objectives.props["chave"].visible,"interação guarda chave no inventário e remove pickup")
  check("chave" in game.checkpoint["objectives"]["collected"] and game.player.position.distance_to(Vector3(game.checkpoint["position"][0],game.checkpoint["position"][1],game.checkpoint["position"][2]))<.01,"pegar chave salva checkpoint automático na posição real")
- check(objectives.unlock(door) and not door.locked,"chave destranca apenas a porta da bolsa")
+ check(not objectives.unlock(door) and door.locked,"chave da cozinha não substitui as três chaves da bolsa")
+ for id in objectives.BAG_KEYS:
+  reach(id); game.interact()
+  check(id in objectives.collected and not objectives.props[id].visible,"interação recolhe "+id)
+  if objectives.bag_keys_count()<3: check(not objectives.unlock(door) and door.locked,"porta da bolsa continua bloqueada com molho incompleto")
+ check(objectives.unlock(door) and not door.locked,"as três chaves destrancam a porta da bolsa")
  door.set_open(true)
  await create_timer(.8).timeout
  check(door.opened and not door.moving and absf(door.pivot.rotation.y)>1,"porta abre por animação articulada e emite som existente")
@@ -101,6 +107,6 @@ func run() -> void:
  for spec in objectives.PLACES.values():
   var grid=game.school.andares[spec[1]]
   floors=floors and not grid.e_vazio(int(spec[0].x),int(spec[0].y)) and grid.ch(int(spec[0].x),int(spec[0].y)) not in "#DWG%"
- check(floors,"oito pickups em piso livre de salas existentes")
+ check(floors,"todos os pickups têm suporte em piso livre de salas existentes")
  print("CAPITULO1_OBJETIVOS: %d passed, %d failed"%[passed,failed])
  quit(1 if failed else 0)

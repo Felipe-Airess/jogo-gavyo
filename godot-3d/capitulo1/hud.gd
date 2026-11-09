@@ -125,6 +125,9 @@ func update(dt: float) -> void:
   luz_label.position=Vector2(18,118 if suspicion.visible else 70)
  if game.objectives!=null and not cinematic and not game.bag_found:
   objective.text=game.objectives.text("objetivo_bolsa" if game.objectives.has_key() else "objetivo_chave")
+ if game.fluxo!=null and not cinematic and game.phase!="chase":
+  var fluxo_texto: String=game.fluxo.objetivo()
+  if not fluxo_texto.is_empty(): objective.text=fluxo_texto
  if objective.text!=objetivo_ultimo:
   objetivo_ultimo=objective.text; mostrar_objetivo(6.0)
  rec.position=Vector2(size.x-180,25)

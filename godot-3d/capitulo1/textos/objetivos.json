@@ -7,12 +7,12 @@
   {
     "id": "porta_trancada",
     "titulo": "[PROVISÓRIO] Acesso à bolsa",
-    "texto": "[PROVISÓRIO] A sala foi trancada pelo culto. A chave está na cozinha."
+    "texto": "[PROVISÓRIO] A porta tem três fechaduras. Faltam as chaves da Secretaria, da Coordenação e da Sala dos professores."
   },
   {
     "id": "chave",
-    "titulo": "[PROVISÓRIO] Chave da sala",
-    "texto": "[PROVISÓRIO] Chave guardada. Ela abre apenas o acesso ao terceiro de Informática."
+    "titulo": "[PROVISÓRIO] Chave da cozinha",
+    "texto": "[PROVISÓRIO] Chave da cozinha guardada. Abre a porta dos fundos da cantina."
   },
   {
     "id": "finalizador",
@@ -37,7 +37,7 @@
   {
     "id": "destrancar",
     "titulo": "[PROVISÓRIO] Destrancar",
-    "texto": "[PROVISÓRIO] [Espaço] Usar chave e abrir a sala"
+    "texto": "[PROVISÓRIO] [Espaço/toque] Usar as três chaves e abrir a sala"
   },
   {
     "id": "fechar",
@@ -77,7 +77,7 @@
   {
     "id": "chave_inventario",
     "titulo": "[PROVISÓRIO] Inventário",
-    "texto": "[PROVISÓRIO] Chave guardada"
+    "texto": "[PROVISÓRIO] Chave dos fundos da cantina guardada"
   },
   {
     "id": "finalizador_inventario",
@@ -87,12 +87,12 @@
   {
     "id": "objetivo_chave",
     "titulo": "[PROVISÓRIO] Objetivo",
-    "texto": "[PROVISÓRIO] Busque a chave na cozinha para abrir a sala da bolsa."
+    "texto": "[PROVISÓRIO] Encontre as três chaves no térreo: Secretaria, Coordenação e Sala dos professores."
   },
   {
     "id": "objetivo_bolsa",
     "titulo": "[PROVISÓRIO] Objetivo",
-    "texto": "[PROVISÓRIO] Use a chave no terceiro de Informática e recupere a bolsa."
+    "texto": "[PROVISÓRIO] Use as três chaves no terceiro de Informática e recupere a bolsa."
   },
   {
     "id": "nota_1",
@@ -167,7 +167,7 @@
   {
     "id": "pensamento_bolsa",
     "titulo": "[PROVISÓRIO] Pensamento",
-    "texto": "[PROVISÓRIO] (Miguel) Minha sala é lá em cima. A escada fica perto do pátio de química."
+    "texto": "[PROVISÓRIO] A porta da minha sala tem três fechaduras. As três chaves do térreo precisam estar comigo."
   },
   {
     "id": "pensamento_ritual",
@@ -218,5 +218,100 @@
     "id": "objetivo_dica",
     "titulo": "[PROVISÓRIO] Objetivo",
     "texto": "[PROVISÓRIO] [Tab] objetivo"
+  },
+  {
+    "id": "chave_secretaria",
+    "titulo": "[PROVISÓRIO] Chave · Secretaria",
+    "texto": "[PROVISÓRIO] Chave da Secretaria guardada. É uma das três chaves da sala da bolsa."
+  },
+  {
+    "id": "chave_coordenacao",
+    "titulo": "[PROVISÓRIO] Chave · Coordenação",
+    "texto": "[PROVISÓRIO] Chave da Coordenação guardada. É uma das três chaves da sala da bolsa."
+  },
+  {
+    "id": "chave_professores",
+    "titulo": "[PROVISÓRIO] Chave · Sala dos professores",
+    "texto": "[PROVISÓRIO] Chave da Sala dos professores guardada. É uma das três chaves da sala da bolsa."
+  },
+  {
+    "id": "molho_inventario",
+    "titulo": "[PROVISÓRIO] Inventário",
+    "texto": "[PROVISÓRIO] Chaves da bolsa: %d/%d"
+  },
+  {
+    "id": "fluxo_chaves",
+    "titulo": "[PROVISÓRIO] Objetivo · três chaves",
+    "texto": "[PROVISÓRIO] Encontre as três chaves no térreo: Secretaria, Coordenação e Sala dos professores."
+  },
+  {
+    "id": "fluxo_cantina",
+    "titulo": "[PROVISÓRIO] Objetivo · fundos da cantina",
+    "texto": "[PROVISÓRIO] Use a chave da cozinha na porta dos fundos da cantina."
+  },
+  {
+    "id": "fluxo_escalada",
+    "titulo": "[PROVISÓRIO] Objetivo · lateral da cantina",
+    "texto": "[PROVISÓRIO] [Espaço/toque] Escalar pela lateral da cantina até o telhado."
+  },
+  {
+    "id": "fluxo_telhado",
+    "titulo": "[PROVISÓRIO] Objetivo · telhado",
+    "texto": "[PROVISÓRIO] [Espaço/toque] Chutar a parte frágil do telhado e entrar no corredor de cima."
+  },
+  {
+    "id": "fluxo_bolsa",
+    "titulo": "[PROVISÓRIO] Objetivo · bolsa",
+    "texto": "[PROVISÓRIO] Abra as três fechaduras do terceiro de Informática e recupere a bolsa e o celular."
+  },
+  {
+    "id": "fluxo_senha",
+    "titulo": "[PROVISÓRIO] Objetivo · lousa",
+    "texto": "[PROVISÓRIO] Procure a senha do cadeado rabiscada na lousa da sala vizinha."
+  },
+  {
+    "id": "fluxo_grade",
+    "titulo": "[PROVISÓRIO] Objetivo · grade da escada",
+    "texto": "[PROVISÓRIO] Use a senha por cima da grade para abrir o atalho de volta pela escada."
+  },
+  {
+    "id": "fluxo_codigo_errado",
+    "titulo": "[PROVISÓRIO] Cadeado",
+    "texto": "[PROVISÓRIO] A combinação não abriu o cadeado. Confira a senha na lousa."
+  },
+  {
+    "id": "fluxo_descobriu_senha",
+    "titulo": "[PROVISÓRIO] Senha registrada",
+    "texto": "[PROVISÓRIO] Senha da grade anotada. Agora é possível abrir a grade por cima e voltar pela escada."
+  },
+  {
+    "id": "pensamento_chaves",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] As três chaves estão na Secretaria, na Coordenação e na Sala dos professores. Ainda falta olhar essas salas."
+  },
+  {
+    "id": "pensamento_cantina",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] A chave da cozinha abre os fundos da cantina. Preciso encontrar outro acesso ao andar de cima."
+  },
+  {
+    "id": "pensamento_escalada",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] Pelos fundos da cantina dá para subir pela lateral e alcançar o telhado."
+  },
+  {
+    "id": "pensamento_telhado",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] Essa parte do telhado parece frágil. Preciso entrar no corredor de cima."
+  },
+  {
+    "id": "pensamento_senha",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] A sala vizinha tem uma lousa. Pode haver uma senha rabiscada entre a matéria."
+  },
+  {
+    "id": "pensamento_grade",
+    "titulo": "[PROVISÓRIO] Pensamento",
+    "texto": "[PROVISÓRIO] Com a senha, dá para abrir a grade por cima e descer pela escada."
   }
 ]

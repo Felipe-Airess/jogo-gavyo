@@ -220,6 +220,7 @@ func _parado(dt: float) -> void:
 
 ## Objetivo atual, na ordem do capítulo.
 func objetivo() -> String:
+ if game.fluxo!=null: return game.fluxo.etapa()
  if game.cozinha!=null and game.cozinha.estado!="feito": return "cozinha"
  if not game.bag_found: return "bolsa"
  if not game.video_recorded: return "ritual"
