@@ -1,6 +1,6 @@
 extends SceneTree
 ## Correções do teste de Felipe (09/11): porta da abertura, escada, brilho,
-## ventilação, cozinha legível e medo (tremor, visão turva, sustos).
+## ventilação, cozinha legível, medo (tremor, visão turva, sustos) e caminho.
 var passed:=0
 var failed:=0
 var game
@@ -77,6 +77,16 @@ func run() -> void:
  game.pressure.value=0.0
  for i in 600: tick(1.0/60.0)
  check(float(mat.get_shader_parameter("turvo"))<.05,"acalmando, a visão volta ao normal")
+ # Caminho claro.
+ var c=game.caminho
+ check(c.rotas["cozinha"].size()>5 and c.rotas["bolsa"].size()>5 and c.rotas["portao"].size()>20,"rotas de cada etapa calculadas no térreo")
+ check(c.placas.size()>=5 and c.placas.any(func(p): return p.get_meta("texto")!="SAÍDA ↑"),"placas de SAÍDA acesas na fuga, com setas nas curvas (%d)"%c.placas.size())
+ var firmes: Array=s.lampadas.filter(func(i): return i.get("rota",false))
+ check(firmes.size()>=4 and firmes.all(func(i): return i["luz"].visible and not s.lampadas_falhando.has(i) and i["luz"].light_energy>float(i["energia"])),"lâmpadas da rota firmes e mais fortes (%d)"%firmes.size())
+ game.player.position=s.spawn; c._cache_ate=-1.0
+ var prox: Vector3=c.proximo_ponto()
+ check(prox.distance_to(s.spawn)>1.0 and prox.distance_to(s.spawn)<8.0,"marcador aponta o próximo trecho da rota")
+ check(m.PERDIDO_LIMITE<=60.0,"pensamentos depois de 1 min sem avançar")
  print("CAPITULO1_CORRECOES: %d passed, %d failed"%[passed,failed])
  game.queue_free()
  for i in 3: await process_frame

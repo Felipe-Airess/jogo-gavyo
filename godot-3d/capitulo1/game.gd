@@ -74,6 +74,8 @@ const LABORATORIO=preload("res://capitulo1/laboratorio.gd")
 const FUGA=preload("res://capitulo1/fuga.gd")
 const MEDO=preload("res://capitulo1/medo.gd")
 var medo: RefCounted
+const CAMINHO=preload("res://capitulo1/caminho.gd")
+var caminho: RefCounted
 var fuga=FUGA.new()
 var laboratorio: RefCounted
 var biblioteca: RefCounted
@@ -164,6 +166,7 @@ func _ready() -> void:
  ventilacao=VENTILACAO.new(); ventilacao.setup(self)
  laboratorio=LABORATORIO.new(); laboratorio.setup(self)
  medo=MEDO.new(); medo.setup(self)
+ caminho=CAMINHO.new(); caminho.setup(self)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
 ## Ambiente/respiração sem equivalente permanecem. Efeitos usam o pacote importado.

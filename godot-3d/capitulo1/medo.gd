@@ -17,8 +17,8 @@ extends RefCounted
 ## Não escreve pose de osso.
 
 const PARADO_LIMITE:=45.0
-const PERDIDO_LIMITE:=150.0
-const PERDIDO_INTERVALO:=120.0
+const PERDIDO_LIMITE:=60.0     # Felipe (09/11): pensamentos mais cedo (antes 150 s)
+const PERDIDO_INTERVALO:=75.0
 const LENTO:=.55
 const TURVO_INICIO:=.45     # tensão a partir da qual a visão começa a turvar
 

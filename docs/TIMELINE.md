@@ -389,3 +389,22 @@ turva"; "os sustos não tão dando susto".
   ajustado (11); teto do tremor contínuo em `capitulo1_pressao_test.gd`
   passou de 4,5 mm para 3,5 cm, conforme o pedido.
 - Captura (calmo · tenso · susto): [capturas/medo-visao-20261109.jpg](capturas/medo-visao-20261109.jpg).
+
+### Bloco 4 — caminho claro — 09/11/2026 (Claude)
+Felipe: "o caminho que tu tem que seguir não tá muito claro" → luz mais forte,
+placas de saída acesas, marcador no Tab e pensamentos mais cedo.
+- [x] Módulo novo `capitulo1/caminho.gd`: rota de cada etapa (salinha →
+  cozinha → escada → pátio de química → portão) numa grade A* própria do
+  térreo, que trata portas como passagem.
+- [x] **Luz na rota:** lâmpadas do térreo a até 3,5 m da rota nunca ficam
+  queimadas nem falhando e brilham 1,6× (alcance +15%). Hoje: 8 das 40.
+- [x] **Placas verdes "SAÍDA"** acesas na rota do pátio de química ao portão
+  (a fuga): uma ~2 m antes de cada curva, com seta para o lado da curva, e "↑"
+  nas retas longas (10 placas). Só emissão, sem luz extra (desempenho).
+- [x] **Marcador no [Tab]:** losango no próximo trecho da rota (~6 m à frente),
+  com nome do objetivo e distância; fora da tela vira seta na borda. Mudando de
+  andar, aponta primeiro a escada.
+- [x] **Pensamentos mais cedo:** 1 min sem avançar (antes 2,5 min), repetindo a
+  cada 75 s. Textos continuam [PROVISÓRIO] até Felipe escrever.
+- Teste: +5 em `capitulo1_correcoes_test.gd` (22).
+- Captura: [capturas/caminho-20261109.jpg](capturas/caminho-20261109.jpg).

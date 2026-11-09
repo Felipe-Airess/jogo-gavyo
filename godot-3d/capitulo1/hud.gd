@@ -9,6 +9,8 @@ var escape_black: ColorRect
 
 var luz_label: Label
 var olho: Label      # cozinha: OLHANDO / DE COSTAS / AGORA, grande e central
+var marcador: Control  # objetivo no [Tab]: losango no próximo ponto da rota
+var marcador_texto: Label
 var titulo: Label
 var creditos_painel: Panel
 var creditos_texto: RichTextLabel
@@ -38,6 +40,11 @@ func setup(owner_game: Node3D) -> void:
   gallery_button.pressed.connect(game.open_gallery)
  suspicion=label(root,18)
  luz_label=label(root,15)
+ marcador=Control.new(); marcador.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ marcador.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.add_child(marcador)
+ marcador.draw.connect(_desenhar_marcador)
+ marcador_texto=label(root,16); marcador_texto.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+ marcador_texto.add_theme_color_override("font_outline_color",Color(0,0,0,.85)); marcador_texto.add_theme_constant_override("outline_size",6)
  olho=label(root,40); olho.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; olho.visible=false
  olho.add_theme_color_override("font_outline_color",Color(0,0,0,.9)); olho.add_theme_constant_override("outline_size",10)
  titulo=label(root,72); titulo.text="G A V I Ã O"; titulo.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -97,6 +104,7 @@ func update(dt: float) -> void:
   elif t>=16.0: message.text="CAPÍTULO 1 CONCLUÍDO"
   else: message.text=""
  if game.phase!="cozinha" and olho!=null: olho.visible=false
+ _marcador()
  suspicion.position=Vector2(18,70)
  var level=game.vigilance_level()
  suspicion.visible=level>.10
@@ -221,3 +229,45 @@ func _olho(cz,size: Vector2) -> void:
   _:
    olho.text="◉  OLHANDO  ◉"
    olho.add_theme_color_override("font_color",Color(1,.3,.25,pulso))
+
+## Marcador do objetivo (Felipe, 09/11): segurando [Tab], um losango no próximo
+## ponto da rota; fora da tela, uma seta na borda apontando para lá.
+var _marca_pos:=Vector2.ZERO
+var _marca_fora:=false
+var _marca_ang:=0.0
+func _marcador() -> void:
+ var mostrar: bool=game.started and not game.paused and game.caminho!=null and game.phase in ["investigate","chase"] and Input.is_physical_key_pressed(KEY_TAB)
+ marcador.visible=mostrar; marcador_texto.visible=mostrar
+ if not mostrar: return
+ var cam: Camera3D=game.view.camera
+ var tela: Vector2=get_viewport().get_visible_rect().size
+ var ponto: Vector3=game.caminho.proximo_ponto()+Vector3.UP*1.2
+ var atras: bool=cam.is_position_behind(ponto)
+ var sp: Vector2=cam.unproject_position(ponto)
+ if atras: sp=tela-sp
+ var margem:=48.0
+ var dentro: bool=not atras and Rect2(Vector2.ONE*margem,tela-Vector2.ONE*margem*2).has_point(sp)
+ var centro: Vector2=tela*.5
+ if not dentro:
+  var d: Vector2=(sp-centro)
+  if d.length()<1: d=Vector2.DOWN
+  var esc: float=minf((tela.x*.5-margem)/maxf(.001,absf(d.x)),(tela.y*.5-margem)/maxf(.001,absf(d.y)))
+  sp=centro+d*esc; _marca_ang=d.angle()
+ _marca_pos=sp; _marca_fora=not dentro
+ marcador_texto.text="%s · %d m"%[game.caminho.nome_objetivo(),roundi(game.caminho.distancia())]
+ marcador_texto.size=Vector2(280,24)
+ marcador_texto.position=Vector2(clampf(sp.x-140,8,tela.x-288),clampf(sp.y+20,8,tela.y-40))
+ marcador.queue_redraw()
+
+func _desenhar_marcador() -> void:
+ var cor:=Color(1,.92,.55,.95)
+ var p: Vector2=_marca_pos
+ if _marca_fora:
+  var f:=Vector2.from_angle(_marca_ang)
+  var l:=f.orthogonal()
+  marcador.draw_colored_polygon(PackedVector2Array([p+f*16,p-f*10+l*11,p-f*4,p-f*10-l*11]),cor)
+ else:
+  var pts:=PackedVector2Array([p+Vector2(0,-13),p+Vector2(10,0),p+Vector2(0,13),p+Vector2(-10,0)])
+  marcador.draw_colored_polygon(pts,Color(0,0,0,.5))
+  marcador.draw_polyline(PackedVector2Array([pts[0],pts[1],pts[2],pts[3],pts[0]]),cor,2.5)
+  marcador.draw_circle(p,3.0,cor)

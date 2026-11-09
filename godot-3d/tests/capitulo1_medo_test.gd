@@ -44,7 +44,7 @@ func run() -> void:
  m.objetivo_atual=m.objetivo(); m.sem_avancar=0
  for i in int(m.PERDIDO_LIMITE*10)+5: m.tick(.1); game.elapsed+=.1
  falou=game.hud.toast.text if "toast" in game.hud else ""
- check(m.ultimo_pensamento>0,"sem avançar por 2,5 min, Miguel pensa em voz alta")
+ check(m.ultimo_pensamento>0,"sem avançar por 1 min, Miguel pensa em voz alta")
  check(game.objectives.text("pensamento_"+m.objetivo()).begins_with("[PROVISÓRIO]"),"pensamento provisório até Felipe escrever")
  print("CAPITULO1_MEDO: %d passed, %d failed"%[passed,failed])
  game.queue_free()
