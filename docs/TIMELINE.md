@@ -607,3 +607,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Quando Felipe mandar começar: celular/menus primeiro.
 - Entregas: tudo seguido (vários blocos e mostra no fim).
 - Felipe consegue testar no Mac todo dia.
+
+### Decisões de Felipe — formulário 19, 09/11/2026
+- Tela inicial do celular: Mensagens, Mapa, Câmera/Galeria, Opções (o resto
+  numa segunda página).
+- Menu inicial: tela bloqueada (relógio, notificações do Bola) → desliza para
+  desbloquear → apps (Jogar, Cenas, Opções, Créditos).
+- Fundo do menu inicial: Miguel deitado na salinha, câmera por cima.
+- Celular Android genérico (barra de status, bateria, sinal).
