@@ -546,3 +546,12 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Conquistas (ex.: morreu 10 vezes, achou todos os empanados, sentou no sofá);
   a lista final a combinar.
 - Celular: tela 2D subindo da borda (como no GTA 5), sem animação na mão.
+
+### Decisões de Felipe — formulário 11, 09/11/2026
+- Conquistas: todas as categorias — progresso (chave, bolsa, ritual, fuga),
+  zoeira (sentou no sofá, dançou 5 vezes, morreu 10 vezes, pulou em 20 mesas),
+  habilidade (sem ser visto, sem flash, sem morrer, abaixo de X min) e
+  segredos (todos os empanados, pistas da ave, notas do culto).
+- Aparecem como notificação no topo do celular + app "Conquistas".
+- Modo cabeça grande: todos os personagens.
+- Personagens: Miguel, Felipe e Bola (confirmado).
