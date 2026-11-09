@@ -829,3 +829,22 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
 - Testes novos: `capitulo1_patio_test`, `capitulo1_fluxo_test`,
   `capitulo1_fluxo_chaves_test`; percurso automático refeito pelo fluxo novo.
 - Conferência na nuvem: 26 suítes sem falha e percurso 21/21.
+
+### Terror por observação — 09/11/2026 (Claude)
+- [x] `capitulo1/observacao.gd` (Diretor, ritmo em dente de serra):
+  - até a cozinha, nenhum cultista no mapa; só anomalias: passos que
+    acompanham Miguel e param quando ele para, uma porta que ele deixou aberta
+    se fecha fora da vista, um relance de silhueta ao longe;
+  - depois da cozinha, só 3 caçadores (postos 1 — avistamento —, 5 e 6, perto
+    das chaves e da cozinha) + o leitor da biblioteca;
+  - os outros postos e pontos ao longo das rotas viram lugares de
+    OBSERVADOR: aparece fora da tela, de onde vê Miguel, fica parado olhando e
+    some quando sai da tela depois de visto (alívio de 40–85 s entre
+    aparições). Nunca ataca nem reage;
+  - passos sem dono e rangidos de vez em quando; honesto: os grilos somem
+    quando um caçador está perto;
+  - salinha: depois da bolsa, vela acesa e pena de gavião na caixa.
+- Modo QA (testes antigos) mantém o mapa de sempre; teste novo
+  `capitulo1_observacao_test.gd` (14) liga o Diretor.
+- [ ] IA dos caçadores (não travar, não ser injusto, procurar de verdade):
+  próxima etapa.

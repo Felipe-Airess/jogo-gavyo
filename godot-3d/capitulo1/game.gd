@@ -78,6 +78,7 @@ const CAMINHO=preload("res://capitulo1/caminho.gd")
 var caminho: RefCounted
 var mobilia: RefCounted
 const CELULAR=preload("res://capitulo1/celular.gd")
+var observacao: RefCounted
 var celular: CanvasLayer
 const PARKOUR=preload("res://capitulo1/parkour.gd")
 var parkour: RefCounted
@@ -179,6 +180,7 @@ func _ready() -> void:
  mobilia=preload("res://capitulo1/mapa/mobilia.gd").new(); mobilia.montar(self)
  caminho=CAMINHO.new(); caminho.setup(self)
  celular=CELULAR.new(); add_child(celular); celular.setup(self)
+ observacao=preload("res://capitulo1/observacao.gd").new(); observacao.setup(self)
  parkour=PARKOUR.new(); parkour.setup(self)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
@@ -390,6 +392,7 @@ func skip_intro() -> void:
 ## Cozinha concluída: controle volta na porta, objetivo segue (chave/bolsa).
 func cozinha_concluida() -> void:
  phase="investigate"; player.state="idle"
+ if observacao!=null: observacao.cozinha_concluida()
  hud.say(objectives.text("cozinha_saida"),5)
 
 ## Laboratório concluído: o cultista saiu e deixou a porta aberta.
@@ -562,6 +565,7 @@ func _process(dt: float) -> void:
  if walk_mode: pressure.reset(self)
  else: pressure.tick(self,dt)
  if medo!=null: medo.tick(dt)
+ if observacao!=null: observacao.tick(dt)
  if player.dead:
   if objectives!=null: objectives.close_screen()
   player.animate(dt)
@@ -826,6 +830,9 @@ func _enemy_ticks(dt: float) -> void:
  if walk_mode: return
  if escape.active or escape_blackout>0: return
  for e in enemies:
+  # Terror por observação: cultista fora de cena (antes da cozinha ou posto
+  # que virou observador) não pensa nem aparece.
+  if e.has_meta("repouso"): continue
   e.clock+=dt
   e.opening=maxf(0,e.opening-dt)
   if e.dead: e.animate(dt); continue
@@ -1507,6 +1514,7 @@ func restore_checkpoint() -> void:
  objectives.restore_state(checkpoint.get("objectives",{}))
  if fluxo!=null: fluxo.restore_state(checkpoint.get("fluxo",{}))
  view.yaw=PI/2
+ if observacao!=null: observacao.restaurado()
  _build_paths()
 
 func _stain(at: Vector3) -> void:
