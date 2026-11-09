@@ -458,3 +458,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   texturas e detalhes.
 - Morte: "mais cruel": plano próximo, som forte, tela tremendo e vermelho na
   tela antes do preto.
+- Arte do mapa: low poly retrô (combina com o filtro e roda no celular);
+  começar pela rota principal (salinha → corredor → cozinha → escada →
+  3º Informática → pátio de química → portão).
+- Morte: explícita (cultista atacando, sangue visível); classificação etária
+  mais alta.
+- Site: PR para a `main` só depois que Felipe aprovar no Mac.
+- Ritmo: Felipe pede para não começar implementação até ele mandar; rodada
+  de formulários primeiro. O portão com U_Portao ficou guardado num git stash.
