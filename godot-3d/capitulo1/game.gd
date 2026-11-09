@@ -353,6 +353,7 @@ func _restore_walk_actors() -> void:
 
 func begin() -> void:
  started=true
+ if celular!=null: celular.aberto=false
  # Sai da pose do título (Miguel deitado na salinha).
  if player.has_meta("titulo_deitado"): player.remove_meta("titulo_deitado"); player.play("guarda")
  if titulo_audio!=null: titulo_audio.stop()

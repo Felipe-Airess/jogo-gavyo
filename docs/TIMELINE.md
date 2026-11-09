@@ -887,3 +887,15 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
 - Teste `capitulo1_zona_ritual_test.gd` (4).
 - Ajuste da IA: cultista que já caçava e reencontra Miguel parte direto, sem a
   pausa de surpresa de 0,9 s (só quem ainda não sabia "nota").
+
+### Câmera e braços — 09/11/2026 (Claude)
+- [x] Balanço da câmera no ritmo dos passos: nada parado, leve andando
+  (~2,4 cm), forte correndo (~6,7 cm) com leve rolagem; "reduzir efeitos"
+  atenua. Só desvio óptico.
+- [x] Braços em primeira pessoa (fuga): antebraço e mão low poly com a manga
+  branca e a faixa verde da camisa, vindo dos cantos e balançando em oposição
+  no ritmo da corrida; ao gravar, a mão segura o celular com a tela acesa.
+  Peça à parte presa à câmera: nenhum osso do modelo de Miguel é tocado.
+- [x] `begin()` fecha o celular do título (segurança).
+- Teste `capitulo1_camera_test.gd` (7). Captura:
+  [capturas/bracos-primeira-pessoa-20261109.jpg](capturas/bracos-primeira-pessoa-20261109.jpg).

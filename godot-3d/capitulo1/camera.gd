@@ -9,6 +9,85 @@ func update(dt: float) -> void:
  # O trauma decai mais devagar que no protótipo (o susto dura ~0,8 s).
  trauma=maxf(0,trauma_antes-dt*1.3)
  _tremer(dt)
+ _balancar(dt)
+ _atualizar_bracos(dt)
+
+## Balanço ao andar/correr (Felipe, 09/11): forte correndo, leve andando, nada
+## parado. Só desvio óptico e rolagem da lente; "reduzir efeitos" atenua.
+var _fase_passo:=0.0
+var _bob:=0.0
+func _balancar(dt: float) -> void:
+ if not game.started or game.paused or mode not in ["third_person","first_person"]:
+  _bob=move_toward(_bob,0.0,dt*4.0); return
+ var p=game.player
+ var v: float=Vector2(p.velocity.x,p.velocity.z).length() if p.is_on_floor() else 0.0
+ var alvo: float=0.0 if v<.3 else (1.0 if v>2.5 else .35)
+ _bob=move_toward(_bob,alvo,dt*3.0)
+ _fase_passo+=dt*(10.5 if v>2.5 else 7.0)
+ var r: float=.25 if bool(game.opcoes.get("reduzir",false)) else 1.0
+ var a: float=_bob*r*(.07 if mode=="first_person" else .05)
+ camera.v_offset+=absf(sin(_fase_passo))*a*1.2-a*.6
+ camera.h_offset+=sin(_fase_passo*.5)*a*.8
+ camera.rotate_object_local(Vector3.FORWARD,sin(_fase_passo*.5)*_bob*r*.014)
+
+## Braços em primeira pessoa (fuga) e mão com o celular ao gravar. Peça à
+## parte presa à câmera: não mexe em nenhum osso do modelo de Miguel.
+var bracos: Node3D
+var _braco: Array=[]
+var _celular_mao: Node3D
+func _montar_bracos() -> void:
+ bracos=Node3D.new(); bracos.name="BracosPrimeiraPessoa"; camera.add_child(bracos)
+ var manga:=StandardMaterial3D.new(); manga.albedo_color=Color(.88,.88,.85)
+ var verde:=StandardMaterial3D.new(); verde.albedo_color=Color(.16,.42,.28)
+ var pele:=StandardMaterial3D.new(); pele.albedo_color=Color(.45,.30,.21)
+ # Leve emissão: lê no escuro como a lanterna iluminando de perto.
+ for m in [manga,verde,pele]: m.emission_enabled=true; m.emission=m.albedo_color; m.emission_energy_multiplier=.35
+ for lado in [-1.0,1.0]:
+  var ombro:=Node3D.new(); ombro.position=Vector3(lado*.24,-.34,-.10); bracos.add_child(ombro)
+  # Em primeira pessoa só se vê o fim da manga, o antebraço e a mão.
+  for parte in [[Vector3(.1,.1,.12),Vector3(0,0,-.04),manga],[Vector3(.105,.105,.03),Vector3(0,0,-.11),verde],
+   [Vector3(.072,.072,.2),Vector3(0,0,-.22),pele],[Vector3(.085,.04,.09),Vector3(0,-.005,-.36),pele]]:
+   var m:=MeshInstance3D.new(); var b:=BoxMesh.new(); b.size=parte[0]; m.mesh=b; m.material_override=parte[2]
+   m.position=parte[1]; m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ombro.add_child(m)
+  _braco.append(ombro)
+ # Celular na mão direita (aparece ao gravar).
+ _celular_mao=Node3D.new(); _braco[1].add_child(_celular_mao); _celular_mao.position=Vector3(-.02,.04,-.52)
+ var corpo:=MeshInstance3D.new(); var cb:=BoxMesh.new(); cb.size=Vector3(.075,.145,.01); corpo.mesh=cb
+ var preto:=StandardMaterial3D.new(); preto.albedo_color=Color(.04,.04,.05); corpo.material_override=preto
+ _celular_mao.add_child(corpo)
+ var tela:=MeshInstance3D.new(); var tb:=BoxMesh.new(); tb.size=Vector3(.066,.128,.002); tela.mesh=tb
+ var luz:=StandardMaterial3D.new(); luz.albedo_color=Color(.85,.9,1); luz.emission_enabled=true; luz.emission=Color(.7,.8,1); luz.emission_energy_multiplier=1.5
+ tela.material_override=luz; tela.position=Vector3(0,0,.006); _celular_mao.add_child(tela)
+ # Tela virada para a câmera (o antebraço já vem inclinado para cima).
+ _celular_mao.rotation=Vector3(-.65,-.3,0)
+
+func _atualizar_bracos(dt: float) -> void:
+ var mostrar: bool=game.started and not game.player.dead and mode in ["first_person","recording"]
+ if not mostrar:
+  if bracos!=null: bracos.visible=false
+  return
+ if bracos==null: _montar_bracos()
+ bracos.visible=true
+ var gravando: bool=mode=="recording"
+ _celular_mao.visible=gravando
+ var p=game.player
+ var v: float=Vector2(p.velocity.x,p.velocity.z).length()
+ var corre: float=clampf(v/3.8,0,1)
+ for i in 2:
+  var ombro: Node3D=_braco[i]
+  var lado: float=-1.0 if i==0 else 1.0
+  if gravando and i==1:
+   # Celular erguido à frente, tremendo um pouco.
+   ombro.position=Vector3(.10,-.26,-.06); ombro.rotation=Vector3(.65+sin(_tempo*9.0)*.01,.35,0)
+  elif gravando:
+   ombro.position=Vector3(-.30,-.42,-.15); ombro.rotation=Vector3(-.2,0,0)
+  else:
+   # Correndo: braços balançam em oposição, no ritmo do passo.
+   # Correndo: antebraços vêm dos cantos de baixo, inclinados para o centro,
+   # e balançam em oposição no ritmo do passo.
+   var bal: float=sin(_fase_passo*.5+(0.0 if i==0 else PI))
+   ombro.position=Vector3(lado*(.24-.03*bal*corre),-.34+bal*.06*corre,-.10-bal*.06*corre)
+   ombro.rotation=Vector3(.45+bal*.3*corre,-lado*.45,lado*.15)
 
 ## Tremor (pedido de Felipe, 09/11): susto = trauma forte e curto; tensão =
 ## tremor contínuo e fino. Só desvio óptico (h/v_offset) e rolagem da lente:
