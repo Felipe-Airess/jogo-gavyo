@@ -615,3 +615,10 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   desbloquear → apps (Jogar, Cenas, Opções, Créditos).
 - Fundo do menu inicial: Miguel deitado na salinha, câmera por cima.
 - Celular Android genérico (barra de status, bateria, sinal).
+
+### Decisões de Felipe — formulário 20, 09/11/2026
+- [Esc] abre o celular (a pausa vira o celular).
+- O jogo só pausa no app Opções; nos outros apps o mundo continua.
+- A tela acesa ilumina o rosto do Miguel, mas não afeta a percepção dos
+  cultistas.
+- Toque alto de mensagem num momento roteirizado (perigo: chama atenção).
