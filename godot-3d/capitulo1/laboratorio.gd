@@ -79,7 +79,7 @@ func tick(dt: float) -> void:
   cultista.velocity=Vector3.ZERO; cultista.play("guarda"); cultista.face(pontos[0],dt*.5)
   if clock>=PRAZO_ESCONDER: _morrer(); return
  elif estado=="escondido":
-  p.position=esconderijo; p.velocity=Vector3.ZERO; p.crouched=true; p.play("guarda")
+  p.position=esconderijo; p.velocity=Vector3.ZERO; p.crouched=true; p.start_action("novo/U_Encurralado")  # agachado atrás da bancada (Uthana)
   var alvo: Vector3=pontos[indice]
   if cultista.position.distance_to(alvo)>.25:
    _andar(alvo,dt)

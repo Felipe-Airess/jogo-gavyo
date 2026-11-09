@@ -389,9 +389,19 @@ func morte_direta() -> void:
  if parkour!=null: parkour.cancelar()
  sound.ui("falha")
  player.dead=true; player.velocity=Vector3.ZERO
- escape_blackout=1.5
- hud.show_escape_blackout(true)
+ _cena_morte()
  if touch!=null: touch.release_all()
+
+## Morte (animação do Uthana, 09/11): Miguel desaba por MORTE_CENA s e só
+## então vem a tela preta de 1,5 s antes do checkpoint.
+const MORTE_CENA:=1.5
+const PRETO:=1.5
+func _cena_morte() -> void:
+ player.hidden=false
+ player.start_action("novo/U_Morte",player.anim.get_animation("novo/U_Morte").length/(MORTE_CENA+.4))
+ escape_blackout=MORTE_CENA+PRETO
+ hud.show_escape_blackout(false)
+ if view!=null: view.trauma=maxf(view.trauma,.5)
 
 func open_gallery() -> void:
  if not OS.is_debug_build() or is_instance_valid(gallery): return
@@ -726,6 +736,8 @@ func _jump_gate_now() -> void:
  var hand: Vector3=player.rig.global_position+measured[2]
  gate_grip=player.position+(school.gate_at+Vector3(.19,2.35,0)-hand)
  gate_grip_phase=.12/climb.length
+ # [U_Portao (Uthana) aguarda alinhar a pegada da mão com a grade; o
+ # percurso roteirizado é medido pela mão do ClimbUp_1m.]
  player.start_action("novo/ClimbUp_1m",climb.length/2.2)
  player.collision_layer=0
  locked=null
@@ -939,6 +951,11 @@ func _player_tick(dt: float) -> void:
   player.clock+=dt; player.animate(dt); return
  if player.state=="parkour" and parkour!=null:
   parkour.tick(dt); return
+ # Reação de susto (U_Susto): parado por um instante.
+ if player.state=="susto":
+  player.clock+=dt; player.velocity=Vector3(0,player.velocity.y,0); player._slide(dt); player.animate(dt)
+  if player.clock>=1.0: player.state="idle"; player.play("guarda")
+  return
  # Correndo + [Ctrl] (apertado agora) → deslizar.
  var ctrl: bool=Input.is_physical_key_pressed(KEY_CTRL)
  if ctrl and not _ctrl_antes and parkour!=null and Input.is_physical_key_pressed(KEY_SHIFT) and parkour.tentar_deslizar():
@@ -1024,15 +1041,16 @@ func _escape_release(e: CharacterBody3D) -> void:
 func _escape_failure() -> void:
  objectives.close_screen()
  sound.ui("falha")
- escape.active=false; escape_blackout=1.5
+ escape.active=false
  player.dead=true; player.velocity=Vector3.ZERO
- # [PROVISÓRIO: trocar pela cena de morte quando chegarem as animações]
- hud.show_escape_blackout(true)
+ _cena_morte()
  if touch!=null: touch.release_all()
 
 func _escape_tick(dt: float) -> void:
  if escape_blackout>0:
   escape_blackout=maxf(0,escape_blackout-dt)
+  if escape_blackout>PRETO: player.animate(dt)
+  elif escape_blackout>0 and not hud.escape_black.visible: hud.show_escape_blackout(true)
   if escape_blackout<=0: restore_checkpoint()
   return
  player.clock+=dt; player.animate(dt)

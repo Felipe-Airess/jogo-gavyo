@@ -429,3 +429,22 @@ parkour completo. Módulo novo `capitulo1/parkour.gd`, por detecção física
 - [ ] O "pular por cima" com `NinjaJump_Start` fica quase ereto; trocar por
   um vault do Mixamo no bloco de animações.
 - Teste novo: `tests/capitulo1_parkour_test.gd` (17), numa arena fora do mapa.
+
+### Animações do Uthana no Miguel — 09/11/2026 (Claude)
+Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
+- [x] Identificadas por silhueta e renomeadas (`assets/animacoes/uthana/`,
+  `docs/capturas/uthana-identificacao-20261109.png`).
+- [x] Convertidas do esqueleto UE5 Manny para o do Miguel (BoneMap + retarget
+  do Godot, como Mixamo/Quaternius) e recortadas nos trechos úteis
+  (`tools/adicionar_uthana.gd`). Capturas no Miguel:
+  [1](capturas/uthana-miguel-1-20261109.jpg) · [2](capturas/uthana-miguel-2-20261109.jpg).
+- [x] No jogo: vault e escalada alta (parkour), pouso pesado, reação ao susto,
+  **cena de morte** (Miguel desaba por 1,5 s antes da tela preta de 1,5 s, no
+  agarrão, na cozinha e no laboratório), encurralado na cozinha e no
+  laboratório, rastejar na entrada e na saída da ventilação.
+- [ ] Portão: U_Portao precisa alinhar a pegada da mão com a grade (o
+  percurso é medido pelo ClimbUp_1m). Espiar, armário, andar com medo e
+  celular ainda sem uso.
+- Testes ajustados ao novo tempo da morte (3 s até o checkpoint): fuga,
+  cozinha, laboratório e áudio. Biblioteca falhou 1 vez em 4 (arremesso
+  do livro, física), sem relação.

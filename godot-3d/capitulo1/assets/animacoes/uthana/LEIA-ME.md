@@ -21,3 +21,23 @@ Identificadas por silhueta: `docs/capturas/uthana-identificacao-20261109.png`.
 
 Exportação web exclui estes FBX (`export_presets.cfg`); o jogo usará só as
 animações convertidas para o esqueleto do Miguel.
+
+## Conversão para o Miguel
+- `mapa_ossos_uthana.tres`: UE5 Manny → humanoide do Godot (pelvis→Hips,
+  spine_01/03/05→Spine/Chest/UpperChest, clavicle/upperarm/lowerarm/hand,
+  thigh/calf/foot/ball). Os `.fbx.import` usam esse mapa com retarget.
+- `tools/adicionar_uthana.gd` acrescenta os clipes à `biblioteca.res` como
+  `novo/U_*`, só com rotações e altura do quadril, e recorta os trechos úteis
+  (vault 1,4–4,4 s; escalada 0,15–3,8; morte 1,5–3,6; susto 1,65–3,2; pouso 0,75–3,6).
+- Para refazer depois de trocar um FBX:
+  `godot --headless --path godot-3d --import` e depois
+  `godot --headless --path godot-3d --script tools/adicionar_uthana.gd`.
+
+## Onde cada uma entra no jogo
+- U_Vault: pular por cima (parkour) · U_Escalada: escalada alta (parkour)
+- U_Pouso: queda de mais de 1 m sem rolar · U_Susto: reação de Miguel aos sustos
+- U_Morte: morte (agarrão, cozinha, laboratório), antes da tela preta
+- U_Encurralado: colado na parede da cozinha e atrás da bancada do laboratório
+- U_Rastejar: entrando e saindo da ventilação
+- Ainda sem uso: U_Portao (falta alinhar a mão com a grade), U_Espiar,
+  U_Armario, U_AndarMedo, U_Celular.

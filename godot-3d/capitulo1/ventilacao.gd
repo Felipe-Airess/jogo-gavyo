@@ -99,7 +99,9 @@ func tick(dt: float) -> void:
  if estado=="entrando":
   var alvo: Vector3=de["pos"]+de["normal"]*.55; alvo.y=p.position.y
   p.position=p.position.lerp(alvo,minf(1.0,dt*6.0)); p.face(de["pos"],dt)
-  p.play("andaFrente" if clock<ENTRAR else "guarda")
+  # Agacha e entra rastejando (U_Rastejar, Uthana).
+  if clock<ENTRAR*.35: p.play("andaFrente")
+  else: p.start_action("novo/U_Rastejar")
   if clock>=ENTRAR+ESCURECER:
    estado="dentro"; clock=0.0
    p.hidden=true; p.model.visible=false
@@ -122,7 +124,8 @@ func tick(dt: float) -> void:
    if is_instance_valid(luz_rosto): luz_rosto.visible=false
    estado="saindo"; clock=0.0; _sair()
  elif estado=="saindo":
-  p.play("guarda")
+  if clock<ESCURECER+.15: p.start_action("novo/U_Rastejar")   # sai rastejando
+  else: p.play("guarda")
   if clock>=ESCURECER+.4:
    estado=""; p.state="idle"; game.phase="investigate"
  p.animate(dt)

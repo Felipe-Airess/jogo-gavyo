@@ -34,7 +34,7 @@ func run() -> void:
  # Não se esconder a tempo: morte direta.
  tick(lab.PRAZO_ESCONDER+.2)
  check(game.player.dead,"sem se esconder a tempo, morre")
- tick(2.0)
+ tick(3.3)
  check(not game.player.dead and not lab.porta.locked,"volta ao checkpoint com a porta destrancada")
  # Esconder e se mexer: vigilância enche.
  tick(.3)

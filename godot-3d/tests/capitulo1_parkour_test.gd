@@ -68,12 +68,12 @@ func run() -> void:
  check(p.position.y>.7 and p.position.y<.95 and p.collision_mask!=0,"termina em cima da caixa (y=%.2f)"%p.position.y)
  # Pular por cima da mureta, correndo.
  await preparar(O+Vector3(2.1,0,8),x,3.8)
- check(pk.tentar(x) and pk.modo=="por_cima","correndo na mureta fina: pula por cima")
+ check(pk.tentar(x) and pk.modo=="por_cima" and String(p.motion.requested)=="novo/U_Vault","correndo na mureta fina: vault do Uthana")
  await ate_terminar()
  check(p.position.x>O.x+3.2 and p.position.y<.2,"aterrissa do outro lado (x=%.2f)"%(p.position.x-O.x))
  # Escalada alta.
  await preparar(O+Vector3(1.8,0,16),x)
- check(pk.tentar(x) and pk.modo=="subir" and pk.duracao>1.0,"caixa de 1,8 m: escalada alta (mais lenta)")
+ check(pk.tentar(x) and pk.modo=="subir" and pk.duracao>1.0 and String(p.motion.requested)=="novo/U_Escalada","caixa de 1,8 m: escalada alta (animação do Uthana)")
  await ate_terminar(); tick(.2)
  check(p.position.y>1.7,"termina em cima da caixa alta (y=%.2f)"%p.position.y)
  # Parede: nada.

@@ -150,13 +150,13 @@ func tick(dt: float) -> void:
    # Passo começado na janela termina em paz durante o aviso (virando).
    if olhar in ["perto","desvirando"]: vigilancia+=dt*.9
    if u>=1.0:
-    passo=-1.0; p.velocity=Vector3.ZERO; p.play("guarda")
+    passo=-1.0; p.velocity=Vector3.ZERO; p.start_action("novo/U_Encurralado")  # colado na parede, respirando (Uthana)
     if indice>=coberturas.size()-1:
      estado="saida"; clock=0.0
      # A chave está no canto da cozinha: a cena é obrigatória (decisão de Felipe).
      game.objectives.pegar_na_cena("chave")
   else:
-   p.velocity=Vector3.ZERO
+   p.velocity=Vector3.ZERO; p.start_action("novo/U_Encurralado")
    if olhar=="perto": vigilancia+=dt*.05
    else: vigilancia=maxf(0,vigilancia-dt*.12)
   _bipar(dt)

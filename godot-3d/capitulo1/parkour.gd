@@ -33,6 +33,7 @@ var vel_plano: Vector3
 var maior_y:=0.0
 var barulho:=0.0             # segundos em que o último pouso ainda "soa"
 var _mascara:=1
+var pouso_pesado:=false
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -119,7 +120,12 @@ func _comecar_subir(achado: Dictionary) -> bool:
  # Alto (>1,45 m): mesmo clipe, mais lento [PROVISÓRIO até o Mixamo].
  duracao=lerpf(.55,.8,clampf((h-SUBIR_MIN)/(SUBIR_MAX-SUBIR_MIN),0,1)) if h<=SUBIR_MAX else 1.25
  _mascara=p.collision_mask; p.collision_mask=0; p.velocity=Vector3.ZERO
- p.start_action("novo/ClimbUp_1m",.67/duracao)
+ if h>SUBIR_MAX:
+  # Escalada alta: animação do Uthana (pula, pendura, puxa e sobe).
+  duracao=2.0
+  p.start_action("novo/U_Escalada",p.anim.get_animation("novo/U_Escalada").length/duracao)
+ else:
+  p.start_action("novo/ClimbUp_1m",.67/duracao)
  game.sound.emit_at("roupa",p.position,-6)
  return true
 
@@ -127,9 +133,10 @@ func _comecar_por_cima(achado: Dictionary) -> bool:
  var p=game.player
  _entrar("por_cima")
  topo=achado["topo"]; para=achado["alem"]
- duracao=.62
+ duracao=1.0
  _mascara=p.collision_mask; p.collision_mask=0; p.velocity=Vector3.ZERO
- p.start_action("novo/NinjaJump_Start",.97/duracao)
+ # Vault do Uthana: apoia a mão e passa as pernas de lado.
+ p.start_action("novo/U_Vault",p.anim.get_animation("novo/U_Vault").length/duracao)
  game.sound.emit_at("impacto_parede",topo,-8)
  return true
 
@@ -164,7 +171,7 @@ func tick(dt: float) -> void:
   "pouso":
    p.velocity.x=move_toward(p.velocity.x,0,dt*12); p.velocity.z=move_toward(p.velocity.z,0,dt*12)
    p.velocity.y=-.1; p.move_and_slide()
-   if clock>=.28: _sair()
+   if clock>=(.9 if pouso_pesado else .28): _sair()
   "rolar":
    var u: float=clock/1.0
    p.velocity=frente*lerpf(4.0,1.5,u)+Vector3.DOWN*.1
@@ -174,8 +181,13 @@ func tick(dt: float) -> void:
    var u: float=clampf(clock/duracao,0,1)
    # 0–65%: sobe colado no obstáculo; 65–100%: passa por cima da borda.
    var meio: Vector3=Vector3(de.x,topo.y+.02,de.z)+frente*.12
-   if u<.65: p.position=de.lerp(meio,_suave(u/.65))
-   else: p.position=meio.lerp(para,_suave((u-.65)/.35))
+   # Escalada alta: agacha e pula (0–15%), pendura e puxa (até 60%), passa
+   # a borda (até 85%) e levanta. Baixa: sobe até 65% e passa a borda.
+   var sobe:=.65; var antes:=0.0
+   if duracao>=2.0: sobe=.6; antes=.15
+   if u<antes: p.position=de
+   elif u<sobe: p.position=de.lerp(meio,_suave((u-antes)/(sobe-antes)))
+   else: p.position=meio.lerp(para,_suave(minf(1.0,(u-sobe)/(.85-sobe))))
    if u>=1.0: p.collision_mask=_mascara; _sair()
   "por_cima":
    var u: float=clampf(clock/duracao,0,1)
@@ -215,7 +227,13 @@ func _pousar(rapido:=false) -> void:
   p.velocity=Vector3(vel_plano.x,-.1,vel_plano.z)
   _sair(); return
  modo="pouso"; clock=0.0
- p.start_action("novo/Jump_Land",2.6)
+ if queda>1.0:
+  # Queda alta sem rolar: pouso pesado do Uthana, joelhos bem dobrados.
+  pouso_pesado=true
+  p.start_action("novo/U_Pouso",p.anim.get_animation("novo/U_Pouso").length/.9)
+ else:
+  pouso_pesado=false
+  p.start_action("novo/Jump_Land",2.6)
 
 func _sair() -> void:
  var p=game.player

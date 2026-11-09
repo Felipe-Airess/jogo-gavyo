@@ -56,7 +56,7 @@ func run() -> void:
  check(cz.vigilancia>=antes+.4,"apertar fora da janela enche a vigilância")
  cz.apertar(); cz.apertar(); tick(.2)
  check(game.player.dead,"vigilância cheia na cozinha mata direto")
- tick(2.0)
+ tick(3.3)
  check(not game.player.dead and game.player.position.distance_to(cz.porta)<1.7,"volta ao checkpoint da porta da cozinha")
  # Acertar o tempo vence.
  var t:=0.0

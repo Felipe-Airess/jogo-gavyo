@@ -178,7 +178,7 @@ func update(dt: float) -> void:
  escape_row.queue_redraw()
  if game.escape.active:
   message.text=""; prompt.text=""; vitals.visible=false; objective.visible=false
- show_escape_blackout((game.phase=="ending" and game.ending_clock>=6.5 and game.ending_clock<6.9) or game.escape_blackout>0 or (game.phase=="intro" and game.abertura!=null and game.abertura.preto()) or (game.phase=="duto" and game.ventilacao!=null and game.ventilacao.preto()))
+ show_escape_blackout((game.phase=="ending" and game.ending_clock>=6.5 and game.ending_clock<6.9) or (game.escape_blackout>0 and game.escape_blackout<=game.PRETO) or (game.phase=="intro" and game.abertura!=null and game.abertura.preto()) or (game.phase=="duto" and game.ventilacao!=null and game.ventilacao.preto()))
 
 func show_escape_blackout(on: bool) -> void:
  escape_black.size=get_viewport().get_visible_rect().size

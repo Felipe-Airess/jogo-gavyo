@@ -97,6 +97,11 @@ func _soltar_ave() -> void:
 ## Susto forte: estalo, flash, soco de FOV, tremor e ambiente abafado depois.
 func susto(forca:=1.0) -> void:
  silencio=0.0
+ # Miguel recua e protege o rosto (U_Susto), só explorando e se estiver livre.
+ var p=game.player
+ if game.phase=="investigate" and p.state=="idle" and not p.hidden and not p.dead and forca>=.5:
+  p.state="susto"; p.clock=0.0
+  p.start_action("novo/U_Susto",1.0)
  estalo.volume_db=lerpf(-6.0,3.0,forca); estalo.pitch_scale=randf_range(.94,1.06); estalo.play()
  flash=maxf(flash,.42*forca)
  fov_soco=maxf(fov_soco,9.0*forca)
