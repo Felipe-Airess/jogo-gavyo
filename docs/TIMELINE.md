@@ -466,3 +466,14 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Site: PR para a `main` só depois que Felipe aprovar no Mac.
 - Ritmo: Felipe pede para não começar implementação até ele mandar; rodada
   de formulários primeiro. O portão com U_Portao ficou guardado num git stash.
+
+### Decisões de Felipe — formulário 2, 09/11/2026
+- Auditório: continua um espaço quadrado, como está, mas MAIOR (mais largo) e
+  MAIS ALTO, com um sofá velho preto no meio.
+- Som: misto. Trilha e vozes de Felipe; efeitos (passos, portas, impactos)
+  Claude procura com licença CC0 e lista nos créditos.
+- Mobile: só PC por enquanto.
+- Opções do menu: volume (música/efeitos/vozes), sensibilidade do mouse,
+  reduzir efeitos (tremor/visão turva) e legendas.
+- Layout: menus e legendas hoje são "textos jogados"; precisam de arte de
+  interface (painéis, hierarquia, tipografia).
