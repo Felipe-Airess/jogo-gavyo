@@ -31,7 +31,11 @@ func setup(owner_game: Node3D) -> void:
  add_child(camera)
  camera.global_position=game.player.position+Vector3(0,1.7,3)
 
+var sensibilidade:=1.0
+var inverter_y:=false
 func look_mouse(relative: Vector2) -> void:
+ relative*=sensibilidade
+ if inverter_y: relative.y=-relative.y
  if game.phase in ["intro","discovery"]:
   return
  if game.locked==null or game.phase=="chase":

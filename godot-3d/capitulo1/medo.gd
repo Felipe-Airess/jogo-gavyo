@@ -157,6 +157,9 @@ func _visao(dt: float) -> void:
  fov_soco=move_toward(fov_soco,0.0,dt*18.0)
  var turvo: float=clampf((tensao-TURVO_INICIO)/(1.0-TURVO_INICIO),0,1)
  if susto_lento>0: turvo=maxf(turvo,.7)
+ # Opção "reduzir efeitos" (acessibilidade/enjoo): visão turva e flash leves.
+ var reduzir: bool=game.get("opcoes")!=null and bool(game.opcoes.get("reduzir",false))
+ if reduzir: turvo*=.25
  if game.paused or not game.started: turvo=0.0
  # Batida: pico curto no "tum" e outro menor no "tum" seguinte.
  var p: float=exp(-pow(batida*9.0,2))+.6*exp(-pow((batida-.22)*9.0,2))

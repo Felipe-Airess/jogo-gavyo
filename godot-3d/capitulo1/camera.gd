@@ -23,6 +23,7 @@ func _tremer(dt: float) -> void:
  var forte: float=trauma*trauma
  var fino: float=pow(clampf((tensao-.35)/.65,0,1),1.5)
  var amp: float=forte*.22+fino*.035
+ if bool(game.opcoes.get("reduzir",false)): amp*=.2
  var rol: float=forte*.07+fino*.012
  if amp<=.0001: return
  var t: float=_tempo*(26.0+forte*14.0)
@@ -97,13 +98,18 @@ func _update_chapter(dt: float) -> void:
 ## Tela de título: passeio lento pela escola à noite (neblina, luar).
 func _titulo(dt: float) -> void:
  mode="titulo"
+ # Fundo do menu (Felipe, 09/11): Miguel deitado na salinha, câmera por cima.
+ var p=game.player
+ var s: Vector3=game.school.spawn
+ if p.position.distance_to(s)>.05 or not p.has_meta("titulo_deitado"):
+  p.position=s; p.velocity=Vector3.ZERO; p.face(s+Vector3(1,0,0),1.0)
+  p.start_action("deitado"); p.set_meta("titulo_deitado",true)
+ p.animate(dt)
  var t: float=Time.get_ticks_msec()/1000.0
- var centro: Vector3=game.NIVEL.ponto(game.school,"patio_aberto")
- var at: Vector3=centro+Vector3(sin(t*.045)*9.0,3.2+sin(t*.07)*.4,cos(t*.045)*9.0)
- camera.global_position=at
- camera.look_at(centro+Vector3(0,2.0,0))
- camera.fov=55
- game.player.model.visible=false
+ camera.global_position=s+Vector3(.35+sin(t*.2)*.05,2.55,.55)
+ camera.look_at(s+Vector3(.1,.25,0))
+ camera.fov=60
+ p.model.visible=true
 
 ## Final cinematográfico (decisão de Felipe: mesmo roteiro, mais cinema).
 ## [posição, alvo, fov] por plano; cortes secos entre planos.

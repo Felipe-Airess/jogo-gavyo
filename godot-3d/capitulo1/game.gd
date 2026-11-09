@@ -77,6 +77,8 @@ var medo: RefCounted
 const CAMINHO=preload("res://capitulo1/caminho.gd")
 var caminho: RefCounted
 var mobilia: RefCounted
+const CELULAR=preload("res://capitulo1/celular.gd")
+var celular: CanvasLayer
 const PARKOUR=preload("res://capitulo1/parkour.gd")
 var parkour: RefCounted
 var _ctrl_antes:=false
@@ -174,6 +176,7 @@ func _ready() -> void:
  # (para desviar de portas, esconderijos, itens e ventilação).
  mobilia=preload("res://capitulo1/mapa/mobilia.gd").new(); mobilia.montar(self)
  caminho=CAMINHO.new(); caminho.setup(self)
+ celular=CELULAR.new(); add_child(celular); celular.setup(self)
  parkour=PARKOUR.new(); parkour.setup(self)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
@@ -421,8 +424,34 @@ var brilho:=1.0
 const CONFIG:="user://configuracao.cfg"
 func carregar_brilho() -> void:
  var cfg=ConfigFile.new()
- if cfg.load(CONFIG)==OK: brilho=clampf(float(cfg.get_value("video","brilho",1.0)),.6,1.8)
+ if cfg.load(CONFIG)==OK:
+  brilho=clampf(float(cfg.get_value("video","brilho",1.0)),.6,1.8)
+  for k in opcoes: opcoes[k]=cfg.get_value("opcoes",k,opcoes[k])
  aplicar_brilho()
+ aplicar_opcoes()
+
+## Opções do app do celular (Felipe, 09/11): volume por categoria,
+## sensibilidade do mouse, inverter Y, reduzir efeitos e tamanho da legenda.
+var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1}
+const BUS_BASE:={"CapituloAmbiente":-5.0,"CapituloEfeitos":-3.0,"CapituloEscada":-3.0,"CapituloUI":-6.0,"CapituloVoz":-3.0}
+func aplicar_opcoes() -> void:
+ AudioServer.set_bus_volume_db(0,linear_to_db(maxf(.0001,float(opcoes["volume"]))))
+ var por_bus:={"CapituloAmbiente":"musica","CapituloEfeitos":"efeitos","CapituloEscada":"efeitos","CapituloUI":"efeitos","CapituloVoz":"vozes"}
+ for bus in por_bus:
+  var i: int=AudioServer.get_bus_index(bus)
+  if i<0: continue
+  var db: float=BUS_BASE[bus]+linear_to_db(maxf(.0001,float(opcoes[por_bus[bus]])))
+  AudioServer.set_bus_volume_db(i,db)
+  # O medo abafa o ambiente a partir desta base.
+  if medo!=null: medo.set_meta("base_"+bus,db)
+ if view!=null:
+  view.sensibilidade=float(opcoes["sensibilidade"]); view.inverter_y=bool(opcoes["inverter_y"])
+ if hud!=null and hud.message!=null:
+  hud.message.add_theme_font_size_override("font_size",[17,21,27][int(opcoes["legendas"])])
+func salvar_opcoes() -> void:
+ var cfg=ConfigFile.new(); cfg.load(CONFIG)
+ for k in opcoes: cfg.set_value("opcoes",k,opcoes[k])
+ cfg.save(CONFIG)
 func aplicar_brilho() -> void:
  var env: Environment=school.find_children("*","WorldEnvironment",true,false)[0].environment
  if abertura==null or abertura.noite or not abertura.active: env.ambient_light_energy=school.ambiente_base*brilho
@@ -463,8 +492,10 @@ func _unhandled_input(event: InputEvent) -> void:
   return
  if event is InputEventKey and event.pressed and not event.echo:
   if event.keycode==KEY_ESCAPE:
-   paused=not paused
+   # [Esc] abre o celular (Felipe, 09/11); só o app Opções pausa.
    mouse_held=false
+   if celular!=null and started: celular.alternar(); return
+   paused=not paused
    Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if paused or touch!=null else Input.MOUSE_MODE_CAPTURED
    return
   if event.keycode==KEY_ENTER and (not started or phase=="escaped"):

@@ -789,3 +789,22 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
   **APK Android** com HUD de toque e testar no celular. (Antes: "só PC por
   enquanto".) Ferramentas: modelos de exportação Android do Godot 4.5.1,
   apksigner/zipalign (apt) e JDK 21 da máquina.
+
+### Celular e menus — 09/11/2026 (Claude)
+- [x] APK Android de teste gerado (`scripts/exportar-apk.sh`, `docs/APK-ANDROID.md`).
+- [x] `capitulo1/celular.gd`: celular do Miguel como menu de tudo, desenhado
+  em baixa resolução (pixelado) com fontes pixel CC0 do Kenney (Mini/Pixel) e
+  papel de parede de empanado gerado por código.
+  - Título: Miguel deitado na salinha (câmera por cima), logo "GAVIÃO" e o
+    celular: tela bloqueada (23:47, notificações do Bola [PROVISÓRIO]) →
+    Enter/toque → Jogar, Cenas (do começo / último checkpoint), Opções, Créditos.
+  - Jogo: [Esc] abre/fecha; [Backspace] volta; apps Mensagens, Mapa (planta
+    pixelada com Miguel e objetivo), Galeria (vídeo do ritual), Notas
+    (objetivo, notas e pistas), Opções, Sair. Só Opções pausa o jogo.
+  - Opções: brilho, volume geral, música/ambiente, efeitos, vozes,
+    sensibilidade do mouse, inverter Y, reduzir efeitos (tremor/visão turva) e
+    tamanho da legenda; salvas em `user://configuracao.cfg`.
+  - GAME OVER: celular trincado por cima da tela preta, [Tentar de novo].
+  - Toque: o botão "CEL" abre o celular; toques na tela dele navegam,
+    deslizar para cima destrava.
+- Captura: [capturas/celular-20261109.jpg](capturas/celular-20261109.jpg).

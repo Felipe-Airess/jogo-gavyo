@@ -143,9 +143,14 @@ func update(dt: float) -> void:
  # Tela de título: escola à noite ao fundo, logo grande.
  titulo.visible=not game.started and not (creditos_painel!=null and creditos_painel.visible)
  menu.visible=not (creditos_painel!=null and creditos_painel.visible)
+ # O celular é o menu de tudo (Felipe, 09/11): esconde o texto de menu/pausa.
+ if game.get("celular")!=null and (not game.started or game.celular.visivel()):
+  menu.visible=false; panel.visible=false
+ if game.get("celular")!=null and not game.started:
+  titulo.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
  if not game.started:
   panel.color=Color(.012,.014,.02,.28)
-  titulo.position=Vector2(0,size.y*.16); titulo.size=Vector2(size.x,100)
+  titulo.position=Vector2(size.x*.05,size.y*.08); titulo.size=Vector2(size.x*.5,100)
   menu.position=Vector2(size.x*.2,size.y*.42)
   menu.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
   menu.text="DEPOIS DO ALMOÇO\n\nUma escola vazia. Vozes que não deveriam estar ali.\n\n"+("Toque para começar" if game.touch!=null else "[Enter] Começar    ·    [C] Continuar    ·    [K] Créditos")+"\n\nBrilho %d%%  [-] [+]   ·   fones recomendados"%roundi(game.brilho*100)

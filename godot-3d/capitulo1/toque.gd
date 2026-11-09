@@ -54,7 +54,7 @@ func _layout() -> void:
   {"id":"luz","text":"LUZ","at":Vector2(right,bottom-r*4.4),"r":r*.8,"key":KEY_L},
   {"id":"fresta","text":"FRESTA","at":Vector2(right-r*2.2,bottom-r*4.4),"r":r*.8,"key":KEY_F},
   {"id":"comer","text":"COMER","at":Vector2(right-r*4.4,bottom-r*4.4),"r":r*.8,"key":KEY_E},
-  {"id":"pausa","text":"II","at":Vector2(size.x*.5,r*.9),"r":r*.6,"key":KEY_ESCAPE},
+  {"id":"pausa","text":"CEL","at":Vector2(size.x*.5,r*.9),"r":r*.6,"key":KEY_ESCAPE},
  ]
  if game.objectives!=null:
   buttons.append({"id":"celular","text":game.objectives.text("celular_toque"),"at":Vector2(size.x*.5,size.y-r*1.2),"r":r*.9,"key":KEY_N})
@@ -71,6 +71,9 @@ func _input(event: InputEvent) -> void:
   var button=game.hud.gallery_button
   if button.visible and button.get_global_rect().has_point(event.position):
    game.open_gallery();get_viewport().set_input_as_handled();return
+ # O celular (menu de tudo) recebe o toque primeiro.
+ if (event is InputEventScreenTouch or event is InputEventScreenDrag) and game.celular!=null and game.celular.toque(event):
+  get_viewport().set_input_as_handled(); return
  if event is InputEventScreenTouch:
   _touch(event)
   get_viewport().set_input_as_handled()
