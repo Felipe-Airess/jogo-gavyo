@@ -448,3 +448,13 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Testes ajustados ao novo tempo da morte (3 s até o checkpoint): fuga,
   cozinha, laboratório e áudio. Biblioteca falhou 1 vez em 4 (arremesso
   do livro, física), sem relação.
+
+### Decisões de Felipe — rodada de perguntas, 09/11/2026
+- Ligar as quatro animações restantes do Uthana: andar com medo (tensão alta),
+  celular (gravando o ritual), espiar (fresta [F] e caixa da escada) e armário
+  (escondido).
+- Portão final: trocar pelo U_Portao, alinhando a mão na grade.
+- Arte do mapa: tudo junto, por áreas (rota principal primeiro): móveis,
+  texturas e detalhes.
+- Morte: "mais cruel": plano próximo, som forte, tela tremendo e vermelho na
+  tela antes do preto.
