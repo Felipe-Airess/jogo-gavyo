@@ -785,3 +785,7 @@ Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
 8. **Animações e extras**: portão (U_Portao), 4 animações restantes, morte com
    punhal e cutscene, empanados com dança, sofá com música, conquistas,
    controle, seleção de cena, flash da câmera.
+- **Prioridade mudou (Felipe, 09/11):** celular e menus AGORA, para gerar um
+  **APK Android** com HUD de toque e testar no celular. (Antes: "só PC por
+  enquanto".) Ferramentas: modelos de exportação Android do Godot 4.5.1,
+  apksigner/zipalign (apt) e JDK 21 da máquina.
