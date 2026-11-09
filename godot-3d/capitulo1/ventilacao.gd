@@ -52,18 +52,22 @@ func _grade(sala: Dictionary,outra: Dictionary) -> Dictionary:
  var pos: Vector3
  if eixo.x!=0:
   meio=(rect.end.x if eixo.x>0 else rect.position.x)+s.ORIGEM.x
-  pos=Vector3(meio-eixo.x*.12,sala["floor"]+.35,centro.z)
+  pos=Vector3(meio-eixo.x*.12,sala["floor"]+.45,centro.z)
  else:
   meio=(rect.end.y if eixo.z>0 else rect.position.y)+s.ORIGEM.z
-  pos=Vector3(centro.x,sala["floor"]+.35,meio-eixo.z*.12)
+  pos=Vector3(centro.x,sala["floor"]+.45,meio-eixo.z*.12)
  var no=Node3D.new(); no.position=pos; no.rotation.y=atan2(eixo.x,eixo.z); s.add_child(no)
- var fundo=MeshInstance3D.new(); var m=BoxMesh.new(); m.size=Vector3(.62,.42,.04); fundo.mesh=m
+ var fundo=MeshInstance3D.new(); var m=BoxMesh.new(); m.size=Vector3(.9,.6,.04); fundo.mesh=m
  var preto=StandardMaterial3D.new(); preto.albedo_color=Color(.02,.02,.025); fundo.material_override=preto
  no.add_child(fundo)
- var metal=StandardMaterial3D.new(); metal.albedo_color=Color(.42,.43,.45); metal.metallic=.5
- for i in 5:
-  var barra=MeshInstance3D.new(); var bm=BoxMesh.new(); bm.size=Vector3(.025,.40,.03); barra.mesh=bm
-  barra.material_override=metal; barra.position=Vector3(-.24+i*.12,0,-.03); no.add_child(barra)
+ var metal=StandardMaterial3D.new(); metal.albedo_color=Color(.62,.64,.66); metal.metallic=.4
+ metal.emission_enabled=true; metal.emission=Color(.12,.13,.14) # lê no escuro
+ for i in 7:
+  var barra=MeshInstance3D.new(); var bm=BoxMesh.new(); bm.size=Vector3(.03,.56,.03); barra.mesh=bm
+  barra.material_override=metal; barra.position=Vector3(-.36+i*.12,0,-.03); no.add_child(barra)
+ # Moldura clara em volta da grade.
+ for borda in [[Vector3(1.0,.06,.05),Vector3(0,.33,-.02)],[Vector3(1.0,.06,.05),Vector3(0,-.33,-.02)],[Vector3(.06,.72,.05),Vector3(-.5,0,-.02)],[Vector3(.06,.72,.05),Vector3(.5,0,-.02)]]:
+  var b2=MeshInstance3D.new(); var bm2=BoxMesh.new(); bm2.size=borda[0]; b2.mesh=bm2; b2.material_override=metal; b2.position=borda[1]; no.add_child(b2)
  return {"pos":pos,"normal":-eixo,"no":no}
 
 func perto() -> Dictionary:
@@ -105,7 +109,7 @@ func tick(dt: float) -> void:
   # Miguel "rasteja" pelo duto: posição acompanha (para som e câmera).
   p.position=de["pos"].lerp(para["pos"],clampf(clock/duracao,0,1))*Vector3(1,0,1)+Vector3.UP*p.position.y
   if clock>=duracao:
-   p.position=Vector3(para["pos"].x,para["pos"].y-.35,para["pos"].z)+para["normal"]*.6
+   p.position=Vector3(para["pos"].x,para["pos"].y-.45,para["pos"].z)+para["normal"]*.6
    if para["susto"] and not susto_usado: _iniciar_susto()
    else: estado="saindo"; clock=0.0; _sair()
  elif estado=="susto":
@@ -130,7 +134,7 @@ func _sair() -> void:
 ## Rosto do lado de fora da grade, olhando para dentro, de baixo para cima.
 func _iniciar_susto() -> void:
  susto_usado=true; estado="susto"; clock=0.0
- var fora: Vector3=Vector3(para["pos"].x,para["pos"].y-.35,para["pos"].z)+para["normal"]*.55
+ var fora: Vector3=Vector3(para["pos"].x,para["pos"].y-.45,para["pos"].z)+para["normal"]*.55
  if not is_instance_valid(rosto):
   rosto=game.PERSON.new(); rosto.cinematic_friend=true
   game.add_child(rosto); rosto.setup(game,fora,true)

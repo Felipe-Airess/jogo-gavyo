@@ -160,6 +160,7 @@ func _ready() -> void:
  titulo_audio.stream=canto; titulo_audio.volume_db=-20; add_child(titulo_audio); titulo_audio.play()
  cozinha=COZINHA.new(); cozinha.setup(self)
  percepcao=PERCEPCAO.new(); percepcao.setup(self)
+ call_deferred("carregar_brilho")
  ventilacao=VENTILACAO.new(); ventilacao.setup(self)
  laboratorio=LABORATORIO.new(); laboratorio.setup(self)
  medo=MEDO.new(); medo.setup(self)
@@ -393,8 +394,28 @@ func close_gallery() -> void:
  var previous=gallery;gallery=null
  if is_instance_valid(previous): previous.queue_free()
 
+## Brilho do jogador (menu): multiplica o ambiente da noite e a imagem final.
+var brilho:=1.0
+const CONFIG:="user://configuracao.cfg"
+func carregar_brilho() -> void:
+ var cfg=ConfigFile.new()
+ if cfg.load(CONFIG)==OK: brilho=clampf(float(cfg.get_value("video","brilho",1.0)),.6,1.8)
+ aplicar_brilho()
+func aplicar_brilho() -> void:
+ var env: Environment=school.find_children("*","WorldEnvironment",true,false)[0].environment
+ if abertura==null or abertura.noite or not abertura.active: env.ambient_light_energy=school.ambiente_base*brilho
+ if filter_rect!=null: filter_rect.material.set_shader_parameter("brilho",lerpf(1.0,brilho,.5))
+func mudar_brilho(passo: float) -> void:
+ brilho=clampf(snappedf(brilho+passo,.05),.6,1.8)
+ aplicar_brilho()
+ var cfg=ConfigFile.new(); cfg.load(CONFIG); cfg.set_value("video","brilho",brilho); cfg.save(CONFIG)
+ hud.say("Brilho: %d%%"%roundi(brilho*100),1.5)
+
 func _unhandled_input(event: InputEvent) -> void:
  if is_instance_valid(gallery): return
+ # Brilho: [-] e [+] no título e na pausa.
+ if event is InputEventKey and event.pressed and (not started or paused) and event.keycode in [KEY_MINUS,KEY_KP_SUBTRACT,KEY_EQUAL,KEY_PLUS,KEY_KP_ADD]:
+  mudar_brilho(-.05 if event.keycode in [KEY_MINUS,KEY_KP_SUBTRACT] else .05); return
  if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F10 and OS.is_debug_build():
   open_gallery();get_viewport().set_input_as_handled();return
  if objectives!=null and not walk_mode and objectives.handle_key(event): return

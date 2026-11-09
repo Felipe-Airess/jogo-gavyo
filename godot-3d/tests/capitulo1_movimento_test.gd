@@ -105,12 +105,16 @@ func stairs(up: bool,running: bool) -> void:
  actor.position.y=game.school.LEVEL*(.7/Vector2(b.x-a.x,b.z-a.z).length() if up else 1-.7/Vector2(b.x-a.x,b.z-a.z).length())
  actor.state="idle"; actor.crouched=false; actor.face(actor.position+direction)
  var expected="novo/Running_Up_Stairs" if up and running else "novo/Ascending_Stairs" if up else "novo/Descending_Stairs"
- var correct:=0; var changed:=0; var native:=true; var time:=-1.0
+ var correct:=0; var changed:=0; var native:=true; var time:=-1.0; var samples:=0
  var worst:=Vector2.ZERO; var last_state:=""
  for i in 160:
   actor.velocity=direction*(3.8 if running else 1.45)
   actor.play("correr" if running else "andaFrente"); actor._slide(DT); actor.animate(DT)
+  # Sem trava de velocidade na escada: correndo, Miguel chega ao fim antes
+  # dos 160 quadros; conta só enquanto ainda está nos degraus.
+  if i>30 and actor.motion.stair_direction()==0: break
   if i>30:
+   samples+=1
    if graph_clip(actor)==expected: correct+=1
    if absf(time-actor.motion.position())>.000001 or String(actor.motion.playback.get_current_node())!=last_state or not String(actor.motion.playback.get_fading_from_node()).is_empty(): changed+=1
    # No intervalo de crossfade, a pose é a mistura legítima de dois clipes.
@@ -118,8 +122,8 @@ func stairs(up: bool,running: bool) -> void:
     var error=original_pose(actor); native=native and error.x<.0001 and error.y<.00001
     worst.x=maxf(worst.x,error.x); worst.y=maxf(worst.y,error.y)
   time=actor.motion.position(); last_state=String(actor.motion.playback.get_current_node()); await physics_frame
- print("ESCADA_ORIGINAL sobe=%s corre=%s clipe=%s correto=%d/129 avanca=%d/129 erro=%s"%[up,running,expected,correct,changed,worst])
- check(correct==129 and changed==129,"escada: captura correta, em movimento")
+ print("ESCADA_ORIGINAL sobe=%s corre=%s clipe=%s correto=%d/%d avanca=%d/%d erro=%s"%[up,running,expected,correct,samples,changed,samples,worst])
+ check(samples>=20 and correct==samples and changed==samples,"escada: captura correta, em movimento")
  check(native,"escada: pose original fora do crossfade")
 func camera_checks() -> void:
  var view=game.view; var enemy=game.enemies[1]

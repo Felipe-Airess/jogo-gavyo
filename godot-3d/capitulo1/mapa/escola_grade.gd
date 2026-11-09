@@ -179,6 +179,10 @@ func limitar_alcance() -> void:
 const CAMADA_EXTERNA:=1
 const CAMADA_INTERNA:=2
 var lampadas: Array=[]
+## Felipe (09/11): "não dá pra enxergar nada" com 0,27. Mais claro, e o
+## jogador ainda ajusta no menu (game.brilho multiplica isto).
+const AMBIENTE_NOITE:=.46
+var ambiente_base:=AMBIENTE_NOITE
 var lampadas_falhando: Array=[]
 var lua: DirectionalLight3D
 
@@ -190,7 +194,7 @@ func _luar(mat: Material) -> Material:
  if not mat is StandardMaterial3D: return mat
  if _materiais_luar.has(mat): return _materiais_luar[mat]
  var m: StandardMaterial3D=mat.duplicate()
- m.emission_enabled=true; m.emission=Color(.10,.13,.22); m.emission_energy_multiplier=1.0
+ m.emission_enabled=true; m.emission=Color(.16,.20,.32); m.emission_energy_multiplier=1.0
  _materiais_luar[mat]=m
  return m
 
@@ -214,7 +218,8 @@ func _caminho_principal() -> Array:
 func _iluminacao_noite() -> void:
  var env: Environment=find_children("*","WorldEnvironment",true,false)[0].environment
  env.ambient_light_color=Color(.34,.40,.58)
- env.ambient_light_energy=.27
+ env.ambient_light_energy=AMBIENTE_NOITE
+ ambiente_base=AMBIENTE_NOITE
  env.fog_light_color=Color(.075,.095,.15)
  env.fog_density=.05
  for l in find_children("*","DirectionalLight3D",true,false):

@@ -69,7 +69,9 @@ func start(owner_game: Node3D) -> void:
  _dia(true)
  # Portas do caminho abertas (sala de aula e salinha).
  for d in game.school.doors:
-  if d.title in ["3 Informática","Materiais de esportes"]: d.set_open(true,true)
+  if d.title in ["3 Informática","Materiais de esportes"]:
+   # A sala da bolsa fica trancada até a chave; de dia ainda está aberta.
+   d.locked=false; d.set_open(true,true)
  var p=game.player
  p.state="intro"
  if not p.has_meta("mask_original"): p.set_meta("mask_original",p.collision_mask)
@@ -104,6 +106,7 @@ func _dia(ligar: bool) -> void:
   for i in sol_dir.size():
    sol_dir[i].light_energy=luz_salva["dir"][i][0]; sol_dir[i].light_color=luz_salva["dir"][i][1]
   luz_salva.clear()
+  if game.has_method("aplicar_brilho"): env.ambient_light_energy=game.school.ambiente_base*game.brilho
 
 ## Anda por uma rota no tempo [t0,t1]; altura acompanha a rota (escada).
 func _rota(ator: CharacterBody3D,pontos: Array,t0: float,t1: float,dt: float) -> void:
@@ -158,6 +161,7 @@ func tick(dt: float) -> bool:
    sol.look_at(rosto)
   if clock>=DEITADO_FIM and not noite:
    noite=true; sol.visible=false
+   _trancar_sala_da_bolsa()
    _dia(false)
    for v in vultos: v["ator"].visible=false
  elif clock<ACORDA_FIM:
@@ -210,9 +214,17 @@ func shot() -> Array:
  return [p.position+Vector3(-1.2,1.4,1.6),p.position+Vector3.UP*.9,50.0]
 
 ## Pular ou terminar: devolve luz, remove figurantes e a câmera volta ao jogo.
+## À noite o culto já trancou a sala da bolsa (a chave está na cozinha).
+func _trancar_sala_da_bolsa() -> void:
+ var o=game.objectives
+ if o==null or o.bag_door==null: return
+ o.bag_door.set_open(false,true)
+ o.bag_door.locked=not o.unlocked
+
 func finish() -> void:
  if not active: return
  active=false
+ _trancar_sala_da_bolsa()
  _dia(false)
  if is_instance_valid(felipe): felipe.queue_free()
  for v in vultos:

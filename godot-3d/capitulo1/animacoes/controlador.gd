@@ -130,6 +130,8 @@ func advance(dt: float) -> void:
   for state in LOCOMOTION:
    var clip=String(LOCOMOTION[state])
    var rate=1.0 if clip in ["Idle","Crouch_Idle"] else flat/maxf(.01,float(strides[clip]["native_speed"]))
+   # Clipes de escada têm passo curto: acima de ~2× as pernas viram borrão.
+   if clip.contains("Stairs"): rate=minf(rate,2.2)
    _parameter("parameters/"+state+"/Ritmo/scale",rate)
   var desired=_desired_state()
   var current=String(playback.get_current_node())
@@ -153,11 +155,9 @@ func prepare_velocity() -> void:
  if not travelling: return
  var stairs=stair_direction()
  if stairs==0: return
- var name="Running_Up_Stairs" if stairs>0 and requested=="correr" else "Ascending_Stairs" if stairs>0 else "Descending_Stairs"
- var maximum=(1.8 if stairs>0 else 1.6)*float(strides[name]["native_speed"])
- var flat=Vector2(actor.velocity.x,actor.velocity.z).length()
- if flat>maximum:
-  actor.velocity.x*=maximum/flat; actor.velocity.z*=maximum/flat
+ # Antes a velocidade era limitada à velocidade nativa do clipe de escada
+ # (0,24 m/s na descida): Miguel descia a 0,3 m/s até correndo. Agora o corpo
+ # anda na velocidade normal e a cadência do clipe acompanha (advance()).
  var flight: Vector3=actor.world.school.stairs_top-actor.world.school.stairs_bottom
  if actor.is_on_floor(): actor.velocity.y=actor.velocity.dot((flight*Vector3(1,0,1)).normalized())*flight.y/Vector2(flight.x,flight.z).length()
 

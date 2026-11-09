@@ -332,3 +332,21 @@ Trilha, respiração humana e canto definitivo não vieram nesse pacote.
   `respiracao.wav`, `culto.wav` e `grilos.wav` (provisórios, origem
   desconhecida) ou trocá-los pela trilha e pelos sons de Felipe.
 - [ ] Publicar: merge do PR para a `main` (o workflow Godot Web exporta e publica).
+
+### Correções da rodada de teste de Felipe — bloco 1 (rápidas) — 09/11/2026 (Claude)
+Ordem aprovada por Felipe: rápidas → cozinha legível → medo/tela tremer →
+caminho → parkour → animações → arte do mapa.
+- [x] **Porta da abertura:** a sala da bolsa ficava trancada e a porta recusava
+  abrir, então Miguel a atravessava. Agora a abertura destranca e abre; no corte
+  para a noite a porta fecha e volta a trancar até a chave.
+- [x] **Escada lenta:** o corpo era limitado à velocidade nativa do clipe
+  (descia a ~0,3 m/s até correndo). Agora anda na velocidade normal; o ritmo
+  dos clipes de escada fica limitado a 2,2× para as pernas não virarem borrão.
+- [x] **Ventilação visível:** grade de 0,9 × 0,6 m a 45 cm do chão, 7 barras
+  claras levemente emissivas e moldura (lê no escuro).
+- [x] **Brilho:** ambiente noturno 0,46 (antes mais escuro), luar mais forte
+  nos materiais externos e opção **Brilho** no título e na pausa ([-] [+],
+  60–180%, salvo em `user://configuracao.cfg`).
+- Teste novo: `tests/capitulo1_correcoes_test.gd` (8). Testes de escada passam a
+  contar só os quadros em que Miguel ainda está nos degraus.
+- Captura: [capturas/brilho-20261109.jpg](capturas/brilho-20261109.jpg).

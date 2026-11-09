@@ -11,7 +11,7 @@ func tick(seconds: float) -> void:
  for i in int(seconds*60):
   game._physics_process(1.0/60.0); game._process(1.0/60.0)
 func diante(g: Dictionary) -> void:
- game.player.position=Vector3(g["pos"].x,g["pos"].y-.35,g["pos"].z)+g["normal"]*.9
+ game.player.position=Vector3(g["pos"].x,g["pos"].y-.45,g["pos"].z)+g["normal"]*.9
  var d: Vector3=g["pos"]-(game.player.position+Vector3.UP*.9)
  game.view.yaw=atan2(-d.x,-d.z); game.view.pitch=asin(d.normalized().y)
  game.player.face(g["pos"],1.0)
