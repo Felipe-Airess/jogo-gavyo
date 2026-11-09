@@ -573,3 +573,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Salinha onde Miguel acorda: materiais de esporte (bolas, cones, colchonetes).
 - Rua (fora do portão): poste com luz amarela, carros estacionados, casas em
   volta.
+
+### Decisões de Felipe — formulário 14, 09/11/2026
+- Azulejo branco até meia parede: só nas salas de aula.
+- Paredes brancas acima; piso cinza (granilite/cimento).
+- Portas verde-escuro musgo (como já estão).
+- Sem fotos novas: usar a planta e as descrições.
