@@ -665,3 +665,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - As 3 chaves do molho são todas obrigatórias: a sala da bolsa tem 3
   fechaduras.
 - A chave da cozinha continua separada (o que ela abre: a confirmar).
+
+### Decisões de Felipe — formulário 27, 09/11/2026
+- Chave da cozinha abre a porta dos fundos da cantina (acesso à escalada).
+- Senha da grade: lousa da sala vizinha ao 3º Informática.
+- As 3 chaves ficam no térreo.
+- Nova sequência desenhada para aprovação: `docs/FLUXO-CAPITULO1.md`.
