@@ -538,3 +538,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - 5 empanados colecionáveis; uma dança só, que dá para pular com [Espaço].
 - Achar os 5 desbloqueia algo (o quê: a definir).
 - Cutscene "levado ao ritual" + GAME OVER em toda morte, pulável.
+
+### Decisões de Felipe — formulário 10, 09/11/2026
+- Os 5 empanados desbloqueiam o **modo cabeça grande** (zoeira).
+- GAME OVER: a tela do celular do Miguel trinca e mostra GAME OVER, com
+  [Tentar de novo].
+- Conquistas (ex.: morreu 10 vezes, achou todos os empanados, sentou no sofá);
+  a lista final a combinar.
+- Celular: tela 2D subindo da borda (como no GTA 5), sem animação na mão.
