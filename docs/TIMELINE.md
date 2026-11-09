@@ -642,3 +642,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Sobrenatural: só sugestões (vultos, sons, a ave que parece observar),
   nunca confirmado.
 - Depois de escapar de um agarrão, Miguel fica mancando (mais lento) ~30 s.
+
+### Decisões de Felipe — formulário 24, 09/11/2026
+- Puzzles: senha/cadeado (código numa lousa, caderno ou mural) e chave em
+  partes (molho de chaves; cada chave abre uma área).
+- Novo objetivo: a escada principal está bloqueada; Miguel precisa achar
+  outro acesso ao andar de cima.
+- Dicas: pensamentos do Miguel depois de ~1 min travado.
+- Puzzles calmos (respiro entre os trechos tensos).
