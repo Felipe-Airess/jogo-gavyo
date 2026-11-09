@@ -13,6 +13,8 @@
 
 ## Sons
 - **Kenney** (kenney.nl), *Impact Sounds*, *RPG Audio*, *Interface Sounds*: CC0 1.0.
+- **Kenney** (kenney.nl), *Furniture Kit*, *City Kit Suburban*, *Car Kit*: CC0 1.0 (móveis, casas e carros; `godot-3d/capitulo1/assets/kenney/`).
+- **Uthana**: animações geradas por texto por Felipe (vault, escalada, susto, morte etc.).
 - **artisticdude** (OpenGameArt): CC0 1.0.
 - **TinyWorlds** (OpenGameArt), *Different steps…*: CC0 1.0.
   Lista completa, arquivo por arquivo: `godot-3d/capitulo1/assets/sons/CREDITOS.md`.

@@ -21,12 +21,14 @@ const RELEVO:=.08         # relevo baixo no chão entre pátio e refeitório
 const DEGRAU_ALTURA:=.17
 const DEGRAU_PISO:=.3
 
-## Cores do bloqueio: só cinzas (aprovação antes de decorar).
+## Cores (arte aprovada por Felipe em 09/11/2026, low poly retrô): reboco
+## branco, piso cinza (granilite), teto cinza, batentes verde-musgo. As faces
+## internas das paredes recebem o revestimento de cada ambiente (revestimento.gd).
 const CORES:={
- "parede":Color(.66,.66,.64),"meia":Color(.56,.56,.54),"porta":Color(.40,.40,.42),
- "janela":Color(.30,.31,.33),"grade":Color(.26,.27,.28),"coluna":Color(.60,.60,.58),
- "azulejo":Color(.52,.52,.52),"cimento":Color(.36,.36,.35),"quadra":Color(.44,.46,.45),
- "telhado":Color(.28,.28,.29),"degrau":Color(.58,.58,.56),"palco":Color(.47,.47,.47),
+ "parede":Color(.82,.80,.75),"meia":Color(.78,.76,.71),"porta":Color(.20,.29,.23),
+ "janela":Color(.22,.24,.24),"grade":Color(.22,.23,.24),"coluna":Color(.80,.78,.73),
+ "azulejo":Color(.56,.56,.54),"cimento":Color(.36,.36,.35),"quadra":Color(.44,.46,.45),
+ "telhado":Color(.46,.46,.46),"teto":Color(.58,.58,.57),"degrau":Color(.58,.58,.56),"palco":Color(.47,.47,.47),
  "bloco":Color(.46,.44,.41),"relevo":Color(.48,.48,.46),"tronco":Color(.30,.29,.28),"copa":Color(.38,.41,.38),
 }
 
@@ -41,15 +43,18 @@ static func material(nome: String) -> StandardMaterial3D:
   for x in 32:
    # Concreto sem linhas (Felipe: o pátio não tem azulejo); só azulejo e
    # paredes mostram a grade de 1 m.
-   var linha:=(x==0 or y==0) and not nome in ["cimento","relevo"]
-   var meio:=(x==16 or y==16) and nome in ["azulejo","quadra"]
-   var k:=.72 if linha else (.86 if meio else 1.0)
-   if nome in ["cimento","relevo"]: k*=.94+float(posmod(x*7+y*13+x*y,9))/75.0
+   # Sem a grade de 1 m do protótipo; só a quadra mantém as linhas.
+   var linha:=(x==0 or y==0) and nome=="quadra"
+   var k:=.72 if linha else 1.0
+   if nome in ["cimento","relevo","azulejo","parede","meia","coluna","telhado"]: k*=.94+float(posmod(x*7+y*13+x*y,9))/75.0
+   # Granilite: pontinhos claros e escuros no piso coberto.
+   if nome=="azulejo" and posmod(x*11+y*5+x*y,17)==0: k*=1.18
+   if nome=="azulejo" and posmod(x*3+y*19+x*y,23)==0: k*=.8
    img.set_pixel(x,y,Color(cor.r*k,cor.g*k,cor.b*k))
  var mat:=StandardMaterial3D.new()
  mat.resource_name="blockout_"+nome
  mat.albedo_texture=ImageTexture.create_from_image(img)
- mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
  mat.uv1_triplanar=true
  mat.uv1_world_triplanar=true
  mat.roughness=.95
@@ -103,11 +108,13 @@ static func pecas() -> Dictionary:
   p[nome]=caixas
  p["coluna"]=[["coluna",Vector3(-.2,0,-.2),Vector3(.2,h,.2)]]
  # Pisos e telhado: 2×2 m e 1×1 m. Topo no pivô (y = 0).
+ # A parte de baixo de pisos e telhados é o teto de quem está embaixo:
+ # camada fina "teto" (cinza) separada do material de cima.
  for piso in ["azulejo","cimento","quadra"]:
-  p["piso_"+piso]=[[piso,Vector3(-.5,-.1,-.5),Vector3(1.5,0,1.5)]]
-  p["piso_"+piso+"_1m"]=[[piso,Vector3(-.5,-.1,-.5),Vector3(.5,0,.5)]]
- p["telhado"]=[["telhado",Vector3(-.5,-.15,-.5),Vector3(1.5,0,1.5)]]
- p["telhado_1m"]=[["telhado",Vector3(-.5,-.15,-.5),Vector3(.5,0,.5)]]
+  p["piso_"+piso]=[[piso,Vector3(-.5,-.03,-.5),Vector3(1.5,0,1.5)],["teto",Vector3(-.5,-.1,-.5),Vector3(1.5,-.03,1.5)]]
+  p["piso_"+piso+"_1m"]=[[piso,Vector3(-.5,-.03,-.5),Vector3(.5,0,.5)],["teto",Vector3(-.5,-.1,-.5),Vector3(.5,-.03,.5)]]
+ p["telhado"]=[["telhado",Vector3(-.5,-.05,-.5),Vector3(1.5,0,1.5)],["teto",Vector3(-.5,-.15,-.5),Vector3(1.5,-.05,1.5)]]
+ p["telhado_1m"]=[["telhado",Vector3(-.5,-.05,-.5),Vector3(.5,0,.5)],["teto",Vector3(-.5,-.15,-.5),Vector3(.5,-.05,.5)]]
  # Degrau de 2 m de largura (a escada empilha degraus).
  p["degrau"]=[["degrau",Vector3(-1,0,0),Vector3(1,DEGRAU_ALTURA,DEGRAU_PISO)]]
  # Volumes de jogo no bloqueio.

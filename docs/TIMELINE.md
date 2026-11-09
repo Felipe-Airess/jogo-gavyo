@@ -722,3 +722,18 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   no refeitório, grade da escada, telhado da cantina quebrável, 3 salas das
   chaves) + arte low poly retrô pela rota principal. Depois: cutscenes,
   celular/menus, cozinha, ritual, IA, câmera, animações.
+
+### Arte do mapa — fase A (cores e revestimento) — 09/11/2026 (Claude)
+- [x] Ambiente com liberação de `kenney.nl` e `quaternius.com`; baixados os
+  pacotes Kenney (CC0): Furniture Kit, City Kit Suburban e Car Kit
+  (`godot-3d/capitulo1/assets/kenney/`, com as licenças).
+- [x] Prompts do Tripo para os móveis brasileiros: `docs/PROMPTS-TRIPO-MOVEIS.md`.
+- [x] Cores do kit: reboco branco, piso granilite cinza, teto cinza (camada
+  própria embaixo de pisos e telhados), batentes verde-musgo; sem a grade de
+  1 m do protótipo; texturas com filtro nearest (retrô).
+- [x] Revestimento por ambiente (`capitulo1/mapa/revestimento.gd`), mesclado
+  por região: salas de aula com azulejo branco até 1,6 m; cozinha, estoque e
+  banheiros com azulejo inteiro; corredores e áreas cobertas em verde com
+  barrado escuro; demais salas em reboco branco; fachadas em concreto claro.
+- Captura (luz neutra em cima, noite real embaixo):
+  [capturas/arte-fase-a-20261109.jpg](capturas/arte-fase-a-20261109.jpg).

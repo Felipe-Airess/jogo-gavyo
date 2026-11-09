@@ -10,6 +10,7 @@ extends "res://prototipo/school.gd"
 const GRADE=preload("res://capitulo1/mapa/grade.gd")
 const KIT=preload("res://capitulo1/mapa/kit.gd")
 const NIVEL=preload("res://capitulo1/nivel.gd")
+const REVESTIMENTO=preload("res://capitulo1/mapa/revestimento.gd")
 const ARQUIVOS:=["res://capitulo1/mapa/terreo.txt","res://capitulo1/mapa/superior.txt"]
 const LEVEL:=KIT.ALTURA
 ## Compatibilidade com p() (pixels do desenho de Felipe, 0,12 m/px).
@@ -108,6 +109,8 @@ func build(owner_game: Node3D) -> void:
  _colisoes()
  _escada()
  _ambientes()
+ # Arte (Felipe, 09/11): revestimento das paredes por ambiente.
+ REVESTIMENTO.montar(self,visual_mesclado)
  _marcas()
  _ritual()
  _itens()

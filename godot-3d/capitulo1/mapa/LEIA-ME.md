@@ -1,7 +1,9 @@
 # Mapa do capítulo 1 em grade de texto
 
-Estado: **bloqueio cinza aguardando aprovação de Felipe.** Nada de decoração
-(materiais das fotos, móveis, placas, vegetação detalhada) até ele aprovar.
+Estado: **arte em andamento** (Felipe aprovou em 09/11/2026: low poly retrô,
+pela rota principal). Cores no `kit.gd`; revestimento das paredes por ambiente
+em `revestimento.gd` (aula: azulejo até meia parede; cozinha/banheiros: azulejo
+inteiro; corredores: verde com barrado; demais salas: reboco branco; fachadas).
 
 ## Arquivos
 
