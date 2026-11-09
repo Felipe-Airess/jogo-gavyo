@@ -408,3 +408,24 @@ placas de saída acesas, marcador no Tab e pensamentos mais cedo.
   cada 75 s. Textos continuam [PROVISÓRIO] até Felipe escrever.
 - Teste: +5 em `capitulo1_correcoes_test.gd` (22).
 - Captura: [capturas/caminho-20261109.jpg](capturas/caminho-20261109.jpg).
+
+### Bloco 5 — parkour — 09/11/2026 (Claude)
+Felipe: "eu queria poder pular com o Miguel… não dá pra fazer parkour" →
+parkour completo. Módulo novo `capitulo1/parkour.gd`, por detecção física
+(raios e cápsula), sem marcação no mapa.
+- [x] **[Espaço] contextual** (quando não há nada para interagir):
+  - obstáculo de 45 cm a 1,45 m com espaço em cima → **subir** (`ClimbUp_1m`);
+  - fino (até 75 cm), correndo, até 1,15 m → **pular por cima** e seguir correndo;
+  - 1,45 a 2,2 m → **escalada alta** [PROVISÓRIO: mesmo clipe, mais lento, até
+    a escalada do Mixamo];
+  - parede mais alta → nada; espaço livre → **pulo** (~0,7 m; `Jump_Start` →
+    `Jump_Land`), com um pouco de controle no ar.
+- [x] **Correndo + [Ctrl] → deslizar** (~4 m, `Slide_Start`/`Slide`/`Slide_Exit`),
+  passando sob vãos de 1 m; só levanta se couber em pé.
+- [x] **Queda de mais de 2,2 m correndo → rolamento** (`Roll`).
+- [x] **Pousos fazem barulho:** os cultistas ouvem como uma corrida, mesmo agachado.
+- [x] Dica de contexto "[Espaço] Subir" / "[Espaço] Pular por cima" só quando
+  há algo à frente. O agarrão, a morte e o checkpoint cancelam o parkour.
+- [ ] O "pular por cima" com `NinjaJump_Start` fica quase ereto; trocar por
+  um vault do Mixamo no bloco de animações.
+- Teste novo: `tests/capitulo1_parkour_test.gd` (17), numa arena fora do mapa.

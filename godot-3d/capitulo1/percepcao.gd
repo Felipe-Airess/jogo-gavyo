@@ -97,7 +97,15 @@ func olhar(game: Node3D,e: CharacterBody3D) -> float:
 ## Barulho de passos: correr perto é ouvido; parede abafa.
 func ouvir(game: Node3D,e: CharacterBody3D) -> float:
  var p=game.player
- if p.hidden or p.crouched: return 0.0
+ if p.hidden: return 0.0
+ # Pouso de pulo/escalada soa como corrida, mesmo agachado.
+ if game.get("parkour")!=null and game.parkour.barulho>0:
+  var dp: float=e.position.distance_to(p.position)
+  if dp<OUVIR_CORRIDA:
+   var fp: float=1.0-dp/OUVIR_CORRIDA
+   if not game.visible_between(e.bone_point("Head"),p.position+Vector3.UP*1.0): fp*=.4
+   return fp*.6
+ if p.crouched: return 0.0
  var v: float=Vector2(p.velocity.x,p.velocity.z).length()
  var raio:=OUVIR_CORRIDA if v>2.5 else (OUVIR_ANDAR if v>.3 else 0.0)
  var d: float=e.position.distance_to(p.position)

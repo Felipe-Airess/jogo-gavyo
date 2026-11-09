@@ -76,6 +76,9 @@ const MEDO=preload("res://capitulo1/medo.gd")
 var medo: RefCounted
 const CAMINHO=preload("res://capitulo1/caminho.gd")
 var caminho: RefCounted
+const PARKOUR=preload("res://capitulo1/parkour.gd")
+var parkour: RefCounted
+var _ctrl_antes:=false
 var fuga=FUGA.new()
 var laboratorio: RefCounted
 var biblioteca: RefCounted
@@ -167,6 +170,7 @@ func _ready() -> void:
  laboratorio=LABORATORIO.new(); laboratorio.setup(self)
  medo=MEDO.new(); medo.setup(self)
  caminho=CAMINHO.new(); caminho.setup(self)
+ parkour=PARKOUR.new(); parkour.setup(self)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
 ## Ambiente/respiração sem equivalente permanecem. Efeitos usam o pacote importado.
@@ -382,6 +386,7 @@ func laboratorio_concluido() -> void:
 ## Morte direta (cozinha): tela preta e volta ao checkpoint da porta.
 ## [PROVISÓRIO: trocar pela cena de morte quando chegarem as animações]
 func morte_direta() -> void:
+ if parkour!=null: parkour.cancelar()
  sound.ui("falha")
  player.dead=true; player.velocity=Vector3.ZERO
  escape_blackout=1.5
@@ -932,6 +937,13 @@ func _player_tick(dt: float) -> void:
   _interaction_tick(dt); return
  if player.state=="grabbed":
   player.clock+=dt; player.animate(dt); return
+ if player.state=="parkour" and parkour!=null:
+  parkour.tick(dt); return
+ # Correndo + [Ctrl] (apertado agora) → deslizar.
+ var ctrl: bool=Input.is_physical_key_pressed(KEY_CTRL)
+ if ctrl and not _ctrl_antes and parkour!=null and Input.is_physical_key_pressed(KEY_SHIFT) and parkour.tentar_deslizar():
+  _ctrl_antes=ctrl; parkour.tick(dt); return
+ _ctrl_antes=ctrl
  super._player_tick(dt)
 
 func dodge() -> void:
@@ -968,6 +980,7 @@ func _grab_player(e: CharacterBody3D) -> bool:
   objectives.finish(e)
   return false
  objectives.close_screen()
+ if parkour!=null: parkour.cancelar()
  cancel_heal(); _drop_load(); _cancel_interaction()
  recording=false; peek_door=null; tool_active.clear(); mouse_held=false
  if touch!=null: touch.release_all()
@@ -1084,6 +1097,7 @@ func interact() -> void:
    var hide=school.hides[i]
    _begin_interaction("hide",null,hide["inside"]+hide["normal"]*.38+Vector3.UP*1.05,-hide["normal"],"novo/Chest_Open",i); return
  var direction: Vector3=view.movement(raw_movement())
+ if parkour!=null and parkour.tentar(direction): return
  try_vault(player,player.facing if direction.length()<.1 else direction,false)
 
 func _near_looking(at: Vector3,distance: float) -> bool:
@@ -1146,7 +1160,7 @@ func context_text() -> String:
  if video_recorded and player.position.distance_to(school.gate_at)<3: return "[Espaço] Pular o portão 1"
  if carried!=null: return "[T / clique] Arremessar objeto · clique direito solta a carga"
  if player.hidden: return "ESCONDIDO · observe e escute · [Espaço] Sair"
- if show_help: return "WASD mover · Espaço interagir · Ctrl agachar · V gravar · L lanterna"
+ if show_help: return "WASD mover · Espaço interagir/pular · Ctrl agachar (correndo: deslizar) · V gravar · L lanterna"
  if ventilacao!=null and not ventilacao.texto().is_empty(): return ventilacao.texto()
  if medo!=null and not medo.texto().is_empty(): return medo.texto()
  for door in school.doors:
@@ -1164,6 +1178,19 @@ func context_text() -> String:
  for spot in school.hides:
   if _near_looking(spot["entry"]+Vector3.UP*.9,1.5): return "[Espaço] Esconder-se · quebre a visão antes"
  if e!=null and is_behind(e): return "Passe agachado sem chamar atenção"
+ return _dica_parkour()
+
+## Dica de parkour só quando há algo para subir logo à frente.
+func _dica_parkour() -> String:
+ if parkour==null or player.state!="idle" or player.crouched or not player.is_on_floor(): return ""
+ var dir: Vector3=view.movement(raw_movement())
+ if dir.length()<.1: dir=player.facing
+ dir.y=0
+ var o: Dictionary=parkour.obstaculo(player.position,dir.normalized())
+ if o.is_empty() or not o.has("topo"): return ""
+ var correndo: bool=Vector2(player.velocity.x,player.velocity.z).length()>2.5
+ if o.get("fino",false) and correndo and o["altura"]<=1.15: return "[Espaço] Pular por cima"
+ if o.get("cabe",false) and o["altura"]>=parkour.SUBIR_MIN and o["altura"]<=parkour.ESCALAR_MAX: return "[Espaço] Subir"
  return ""
 
 func _tool_tick(dt: float) -> void:
@@ -1342,6 +1369,7 @@ func load_checkpoint() -> bool:
  checkpoint=saved; restore_checkpoint(); return true
 
 func restore_checkpoint() -> void:
+ if parkour!=null: parkour.cancelar()
  if walk_mode: _restore_walk_actors(); walk_mode=false
  pressure.reset(self)
  sound.reset()
