@@ -14,7 +14,7 @@ flowchart TD
   E --> E3[Chave 3 · Sala dos professores]
   E1 & E2 & E3 --> F[Escada principal:<br/>grade com cadeado — fechada]
   F --> G[Porta dos fundos da cantina<br/>abre com a chave da cozinha]
-  G --> H[Escala pela lateral da cantina<br/>parkour até a janela de cima]
+  G --> H[Escala pela lateral da cantina<br/>chuta o telhado, quebra e entra]
   H --> I[3º Informática<br/>3 fechaduras = 3 chaves]
   I --> J[Pega a bolsa e o celular]
   J --> K[Sala vizinha:<br/>senha rabiscada na lousa]
@@ -44,7 +44,8 @@ flowchart TD
    calmas (achar a chave em gavetas/quadro de chaves), com dica do Miguel após 1 min.
 4. **Escada principal bloqueada:** grade de ferro com cadeado (não abre ainda).
 5. **Cantina:** a chave da cozinha abre a porta dos fundos → **escalada por
-   fora** pela lateral da cantina (telhado) até uma janela do andar de cima.
+   fora** pela lateral da cantina até o telhado; Miguel **dá um chute no
+   telhado, quebra e entra** no andar de cima.
 6. **3º Informática:** porta com 3 fechaduras (as 3 chaves) → bolsa e celular.
 7. **Sala vizinha:** senha do cadeado rabiscada na lousa.
 8. **Grade da escada:** abre por cima com a senha → desce pela escada (atalho).
@@ -54,4 +55,4 @@ flowchart TD
 ## Pontos em aberto
 - Biblioteca e laboratório continuam opcionais (pistas da ave) — decidido.
 - Fluxograma ainda não revisado por Felipe.
-- Onde exatamente fica a janela de entrada no andar de cima.
+- Em qual sala do andar de cima Miguel cai ao quebrar o telhado.

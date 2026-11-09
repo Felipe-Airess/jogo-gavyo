@@ -679,3 +679,5 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Fluxograma (`docs/FLUXO-CAPITULO1.md`) ainda não revisado por Felipe.
 - Felipe encerrou a rodada de perguntas aqui. Nada implementado; aguardar
   ordem para começar (prioridade: celular/menus).
+- Entrada no andar de cima (Felipe): Miguel sobe no telhado pela lateral da
+  cantina e dá um chute no telhado, quebrando e entrando (no lugar da janela).
