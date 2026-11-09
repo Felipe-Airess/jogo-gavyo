@@ -717,3 +717,8 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   parado.
 - Primeira pessoa (fuga): braços do Miguel balançando na parte de baixo da
   tela ao correr; a mão com o celular quando grava.
+- **Nova ordem (Felipe):** começar pelo MAPA, porque as cutscenes dependem
+  dele e terão de ser refeitas depois. Mapa = estrutura do fluxo novo (palco
+  no refeitório, grade da escada, telhado da cantina quebrável, 3 salas das
+  chaves) + arte low poly retrô pela rota principal. Depois: cutscenes,
+  celular/menus, cozinha, ritual, IA, câmera, animações.
