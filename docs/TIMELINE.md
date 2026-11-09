@@ -759,3 +759,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   modelos do Tripo (`docs/PROMPTS-TRIPO-MOVEIS.md`).
 - Capturas: [móveis (luz neutra)](capturas/arte-fase-b-moveis-20261109.jpg) ·
   [rua e palco (noite)](capturas/arte-fase-c-rua-palco-20261109.jpg).
+
+### Direção do terror — 09/11/2026
+Felipe trouxe um texto sobre terror psicológico (Silent Hill 2, Amnesia, SOMA,
+Visage) e decidiu: observação como mecânica central; observadores só observam
+e somem; só 2–3 caçadores de verdade; primeiros minutos sem cultista visível.
+Tudo em `docs/DIRECAO-TERROR.md` (a implementar quando Felipe mandar).
