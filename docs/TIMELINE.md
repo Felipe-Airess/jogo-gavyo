@@ -688,3 +688,6 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   região do pátio. Até a cena da cozinha terminar, nenhum outro cultista pode
   aparecer no caminho da salinha até a cozinha (ativar/posicionar os postos do
   pátio só depois da cozinha).
+- Fluxo novo do capítulo (`docs/FLUXO-CAPITULO1.md`) **aprovado** por Felipe.
+- Pedido: arrumar a cena da cozinha com MAIS SUSPENSE e o cultista mais
+  visível ("quase não dá pra ver o cultista").
