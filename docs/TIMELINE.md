@@ -636,3 +636,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Créditos no app Créditos do celular, com a dança do empanado ao lado.
 - Duração alvo do capítulo 1: 30–40 min jogando normal.
 - Sem gancho para o capítulo 2 (confirmado).
+
+### Decisões de Felipe — formulário 23, 09/11/2026
+- Para chegar a 30–40 min: mais objetivos no caminho e puzzles de escola.
+- Sobrenatural: só sugestões (vultos, sons, a ave que parece observar),
+  nunca confirmado.
+- Depois de escapar de um agarrão, Miguel fica mancando (mais lento) ~30 s.
