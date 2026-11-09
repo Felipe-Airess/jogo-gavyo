@@ -255,19 +255,31 @@ func _final(t: float) -> Array:
   for c in [fora*3.2+lado*1.3+Vector3.UP*.45,fora*3.2-lado*1.3+Vector3.UP*.45,fora*2.2+Vector3.UP*1.0,fora*1.4+Vector3.UP*1.6,Vector3.UP*2.6+fora*.6]:
    var pos: Vector3=p.position+c
    if game.visible_between(pos,peito) and game.visible_between(pos,game.school.gate_at+Vector3.UP*1.9):
-    return [pos,game.school.gate_at+Vector3.UP*1.9,52.0]
+    # Miguel inteiro no quadro e a grade atrás dele.
+    return [pos,peito.lerp(game.school.gate_at+Vector3.UP*1.9,.35),56.0]
   return [p.position+fora*1.2+Vector3.UP*1.7,game.school.gate_at+Vector3.UP*1.9,58.0]
  if t<6.5:
+  # Por cima do ombro: a tela do celular enviando o vídeo.
   var mao: Vector3=p.bone_point("RightHand")
-  return [mao+(fora+lado*.6).normalized()*.55+Vector3.UP*.25,mao,38.0]
+  var cab: Vector3=p.bone_point("Head")
+  var tras: Vector3=mao-cab; tras.y=0; tras=-tras.normalized() if tras.length()>.05 else -fora
+  var lado_m: Vector3=tras.cross(Vector3.UP).normalized()
+  return [cab+tras*.6-lado_m*.25+Vector3.UP*.26,mao,42.0]
+ var es=game.ending_set
  if t<9.5:
-  var u: float=clampf((t-6.5)/3.0,0,1)
-  return [(casa+Vector3(8,6,14)).lerp(casa+Vector3(4.5,3.2,8.5),u),casa+Vector3(0,1,0),50.0]
- if t<13.0:
-  var u2: float=clampf((t-9.5)/3.5,0,1)
-  var fone: Vector3=game.ending_set.phone.global_position
-  return [(casa+Vector3(-1.2,1.7,2.8)).lerp(fone+Vector3(.5,.45,.55),u2),fone.lerp(casa+Vector3(-2.6,1.0,-1.5),1.0-u2),48.0]
- if t<16.0 and is_instance_valid(game.ending_set.felipe):
-  var h: Vector3=game.ending_set.felipe.bone_point("Head")
-  return [h+Vector3(.15,0,.85),h,36.0]
- return [casa+Vector3(0,2.2,3.2),casa+Vector3(0,1,-.5),55.0]
+  # Rua escura, a janela acesa da casa de Felipe; aproxima devagar.
+  var u: float=smoothstep(6.5,9.5,t)
+  return [(casa+Vector3(-3.2,1.5,12.5)).lerp(casa+Vector3(-1.6,1.6,8.2),u),casa+Vector3(.9,1.4,1.5),50.0]
+ var canto: Vector3=casa+Vector3(3.3,2.2,3.0)
+ if t<11.4:
+  # Quarto: Bola no videogame, Felipe na rede.
+  return [canto,casa+Vector3(-.8,.9,-.6),58.0]
+ var fone: Vector3=es.phone.global_position
+ if t<es.SENTA:
+  # O celular vibra no peito de Felipe.
+  return [fone+Vector3(.35,.4,.45),fone,40.0]
+ if t<16.0 and is_instance_valid(es.felipe):
+  var h: Vector3=es.felipe.bone_point("Head")
+  var v: float=smoothstep(es.SENTA,16.0,t)
+  return [h+Vector3(.12,.02,1.05-.25*v),h,36.0]
+ return [casa+Vector3(.2,1.7,3.2),casa+Vector3(-.4,1.0,-1.0),60.0]

@@ -7,6 +7,10 @@ var bola: Node3D
 var phone: Node3D
 var notification: OmniLight3D
 var roof: MeshInstance3D
+const NA_REDE:=Vector3(1.15,.82,.6)        # fundo da rede (y ~0,9)
+const DEITA_PARA:=Vector3(1,0,0)           # comprida no eixo x
+const SENTA:=12.6                          # o celular vibra; Felipe se senta para ver
+var sentou:=false
 
 func setup(game: Node3D) -> void:
  position=house_at
@@ -39,11 +43,16 @@ func setup(game: Node3D) -> void:
  var hammock=MeshInstance3D.new(); hammock.mesh=tool.commit()
  var mat=StandardMaterial3D.new(); mat.albedo_color=Color(.23,.38,.36); mat.cull_mode=BaseMaterial3D.CULL_DISABLED
  hammock.material_override=mat; add_child(hammock)
+ # Felipe deitado na rede, conversando com o Bola (decisão de Felipe).
  felipe=game.PERSON.new();felipe.model_role="felipe";felipe.cinematic_friend=true
- add_child(felipe);felipe.setup(game,Vector3(.3,0,.6),true);felipe.collision_layer=0
+ add_child(felipe);felipe.setup(game,NA_REDE,true);felipe.collision_layer=0
+ if felipe.warning: felipe.warning.visible=false
+ felipe.face(to_global(NA_REDE+DEITA_PARA));felipe.play("deitado");felipe.animate(.1)
  bola=game.PERSON.new();bola.model_role="bola";bola.cinematic_friend=true
  add_child(bola);bola.setup(game,Vector3(-2.6,0,-.5),true)
- bola.collision_layer=0;bola.face(Vector3(-2.6,0,-3));bola.start_action("prototype/sit");bola.animate(.1)
+ bola.collision_layer=0
+ if bola.warning: bola.warning.visible=false
+ bola.face(Vector3(-2.6,0,-3));bola.start_action("prototype/sit");bola.animate(.1)
  _box(Vector3(.8,.4,.8),Vector3(-2.6,.2,-.5),Color(.20,.15,.10))
  var gamepad=_box(Vector3(.24,.06,.12),Vector3(-2.6,.85,-.7),Color(.045,.045,.055))
  phone=_box(Vector3(.15,.02,.26),Vector3(1.8,1.03,.7),Color(.04,.10,.18))
@@ -52,6 +61,7 @@ func setup(game: Node3D) -> void:
  notification.light_color=Color(.5,.7,1); notification.omni_range=2; notification.light_energy=.9
  notification.visible=false
  add_child(notification)
+ _fachada()
  visible=false
 
 func _box(size: Vector3,at: Vector3,color: Color) -> MeshInstance3D:
@@ -60,13 +70,31 @@ func _box(size: Vector3,at: Vector3,color: Color) -> MeshInstance3D:
  mat.roughness=1; node.material_override=mat; node.position=at; add_child(node)
  return node
 
+## Luz de fora: janela acesa e poste na rua, para a casa ler no escuro.
+func _fachada() -> void:
+ var janela=_box(Vector3(1.2,.9,.05),Vector3(2.4,1.6,3.53),Color(1,.8,.45))
+ var m: StandardMaterial3D=janela.material_override; m.emission_enabled=true; m.emission=Color(1,.75,.4); m.emission_energy_multiplier=1.6
+ var quente=OmniLight3D.new(); quente.position=Vector3(2.4,1.6,4.4); quente.light_color=Color(1,.75,.45)
+ quente.light_energy=1.2; quente.omni_range=5; add_child(quente)
+ _box(Vector3(.12,4.2,.12),Vector3(-5.5,2.1,6.5),Color(.25,.26,.28))
+ var poste=OmniLight3D.new(); poste.position=Vector3(-5.2,4.0,6.5); poste.light_color=Color(1,.85,.55)
+ poste.light_energy=2.2; poste.omni_range=11; add_child(poste)
+
 func update(time: float,dt: float) -> void:
  visible=time>=6.5
  roof.visible=time<9.5
  notification.visible=time>=10.5
- # Felipe pega o celular: o rosto acende com a tela.
- if time>=13.0 and is_instance_valid(felipe):
-  phone.position=felipe.position+Vector3(0,1.35,.38)
-  notification.position=phone.position+Vector3(0,.05,-.05); notification.light_energy=1.3
+ if not is_instance_valid(felipe): return
+ # Felipe se senta na beira da rede e pega o celular: o rosto acende com a tela.
+ if time>=SENTA and not sentou:
+  sentou=true; felipe.position=Vector3(1.15,.45,.95); felipe.face(to_global(Vector3(1.15,.45,3.0)))
+  felipe.start_action("prototype/sit")
+ if sentou:
+  phone.global_position=felipe.bone_point("RightHand")+Vector3.UP*.06
+  notification.global_position=phone.global_position+Vector3(0,.1,.12); notification.light_energy=1.3
+ else:
+  # No peito, vibrando quando chega o vídeo.
+  phone.global_position=felipe.bone_point("Chest")+Vector3.UP*.12+Vector3(sin(time*60.0)*.004 if time>=10.5 else 0.0,0,0)
+  notification.global_position=phone.global_position+Vector3.UP*.15
  if is_instance_valid(bola): bola.animate(dt)
  if is_instance_valid(felipe): felipe.animate(dt)

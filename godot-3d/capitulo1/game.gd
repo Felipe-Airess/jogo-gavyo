@@ -592,7 +592,7 @@ func _process(dt: float) -> void:
   var aim: Vector3=view.camera.global_position+view.direction()*12
   flashlight.global_position=from
   if from.distance_squared_to(aim)>.01: flashlight.look_at(aim)
- phone_prop.visible=bag_found and (recording or phone_light)
+ phone_prop.visible=bag_found and (recording or phone_light or (phase=="ending" and ending_clock<6.5))
  player.tool_pose=recording or not tool_active.is_empty()
  burst_clock=maxf(0,burst_clock-dt)
  sound.tick(dt)
@@ -672,6 +672,11 @@ func _physics_process(dt: float) -> void:
  if phase=="ending":
   ending_clock+=dt
   ending_set.update(ending_clock,dt)
+  if ending_clock<6.5:
+   # Do lado de fora, já tira o celular e envia o vídeo (U_Celular, Uthana).
+   if player.motion.requested!="novo/U_Celular":
+    player.start_action("novo/U_Celular",player.anim.get_animation("novo/U_Celular").length/6.5)
+   player.animate(dt)
   if is_instance_valid(pursuer):
    # Parado atrás da grade, olhando Miguel ir embora.
    var dentro: Vector3=school.gate_at+(school.gate_at-player.position).normalized()*Vector3(1,0,1)*2.2
@@ -1240,9 +1245,10 @@ func _cultist_shout(e: CharacterBody3D) -> void:
  hud.say("Um cultista gritou. Corra!",2)
 
 func context_text() -> String:
+ # Cenas primeiro: na abertura Miguel passa pela grade e não pode pedir senha.
+ if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]: return ""
  if fluxo!=null and not fluxo.prompt().is_empty(): return fluxo.prompt()
  if escape.active or escape_blackout>0: return ""
- if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]: return ""
  if objectives!=null:
   var nearby=objectives.prompt()
   if not nearby.is_empty(): return nearby

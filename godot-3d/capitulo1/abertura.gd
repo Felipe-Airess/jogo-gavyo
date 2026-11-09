@@ -44,8 +44,20 @@ func start(owner_game: Node3D) -> void:
  rotas["felipe_saida"]=[dentro+Vector3(.5,0,-.6),porta+Vector3(.4,0,-.2),corredor+Vector3(.2,0,.2)]
  rotas["escada"]=[patamar,s.stairs_top,s.stairs_bottom,s.stairs_bottom+Vector3(1.4,0,0)]
  var sala=_porta("Materiais de esportes")
+ # Refeitório e entrada pela rota livre do mapa novo (o palco ocupa o caminho
+ # antigo em linha reta): os últimos ~8 m antes da porta, depois porta → colchonete.
  rotas["refeitorio"]=[sala+Vector3(-4.6,0,.35),sala+Vector3(-.9,0,0)]
  rotas["entrada"]=[sala+Vector3(-.9,0,0),sala+Vector3(.6,0,0),s.spawn]
+ if game.caminho!=null:
+  var r: PackedVector3Array=game.caminho.rota(s.stairs_bottom+Vector3(1.4,0,0),s.spawn)
+  var na_porta:=0
+  for i in r.size():
+   if r[i].distance_to(sala)<r[na_porta].distance_to(sala): na_porta=i
+  var inicio:=na_porta; var andado:=0.0
+  while inicio>0 and andado<8.0: andado+=r[inicio].distance_to(r[inicio-1]); inicio-=1
+  if na_porta-inicio>=4 and r.size()-na_porta>=2:
+   rotas["refeitorio"]=_ralo(r.slice(inicio,na_porta+1))
+   rotas["entrada"]=_ralo(r.slice(na_porta,r.size()))+[s.spawn]
  # Felipe: modelo definitivo, só figurante desta cena.
  felipe=game.PERSON.new(); felipe.model_role="felipe"; felipe.cinematic_friend=true
  game.add_child(felipe); felipe.setup(game,rotas["felipe_saida"][0],true)
@@ -55,7 +67,7 @@ func start(owner_game: Node3D) -> void:
  for i in papeis.size():
   var v=game.PERSON.new(); v.model_role=papeis[i]; v.cinematic_friend=true
   # Atrás do caminho de Miguel no refeitório, cruzando o fundo do plano.
-  var a: Vector3=sala+Vector3(-4.5-i*2.4,0,-5.5-float(i%2)*2.0)
+  var a: Vector3=sala+Vector3(-4.5-i*2.4,0,5.0+float(i%2))   # faixa de cimento ao sul do palco, ao fundo
   var b: Vector3=a+Vector3(-6.0 if i%2==0 else 6.0,0,0)
   game.add_child(v); v.setup(game,a,true); _figurante(v)
   for mesh in v.model.find_children("*","MeshInstance3D",true,false):
@@ -72,12 +84,22 @@ func start(owner_game: Node3D) -> void:
   if d.title in ["3 Informática","Materiais de esportes"]:
    # A sala da bolsa fica trancada até a chave; de dia ainda está aberta.
    d.locked=false; d.set_open(true,true)
+ # De dia a grade da escada está aberta (eles descem por ela); o culto a
+ # tranca à noite, junto com a sala da bolsa.
+ _grade(true)
  var p=game.player
  p.state="intro"
  if not p.has_meta("mask_original"): p.set_meta("mask_original",p.collision_mask)
  p.collision_mask=0
  p.position=rotas["miguel_saida"][0]; p.velocity=Vector3.ZERO
  p.face(porta,1.0)
+
+## Um ponto a cada ~1 m (a rota A* tem um a cada 0,5 m, com degraus diagonais).
+func _ralo(r) -> Array:
+ var saida: Array=[]
+ for i in range(0,r.size(),2): saida.append(r[i])
+ if saida[-1]!=r[r.size()-1]: saida.append(r[r.size()-1])
+ return saida
 
 func _figurante(a: CharacterBody3D) -> void:
  a.collision_layer=0; a.collision_mask=0
@@ -187,31 +209,80 @@ func preto() -> bool:
  return active and clock>=DEITADO_FIM and clock<DEITADO_FIM+CORTE_PRETO
 
 ## Enquadramento por plano: [posição, alvo, fov]. Cortes secos entre planos.
+## Cada plano tem posições candidatas; vale a primeira com a vista livre
+## (sem parede, móvel ou cabeça de outro ator na frente), escolhida uma vez
+## por plano para não pular de um lado para o outro.
+var _escolha: Dictionary={}
+func _livre(pos: Vector3,alvo: Vector3,outros: Array) -> bool:
+ # Nos dois sentidos: um raio que nasce dentro da parede não a acerta.
+ if not game.visible_between(pos,alvo) or not game.visible_between(alvo,pos): return false
+ var espaco=game.get_world_3d().direct_space_state
+ var q:=PhysicsPointQueryParameters3D.new(); q.position=pos; q.collision_mask=1
+ if not espaco.intersect_point(q,1).is_empty(): return false
+ # Folga em volta da lente: nem colada na parede.
+ for d in [Vector3(.25,0,0),Vector3(-.25,0,0),Vector3(0,0,.25),Vector3(0,0,-.25)]:
+  if not game.visible_between(pos,pos+d): return false
+ for o in outros:
+  var seg: Vector3=alvo-pos
+  var u: float=clampf((o-pos).dot(seg)/maxf(seg.length_squared(),.001),0,1)
+  if u>.02 and u<.98 and (pos+seg*u).distance_to(o)<.45: return false
+ return true
+func _plano(id: String,candidatos: Array,alvo: Vector3,fov: float,outros:=[]) -> Array:
+ var i: int=_escolha.get(id,-1)
+ if i<0 or not _livre(candidatos[i],alvo,outros):
+  i=candidatos.size()-1
+  for k in candidatos.size():
+   if _livre(candidatos[k],alvo,outros): i=k; break
+  _escolha[id]=i
+ return [candidatos[i],alvo,fov]
+
 func shot() -> Array:
  var p=game.player
  var head: Vector3=p.bone_point("Head")
+ var peito: Vector3=p.position+Vector3.UP*1.15
  if clock<SAIDA_FIM:
   var porta=_porta("3 Informática")
-  return [porta+Vector3(2.6,1.55,2.0),p.position+Vector3.UP*1.2,52.0]
+  return _plano("saida",[porta+Vector3(2.6,1.55,2.0),porta+Vector3(-2.6,1.55,2.0),porta+Vector3(0,1.6,3.0)],p.position+Vector3.UP*1.2,52.0)
  if clock<ESCADA_FIM:
   # Frente dos dois, abaixo deles na escada (eles descem na direção da câmera).
   var desce: Vector3=game.school.stairs_bottom-game.school.stairs_top; desce.y=0; desce=desce.normalized()
   var lado: Vector3=desce.cross(Vector3.UP).normalized()
   if falante!="" and is_instance_valid(felipe):
    var quem: CharacterBody3D=p if falante=="Miguel" else felipe
+   var outro: CharacterBody3D=felipe if quem==p else p
    var h: Vector3=quem.bone_point("Head")
-   return [h+desce*1.25+lado*(.45 if quem==p else -.75)+Vector3.UP*.05,h,38.0]
+   # Close de quem fala, um pouco abaixo (descem olhando os degraus).
+   var cands: Array=[]
+   for l in [.55,-.55,.9,-.9,0.0]:
+    cands.append(h+desce*1.3+lado*l-Vector3.UP*.18)
+   return _plano("fala_"+falante,cands,h,38.0,[outro.bone_point("Head")+Vector3.UP*.1,outro.position+Vector3.UP*1.2])
   var meio: Vector3=(p.position+felipe.position)*.5 if is_instance_valid(felipe) else p.position
-  return [meio+desce*3.2+lado*.6+Vector3.UP*.6,meio+Vector3.UP*1.3,52.0]
+  return _plano("escada",[meio+desce*3.2+lado*.6+Vector3.UP*.6,meio+desce*3.2-lado*.6+Vector3.UP*.6,meio+desce*2.2+Vector3.UP*.9],meio+Vector3.UP*1.3,52.0)
+ var frente: Vector3=p.facing; frente.y=0; frente=frente.normalized() if frente.length()>.01 else Vector3.FORWARD
+ var ld: Vector3=frente.cross(Vector3.UP).normalized()
  if clock<REFEITORIO_FIM:
-  return [p.position+Vector3(1.5,1.3,3.6),p.position+Vector3.UP*1.0,50.0]
+  # Miguel vem na direção da câmera atravessando o refeitório.
+  var cands2: Array=[]
+  for c in [frente*3.4+ld*1.2,frente*3.4-ld*1.2,frente*2.4+ld*.8,ld*2.8,-ld*2.8,-frente*2.6+ld*1.0,-frente*2.6-ld*1.0]:
+   cands2.append(p.position+c+Vector3.UP*1.35)
+  return _plano("refeitorio",cands2,peito,50.0)
  if clock<ENTRADA_FIM:
+  # De dentro da salinha, Miguel entrando pela porta.
   var sala=_porta("Materiais de esportes")
-  return [sala+Vector3(-3.2,1.7,-1.4),p.position+Vector3.UP*1.0,50.0]
+  var dentro: Vector3=game.school.spawn-sala; dentro.y=0; dentro=dentro.normalized()
+  var lado_sala: Vector3=dentro.cross(Vector3.UP)
+  var cands3: Array=[]
+  for c in [dentro*2.4+lado_sala*.9,dentro*2.4-lado_sala*.9,dentro*1.6+lado_sala*1.2,dentro*1.6-lado_sala*1.2,-dentro*2.5+lado_sala*.8,-dentro*2.5-lado_sala*.8]:
+   cands3.append(sala+c+Vector3.UP*1.6)
+  return _plano("entrada",cands3,peito,50.0)
  if clock<DEITADO_FIM+CORTE_PRETO+2.0:
   # Mesmo enquadramento antes e depois do corte: só a luz muda.
   return [head+Vector3(.15,.75,.55),head,38.0]
- return [p.position+Vector3(-1.2,1.4,1.6),p.position+Vector3.UP*.9,50.0]
+ var cands4: Array=[]
+ # Do lado leste, de costas para o armário: a porta e o corredor ao fundo.
+ for c in [Vector3(1.6,1.5,.6),Vector3(1.5,1.6,-.4),Vector3(-1.2,1.4,1.6),Vector3(1.2,1.4,1.6),Vector3(-1.2,1.4,-1.6),Vector3(1.2,1.4,-1.6),Vector3(1.8,1.6,0),Vector3(-1.8,1.6,0)]:
+  cands4.append(p.position+c)
+ return _plano("acorda",cands4,p.position+Vector3.UP*.9,50.0)
 
 ## Pular ou terminar: devolve luz, remove figurantes e a câmera volta ao jogo.
 ## À noite o culto já trancou a sala da bolsa (a chave está na cozinha).
@@ -220,6 +291,13 @@ func _trancar_sala_da_bolsa() -> void:
  if o==null or o.bag_door==null: return
  o.bag_door.set_open(false,true)
  o.bag_door.locked=not o.unlocked
+ _grade(false)
+
+func _grade(aberta: bool) -> void:
+ var f=game.fluxo
+ if f==null or f.grade_aberta: return
+ f.grade_pivo.rotation.y=PI*.5 if aberta else 0.0
+ f.grade_corpo.collision_layer=0 if aberta else 1
 
 func finish() -> void:
  if not active: return

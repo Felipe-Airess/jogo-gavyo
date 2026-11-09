@@ -903,3 +903,21 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
 - [x] `begin()` fecha o celular do título (segurança).
 - Teste `capitulo1_camera_test.gd` (7). Captura:
   [capturas/bracos-primeira-pessoa-20261109.jpg](capturas/bracos-primeira-pessoa-20261109.jpg).
+
+### Abertura e final refeitos no mapa novo — 09/11/2026 (Claude)
+- [x] Abertura: cada plano escolhe a primeira posição de câmera com a vista
+  livre (sem parede, móvel, palco ou cabeça do outro ator na frente; raio nos
+  dois sentidos para não nascer dentro da parede), fixada por plano.
+- [x] O palco novo ocupava o caminho reto do refeitório: Miguel agora segue a
+  rota livre do mapa (A*) nos últimos ~8 m até a salinha; vultos ao fundo, na
+  faixa de cimento ao sul do palco.
+- [x] De dia a grade da escada está aberta (eles descem por ela); fecha no
+  corte para a noite. Dicas do fluxo (ex.: senha da grade) não aparecem mais
+  durante cenas.
+- [x] Miguel acorda visto do lado leste da salinha (o armário tapava o plano).
+- [x] Final: Miguel tira o celular (U_Celular) e o plano por cima do ombro
+  mostra o envio; casa de Felipe com janela acesa e poste na rua; no quarto,
+  Bola no videogame e **Felipe deitado na rede** (decisão antiga de Felipe);
+  o celular vibra no peito dele, ele se senta e o rosto acende com a tela.
+- Captura: [capturas/abertura-final-mapa-novo-20261109.jpg](capturas/abertura-final-mapa-novo-20261109.jpg).
+- 30 suítes sem falha; percurso 21/21.
