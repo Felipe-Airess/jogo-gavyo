@@ -579,3 +579,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Paredes brancas acima; piso cinza (granilite/cimento).
 - Portas verde-escuro musgo (como já estão).
 - Sem fotos novas: usar a planta e as descrições.
+
+### Decisões de Felipe — formulário 15, 09/11/2026
+- Corredores: paredes na maioria verdes.
+- Teto cinza com lâmpadas comuns (não tubulares).
+- Sem cobertura metálica: só lajes; pátios descobertos.
+- Nenhum outro lugar especial além dos já descritos.
