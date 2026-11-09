@@ -682,3 +682,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Entrada no andar de cima (Felipe): Miguel sobe no telhado pela lateral da
   cantina e dá um chute no telhado, quebrando e entrando (no lugar da janela).
 - Ao quebrar o telhado, Miguel cai no corredor do andar de cima.
+- O telhado quebrado não faz barulho.
+- **Correção pedida (adendo de Felipe):** o primeiro cultista visto tem que
+  ser o da cozinha, mas hoje, logo ao começar, há 2 ou mais cultistas na
+  região do pátio. Até a cena da cozinha terminar, nenhum outro cultista pode
+  aparecer no caminho da salinha até a cozinha (ativar/posicionar os postos do
+  pátio só depois da cozinha).
