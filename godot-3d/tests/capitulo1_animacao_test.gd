@@ -153,7 +153,7 @@ func interaction_case(kind: String,object: Node3D,contact: Vector3,forward: Vect
   var previous: float=actor.motion.position()
   if game.phase=="gate_jump": game._physics_process(DT)
   else: game._player_tick(DT)
-  if graph_clip(actor)=="novo/ClimbUp_1m":
+  if graph_clip(actor)=="novo/U_Portao":
    climb_seen=true; climb_max=maxf(climb_max,actor.motion.position())
    if actor.motion.consume("contact"):
     var hand: Vector3=actor.bone_point("LeftHand")
@@ -179,7 +179,7 @@ func interaction_case(kind: String,object: Node3D,contact: Vector3,forward: Vect
   "hide": check(actor.hidden,"armário: entrou após terminar o gesto")
   "gate": check(game.phase=="ending" and actor.position.z>game.school.gate_at.z,"portão: alcançou o outro lado")
  if kind=="gate":
-  check(climb_seen and climb_max>=actor.anim.get_animation("novo/ClimbUp_1m").length-DT*1.1,"portão: escalada completa")
+  check(climb_seen and climb_max>=actor.anim.get_animation("novo/U_Portao").length-DT*2.1,"portão: escalada completa (U_Portao)")
   check(climb_contact,"portão: mão toca grade no evento da escalada")
  if actor.hidden: game._leave_hide()
  game.phase="investigate"

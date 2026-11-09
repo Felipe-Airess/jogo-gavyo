@@ -442,7 +442,7 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
   **cena de morte** (Miguel desaba por 1,5 s antes da tela preta de 1,5 s, no
   agarrão, na cozinha e no laboratório), encurralado na cozinha e no
   laboratório, rastejar na entrada e na saída da ventilação.
-- [ ] Portão: U_Portao precisa alinhar a pegada da mão com a grade (o
+- [x] (09/11, ver "Portão com U_Portao") Portão: U_Portao precisa alinhar a pegada da mão com a grade (o
   percurso é medido pelo ClimbUp_1m). Espiar, armário, andar com medo e
   celular ainda sem uso.
 - Testes ajustados ao novo tempo da morte (3 s até o checkpoint): fuga,
@@ -921,3 +921,13 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   o celular vibra no peito dele, ele se senta e o rosto acende com a tela.
 - Captura: [capturas/abertura-final-mapa-novo-20261109.jpg](capturas/abertura-final-mapa-novo-20261109.jpg).
 - 30 suítes sem falha; percurso 21/21.
+
+### Portão com U_Portao — 09/11/2026 (Claude)
+- [x] A escalada do portão usa a animação do Uthana (U_Portao) em vez do
+  ClimbUp genérico. O quadro da pegada (mão esquerda mais alta no primeiro
+  segundo) vira o evento "contact" e é alinhado com o topo da grade.
+- [x] A marquise cobria as células do portão (laje a 3,3 m, grade a 2,35 m):
+  Miguel atravessava a laje. Agora o vão do portão fica sem laje e Miguel
+  sobe rente à grade, passa por cima e cai do lado de fora (2,6 s).
+- Testes: animação 70/70 (mão toca a grade no evento); `capitulo1_test`
+  espera o fim do clipe novo; 30 suítes; percurso 21/21.

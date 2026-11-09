@@ -35,6 +35,7 @@ func run() -> void:
   if CLIPES[arquivo].size()>2: a=recortar(a,CLIPES[arquivo][2],CLIPES[arquivo][3])
   if CLIPES[arquivo][1]: a.loop_mode=Animation.LOOP_LINEAR
   var nome: String=CLIPES[arquivo][0]
+  if nome=="U_Portao": marcar_pegada(a)
   if library.has_animation(nome): library.remove_animation(nome)
   library.add_animation(nome,a)
   print("UTHANA ",nome," trilhas=",a.get_track_count()," dur=%.2f"%a.length," loop=",a.loop_mode)
@@ -76,3 +77,17 @@ func recortar(src: Animation,t0: float,t1: float) -> Animation:
    if tempo>=t1: break
    k+=1
  return a
+
+## Portão: o quadro da pegada é onde a mão esquerda fica mais alta no
+## primeiro segundo. O jogo alinha esse quadro com a grade (evento "contact").
+func marcar_pegada(a: Animation) -> void:
+ var M=preload("res://capitulo1/animacoes/metricas_passo.gd")
+ var melhor:=.1; var alto:=-INF
+ var t:=.05
+ while t<=1.2:
+  var mao: Vector3=M.feet(target,a,t,true)[2]
+  if mao.y>alto: alto=mao.y; melhor=t
+  t+=1.0/30
+ var n=a.add_track(Animation.TYPE_METHOD); a.track_set_path(n,NodePath(".."))
+ a.track_insert_key(n,melhor,{"method":"_animation_event","args":["contact"]})
+ print("PEGADA U_Portao t=%.3f mao_y=%.2f"%[melhor,alto])

@@ -117,7 +117,9 @@ func run() -> void:
   game._player_tick(1.0/60); await physics_frame
  check(game.phase=="gate_jump" and game.school.gate.collision_layer==1,"saída pula o portão, sem abri-lo")
  game.paused=false
- for i in 150:
+ # Escalada do U_Portao (GATE_DURACAO) até o fim do clipe; limite de 5 s.
+ for i in 300:
+  if game.phase=="ending": break
   game._physics_process(1.0/60); await physics_frame
  check(game.phase=="ending" and game.player.position.z>game.school.gate_at.z,"transposição termina fora da escola")
  game.ending_clock=8; game._physics_process(.016); game.view.update(1)

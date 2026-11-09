@@ -45,6 +45,7 @@ var film_enabled:=true
 var tool_prop: Node3D
 var gate_from:=Vector3.ZERO
 var gate_to:=Vector3.ZERO
+var gate_grip_topo:=Vector3.ZERO
 var gate_grip:=Vector3.ZERO
 var gate_grip_phase:=.18
 var burst_clock:=0.0
@@ -651,16 +652,21 @@ func _physics_process(dt: float) -> void:
  if phase=="gate_jump":
   story_clock+=dt
   player.clock=story_clock
-  var t=clampf(story_clock/2.2,0,1)
+  # Fases na linha do tempo do U_Portao: pegada → puxa até o topo (50%) →
+  # passa por cima (74%) → cai do outro lado (86%) → levanta.
+  var t=clampf(story_clock/GATE_DURACAO,0,1)
   var desired=gate_from
   if t<gate_grip_phase:
    desired=gate_from.lerp(gate_grip,smoothstep(0,gate_grip_phase,t))
-  elif t<.42:
-   desired=gate_grip.lerp(gate_from+Vector3.UP*2.55,smoothstep(gate_grip_phase,.42,t))
-  elif t<.76:
-   desired=gate_from.lerp(gate_to,smoothstep(.42,.76,t))+Vector3.UP*2.55
+  elif t<.5:
+   # Sobe rente à grade (por baixo da marquise só há o vão do portão).
+   desired=gate_grip.lerp(gate_grip_topo,smoothstep(gate_grip_phase,.5,t))
+  elif t<.74:
+   desired=gate_grip_topo.lerp(gate_to+Vector3.UP*2.55,smoothstep(.5,.74,t))
+  elif t<.86:
+   desired=gate_to+Vector3.UP*2.55*(1-smoothstep(.74,.86,t))
   else:
-   desired=gate_to+Vector3.UP*2.55*(1-smoothstep(.76,1,t))
+   desired=gate_to
   player.position=desired
   player.animate(dt)
   if not gate_sound_played and player.motion.position()>=.25:
@@ -777,6 +783,15 @@ func _jump_gate() -> void:
  if player.state=="interaction": return
  _begin_interaction("gate",school.gate,school.gate_at+Vector3.UP*1.1,Vector3.BACK,"novo/Interact")
 
+const GATE_DURACAO:=2.6
+func _tempo_do_evento(a: Animation,evento: String,padrao: float) -> float:
+ for t in a.get_track_count():
+  if a.track_get_type(t)!=Animation.TYPE_METHOD: continue
+  for k in a.track_get_key_count(t):
+   var v=a.track_get_key_value(t,k)
+   if v is Dictionary and evento in v.get("args",[]): return a.track_get_key_time(t,k)
+ return padrao
+
 func _jump_gate_now() -> void:
  gate_sound_played=false
  phase="gate_jump"
@@ -786,14 +801,16 @@ func _jump_gate_now() -> void:
  player.state="gate_jump"
  player.clock=0
  player.face(gate_to)
- var climb=player.anim.get_animation("novo/ClimbUp_1m")
- var measured=preload("res://capitulo1/animacoes/metricas_passo.gd").feet(player.rig,climb,.12,true)
+ # Escalada do Uthana (U_Portao): a mão esquerda do quadro da pegada
+ # (evento "contact", marcado por tools/adicionar_uthana.gd) cai na grade.
+ var climb=player.anim.get_animation("novo/U_Portao")
+ var pegada:=_tempo_do_evento(climb,"contact",.3)
+ var measured=preload("res://capitulo1/animacoes/metricas_passo.gd").feet(player.rig,climb,pegada,true)
  var hand: Vector3=player.rig.global_position+measured[2]
  gate_grip=player.position+(school.gate_at+Vector3(.19,2.35,0)-hand)
- gate_grip_phase=.12/climb.length
- # [U_Portao (Uthana) aguarda alinhar a pegada da mão com a grade; o
- # percurso roteirizado é medido pela mão do ClimbUp_1m.]
- player.start_action("novo/ClimbUp_1m",climb.length/2.2)
+ gate_grip_phase=pegada/climb.length
+ gate_grip_topo=Vector3(gate_grip.x,school.gate_at.y+2.55,gate_grip.z)
+ player.start_action("novo/U_Portao",climb.length/GATE_DURACAO)
  player.collision_layer=0
  locked=null
 

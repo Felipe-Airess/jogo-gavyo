@@ -390,6 +390,8 @@ func _telhados() -> void:
  for r in t.altura:
   for c in t.largura:
    if t.e_vazio(c,r): continue
+   # Portão sem laje em cima: a marquise para antes, e dá para pular a grade.
+   if t.ch(c,r)=="G": continue
    var v:=Vector2i(c,r)
    var cob:=_cobertura(t,c,r)
    if t.e_escada(c,r) or cob==":": alto[v]="telhado"
