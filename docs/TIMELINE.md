@@ -563,3 +563,13 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Corredores: murais e cartazes, armários de aço, bebedouro e extintor,
   janelas com grade para o pátio.
 - Salas de aula: arrumadas (carteiras em fileiras, lousa com matéria).
+
+### Decisões de Felipe — formulário 13, 09/11/2026
+- Cozinha: fogão industrial e panelas, freezer/geladeira, azulejo branco.
+- 3º Informática: sala de aula normal (da turma do 3º ano de informática):
+  azulejo branco até metade da altura da parede, parede branca acima, porta
+  verde. **Todas as portas da escola são verdes.** Ar-condicionado e a bolsa
+  do Miguel em destaque.
+- Salinha onde Miguel acorda: materiais de esporte (bolas, cones, colchonetes).
+- Rua (fora do portão): poste com luz amarela, carros estacionados, casas em
+  volta.
