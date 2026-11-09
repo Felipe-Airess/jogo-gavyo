@@ -523,3 +523,13 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Flash no perseguidor: ele cobre o rosto e atrasa ~1 s, depois continua.
 - Itens: mantém a faca. O empanado como cura não foi marcado (confirmar se sai).
 - Lanterna: como está (sem bateria, falha quando a tensão sobe).
+
+### Decisões de Felipe — formulário 8, 09/11/2026
+- Empanado: deixa de curar e vira colecionável; toda vez que Miguel pega um,
+  toca uma cutscene curta dele dançando.
+- Faca: os dois usos (escolha do jogador): finalizar um cultista comum pelas
+  costas OU se soltar de um agarrão. Um uso por faca.
+- Morte: golpe de faca/punhal ritual (explícito), e em seguida uma cutscene
+  do Miguel sendo levado para o ritual + tela de GAME OVER.
+- Animações novas da morte e da dança: Uthana de novo (Claude escreve os
+  prompts do Miguel e do cultista; Felipe gera).
