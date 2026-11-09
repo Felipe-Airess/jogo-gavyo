@@ -502,3 +502,10 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Salvar: menu para escolher capítulo/cena já jogada.
 - Perseguidor na fuga: passos pesados (tremor leve), respiração/rosnado grave
   que cresce com a proximidade e música de perseguição só na fuga.
+
+### Decisões de Felipe — formulário 5, 09/11/2026
+- Mapa do celular: planta limpa pixelada vista de cima, salas nomeadas.
+- Galeria: vídeo do ritual (assistir de novo), fotos das pistas encontradas e
+  tirar fotos livres (o flash pode chamar atenção).
+- Seleção de cena: só checkpoints já alcançados.
+- Dificuldade: continua única.
