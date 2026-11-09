@@ -657,3 +657,11 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - Molho de chaves em partes: espalhadas em 3 salas (ex.: secretaria, sala dos
   professores, coordenação — confirmar se existem no mapa).
 - Senha do cadeado: rabiscada na lousa de uma sala, entre a matéria.
+
+### Decisões de Felipe — formulário 26, 09/11/2026
+- Grade com cadeado na escada = atalho de volta: Miguel sobe escalando por
+  fora, acha a senha lá em cima e abre a grade para descer pela escada.
+- Escalada por fora: lateral da cantina (telhado da cozinha/refeitório).
+- As 3 chaves do molho são todas obrigatórias: a sala da bolsa tem 3
+  fechaduras.
+- A chave da cozinha continua separada (o que ela abre: a confirmar).
