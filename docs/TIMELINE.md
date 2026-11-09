@@ -622,3 +622,9 @@ Felipe gerou 12 animações por texto no Uthana com os prompts combinados.
 - A tela acesa ilumina o rosto do Miguel, mas não afeta a percepção dos
   cultistas.
 - Toque alto de mensagem num momento roteirizado (perigo: chama atenção).
+
+### Decisões de Felipe — formulário 21, 09/11/2026
+- Toque alto roteirizado: no laboratório, escondido atrás da bancada enquanto
+  o cultista mexe nos frascos; a mensagem é do Bola.
+- O jogador pode silenciar rápido (QTE curto, ~2 s); se falhar, é notado.
+- [Esc] abre e fecha o celular; [Backspace] volta um app.
