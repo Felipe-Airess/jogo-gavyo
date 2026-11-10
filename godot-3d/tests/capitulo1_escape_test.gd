@@ -81,11 +81,12 @@ func run() -> void:
  var attempts=game.escape.attempts
  var wrong=KEY_LEFT if game.escape.sequence[0]!=KEY_LEFT else KEY_RIGHT
  key(wrong); game.hud.update(0)
- check(game.player.dead and not game.escape.active and is_equal_approx(game.escape_blackout,3.0) and not game.hud.escape_black.visible and String(game.player.motion.requested)=="novo/U_Morte","uma seta errada: Miguel desaba (U_Morte) antes da tela preta")
- game._physics_process(1.51)
- check(game.hud.escape_black.visible,"depois de 1,5 s de queda, tela preta por 1,5 s")
+ check(game.player.dead and not game.escape.active and is_equal_approx(game.escape_blackout,game.MORTE_CENA+game.PRETO) and not game.hud.escape_black.visible and String(game.player.motion.requested)=="novo/U_MortePunhal" and game.morte.ativa,"uma seta errada: punhalada (U_MortePunhal) antes da tela preta")
+ check(String(game.morte.assassino.motion.requested)=="novo/U_CultistaPunhal","quem agarrou dá a punhalada")
+ game._physics_process(game.MORTE_CENA+.01)
+ check(game.hud.escape_black.visible,"depois da punhalada e do arrasto, tela preta (GAME OVER)")
  game._unhandled_input(InputEventMouseButton.new()); key(KEY_R)
- game._physics_process(1.47)
+ game._physics_process(game.PRETO-.03)
  check(game.player.dead and game.escape_blackout>0,"input não pula a morte nem a tela preta")
  game._physics_process(.03)
  check(not game.player.dead and game.escape_blackout==0 and not game.hud.escape_black.visible and game.player.position.distance_to(Vector3(expected_position[0],expected_position[1],expected_position[2]))<.01,"erro retorna automaticamente ao checkpoint")
@@ -93,7 +94,7 @@ func run() -> void:
  fixture(enemy); game._enemy_ticks(DT)
  game._physics_process(game.escape.remaining+.01)
  check(game.player.dead and game.escape_blackout>0,"tempo esgotado também falha sem input")
- game._physics_process(3.01)
+ game._physics_process(game.MORTE_CENA+game.PRETO+.01)
  check(not game.player.dead and not game.escape.active,"tempo esgotado volta ao checkpoint")
  # Crescimento exercitado por agarrões reais até além dos limites.
  var growth=true
@@ -158,7 +159,7 @@ func run() -> void:
  wrong=KEY_LEFT if game.escape.sequence[0]!=KEY_LEFT else KEY_RIGHT
  touch_arrow(wrong)
  check(game.escape_blackout>0,"seta errada no celular também falha")
- game._physics_process(3.01)
+ game._physics_process(game.MORTE_CENA+game.PRETO+.01)
  check(not game.player.dead,"falha por toque também restaura checkpoint")
  print("CAPITULO1_ESCAPE: %d passed, %d failed"%[passed,failed])
  quit(1 if failed else 0)

@@ -150,6 +150,7 @@ func _ready() -> void:
  add_child(objectives); objectives.setup(self)
  fluxo=preload("res://capitulo1/fluxo.gd").new(); fluxo.setup(self)
  empanados=preload("res://capitulo1/empanados.gd").new(); empanados.setup(self)
+ morte=preload("res://capitulo1/morte.gd").new(); morte.setup(self)
  conquistas=preload("res://capitulo1/conquistas.gd").new(); conquistas.setup(self)
  if touch!=null: touch._layout()
  if qa_mode:
@@ -411,16 +412,16 @@ func laboratorio_concluido() -> void:
 
 ## Morte direta (cozinha): tela preta e volta ao checkpoint da porta.
 ## [PROVISÓRIO: trocar pela cena de morte quando chegarem as animações]
-func morte_direta() -> void:
+func morte_direta(quem: CharacterBody3D=null) -> void:
  if parkour!=null: parkour.cancelar()
  sound.ui("falha")
  player.dead=true; player.velocity=Vector3.ZERO
- _cena_morte()
+ _cena_morte(quem)
  if touch!=null: touch.release_all()
 
 ## Morte (animação do Uthana, 09/11): Miguel desaba por MORTE_CENA s e só
 ## então vem a tela preta de 1,5 s antes do checkpoint.
-const MORTE_CENA:=1.5
+const MORTE_CENA:=4.8    # punhalada + corte + arrastado (morte.gd)
 const PRETO:=1.5
 ## Porta (Felipe, 10/11): Miguel não anda até a maçaneta; vira, estica o braço
 ## de onde está e a porta abre no meio do gesto. Mais rápido e sem travar.
@@ -446,10 +447,10 @@ func _bilhete_professores() -> void:
  bilhete_lido=true
  hud.say(objectives.text("bilhete_professores"),7)
 
-func _cena_morte() -> void:
+func _cena_morte(quem: CharacterBody3D=null) -> void:
  if conquistas!=null: conquistas.contar("morte")
  player.hidden=false
- player.start_action("novo/U_Morte",player.anim.get_animation("novo/U_Morte").length/(MORTE_CENA+.4))
+ morte.iniciar(quem)
  escape_blackout=MORTE_CENA+PRETO
  hud.show_escape_blackout(false)
  if view!=null: view.trauma=maxf(view.trauma,.5)
@@ -480,6 +481,7 @@ func carregar_brilho() -> void:
 var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1,"cabeca_grande":false,"cabeca_grande_liberada":false}
 var empanados: RefCounted
 var sofa: RefCounted
+var morte: RefCounted
 var conquistas: RefCounted
 var cabeca_grande:=false
 var cabeca_grande_liberada:=false:
@@ -566,6 +568,9 @@ func _unhandled_input(event: InputEvent) -> void:
    load_checkpoint(); begin(); return
   if event.keycode==KEY_R and (paused or player.dead):
    restore_checkpoint(); begin(); return
+ # Cena da morte: [Espaço]/[Enter] pula direto para o GAME OVER.
+ if player.dead and morte!=null and morte.ativa and escape_blackout>PRETO and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]:
+  morte.pular(); escape_blackout=minf(escape_blackout,PRETO); return
  if paused or player.dead: return
  if phase=="intro" and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]:
   skip_intro(); return
@@ -1037,7 +1042,7 @@ func _ritual_watch(dt: float) -> void:
   if f!=null: f.activity=""; f.face(player.position)
   hud.say("Um dos encapuzados interrompe o canto e aponta para você.",3)
   if medo!=null: medo.susto(1.0)
-  morte_direta()
+  morte_direta(f if f is CharacterBody3D else null)
   return
  for f in school.ritual_figures:
   var seen:=false
@@ -1196,15 +1201,16 @@ func _escape_failure() -> void:
  sound.ui("falha")
  escape.active=false
  player.dead=true; player.velocity=Vector3.ZERO
- _cena_morte()
+ _cena_morte(action_target if is_instance_valid(action_target) else null)
  if touch!=null: touch.release_all()
 
 func _escape_tick(dt: float) -> void:
  if escape_blackout>0:
   escape_blackout=maxf(0,escape_blackout-dt)
-  if escape_blackout>PRETO: player.animate(dt)
+  if escape_blackout>PRETO:
+   player.animate(dt); morte.tick(dt)
   elif escape_blackout>0 and not hud.escape_black.visible: hud.show_escape_blackout(true)
-  if escape_blackout<=0: restore_checkpoint()
+  if escape_blackout<=0: morte.terminar(); restore_checkpoint()
   return
  player.clock+=dt; player.animate(dt)
  for e in enemies: e.animate(dt)

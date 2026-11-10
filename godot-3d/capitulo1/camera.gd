@@ -166,6 +166,14 @@ func _tremer(dt: float) -> void:
 func _update_chapter(dt: float) -> void:
  if not game.started:
   _titulo(dt); return
+ # Cena da morte (morte.gd): punhalada, queda e Miguel arrastado.
+ if game.morte!=null and game.morte.ativa and game.escape_blackout>game.PRETO:
+  mode="morte"
+  var shot_m: Array=game.morte.shot()
+  camera.global_position=shot_m[0]; camera.look_at(shot_m[1]); camera.fov=shot_m[2]
+  game.player.model.visible=true
+  previous_mode=mode
+  return
  if game.recording and game.phase=="investigate":
   mode="recording"
   camera.global_position=game.recording_eye()

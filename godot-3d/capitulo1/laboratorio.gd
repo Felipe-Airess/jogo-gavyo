@@ -134,7 +134,7 @@ func _morrer() -> void:
  estado="espera"; vigilancia=0.0
  porta.locked=false
  game.player.hidden=false
- game.morte_direta()
+ game.morte_direta(cultista)
 
 func load_state(data: Dictionary) -> void:
  estado=str(data.get("estado","espera")); clock=0.0; vigilancia=0.0

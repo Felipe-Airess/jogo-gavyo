@@ -93,6 +93,9 @@ func _touch(event: InputEventScreenTouch) -> void:
     if event.position.distance_to(b["at"])<=b["r"]:
      game.escape_direction(b["direction"]); break
   root.queue_redraw(); return
+ # Toque na cena da morte: pula direto para o GAME OVER.
+ if event.pressed and game.player.dead and game.morte!=null and game.morte.ativa and game.escape_blackout>game.PRETO:
+  game.morte.pular(); game.escape_blackout=minf(game.escape_blackout,game.PRETO); return
  if event.pressed and game.started and not game.paused and not game.player.dead:
   if game.phase=="intro": game.skip_intro(); return
   if game.phase=="danca": game.empanados.pular(); return

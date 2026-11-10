@@ -1000,3 +1000,9 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
 - Consequências: chave da secretaria → coordenação passa de 27 para 61 m
   (contorna o jardim); fuga ritual → portão de 103 para 121 m.
 - Mapa da rota: [capturas/rota-principal-mapa-novo-20261110.png](capturas/rota-principal-mapa-novo-20261110.png).
+
+## 2026-11-10 — Morte nova (punhalada + arrastado)
+- `capitulo1/morte.gd`: o cultista que pegou o Miguel (ou um temporário) crava o punhal (U_CultistaPunhal / U_MortePunhal em velocidade natural, 1,75 s), corte seco para o preto, Miguel arrastado rumo ao ritual (U_CultistaArrasta / U_Arrastado, 2,8 s), depois GAME OVER. Total `MORTE_CENA` 4,8 s; Espaço/Enter/toque pula.
+- O clipe U_MortePunhal da Uthana ajoelha e depois levanta: por isso o corte vem logo após ele cair sentado.
+- O painel "MIGUEL MORREU" e a legenda do agarrão ficam escondidos durante a cena.
+- Captura: `docs/capturas/morte-punhal-20261110.png`.

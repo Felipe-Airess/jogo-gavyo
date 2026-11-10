@@ -98,7 +98,8 @@ func update(dt: float) -> void:
   message.text="Miguel: o que estão fazendo aqui?" if game.discovery_clock<.9 else "Você não devia estar aqui."
  if game.player.state=="heal":
   prompt.text="COMENDO EMPANADO  %d%% — mover ou sofrer dano cancela"%int(game.player.clock/2.4*100)
- panel.visible=game.paused or game.player.dead or game.phase=="escaped"
+ var em_morte: bool="morte" in game and game.morte!=null and game.morte.ativa
+ panel.visible=game.paused or (game.player.dead and not em_morte) or game.phase=="escaped"
  if not panel.visible:
   return
  if game.player.dead:

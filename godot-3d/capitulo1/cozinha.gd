@@ -365,7 +365,7 @@ func _bipar(dt: float) -> void:
 func _morrer() -> void:
  estado="espera"; vigilancia=0.0
  if is_instance_valid(cantarolar): cantarolar.stop()
- game.morte_direta()
+ game.morte_direta(cultista)
 
 func janela_aberta() -> bool:
  return estado=="jogo" and olhando_longe and passo<0
