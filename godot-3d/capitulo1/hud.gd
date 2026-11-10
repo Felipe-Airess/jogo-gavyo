@@ -69,7 +69,7 @@ func update(dt: float) -> void:
  if gallery_button!=null:
   gallery_button.visible=not game.started or game.paused
   gallery_button.position=Vector2(maxf(8,size.x-320),size.y-70)
- var cinematic=game.phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","laboratorio"]
+ var cinematic=game.phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","laboratorio","danca"]
  message.modulate=Color.WHITE
  vitals.visible=not cinematic
  # HUD mínimo (Felipe): objetivo só quando muda (6 s) ou com [Tab].
@@ -141,7 +141,7 @@ func update(dt: float) -> void:
  elif not game.started and game.touch!=null:
   menu.text="GAVIÃO\nDEPOIS DO ALMOÇO\n\nUma escola vazia. Vozes que não deveriam estar ali.\n\nToque para começar\n\nCelular deitado · fones recomendados"
  elif game.paused and game.started:
-  menu.text="PAUSADO\n\n[Esc] Voltar · [R] Checkpoint · Brilho %d%% [-] [+]\n"%roundi(game.brilho*100)+"\nWASD mover · mouse olhar\nShift correr · Ctrl agachar\nEspaço interagir / porta / parkour\nAgarrão: repita a sequência com WASD ou setas\nE empanado · V vídeo · L lanterna após bolsa\nT arremessar objeto · F fresta · F3 filtro ligado/desligado"
+  menu.text="PAUSADO\n\n[Esc] Voltar · [R] Checkpoint · Brilho %d%% [-] [+]\n"%roundi(game.brilho*100)+"\nWASD mover · mouse olhar\nShift correr · Ctrl agachar\nEspaço interagir / porta / parkour\nAgarrão: repita a sequência com WASD ou setas\nV vídeo · L lanterna após bolsa\nT arremessar objeto · F fresta · F3 filtro ligado/desligado"
   if game.touch!=null: menu.text="PAUSADO\n\nToque para voltar\n\nEsquerda: mover (até a borda corre)\nDireita: arrastar para olhar\nBotões: ação,\nagachar, gravar, luz, fresta, comer"
  # Tela de título: escola à noite ao fundo, logo grande.
  titulo.visible=not game.started and not (creditos_painel!=null and creditos_painel.visible)
@@ -165,7 +165,7 @@ func update(dt: float) -> void:
  # Terror: sem barra de jogo de luta. Vida só aparece ferido; itens só quando há.
  var parts: Array[String]=[]
  if game.player.health<99: parts.append("FERIDO" if game.player.health>35 else "MUITO FERIDO")
- if game.food>0: parts.append("EMPANADO ×%d"%game.food)
+ if game.food>0: parts.append("EMPANADO %d/5"%game.food)
  if game.knife: parts.append("FACA")
  if game.objectives!=null:
   if game.objectives.has_key(): parts.append(game.objectives.text("chave_inventario"))

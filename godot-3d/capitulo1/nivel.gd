@@ -76,6 +76,7 @@ const ITENS:=[
  ["empanado",Vector2(80,21),0],
  ["empanado",Vector2(47,34),0],
  ["empanado",Vector2(13,6),1],
+ ["empanado",Vector2(62,24),0],   # 4º; o 5º está na caixa de materiais (alicate)
  ["faca",Vector2(91,37),0],
 ]
 

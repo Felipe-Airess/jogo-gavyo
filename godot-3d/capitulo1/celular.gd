@@ -221,6 +221,9 @@ func _tentar_de_novo() -> void:
 # ------------------------------------------------------------------ opções
 
 const OPCOES:=["Brilho","Volume geral","Música/ambiente","Efeitos","Vozes","Sensibilidade","Inverter Y","Reduzir efeitos","Legendas"]
+## "Cabeça grande" só aparece depois dos 5 empanados.
+func _lista_opcoes() -> Array:
+ return OPCOES+(["Cabeça grande"] if game.cabeca_grande_liberada else [])
 func _valor(i: int) -> String:
  var c: Dictionary=game.opcoes
  match i:
@@ -233,6 +236,7 @@ func _valor(i: int) -> String:
   6: return "sim" if c["inverter_y"] else "não"
   7: return "sim" if c["reduzir"] else "não"
   8: return ["P","M","G"][int(c["legendas"])]
+  9: return "sim" if c.get("cabeca_grande",false) else "não"
  return ""
 func _ajustar(i: int,d: int) -> void:
  var c: Dictionary=game.opcoes
@@ -246,6 +250,7 @@ func _ajustar(i: int,d: int) -> void:
   6: c["inverter_y"]=not c["inverter_y"]
   7: c["reduzir"]=not c["reduzir"]
   8: c["legendas"]=posmod(int(c["legendas"])+d,3)
+  9: c["cabeca_grande"]=not bool(c.get("cabeca_grande",false)); game.aplicar_cabeca_grande()
  game.sound.ui("seta")
  game.aplicar_opcoes(); game.salvar_opcoes()
 
@@ -379,10 +384,11 @@ func _app_lista(d: Control,itens: Array,acao: Callable) -> void:
 
 func _app_opcoes(d: Control) -> void:
  var y:=28.0
- for i in OPCOES.size():
+ var lista: Array=_lista_opcoes()
+ for i in lista.size():
   var r:=Rect2(2,y,W-4,24)
   d.draw_rect(r,Color(1,1,1) if i!=sel else Color(.85,.9,1))
-  _txt(d,Vector2(6,y+10),OPCOES[i],Color(.15,.15,.15),7)
+  _txt(d,Vector2(6,y+10),lista[i],Color(.15,.15,.15),7)
   _txt_c(d,Vector2(W*.5+30,y+20),_valor(i),Color(.1,.1,.1),7)
   # Toque nas metades: − à esquerda, + à direita.
   _txt(d,Vector2(W-56,y+20),"<",Color(.3,.3,.3),8); _txt(d,Vector2(W-10,y+20),">",Color(.3,.3,.3),8)

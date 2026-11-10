@@ -149,6 +149,7 @@ func _ready() -> void:
  objectives=preload("res://capitulo1/objetivos.gd").new()
  add_child(objectives); objectives.setup(self)
  fluxo=preload("res://capitulo1/fluxo.gd").new(); fluxo.setup(self)
+ empanados=preload("res://capitulo1/empanados.gd").new(); empanados.setup(self)
  if touch!=null: touch._layout()
  if qa_mode:
   var qa=load("res://capitulo1/qa.gd").new()
@@ -445,10 +446,21 @@ func carregar_brilho() -> void:
   for k in opcoes: opcoes[k]=cfg.get_value("opcoes",k,opcoes[k])
  aplicar_brilho()
  aplicar_opcoes()
+ aplicar_cabeca_grande()
 
 ## Opções do app do celular (Felipe, 09/11): volume por categoria,
 ## sensibilidade do mouse, inverter Y, reduzir efeitos e tamanho da legenda.
-var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1}
+var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1,"cabeca_grande":false,"cabeca_grande_liberada":false}
+var empanados: RefCounted
+var cabeca_grande:=false
+var cabeca_grande_liberada:=false:
+ get: return bool(opcoes.get("cabeca_grande_liberada",false))
+ set(v): opcoes["cabeca_grande_liberada"]=v
+## Liga/desliga a cabeça grande em todos os personagens já em cena.
+func aplicar_cabeca_grande() -> void:
+ cabeca_grande=cabeca_grande_liberada and bool(opcoes.get("cabeca_grande",false))
+ for a in find_children("*","CharacterBody3D",true,false):
+  if a.has_method("cabeca_grande"): a.cabeca_grande(cabeca_grande)
 const BUS_BASE:={"CapituloAmbiente":-5.0,"CapituloEfeitos":-3.0,"CapituloEscada":-3.0,"CapituloUI":-6.0,"CapituloVoz":-3.0}
 func aplicar_opcoes() -> void:
  AudioServer.set_bus_volume_db(0,linear_to_db(maxf(.0001,float(opcoes["volume"]))))
@@ -528,6 +540,9 @@ func _unhandled_input(event: InputEvent) -> void:
  if paused or player.dead: return
  if phase=="intro" and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]:
   skip_intro(); return
+ if phase=="danca":
+  if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]: empanados.pular()
+  return
  if phase=="cozinha":
   if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_SPACE: cozinha.apertar()
   return
@@ -543,7 +558,6 @@ func _unhandled_input(event: InputEvent) -> void:
  if event is InputEventKey and event.pressed and not event.echo:
   match event.keycode:
    KEY_SPACE: interact()
-   KEY_E: heal()
    KEY_Q:
     if player.state=="grabbed": dodge()
    KEY_F: toggle_peek()
@@ -630,6 +644,9 @@ func _physics_process(dt: float) -> void:
   return
  if phase=="duto":
   ventilacao.tick(dt)
+  return
+ if phase=="danca":
+  empanados.tick(dt)
   return
  if phase=="laboratorio":
   laboratorio.tick(dt)
@@ -1205,9 +1222,8 @@ func interact() -> void:
  for item in school.pickups:
   if not item["taken"] and _near_looking(item["at"],1.5):
    item["taken"]=true; item["node"].visible=false
-   if item["kind"]=="empanado": food+=1
-   else: knife=true
-   hud.say("Empanado guardado." if item["kind"]=="empanado" else "Faca guardada.",2)
+   if item["kind"]=="empanado": empanados.pegou()
+   else: knife=true; hud.say("Faca guardada.",2)
    return
  for i in school.hides.size():
   if _near_looking(school.hides[i]["entry"]+Vector3.UP*.9,1.5):
@@ -1267,7 +1283,7 @@ func _cultist_shout(e: CharacterBody3D) -> void:
 
 func context_text() -> String:
  # Cenas primeiro: na abertura Miguel passa pela grade e não pode pedir senha.
- if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]: return ""
+ if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio","danca"]: return ""
  if fluxo!=null and not fluxo.prompt().is_empty(): return fluxo.prompt()
  if escape.active or escape_blackout>0: return ""
  if objectives!=null:
@@ -1326,7 +1342,7 @@ func _tool_tick(dt: float) -> void:
   _apply_tool_state(tool_active["node"],true)
   hud.say("Concluído: "+key,2)
   if key=="caixa de materiais":
-   food+=1
+   empanados.pegou()
   tool_active.clear(); player.tool_pose=false
 
 func _apply_tool_state(prop: Node3D,complete: bool) -> void:

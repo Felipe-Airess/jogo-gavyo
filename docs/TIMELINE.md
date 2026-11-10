@@ -938,3 +938,17 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
 - U_Espiar segue sem uso: ao espiar pela porta ou dentro do armário a câmera
   fica no lugar dos olhos e o corpo não aparece.
 - Teste `capitulo1_medo_test.gd` (+5).
+
+### Empanados e modo cabeça grande — 10/11/2026 (Claude)
+- [x] 5 empanados colecionáveis (4 sobre blocos + a caixa de materiais com o
+  alicate); não curam mais ([E] comer saiu). HUD "EMPANADO n/5".
+- [x] A cada um, Miguel dança ~4 s com câmera girando (procura ângulo livre,
+  não filma por janela); [Espaço]/toque pula. Dança [PROVISÓRIO]: clipe
+  "Dance" até a do Uthana (`docs/PROMPTS-UTHANA-DANCA-MORTE.md`).
+- [x] Os 5 liberam o **modo cabeça grande** (todos os personagens, inclusive
+  os que entram depois), ligável no app Opções e salvo entre partidas. Feito
+  só nas poses de ligação do skin (cópia em memória), a partir da junta do
+  pescoço; nenhuma pose de osso escrita.
+- Prompts do Uthana para a dança e a morte com punhal (Miguel e cultista).
+- Teste `capitulo1_empanados_test.gd` (15). 31 suítes; percurso 21/21.
+- Captura: [capturas/empanados-cabeca-grande-20261110.jpg](capturas/empanados-cabeca-grande-20261110.jpg).

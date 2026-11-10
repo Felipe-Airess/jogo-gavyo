@@ -175,7 +175,7 @@ func _update_chapter(dt: float) -> void:
   _update_occluders()
   previous_mode=mode
   return
- if game.phase not in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio"]:
+ if game.phase not in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio","danca"]:
   super.update(dt)
   return
  mode=game.phase
@@ -189,6 +189,8 @@ func _update_chapter(dt: float) -> void:
   var shot: Array=game.laboratorio.shot(); at=shot[0]; target=shot[1]; fov=shot[2]
  elif mode=="duto" and game.ventilacao!=null:
   var shot: Array=game.ventilacao.shot(); at=shot[0]; target=shot[1]; fov=shot[2]
+ elif mode=="danca" and game.empanados!=null:
+  var shot: Array=game.empanados.shot(); at=shot[0]; target=shot[1]; fov=shot[2]
  elif mode=="cozinha" and game.cozinha!=null:
   var shot: Array=game.cozinha.shot(); at=shot[0]; target=shot[1]; fov=shot[2]
  elif mode=="sighting":
