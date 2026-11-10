@@ -29,7 +29,8 @@ func run() -> void:
  game.interact()
  check(game.phase=="duto","Espaço entra na ventilação")
  tick(v.ENTRAR+v.ESCURECER+.3)
- check(game.player.hidden and v.preto(),"dentro do duto: escondido e tela escura")
+ # 10/11: por dentro do duto o trajeto é visto (túnel), não tela preta.
+ check(game.player.hidden and not v.preto() and v.tunel.visible and game.player.model.visible,"dentro do duto: escondido para a IA e visto rastejando no túnel")
  var e=game.enemies[0]; e.position=game.player.position+Vector3(0,0,2); e.face(game.player.position,1.0)
  check(game.percepcao.olhar(game,e)==0.0,"ninguém vê Miguel dentro do duto")
  tick(v.duracao+.2)

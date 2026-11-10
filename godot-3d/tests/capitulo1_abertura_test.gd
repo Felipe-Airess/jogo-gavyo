@@ -60,7 +60,7 @@ func run() -> void:
  check(not game.player.dead and game.player.position.distance_to(cz.porta)<1.7,"volta ao checkpoint da porta da cozinha")
  # Acertar o tempo vence.
  var t:=0.0
- while cz.estado!="feito" and t<40:
+ while cz.estado!="feito" and t<60:   # cena + 4 móveis + "quase" + saída ≈ 45 s com o sorteio
   if cz.janela_aberta() and cz.ciclo>.1: cz.apertar()
   tick(.05); t+=.05
  check(cz.estado=="feito" and game.phase=="investigate","timing certo passa pelas paredes e devolve o controle")
