@@ -183,9 +183,9 @@ func update(dt: float) -> void:
 
  escape_prompt.visible=game.escape.active and not game.paused
  escape_row.visible=escape_prompt.visible
- escape_prompt.position=Vector2(size.x*.1,size.y*.16)
- escape_prompt.size=Vector2(size.x*.8,70)
- escape_prompt.text="AGARRADO · %.1f s\n%s"%[game.escape.remaining,"Toque nas setas, da esquerda para a direita" if game.touch!=null else "WASD ou setas · da esquerda para a direita"]
+ escape_prompt.position=Vector2(size.x*.1,size.y*.93)
+ escape_prompt.size=Vector2(size.x*.8,40)
+ escape_prompt.text="Toque nas setas, da esquerda para a direita" if game.touch!=null else "WASD ou setas · da esquerda para a direita"
  escape_row.queue_redraw()
  if game.escape.active:
   message.text=""; prompt.text=""; vitals.visible=false; objective.visible=false
@@ -195,17 +195,77 @@ func show_escape_blackout(on: bool) -> void:
  escape_black.size=get_viewport().get_visible_rect().size
  escape_black.visible=on
 
+## Agarrão (Felipe, 10/11: "minigames mais interativos, interface mais massa").
+## Teclas de verdade (com relevo, a atual pulsando, as feitas afundadas),
+## cabo de guerra Miguel ⟷ cultista no lugar do contador e retorno a cada tecla.
+var agarrao_ok_t:=-10.0
+var agarrao_erro_t:=-10.0
 func _draw_escape_sequence() -> void:
  if not game.escape.active or game.paused: return
- var screen=get_viewport().get_visible_rect().size
- var width=clampf(screen.x/(game.escape.sequence.size()+2),36,64)
- var left=(screen.x-width*game.escape.sequence.size())*.5
- for i in game.escape.sequence.size():
-  var at=Vector2(left+width*(i+.5),screen.y*.33)
-  var color=Color(.45,.95,.65) if i<game.escape.cursor else Color(1,.95,.8)
-  if i==game.escape.cursor:
-   escape_row.draw_rect(Rect2(at-Vector2.ONE*width*.46,Vector2.ONE*width*.92),Color(.5,.15,.08,.9))
-  draw_escape_arrow(escape_row,at,game.escape.sequence[i],width*.30,color)
+ var c: Control=escape_row
+ var tela: Vector2=get_viewport().get_visible_rect().size
+ var agora: float=Time.get_ticks_msec()/1000.0
+ var esc=game.escape
+ var n: int=esc.sequence.size()
+ var tecla: float=clampf(tela.x/(n+3),44,78)
+ var base_y: float=tela.y*.74   # parte de baixo: os dois brigando ficam à vista
+ var esquerda: float=(tela.x-tecla*1.12*n)*.5
+ # Fundo escurecido atrás do painel.
+ c.draw_rect(Rect2(0,base_y-tecla*1.7,tela.x,tecla*3.3),Color(0,0,0,.45))
+ # Título.
+ var fonte: Font=_fonte_pixel()
+ var titulo:="SOLTE-SE!"
+ var tremor: Vector2=Vector2(sin(agora*47.0),cos(agora*39.0))*(3.0 if agora-agarrao_erro_t<.35 else 1.0)
+ var tam_t:=int(tecla*.7)
+ var larg: float=fonte.get_string_size(titulo,HORIZONTAL_ALIGNMENT_LEFT,-1,tam_t).x
+ c.draw_string(fonte,Vector2((tela.x-larg)*.5,base_y-tecla*1.05)+tremor,titulo,HORIZONTAL_ALIGNMENT_LEFT,-1,tam_t,Color(1,.92,.75))
+ # Teclas.
+ for i in n:
+  var feita: bool=i<esc.cursor; var atual: bool=i==esc.cursor
+  var pulo: float=0.0
+  if atual: pulo=.08*sin(agora*12.0)
+  if i==esc.cursor-1 and agora-agarrao_ok_t<.18: pulo=.18*(1.0-(agora-agarrao_ok_t)/.18)
+  var t: float=tecla*(1.12 if atual else .9)*(1.0+pulo)
+  var centro:=Vector2(esquerda+tecla*1.12*(i+.5),base_y)
+  var afunda: float=t*.08 if feita else 0.0
+  var r:=Rect2(centro-Vector2(t,t)*.5+Vector2(0,afunda),Vector2(t,t))
+  var cor_tecla: Color=Color(.22,.55,.32) if feita else (Color(.95,.9,.82) if atual else Color(.32,.32,.36))
+  var cor_sombra: Color=cor_tecla.darkened(.55)
+  if not feita: c.draw_rect(Rect2(r.position+Vector2(0,t*.1),r.size),cor_sombra)   # relevo
+  c.draw_rect(r,cor_tecla)
+  c.draw_rect(r.grow(-t*.06),cor_tecla.lightened(.12))
+  c.draw_rect(r,Color(0,0,0,.8),false,2.0)
+  if atual: c.draw_rect(r.grow(4+3*sin(agora*12.0)),Color(1,.85,.4,.8),false,3.0)
+  var cor_seta: Color=Color(.92,1,.92) if feita else (Color(.15,.08,.05) if atual else Color(.7,.7,.72))
+  draw_escape_arrow(c,r.get_center(),esc.sequence[i],t*.26,cor_seta)
+ # Cabo de guerra: tempo puxa para o cultista; acertos puxam para Miguel.
+ var frac_t: float=esc.remaining/maxf(.01,esc.limit)
+ var frac_s: float=float(esc.cursor)/maxf(1,n)
+ # Começa no meio; cada acerto puxa para Miguel, o tempo puxa para o cultista.
+ var forca: float=clampf(.5+frac_s*.5-(1.0-frac_t)*.5,0,1)
+ var bw: float=minf(tela.x*.62,520.0); var bh:=18.0
+ var bx: float=(tela.x-bw)*.5; var by: float=base_y+tecla*.95
+ c.draw_rect(Rect2(bx-2,by-2,bw+4,bh+4),Color(0,0,0,.85))
+ c.draw_rect(Rect2(bx,by,bw*forca,bh),Color(.35,.8,.45))
+ c.draw_rect(Rect2(bx+bw*forca,by,bw*(1.0-forca),bh),Color(.75,.12,.10))
+ c.draw_rect(Rect2(bx+bw*forca-3,by-6,6,bh+12),Color(1,.95,.8))
+ var tam_l:=16
+ c.draw_string(fonte,Vector2(bx,by+bh+18),"MIGUEL",HORIZONTAL_ALIGNMENT_LEFT,-1,tam_l,Color(.6,1,.65))
+ var lc: float=fonte.get_string_size("CULTISTA",HORIZONTAL_ALIGNMENT_LEFT,-1,tam_l).x
+ c.draw_string(fonte,Vector2(bx+bw-lc,by+bh+18),"CULTISTA",HORIZONTAL_ALIGNMENT_LEFT,-1,tam_l,Color(1,.5,.45))
+ # Clarão de acerto / vermelho de erro.
+ var ok: float=agora-agarrao_ok_t
+ if ok<.12: c.draw_rect(Rect2(Vector2.ZERO,tela),Color(1,1,1,.18*(1.0-ok/.12)))
+ var er: float=agora-agarrao_erro_t
+ if er<.3: c.draw_rect(Rect2(Vector2.ZERO,tela),Color(.8,0,0,.35*(1.0-er/.3)))
+
+var _fonte_px: Font
+func _fonte_pixel() -> Font:
+ if _fonte_px==null:
+  var f: FontFile=load("res://capitulo1/assets/kenney/fontes/kenney_pixel.ttf").duplicate()
+  f.antialiasing=TextServer.FONT_ANTIALIASING_NONE; f.hinting=TextServer.HINTING_NONE
+  _fonte_px=f
+ return _fonte_px
 
 func draw_escape_arrow(canvas: Control,at: Vector2,code: int,radius: float,color: Color) -> void:
  var direction=Vector2.UP

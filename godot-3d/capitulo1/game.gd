@@ -1166,8 +1166,13 @@ func escape_direction(code: int) -> void:
  if paused or escape_blackout>0: return
  var previous=escape.cursor
  var result=escape.press(code)
- if escape.cursor>previous: sound.ui("seta")
- if result<0: sound.ui("erro")
+ # Retorno a cada tecla: tranco na câmera no acerto, tremor e vermelho no erro.
+ if escape.cursor>previous:
+  sound.ui("seta"); hud.agarrao_ok_t=Time.get_ticks_msec()/1000.0
+  view.trauma=maxf(view.trauma,.22)
+ if result<0:
+  sound.ui("erro"); hud.agarrao_erro_t=Time.get_ticks_msec()/1000.0
+  view.trauma=maxf(view.trauma,.6)
  if result<0: _escape_failure()
  elif result>0:
   sound.ui("sucesso")
