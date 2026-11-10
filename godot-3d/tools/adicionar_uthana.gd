@@ -20,6 +20,13 @@ const CLIPES:={
  "10_pouso":["U_Pouso",false,.75,3.6],
  "11_celular":["U_Celular",true],
  "12_portao":["U_Portao",false],
+ "13_danca_empanado":["U_Danca",false],
+ "14_morte_punhal":["U_MortePunhal",false],
+ "15_cultista_punhal":["U_CultistaPunhal",false],
+ "16_arrastado":["U_Arrastado",true],
+ "17_cultista_arrasta":["U_CultistaArrasta",true],
+ "19_faca_costas":["U_FacaCostas",false],
+ "20_faca_soltar":["U_FacaSoltar",false],
 }
 var target: Skeleton3D
 func _initialize() -> void: call_deferred("run")

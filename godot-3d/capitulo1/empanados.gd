@@ -4,12 +4,11 @@ extends RefCounted
 ##  - a cada um, uma cena curta de Miguel dançando, pulável com [Espaço];
 ##  - os 5 liberam o modo cabeça grande (todos os personagens), ligável no
 ##    app Opções do celular e lembrado entre partidas.
-## Dança: [PROVISÓRIO] usa o clipe "Dance" da biblioteca até chegar a dança do
-## Uthana (prompt em docs/PROMPTS-UTHANA-DANCA-MORTE.md).
+## Dança: a do Uthana (13_danca_empanado), gerada por Felipe em 10/11.
 ## Só toca clipes e enquadra; nunca escreve pose de osso.
 
 const TOTAL:=5
-const DANCA:="novo/Dance"
+const DANCA:="novo/U_Danca"   # dança do Uthana (Felipe, 10/11)
 const DURACAO:=4.0
 
 var game: Node3D
