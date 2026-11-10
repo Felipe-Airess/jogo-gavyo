@@ -94,3 +94,24 @@ do jogo.
     ```
     low poly game asset, Brazilian cotton hammock hanging between two wooden posts, striped green and white fabric, isolated
     ```
+
+## Kits extras (objetos que ainda são caixas no jogo) — 10/11/2026
+Prompts até 300 caracteres, estilo meio-termo (cores naturais um pouco
+apagadas, fosco, pouco desgaste). Um modelo por kit; Claude separa.
+
+- `kit_7_ferramentas` (chave de fenda, alicate, régua, cadeado, chave com etiqueta)
+  ```
+  low poly game asset kit, natural slightly muted colors, matte, lightly worn, 5 separate props in a row not touching: screwdriver; pliers; 30 cm plastic ruler; steel padlock; old key with paper tag on a ring
+  ```
+- `kit_8_arremesso` (lata, livros, nota, pena, lanterna)
+  ```
+  low poly game asset kit, natural slightly muted colors, matte, lightly worn, 5 separate props in a row not touching: empty paint can; stack of 3 old school books; folded handwritten paper note; dark hawk feather; small flashlight
+  ```
+- `kit_9_escola` (caixa de materiais, grade de ventilação, prateleira que cai na fuga, luminária)
+  ```
+  low poly game asset kit, natural slightly muted colors, matte, lightly worn, 4 separate props not touching: wooden sports equipment chest with lid; square metal wall vent grille; small metal shelf unit; old desk lamp
+  ```
+- `kit_10_quarto` (quarto do Felipe no final: TV, videogame, controle, pufe)
+  ```
+  low poly game asset kit, natural slightly muted colors, matte, lightly worn, 4 separate props not touching: old CRT television on low wooden stand; video game console; gamepad controller; round bean bag pouf
+  ```
