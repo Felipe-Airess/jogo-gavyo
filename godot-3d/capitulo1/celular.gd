@@ -39,8 +39,8 @@ var gameover:=false
 var _arrasto:=Vector2.ZERO
 var _toque_ini:=Vector2.ZERO
 
-const APPS_MENU:=[["jogar","Jogar",Color(.85,.30,.22)],["cenas","Cenas",Color(.35,.45,.80)],["opcoes","Opções",Color(.45,.47,.50)],["creditos","Créditos",Color(.80,.62,.20)]]
-const APPS_JOGO:=[["mensagens","Mensagens",Color(.25,.68,.35)],["mapa","Mapa",Color(.30,.55,.80)],["galeria","Galeria",Color(.75,.40,.65)],["opcoes","Opções",Color(.45,.47,.50)],["notas","Notas",Color(.85,.75,.30)],["sair","Sair",Color(.55,.22,.22)]]
+const APPS_MENU:=[["jogar","Jogar",Color(.85,.30,.22)],["cenas","Cenas",Color(.35,.45,.80)],["opcoes","Opções",Color(.45,.47,.50)],["conquistas","Conquistas",Color(.90,.70,.15)],["creditos","Créditos",Color(.80,.62,.20)]]
+const APPS_JOGO:=[["mensagens","Mensagens",Color(.25,.68,.35)],["mapa","Mapa",Color(.30,.55,.80)],["galeria","Galeria",Color(.75,.40,.65)],["opcoes","Opções",Color(.45,.47,.50)],["notas","Notas",Color(.85,.75,.30)],["conquistas","Conquistas",Color(.90,.70,.15)],["sair","Sair",Color(.55,.22,.22)]]
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -61,6 +61,7 @@ func setup(owner_game: Node3D) -> void:
  vista.mouse_filter=Control.MOUSE_FILTER_IGNORE
  add_child(vista)
  papel=_papel_empanado()
+ _montar_aviso()
  aberto=not game.started
  get_viewport().size_changed.connect(_posicionar)
  _posicionar()
@@ -114,6 +115,7 @@ func _posicionar() -> void:
  vista.position=pos; vista.size=tam
 
 func _process(dt: float) -> void:
+ _tick_aviso(dt)
  gameover=game.started and game.player.dead and game.escape_blackout>0 and game.escape_blackout<=game.PRETO
  vista.visible=visivel()
  if not vista.visible: return
@@ -184,7 +186,7 @@ func _mover(d: int,vertical: bool) -> void:
  if app=="opcoes" and not vertical: _ajustar(sel,d); return
  if app in ["inicio"]:
   sel=clampi(sel+(d*3 if vertical else d),0,_apps().size()-1)
- elif app=="creditos" or app=="mensagens" or (app=="notas" and lendo!=""):
+ elif app=="creditos" or app=="mensagens" or app=="conquistas" or (app=="notas" and lendo!=""):
   rolar=maxf(0,rolar+d*14)
  else: sel=maxi(0,sel+d)
 
@@ -347,6 +349,10 @@ func _icone(d: Control,r: Rect2,id: String,cor: Color) -> void:
   "notas":
    d.draw_rect(Rect2(c-Vector2(6,8),Vector2(12,16)),b)
    for i in 3: d.draw_line(c+Vector2(-4,-4+i*4),c+Vector2(4,-4+i*4),cor,1.0)
+  "conquistas":
+   d.draw_rect(Rect2(c+Vector2(-5,-7),Vector2(10,7)),b)
+   d.draw_rect(Rect2(c+Vector2(-1,0),Vector2(2,4)),b)
+   d.draw_rect(Rect2(c+Vector2(-4,4),Vector2(8,2)),b)
   "sair":
    d.draw_rect(Rect2(c-Vector2(6,8),Vector2(9,16)),b,false,1.0)
    d.draw_line(c+Vector2(0,0),c+Vector2(9,0),b,2.0)
@@ -369,6 +375,7 @@ func _tela_app(d: Control) -> void:
   "mapa": _app_mapa(d)
   "galeria": _app_galeria(d)
   "notas": _app_notas(d)
+  "conquistas": _app_conquistas(d)
   "sair": _app_lista(d,["Voltar ao menu inicial (perde o progresso desde o checkpoint)"],func(_i): get_tree().reload_current_scene())
  _cabecalho(d,titulo)
 
@@ -425,6 +432,63 @@ func _app_galeria(d: Control) -> void:
   _txt(d,Vector2(70,58),"ritual",Color(.4,.1,.1),7)
  else:
   _txt_c(d,Vector2(W*.5,60),"Nenhuma foto ou vídeo",Color(.4,.4,.4),7)
+
+# --------------------------------------------------------------- conquistas
+
+func _app_conquistas(d: Control) -> void:
+ var c=game.conquistas
+ if c==null: return
+ var feitas: int=c.feitas.size()
+ _txt(d,Vector2(6,36),"%d/%d desbloqueadas"%[feitas,c.LISTA.size()],Color(.45,.35,.1),7)
+ var y:=44.0-rolar
+ for item in c.LISTA:
+  var ok: bool=c.feita(item[0])
+  var r:=Rect2(3,y,W-6,24)
+  if y>26 and y<H:
+   d.draw_rect(r,Color(1,.97,.85) if ok else Color(.86,.86,.84))
+   d.draw_rect(Rect2(r.position+Vector2(3,5),Vector2(14,14)),Color(.9,.7,.15) if ok else Color(.6,.6,.6))
+   var nome: String=item[1] if ok or not item[4] else "???"
+   var desc: String=item[2] if ok or not item[4] else "Segredo."
+   _txt(d,Vector2(21,y+10),nome,Color(.1,.1,.1) if ok else Color(.35,.35,.35),7)
+   _txt(d,Vector2(21,y+20),desc,Color(.3,.3,.3),6)
+  y+=26
+
+## Notificação no topo da tela (como a do celular), mesmo com ele fechado.
+var aviso: PanelContainer
+var _aviso_titulo: Label
+var _aviso_texto: Label
+var _aviso_tempo:=0.0
+var _avisos: Array=[]
+func _montar_aviso() -> void:
+ aviso=PanelContainer.new(); aviso.visible=false; aviso.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ var estilo:=StyleBoxFlat.new(); estilo.bg_color=Color(.08,.08,.1,.94); estilo.border_color=Color(.9,.7,.15)
+ estilo.set_border_width_all(2); estilo.set_content_margin_all(10); estilo.set_corner_radius_all(4)
+ aviso.add_theme_stylebox_override("panel",estilo)
+ var col:=VBoxContainer.new(); aviso.add_child(col)
+ _aviso_titulo=Label.new(); _aviso_titulo.add_theme_font_override("font",fonte); _aviso_titulo.add_theme_font_size_override("font_size",16)
+ _aviso_titulo.add_theme_color_override("font_color",Color(.95,.75,.2)); col.add_child(_aviso_titulo)
+ _aviso_texto=Label.new(); _aviso_texto.add_theme_font_override("font",fonte_g); _aviso_texto.add_theme_font_size_override("font_size",32)
+ _aviso_texto.add_theme_color_override("font_color",Color(1,1,1)); col.add_child(_aviso_texto)
+ add_child(aviso)
+
+func notificar(titulo: String,texto: String) -> void:
+ _avisos.append([titulo,texto])
+ game.sound.ui("seta")
+
+func _tick_aviso(dt: float) -> void:
+ if aviso==null: return
+ if _aviso_tempo<=0 and not _avisos.is_empty():
+  var a: Array=_avisos.pop_front()
+  _aviso_titulo.text=a[0]; _aviso_texto.text=a[1]; _aviso_tempo=3.5
+ if _aviso_tempo>0:
+  _aviso_tempo-=dt
+  aviso.visible=true
+  aviso.reset_size()
+  var tela_w: float=get_viewport().get_visible_rect().size.x
+  # Desce do topo e sobe de volta.
+  var entra: float=clampf((3.5-_aviso_tempo)/.25,0,1)*clampf(_aviso_tempo/.25,0,1)
+  aviso.position=Vector2((tela_w-aviso.size.x)*.5,lerpf(-aviso.size.y-4,12,entra))
+ else: aviso.visible=false
 
 func _notas() -> Array:
  var o=game.objectives; var l: Array=[]

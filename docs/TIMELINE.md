@@ -960,3 +960,16 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   [Espaço] ou andar levanta e para a música. Cultistas continuam agindo.
 - Faixa versionada só depois que o repositório ficou privado; fora da web.
 - Teste `capitulo1_sofa_test.gd` (8).
+
+### Conquistas — 10/11/2026 (Claude)
+- [x] `capitulo1/conquistas.gd`: 14 conquistas nas 4 categorias combinadas
+  (nomes e textos [PROVISÓRIO] até Felipe escrever):
+  - progresso: primeira chave, bolsa, gravar o ritual, pular o portão;
+  - zoeira: sentar no sofá, dançar 5 vezes, morrer 10 vezes, pular 20 obstáculos;
+  - habilidade: fugir sem nenhum cultista gritar, sem morrer, em menos de 20 min;
+  - segredo (aparecem como "???"): 5 empanados, 2 pistas da ave, 4 notas.
+- [x] Notificação no topo da tela (estilo celular, desce e sobe) e app
+  "Conquistas" no celular (menu e jogo). Salvas entre partidas em
+  `user://configuracao.cfg` (contadores de mortes, danças e pulos também).
+- "Sem flash" entra junto com o flash da câmera.
+- Teste `capitulo1_conquistas_test.gd` (13).

@@ -37,6 +37,7 @@ func _dancar() -> void:
  var clipe: Animation=p.anim.get_animation(DANCA)
  p.start_action(DANCA,clipe.length/DURACAO if clipe.length>DURACAO else 1.0)
  game.sound.ui("seta")
+ if game.conquistas!=null: game.conquistas.contar("danca")
 
 func tick(dt: float) -> void:
  if not ativa: return

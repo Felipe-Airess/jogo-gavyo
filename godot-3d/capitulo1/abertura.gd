@@ -35,6 +35,7 @@ var rotas: Dictionary={}
 func start(owner_game: Node3D) -> void:
  game=owner_game
  clock=0.0; active=true; noite=false
+ if game.conquistas!=null: game.conquistas.nova_partida()
  var s=game.school
  var porta=_porta("3 Informática")
  var dentro: Vector3=porta+Vector3(0,0,-.5)

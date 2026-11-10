@@ -150,6 +150,7 @@ func _ready() -> void:
  add_child(objectives); objectives.setup(self)
  fluxo=preload("res://capitulo1/fluxo.gd").new(); fluxo.setup(self)
  empanados=preload("res://capitulo1/empanados.gd").new(); empanados.setup(self)
+ conquistas=preload("res://capitulo1/conquistas.gd").new(); conquistas.setup(self)
  if touch!=null: touch._layout()
  if qa_mode:
   var qa=load("res://capitulo1/qa.gd").new()
@@ -422,6 +423,7 @@ func morte_direta() -> void:
 const MORTE_CENA:=1.5
 const PRETO:=1.5
 func _cena_morte() -> void:
+ if conquistas!=null: conquistas.contar("morte")
  player.hidden=false
  player.start_action("novo/U_Morte",player.anim.get_animation("novo/U_Morte").length/(MORTE_CENA+.4))
  escape_blackout=MORTE_CENA+PRETO
@@ -454,6 +456,7 @@ func carregar_brilho() -> void:
 var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1,"cabeca_grande":false,"cabeca_grande_liberada":false}
 var empanados: RefCounted
 var sofa: RefCounted
+var conquistas: RefCounted
 var cabeca_grande:=false
 var cabeca_grande_liberada:=false:
  get: return bool(opcoes.get("cabeca_grande_liberada",false))
@@ -588,6 +591,7 @@ func _process(dt: float) -> void:
  else: pressure.tick(self,dt)
  if medo!=null: medo.tick(dt)
  if observacao!=null: observacao.tick(dt)
+ if conquistas!=null and started: conquistas.tick(dt)
  if player.dead:
   if objectives!=null: objectives.close_screen()
   player.animate(dt)
@@ -696,6 +700,7 @@ func _physics_process(dt: float) -> void:
    sound.emit_at("portao",school.gate_at); gate_sound_played=true
   if t>=1 and player.motion.consume("finished"):
    phase="ending"; ending_clock=0
+   if conquistas!=null: conquistas.fugiu()
    player.state="idle"; player.play("guarda"); player.animate(0)
   return
  if phase=="ending":
@@ -1235,8 +1240,10 @@ func interact() -> void:
    var hide=school.hides[i]
    _begin_interaction("hide",null,hide["inside"]+hide["normal"]*.38+Vector3.UP*1.05,-hide["normal"],"novo/Chest_Open",i); return
  var direction: Vector3=view.movement(raw_movement())
- if parkour!=null and parkour.tentar(direction): return
- try_vault(player,player.facing if direction.length()<.1 else direction,false)
+ if parkour!=null and parkour.tentar(direction):
+  if conquistas!=null: conquistas.contar("mesa")
+  return
+ if try_vault(player,player.facing if direction.length()<.1 else direction,false) and conquistas!=null: conquistas.contar("mesa")
 
 func _near_looking(at: Vector3,distance: float) -> bool:
  var delta=at-(player.position+Vector3.UP*.9)
@@ -1282,6 +1289,7 @@ func _leave_hide() -> void:
 
 ## Vocalizações monstruosas fornecidas por Felipe, carregadas como recursos.
 func _cultist_shout(e: CharacterBody3D) -> void:
+ if conquistas!=null: conquistas.contar("grito")
  sound.shout(e)
  _spread_alert(e)
  hud.say("Um cultista gritou. Corra!",2)
