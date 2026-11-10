@@ -180,6 +180,7 @@ func _ready() -> void:
  # Arte (Felipe, 09/11): móveis por tipo de sala, depois de tudo montado
  # (para desviar de portas, esconderijos, itens e ventilação).
  mobilia=preload("res://capitulo1/mapa/mobilia.gd").new(); mobilia.montar(self)
+ sofa=preload("res://capitulo1/sofa.gd").new(); sofa.setup(self)
  caminho=CAMINHO.new(); caminho.setup(self)
  celular=CELULAR.new(); add_child(celular); celular.setup(self)
  observacao=preload("res://capitulo1/observacao.gd").new(); observacao.setup(self)
@@ -452,6 +453,7 @@ func carregar_brilho() -> void:
 ## sensibilidade do mouse, inverter Y, reduzir efeitos e tamanho da legenda.
 var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1,"cabeca_grande":false,"cabeca_grande_liberada":false}
 var empanados: RefCounted
+var sofa: RefCounted
 var cabeca_grande:=false
 var cabeca_grande_liberada:=false:
  get: return bool(opcoes.get("cabeca_grande_liberada",false))
@@ -717,7 +719,8 @@ func _physics_process(dt: float) -> void:
   impact_pause=maxf(0,impact_pause-dt); return
  fatigue=maxf(0,fatigue-dt*(.18 if player.state!="attack" else .01))
  turn_cooldown=maxf(0,turn_cooldown-dt)
- if not tool_active.is_empty():
+ if sofa!=null and sofa.sentado: sofa.tick(dt)
+ elif not tool_active.is_empty():
   _tool_tick(dt)
  else: _player_tick(dt)
  if protected_target!=null and player.state not in ["attack","pair"]: protected_target=null
@@ -1185,12 +1188,14 @@ func interact() -> void:
   return
  if objectives.modal: return
  if player.hidden: _leave_hide(); return
+ if sofa!=null and sofa.sentado: sofa.levantar(); return
  if player.state=="hang":
   vault["climb"]=true; player.clock=float(vault["hang_clock"]); player.state="vault"; return
  if player.state not in ["idle","heal","hang"] and not player.hidden: return
  if fluxo!=null and fluxo.interact(): return
  if objectives.interact(): return
  if medo!=null and medo.abrir_caixa(): return
+ if sofa!=null and sofa.interagir(): return
  if ventilacao!=null and ventilacao.tentar_entrar(): return
  if not bag_found and player.position.distance_to(school.bag_at)<1.7 and player.position.y>2.5:
   if not objectives.has_bag_keys() and not (fluxo!=null and fluxo.legado_concluido): hud.say(objectives.text("porta_trancada"),4); return
@@ -1285,6 +1290,7 @@ func context_text() -> String:
  # Cenas primeiro: na abertura Miguel passa pela grade e não pode pedir senha.
  if phase in ["intro","sighting","discovery","gate_jump","ending","cozinha","duto","laboratorio","danca"]: return ""
  if fluxo!=null and not fluxo.prompt().is_empty(): return fluxo.prompt()
+ if sofa!=null and not sofa.texto().is_empty(): return sofa.texto()
  if escape.active or escape_blackout>0: return ""
  if objectives!=null:
   var nearby=objectives.prompt()

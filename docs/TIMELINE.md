@@ -952,3 +952,11 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
 - Prompts do Uthana para a dança e a morte com punhal (Miguel e cultista).
 - Teste `capitulo1_empanados_test.gd` (15). 31 suítes; percurso 21/21.
 - Captura: [capturas/empanados-cabeca-grande-20261110.jpg](capturas/empanados-cabeca-grande-20261110.jpg).
+
+### Sofá com música — 10/11/2026 (Claude)
+- [x] [Espaço] perto do sofá do palco: Miguel senta (Sitting_Idle), de frente
+  para o refeitório, e toca a música de Felipe (MATRIX,
+  `capitulo1/musica/sofa.mp3`, lida do disco, em loop, no bus de música).
+  [Espaço] ou andar levanta e para a música. Cultistas continuam agindo.
+- Faixa versionada só depois que o repositório ficou privado; fora da web.
+- Teste `capitulo1_sofa_test.gd` (8).
