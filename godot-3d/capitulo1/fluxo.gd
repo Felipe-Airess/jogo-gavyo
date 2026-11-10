@@ -98,8 +98,9 @@ func atualizar_lousa() -> void:
  if escrita==null: return
  revelada=game.bag_found and game.phone_light and game.player.position.distance_to(lousa.global_position)<5.0
  escrita.text=_textos_lousa[1 if revelada else 0]
+## O que está escrito na lousa (inteiro), lido ou não.
 func texto_lousa() -> String:
- return escrita.text
+ return _textos_lousa[1] if not _textos_lousa.is_empty() else escrita.text
 
 func _fechaduras() -> void:
  var d=game.objectives.bag_door
