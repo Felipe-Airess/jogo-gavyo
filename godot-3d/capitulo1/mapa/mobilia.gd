@@ -139,6 +139,11 @@ func _pontos_a_evitar() -> void:
   for g in game.ventilacao.grades: _evitar.append([g["pos"],1.6])
  if game.medo!=null and game.medo.caixa!=null: _evitar.append([game.medo.caixa.position,1.4])
  if game.laboratorio!=null and "esconderijo" in game.laboratorio: _evitar.append([game.laboratorio.esconderijo,1.5])
+ # Lousa da senha e cadeado da grade (fluxo): ler e operar exigem chegar perto.
+ if game.fluxo!=null:
+  var lousa: Vector3=game.fluxo.lousa.global_position
+  _evitar.append([Vector3(lousa.x,lousa.y-1.65,lousa.z),2.4])
+  _evitar.append([game.fluxo.ponto_grade(),1.6])
  # Itens de objetivo (chave, faca, notas, pistas): o jogo exige linha de
  # visão do peito de Miguel até o item, então nada em volta.
  if game.objectives!=null:
