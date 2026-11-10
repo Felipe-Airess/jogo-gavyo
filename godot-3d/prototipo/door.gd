@@ -75,12 +75,17 @@ func set_open(value: bool, instant := false) -> void:
   motion.kill()
  if instant:
   pivot.rotation.y=swing if opened else 0.0
-  moving=false
+  moving=false; body.collision_layer=0 if opened else 1
   return
  moving=true
+ # Folha sem colisão enquanto gira: não empurra nem prende quem está no
+ # caminho (a porta abre de onde Miguel está, sem ele ir até a maçaneta).
+ body.collision_layer=0
  motion=create_tween()
  motion.tween_property(pivot,"rotation:y",swing if opened else 0.0,.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
- motion.tween_callback(func(): moving=false; game._build_paths())
+ # Aberta, a folha fica encostada no batente e não prende ninguém; só a
+ # porta fechada bloqueia.
+ motion.tween_callback(func(): moving=false; body.collision_layer=0 if opened else 1; game._build_paths())
 
 func peek_anchor(player_position: Vector3) -> Dictionary:
  var side=1.0 if (player_position-global_position).dot(normal)>0 else -1.0

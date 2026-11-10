@@ -422,6 +422,20 @@ func morte_direta() -> void:
 ## então vem a tela preta de 1,5 s antes do checkpoint.
 const MORTE_CENA:=1.5
 const PRETO:=1.5
+## Porta (Felipe, 10/11): Miguel não anda até a maçaneta; vira, estica o braço
+## de onde está e a porta abre no meio do gesto. Mais rápido e sem travar.
+const PORTA_GESTO:=.22
+func _porta_rapida(door: Node3D,handle: Vector3) -> void:
+ # Um gesto por vez por porta (apertar de novo no meio não faz abre-fecha).
+ if door.moving or elapsed<float(door.get_meta("gesto_ate",-1.0)): return
+ door.set_meta("gesto_ate",elapsed+PORTA_GESTO+.7)
+ peek_door=null
+ var para: Vector3=handle-player.position; para.y=0
+ if para.length()>.05: player.face(player.position+para,1.0)
+ player.start_action("novo/Interact",1.9)
+ if not door.opened: door.swing=1.65 if (player.position-door.global_position).dot(door.normal)>0 else -1.65
+ get_tree().create_timer(PORTA_GESTO).timeout.connect(func(): if is_instance_valid(door) and not door.moving: door.toggle())
+
 ## Sala dos professores sem a chave: um bilhete manda para o vestiário da
 ## quadra (level design 10/11: leva o jogador à metade oeste da escola).
 var bilhete_lido:=false
@@ -1240,7 +1254,7 @@ func interact() -> void:
    if fluxo!=null: fluxo.atualizar_trancas()
    var side=1.0 if (player.position-door.global_position).dot(door.normal)>0 else -1.0
    var handle: Vector3=door.handle_point(side)
-   _begin_interaction("door",door,handle,-door.normal*side,"novo/Interact"); return
+   _porta_rapida(door,handle); return
  for item in school.pickups:
   if not item["taken"] and _near_looking(item["at"],1.5):
    item["taken"]=true; item["node"].visible=false

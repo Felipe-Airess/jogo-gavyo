@@ -40,6 +40,7 @@ func setup(owner_game: Node3D) -> void:
   a["susto"]=false; b["susto"]=d[2]  # o susto é ao sair do lado B
   a["nome"]=d[0]; b["nome"]=d[1]
   grades.append(a); grades.append(b)
+ _montar_tunel()
 
 ## Grade na parede da sala voltada para a outra sala, a 35 cm do chão.
 func _grade(sala: Dictionary,outra: Dictionary) -> Dictionary:
@@ -70,6 +71,47 @@ func _grade(sala: Dictionary,outra: Dictionary) -> Dictionary:
   var b2=MeshInstance3D.new(); var bm2=BoxMesh.new(); bm2.size=borda[0]; b2.mesh=bm2; b2.material_override=metal; b2.position=borda[1]; no.add_child(b2)
  return {"pos":pos,"normal":-eixo,"no":no}
 
+## Interior do duto (Felipe, 10/11: "fazer a transição dele dentro do duto").
+## Um túnel de metal fora do mapa (abaixo dele): Miguel rasteja por dentro com
+## a câmera atrás; os sons continuam saindo do caminho real entre as salas.
+const TUNEL_ORIGEM:=Vector3(0,60,-200)   # longe do mapa, acima da neblina rasteira
+const TUNEL_LARGURA:=.95
+const TUNEL_ALTURA:=.75
+const TUNEL_COMPRIMENTO:=9.0
+var tunel: Node3D
+var _real:=Vector3.ZERO      # posição no mundo (entre as duas salas)
+func _montar_tunel() -> void:
+ tunel=Node3D.new(); tunel.name="InteriorDoDuto"; game.add_child(tunel)
+ tunel.position=TUNEL_ORIGEM
+ var chapa:=StandardMaterial3D.new(); chapa.albedo_color=Color(.30,.32,.33); chapa.metallic=.5; chapa.roughness=.55
+ var sujo:=StandardMaterial3D.new(); sujo.albedo_color=Color(.13,.12,.10); sujo.roughness=1.0
+ var L:=TUNEL_COMPRIMENTO; var w:=TUNEL_LARGURA; var h:=TUNEL_ALTURA
+ for parte in [[Vector3(w,.03,L),Vector3(0,-.015,L*.5),sujo],[Vector3(w,.03,L),Vector3(0,h+.015,L*.5),chapa],
+  [Vector3(.03,h,L),Vector3(-w*.5-.015,h*.5,L*.5),chapa],[Vector3(.03,h,L),Vector3(w*.5+.015,h*.5,L*.5),chapa]]:
+  _peca(parte[0],parte[1],parte[2])
+ # Emendas das chapas a cada 1,2 m (dão leitura de movimento).
+ var z:=.6
+ while z<L:
+  for e in [[Vector3(w+.02,.02,.04),Vector3(0,h-.005,z)],[Vector3(.02,h,.04),Vector3(-w*.5+.005,h*.5,z)],[Vector3(.02,h,.04),Vector3(w*.5-.005,h*.5,z)]]:
+   _peca(e[0],e[1],chapa)
+  z+=1.2
+ # Frestas de luz no teto (grades de outras salas) e poeira no chão.
+ var fresta:=StandardMaterial3D.new(); fresta.albedo_color=Color(.9,.9,.8); fresta.emission_enabled=true
+ fresta.emission=Color(.8,.85,1.0); fresta.emission_energy_multiplier=1.5
+ for zf in [2.0,5.0,7.6]:
+  for i in 4: _peca(Vector3(.5,.005,.03),Vector3(0,h-.002,zf+i*.07),fresta)
+  var luz:=OmniLight3D.new(); luz.light_color=Color(.7,.78,1.0); luz.light_energy=.9; luz.omni_range=2.2
+  luz.shadow_enabled=false; tunel.add_child(luz); luz.position=Vector3(0,h-.1,zf+.1)
+ for pz in [1.3,3.4,6.1]: _peca(Vector3(.3,.01,.25),Vector3(.15 if int(pz)%2==0 else -.18,.006,pz),sujo)
+ # Grade de saída no fim, com luz atrás.
+ for i in 7: _peca(Vector3(.03,h-.08,.03),Vector3(-.36+i*.12,h*.5,L-.05),chapa)
+ var saida:=OmniLight3D.new(); saida.light_color=Color(1,.9,.7); saida.light_energy=1.4; saida.omni_range=2.5
+ saida.shadow_enabled=false; tunel.add_child(saida); saida.position=Vector3(0,h*.5,L+.3)
+ tunel.visible=false
+func _peca(tam: Vector3,pos: Vector3,m: Material) -> void:
+ var mi:=MeshInstance3D.new(); var bm:=BoxMesh.new(); bm.size=tam; mi.mesh=bm; mi.material_override=m
+ mi.position=pos; mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; tunel.add_child(mi)
+
 func perto() -> Dictionary:
  if estado!="": return {}
  for g in grades:
@@ -90,29 +132,35 @@ func tentar_entrar() -> bool:
  game.phase="duto"
  return true
 
+## Só um piscar ao passar pela grade (entrando e saindo); o resto é visto.
 func preto() -> bool:
- return estado=="dentro" or (estado=="entrando" and clock>ENTRAR) or (estado=="saindo" and clock<ESCURECER)
+ return (estado=="entrando" and clock>ENTRAR) or (estado=="dentro" and clock<.12) or (estado=="saindo" and clock<ESCURECER)
 
 func tick(dt: float) -> void:
  clock+=dt
  var p=game.player
  if estado=="entrando":
-  var alvo: Vector3=de["pos"]+de["normal"]*.55; alvo.y=p.position.y
-  p.position=p.position.lerp(alvo,minf(1.0,dt*6.0)); p.face(de["pos"],dt)
-  # Agacha e entra rastejando (U_Rastejar, Uthana).
-  if clock<ENTRAR*.35: p.play("andaFrente")
-  else: p.start_action("novo/U_Rastejar")
+  # Já abaixado: rasteja até a grade (antes chegava em pé e atravessava a parede).
+  var alvo: Vector3=de["pos"]+de["normal"]*.75; alvo.y=p.position.y
+  p.position=p.position.lerp(alvo,minf(1.0,dt*4.0)); p.face(de["pos"],1.0)
+  p.start_action("novo/U_Rastejar")
   if clock>=ENTRAR+ESCURECER:
    estado="dentro"; clock=0.0
-   p.hidden=true; p.model.visible=false
+   p.hidden=true
+   _real=p.position; tunel.visible=true
  elif estado=="dentro":
   _som-=dt
-  if _som<=0: _som=.55; game.sound.emit_at("roupa",p.position,-14)
-  # Miguel "rasteja" pelo duto: posição acompanha (para som e câmera).
-  p.position=de["pos"].lerp(para["pos"],clampf(clock/duracao,0,1))*Vector3(1,0,1)+Vector3.UP*p.position.y
+  var u: float=clampf(clock/duracao,0,1)
+  # No mundo: o caminho real entre as salas (sons, IA). Na tela: o túnel.
+  _real=de["pos"].lerp(para["pos"],u)*Vector3(1,0,1)+Vector3.UP*de["pos"].y
+  if _som<=0: _som=.55; game.sound.emit_at("roupa",_real,-14)
+  p.position=TUNEL_ORIGEM+Vector3(0,0,.4+u*(TUNEL_COMPRIMENTO-1.0))
+  p.face(p.position+Vector3(0,0,1),1.0)
+  p.start_action("novo/U_Rastejar")
   # Antes do rosto: o ambiente some no fim do duto.
   if para["susto"] and not susto_usado and clock>duracao-1.6 and game.medo!=null: game.medo.silenciar(.15)
   if clock>=duracao:
+   tunel.visible=false
    p.position=Vector3(para["pos"].x,para["pos"].y-.45,para["pos"].z)+para["normal"]*.6
    if para["susto"] and not susto_usado: _iniciar_susto()
    else: estado="saindo"; clock=0.0; _sair()
@@ -132,6 +180,7 @@ func tick(dt: float) -> void:
 
 func _sair() -> void:
  var p=game.player
+ if is_instance_valid(tunel): tunel.visible=false
  p.hidden=false; p.model.visible=true
  p.face(p.position+para["normal"],1.0)
  game.view.yaw=atan2(-para["normal"].x,-para["normal"].z)
@@ -161,5 +210,8 @@ func shot() -> Array:
   # Por dentro da grade, olhando para fora e para cima: o rosto encostado.
   var olho: Vector3=para["pos"]-para["normal"]*.25
   return [olho,rosto.bone_point("Head"),62.0]
+ if estado=="dentro":
+  # Dentro do túnel: atrás e um pouco acima, olhando para a frente.
+  return [p.position+Vector3(0,.55,-1.15),p.position+Vector3(0,.2,1.6),66.0]
  var g: Dictionary=para if estado=="saindo" else de
  return [p.position-g["normal"]*-1.6+Vector3.UP*1.3,p.position+Vector3.UP*.5,58.0]
