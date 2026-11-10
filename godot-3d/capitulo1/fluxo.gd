@@ -81,9 +81,25 @@ func _lousa() -> void:
  var s=game.school
  lousa=_peca(Vector3(3,1.4,.07),s.cel(7,4.7,s.LEVEL+1.65),Color(.80,.80,.77))   # quadro branco (10/11)
  lousa.name="SenhaNaLousa"
- var label=Label3D.new();label.text="[PROVISÓRIO]  3 x 9 = 27\n"+CODIGO+"      7 x 2 = 14"
+ # Meio apagada (level design 10/11): os dois últimos dígitos só aparecem
+ # com a lanterna do celular acesa e perto (marca de pincel que reflete).
+ var label=Label3D.new();label.text="[PROVISÓRIO]  3 x 9 = 27\n"+CODIGO.substr(0,2)+" _ _"
  label.font=load("res://prototipo/interface.ttf");label.font_size=40;label.pixel_size=.005
  label.modulate=Color(.10,.18,.50);label.outline_size=0;label.position.z=.05;lousa.add_child(label)   # pincel azul
+ escrita=label
+ _textos_lousa=["[PROVISÓRIO]  3 x 9 = 27\n"+CODIGO.substr(0,2)+" _ _",
+  "[PROVISÓRIO]  3 x 9 = 27    7 x 2 = 14\n"+CODIGO.substr(0,2)+" "+CODIGO.substr(2)]
+
+var escrita: Label3D
+var _textos_lousa: Array=[]
+var revelada:=false
+## Lanterna acesa e perto da lousa: o resto da senha aparece (pincel que reflete).
+func atualizar_lousa() -> void:
+ if escrita==null: return
+ revelada=game.bag_found and game.phone_light and game.player.position.distance_to(lousa.global_position)<5.0
+ escrita.text=_textos_lousa[1 if revelada else 0]
+func texto_lousa() -> String:
+ return escrita.text
 
 func _fechaduras() -> void:
  var d=game.objectives.bag_door
@@ -147,6 +163,7 @@ func interact() -> bool:
   if game.player.position.y<game.school.LEVEL-.25:game.hud.say(game.objectives.text("fluxo_grade"),4);return true
   abrir_teclado();return true
  if not senha_lida and perto(lousa.position,2.6):
+  if not revelada: game.hud.say(game.objectives.text("fluxo_senha_apagada"),5);return true
   senha_lida=true;game.hud.say(game.objectives.text("fluxo_descobriu_senha")+" · "+CODIGO,6);return true
  if not telhado_quebrado and game.player.position.distance_to(ponto_chute())<2.0:
   _comecar("chute",ponto_chute(),"Kicking",1.5);return true

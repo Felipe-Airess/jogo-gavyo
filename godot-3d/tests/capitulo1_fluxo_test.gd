@@ -59,7 +59,12 @@ func run() -> void:
  # Leitura da senha usa a interação de teclado, alcance e olhar reais.
  await fixture(f.lousa.position+Vector3(0,-1.65,.95),f.lousa.position)
  await key(KEY_SPACE)
- check(f.senha_lida and f.lousa.find_children("*","Label3D",true,false)[0].text.contains(f.CODIGO),"Espaço na lousa lê a senha entre a matéria")
+ # Level design 10/11: meio apagada; o resto aparece com a lanterna do celular.
+ check(not f.senha_lida and not f.lousa.find_children("*","Label3D",true,false)[0].text.contains(f.CODIGO),"sem lanterna a senha está meio apagada")
+ game.bag_found=true; game.phone_light=true; f.atualizar_lousa()
+ await key(KEY_SPACE)
+ check(f.senha_lida and f.texto_lousa().replace(" ","").replace("\n","").replace("_","").contains(f.CODIGO),"com a lanterna, Espaço na lousa lê a senha entre a matéria")
+ game.phone_light=false
  # O teclado não deve ser aberto por baixo da grade.
  await fixture(f.ponto_grade()-Vector3(.8,4.35,0),f.ponto_grade())
  game.interact()

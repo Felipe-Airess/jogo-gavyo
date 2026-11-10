@@ -242,7 +242,7 @@
   {
     "id": "fluxo_chaves",
     "titulo": "[PROVISÓRIO] Objetivo · três chaves",
-    "texto": "[PROVISÓRIO] Encontre as três chaves no térreo: Secretaria, Coordenação e Sala dos professores."
+    "texto": "[PROVISÓRIO] Encontre as três chaves: Secretaria, Coordenação e a dos professores."
   },
   {
     "id": "fluxo_cantina",
@@ -313,5 +313,15 @@
     "id": "pensamento_grade",
     "titulo": "[PROVISÓRIO] Pensamento",
     "texto": "[PROVISÓRIO] Com a senha, dá para abrir a grade por cima e descer pela escada."
+  },
+  {
+    "id": "fluxo_senha_apagada",
+    "titulo": "[PROVISÓRIO] Lousa",
+    "texto": "[PROVISÓRIO] Tá meio apagado… com a lanterna do celular dá pra ver o resto."
+  },
+  {
+    "id": "bilhete_professores",
+    "titulo": "[PROVISÓRIO] Bilhete",
+    "texto": "[PROVISÓRIO] Bilhete na mesa: \"A chave da sala ficou no vestiário da quadra.\""
   }
 ]

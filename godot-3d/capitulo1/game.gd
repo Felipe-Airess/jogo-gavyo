@@ -422,6 +422,16 @@ func morte_direta() -> void:
 ## então vem a tela preta de 1,5 s antes do checkpoint.
 const MORTE_CENA:=1.5
 const PRETO:=1.5
+## Sala dos professores sem a chave: um bilhete manda para o vestiário da
+## quadra (level design 10/11: leva o jogador à metade oeste da escola).
+var bilhete_lido:=false
+func _bilhete_professores() -> void:
+ if bilhete_lido or phase!="investigate" or objectives==null: return
+ if school.ambiente_de(player.position)!="Sala dos professores": return
+ if "chave_professores" in objectives.collected: return
+ bilhete_lido=true
+ hud.say(objectives.text("bilhete_professores"),7)
+
 func _cena_morte() -> void:
  if conquistas!=null: conquistas.contar("morte")
  player.hidden=false
@@ -592,6 +602,7 @@ func _process(dt: float) -> void:
  if medo!=null: medo.tick(dt)
  if observacao!=null: observacao.tick(dt)
  if conquistas!=null and started: conquistas.tick(dt)
+ _bilhete_professores()
  if player.dead:
   if objectives!=null: objectives.close_screen()
   player.animate(dt)
@@ -618,6 +629,7 @@ func _process(dt: float) -> void:
   flashlight.global_position=from
   if from.distance_squared_to(aim)>.01: flashlight.look_at(aim)
  phone_prop.visible=bag_found and (recording or phone_light or (phase=="ending" and ending_clock<6.5))
+ if fluxo!=null: fluxo.atualizar_lousa()
  player.tool_pose=recording or not tool_active.is_empty()
  burst_clock=maxf(0,burst_clock-dt)
  sound.tick(dt)

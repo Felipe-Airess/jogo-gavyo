@@ -76,6 +76,7 @@ func montar(owner_game: Node3D) -> void:
   elif nome=="Materiais de esportes": _deposito(nome,r)
   elif nome=="Estoque da cozinha": _deposito(nome,r)
  _palco()
+ _barricada()
  _rua()
  _commit()
 
@@ -86,6 +87,20 @@ func _palco() -> void:
  if escola.palco_topo==Vector3.ZERO: return
  sofa_at=escola.palco_topo
  por("sofa",sofa_at,0.0,true,Color(.05,.05,.055))
+
+## Barricada de carteiras no corredor de cima (level design 10/11): a parede
+## da grade (superior.txt, linha 27) ganha um monte de carteiras e cadeiras na
+## frente, empilhadas tortas, para ler como entulho e não como fim de corredor.
+const BARRICADA:=[Vector2(87,27),Vector2(88,27),Vector2(89,27)]
+func _barricada() -> void:
+ var y: float=escola.LEVEL
+ var giros:=[.3,-.5,1.2,2.6,-1.9,.9]
+ var k:=0
+ for c in BARRICADA:
+  for lado in [.75,-.75]:   # dos dois lados da parede
+   var p: Vector3=escola.cel(c.x,c.y+lado,y)
+   por("carteira_conjunto",p,giros[k%giros.size()]); k+=1
+   if k%2==0: por("carteira_conjunto",p+Vector3(.15,.78,0),giros[(k+2)%giros.size()]+PI); k+=1
 
 ## Rua do lado de fora do portão 1 (Felipe, 09/11): postes de luz amarela,
 ## carros estacionados e casas atrás do muro do fundo.

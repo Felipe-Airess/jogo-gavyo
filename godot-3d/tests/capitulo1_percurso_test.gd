@@ -267,8 +267,12 @@ func run() -> void:
  if ok: ok=await walk(s.cel(7.5,9,s.LEVEL),"sala vizinha à bolsa",.4)
  if ok: ok=await walk(s.cel(7,6.2,s.LEVEL),"lousa com senha",.3)
  if ok:
-  look_at_target(game.fluxo.lousa.position);await step();game.interact();await step();game.view.pitch=-.12
- check(game.fluxo.senha_lida,"lê o código rabiscado na lousa da sala vizinha")
+  # Meio apagada: sem lanterna só dá "tá apagado"; com a lanterna lê o resto.
+  look_at_target(game.fluxo.lousa.position);await step();game.interact();await step()
+  check(not game.fluxo.senha_lida,"sem lanterna a senha está meio apagada")
+  key(KEY_L,true);await step();key(KEY_L,false);await step();await step()
+  game.interact();await step();game.view.pitch=-.12
+ check(game.fluxo.senha_lida,"lê o código rabiscado na lousa da sala vizinha (com a lanterna)")
  if ok: ok=await walk(s.cel(7.5,9,s.LEVEL),"voltar da lousa",.4)
  if ok: ok=await walk(s.cel(7.5,12,s.LEVEL),"sair da sala vizinha",.4)
  if ok: ok=await walk(NIVEL.ponto(s,"corredor_superior"),"corredor na volta")
@@ -276,7 +280,7 @@ func run() -> void:
  if ok:
   look_at_target(game.fluxo.ponto_grade());await step();game.interact();await step()
   check(game.fluxo.modal,"cadeado pode ser operado pelo lado superior")
-  var escrita: String=game.fluxo.lousa.get_child(1).text
+  var escrita: String=game.fluxo.texto_lousa().replace(" ","").replace("\n","").replace("_","")
   var code: String=game.fluxo.CODIGO
   check(escrita.contains(code),"código usado no cadeado existe na lousa do cenário")
   for digit in code:

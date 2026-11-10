@@ -23,7 +23,7 @@ func run() -> void:
  check(not o.unlock(door) and door.locked,"sem chaves a porta da bolsa continua trancada")
  o.pegar_na_cena("chave")
  check(o.has_key() and not o.has_bag_keys() and not o.unlock(door),"chave da cozinha é separada e não abre a bolsa")
- var destinations={"chave_secretaria":"Secretaria","chave_coordenacao":"Coordenação","chave_professores":"Sala dos professores"}
+ var destinations={"chave_secretaria":"Secretaria","chave_coordenacao":"Coordenação","chave_professores":"Vestiário da quadra"}   # bilhete na sala dos professores manda para a quadra (10/11)
  for id in o.BAG_KEYS:
   check(game.school.ambiente_de(o.position_of(id))==destinations[id],id+" está dentro da sala térrea aprovada")
   check(not o.collect(id),id+" não pode ser coletada à distância")

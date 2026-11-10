@@ -20,7 +20,7 @@ extends RefCounted
 
 ## Postos (1..7 da grade) que continuam caçadores. 1 = avistamento roteirizado;
 ## 5 e 6 ficam perto das salas das chaves e da cozinha.
-const CACADORES:=[1,5,6]
+const CACADORES:=[1,5,7]   # 7 = quadra (level design 10/11); 6 virou observador
 const OBS_DIST:=Vector2(10.0,28.0)
 const OBS_ESPERA:=Vector2(40.0,85.0)     # alívio entre aparições
 const VISTO_PARA_SUMIR:=.6
