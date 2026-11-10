@@ -8,14 +8,20 @@ extends RefCounted
 ## Só toca clipes e enquadra; nunca escreve pose de osso.
 
 const TOTAL:=5
-const DANCA:="novo/U_Danca"   # dança do Uthana (Felipe, 10/11)
-const DURACAO:=4.0
+## Dança principal (Felipe, 10/11): breakdance com giro de cabeça (Mixamo),
+## em três partes. A do Uthana (U_Danca) fica de reserva.
+const DANCA:="novo/Headspin_Start"
+const SEQUENCIA:=[["novo/Headspin_Start",2.93],["novo/Head_Spinning",2.3],["novo/Headspin_End",2.27]]
+const RESERVA:="novo/U_Danca"
+const DURACAO:=7.5   # soma da SEQUENCIA
 
 var game: Node3D
 var ativa:=false
 var clock:=0.0
 var fase_antes:="investigate"
 var giro:=0.0
+var _parte:=0
+var _parte_ate:=0.0
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -33,8 +39,8 @@ func _dancar() -> void:
  ativa=true; clock=0.0; giro=randf()*TAU
  fase_antes=game.phase; game.phase="danca"
  p.velocity=Vector3.ZERO; p.state="danca"
- var clipe: Animation=p.anim.get_animation(DANCA)
- p.start_action(DANCA,clipe.length/DURACAO if clipe.length>DURACAO else 1.0)
+ _parte=0; _parte_ate=SEQUENCIA[0][1]
+ p.start_action(SEQUENCIA[0][0])
  game.sound.ui("seta")
  if game.conquistas!=null: game.conquistas.contar("danca")
 
@@ -42,6 +48,9 @@ func tick(dt: float) -> void:
  if not ativa: return
  clock+=dt
  game.player.velocity=Vector3.ZERO
+ if clock>=_parte_ate and _parte<SEQUENCIA.size()-1:
+  _parte+=1; _parte_ate+=SEQUENCIA[_parte][1]
+  game.player.start_action(SEQUENCIA[_parte][0])
  game.player.animate(dt)
  if clock>=DURACAO: terminar()
 

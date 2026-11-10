@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bv6homdjevviv"
-path="res://.godot/imported/Headspin End.fbx-67794753ac0422cce61476975dc1574d.scn"
+uid="uid://c8b2ccf7axfsq"
+path="res://.godot/imported/Headspin_End.fbx-6a1c7f714da7b2c7b25fcc6922780dbe.scn"
 
 [deps]
 
-source_file="res://capitulo1/assets/animacoes/uthana/Headspin End.fbx"
-dest_files=["res://.godot/imported/Headspin End.fbx-67794753ac0422cce61476975dc1574d.scn"]
+source_file="res://capitulo1/animacoes/mixamo/Headspin_End.fbx"
+dest_files=["res://.godot/imported/Headspin_End.fbx-6a1c7f714da7b2c7b25fcc6922780dbe.scn"]
 
 [params]
 
@@ -32,12 +32,24 @@ animation/import=true
 animation/fps=30
 animation/trimming=true
 animation/remove_immutable_tracks=true
-animation/import_rest_as_RESET=false
+animation/import_rest_as_RESET=true
 import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Skeleton3D": {
+"retarget/bone_map": Resource("res://capitulo1/animacoes/mixamo/mapa_ossos_mixamo.tres"),
+"retarget/bone_renamer/rename_bones": true,
+"retarget/bone_renamer/unique_node/make_unique": false,
+"retarget/rest_fixer/apply_node_transforms": true,
+"retarget/rest_fixer/fix_silhouette/enable": true,
+"retarget/rest_fixer/normalize_position_tracks": true,
+"retarget/rest_fixer/overwrite_axis": true
+}
+}
+}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
