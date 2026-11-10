@@ -335,6 +335,9 @@ func _cozinha(nome: String,r: Dictionary) -> void:
   var p:=Vector3(x,y,z)
   if livre(p,.4): por(seq[i],p,yaw,true)
   x+=.92; i+=1
+ # Móveis de cobertura do minijogo (Miguel se esconde atrás deles).
+ if game.cozinha!=null and game.cozinha.has_method("moveis_cobertura"):
+  for m in game.cozinha.moveis_cobertura(): por(m[0],Vector3(m[1].x,y,m[1].z),m[2],true)
 
 ## Secretaria, coordenação, sala dos professores: mesas com computador,
 ## estantes nas paredes; professores com mesa grande no meio.

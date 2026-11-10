@@ -132,12 +132,12 @@
   {
     "id": "cozinha_agora",
     "titulo": "[PROVISÓRIO] Cozinha · janela aberta",
-    "texto": "[PROVISÓRIO] AGORA · [Espaço/toque] passar para a próxima parede"
+    "texto": "[PROVISÓRIO] AGORA · [Espaço/toque] ir agachado até o próximo móvel"
   },
   {
     "id": "cozinha_espera",
     "titulo": "[PROVISÓRIO] Cozinha · espere",
-    "texto": "[PROVISÓRIO] Ele está olhando… espere ele virar o rosto."
+    "texto": "[PROVISÓRIO] Ele está olhando… fique parado atrás do móvel."
   },
   {
     "id": "cozinha_saida",
@@ -323,5 +323,10 @@
     "id": "bilhete_professores",
     "titulo": "[PROVISÓRIO] Bilhete",
     "texto": "[PROVISÓRIO] Bilhete na mesa: \"A chave da sala ficou no vestiário da quadra.\""
+  },
+  {
+    "id": "cozinha_vira",
+    "titulo": "[PROVISÓRIO] Cozinha · vai virar",
+    "texto": "[PROVISÓRIO] Ele parou de cantar… não se mexa."
   }
 ]

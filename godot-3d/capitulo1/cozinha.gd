@@ -29,6 +29,11 @@ const VIRAR:=.8        # aviso: para de cantar, silêncio, gira devagar
 const DESVIRAR:=.3     # gira de volta para a mesa antes de abrir a janela
 const GIRO:=12.0       # velocidade do giro do corpo (antes .5: ilegível)
 
+const TABUA=preload("res://capitulo1/assets/modelos/cozinha_tabua.glb")
+const CUTELO=preload("res://capitulo1/assets/modelos/cutelo.glb")
+## Corte: gesto de trabalhar na mesa ("Interact"), não o machado por cima da
+## cabeça. [PROVISÓRIO até o corte do Uthana]
+const CLIPE_CORTE:="novo/Interact"
 var game: Node3D
 var estado:="espera"        # espera · cena · jogo · saida · feito
 var clock:=0.0
@@ -78,6 +83,10 @@ func setup(owner_game: Node3D) -> void:
  cultista.collision_layer=0; cultista.collision_mask=0
  for area in cultista.hurt_areas: area.collision_layer=0; area.collision_mask=0
  cultista.face(mesa,1.0)
+ # Cutelo preso ao osso da mão direita (só lê o osso).
+ var mao:=BoneAttachment3D.new(); mao.bone_name="RightHand"; cultista.rig.add_child(mao)
+ var cutelo: Node3D=CUTELO.instantiate(); mao.add_child(cutelo)
+ cutelo.position=Vector3(0,.06,.02); cutelo.rotation=Vector3(0,0,PI*.5)
  cantarolar=AudioStreamPlayer3D.new(); cantarolar.bus="CapituloVoz"
  var wav: AudioStreamWAV=load("res://capitulo1/assets/sons/gerados/cantarolar.wav").duplicate()
  wav.loop_mode=AudioStreamWAV.LOOP_FORWARD; wav.loop_end=int(wav.get_length()*wav.mix_rate)
@@ -105,9 +114,9 @@ func _montar_lampada() -> void:
  luz_fria=OmniLight3D.new(); luz_fria.light_color=Color(.6,.74,1.0); luz_fria.light_energy=1.5
  luz_fria.omni_range=4.5; luz_fria.shadow_enabled=false
  s.add_child(luz_fria); luz_fria.position=mesa+Vector3(.4,2.5,1.4)
- # Sangue na mesa (close da faca).
- for k in [[Vector3(.0,.0,.0),Vector3(.5,.012,.32)],[Vector3(.32,.0,.18),Vector3(.12,.012,.09)],[Vector3(-.28,.0,-.1),Vector3(.09,.012,.14)]]:
-  s.box(k[1],mesa+Vector3(0,s.KIT.BLOCO+.006,0)+k[0],"red",false)
+ # Tábua com carne, osso e sangue (Blender, 10/11) no lugar das caixas vermelhas.
+ var tabua: Node3D=TABUA.instantiate(); s.add_child(tabua)
+ tabua.global_position=mesa+Vector3(0,s.KIT.BLOCO+.002,0); tabua.rotation.y=.25
 
 func entrou() -> bool:
  return estado=="espera" and game.player.position.distance_to(porta)<1.7 and game.player.position.y<1.0
@@ -150,7 +159,7 @@ func tick(dt: float) -> void:
    cultista.face(p.position,dt*(.9 if clock<Q3+1.6 else 3.0))
    if clock>Q3+2.0 and p.position.distance_to(coberturas[0])>.05:
     p.position=coberturas[0]; p.crouched=true; p.velocity=Vector3.ZERO
-    p.face(p.position+Vector3(0,0,1),1.0)
+    _encostar(p)
   else:
    estado="jogo"; clock=0.0; _novo_ciclo(false)
  elif estado=="jogo":
@@ -168,21 +177,25 @@ func tick(dt: float) -> void:
   if passo>=0:
    passo+=dt
    var u=clampf(passo/PASSO_TEMPO,0,1)
-   p.position=passo_de.lerp(coberturas[mini(indice,coberturas.size()-1)],u)
-   p.velocity=(coberturas[mini(indice,coberturas.size()-1)]-passo_de)/PASSO_TEMPO
-   p.play("andaFrente")
+   var destino: Vector3=coberturas[mini(indice,coberturas.size()-1)]
+   p.position=passo_de.lerp(destino,u)
+   p.velocity=(destino-passo_de)/PASSO_TEMPO
+   # Agachado, olhando para onde vai (antes andava de lado, sem direção).
+   p.crouched=true; p.face(destino,dt*12.0); p.play("andaFrente")
    # Passo começado na janela termina em paz durante o aviso (virando).
-   if olhar in ["perto","desvirando"]: vigilancia+=dt*.9
+   # Mexer-se enquanto ele olha: ele vê (o móvel só esconde quem está parado).
+   if olhar in ["perto","desvirando","quase"]: vigilancia+=dt*1.6
    if u>=1.0:
-    passo=-1.0; p.velocity=Vector3.ZERO; p.start_action("novo/U_Encurralado")  # colado na parede, respirando (Uthana)
+    passo=-1.0; p.velocity=Vector3.ZERO
+    _encostar(p)
     if indice>=coberturas.size()-1:
      estado="saida"; clock=0.0
      # A chave está no canto da cozinha: a cena é obrigatória (decisão de Felipe).
      game.objectives.pegar_na_cena("chave")
   else:
-   p.velocity=Vector3.ZERO; p.start_action("novo/U_Encurralado")
-   if olhar=="perto": vigilancia+=dt*.05
-   else: vigilancia=maxf(0,vigilancia-dt*.12)
+   # Parado atrás do móvel: escondido. Olhar não acusa nada; de costas, acalma.
+   p.velocity=Vector3.ZERO
+   if olhar in ["longe","desvirando"]: vigilancia=maxf(0,vigilancia-dt*.12)
   _bipar(dt)
   if vigilancia>=1.0: _morrer()
  elif estado=="saida":
@@ -252,9 +265,9 @@ func _cortar(dt: float) -> void:
  corte-=dt
  cultista.face(mesa,dt*6.0)
  if corte<=0:
-  var clipe: Animation=cultista.anim.get_animation("novo/TreeChopping")
-  corte=clipe.length/1.4 if clipe else .9
-  cultista.start_action("novo/TreeChopping",1.4)
+  var clipe: Animation=cultista.anim.get_animation(CLIPE_CORTE)
+  corte=clipe.length/1.6 if clipe else .9
+  cultista.start_action(CLIPE_CORTE,1.6)
   game.sound.emit_at("impacto_madeira",mesa+Vector3.UP,-6)
 
 ## perto → desvirando → longe (janela, cantarolando) → virando (aviso) → perto.
@@ -307,6 +320,24 @@ func _quase(dt: float) -> void:
  else:
   cultista.velocity=Vector3.ZERO; cultista.play("guarda")
 
+## Encostado no móvel, de costas para ele e para o cultista (U_Encurralado).
+func _encostar(p) -> void:
+ var fora: Vector3=p.position-mesa; fora.y=0
+ p.face(p.position+fora.normalized(),1.0)
+ p.crouched=true
+ p.start_action("novo/U_Encurralado")
+
+## Móvel de cozinha entre Miguel e o cultista em cada cobertura (montado pela
+## mobília, que o mescla ao cenário com colisão).
+func moveis_cobertura() -> Array:
+ var r: Array=[]
+ var seq:=["armario_cozinha","geladeira","fogao","armario_cozinha"]
+ for i in coberturas.size():
+  var c: Vector3=coberturas[i]
+  var para: Vector3=mesa-c; para.y=0
+  r.append([seq[i%seq.size()],c+Vector3(0,0,signf(para.z))*.6,0.0 if para.z>0 else PI])
+ return r
+
 func _novo_ciclo(longe: bool) -> void:
  _fase("longe" if longe else "perto")
 
@@ -319,6 +350,10 @@ func apertar() -> void:
  else:
   vigilancia=minf(1.0,vigilancia+.45)
   game.sound.ui("erro")
+  # Ele ouviu: vira na hora para o lado de Miguel e o corpo enrijece.
+  cultista.face(game.player.position,1.0)
+  game.sound.emit_at("roupa",cultista.position+Vector3.UP*1.2,-2)
+  if game.view!=null: game.view.trauma=maxf(game.view.trauma,.35)
 
 func _bipar(dt: float) -> void:
  if vigilancia<.25: return
@@ -351,18 +386,39 @@ func shot() -> Array:
   if clock<Q1+1.0: return [mesa+Vector3(.55,game.school.KIT.BLOCO+.55,.55),mesa+Vector3(0,game.school.KIT.BLOCO,0),40.0]
   if clock<Q2: return [ch+Vector3(.35,-.05,.85),ch,34.0]
   # Silêncio e virada da cabeça: plano baixo (contra-plongée).
-  if clock<Q3: return [mesa+Vector3(1.5,.25,2.3),ch,48.0]
-  if clock<Q3+1.6: return [cultista.position+Vector3(.6,.35,1.4),ch,46.0]
-  if clock<Q3+2.0: return [cultista.position+Vector3(-1.2,1.6,1.8),ch,50.0]
+  # Do lado da porta (o fundo é parede e armários: antes tapava o plano).
+  if clock<Q3: return _vista(_longe_da_porta([mesa+Vector3(2.2,.3,-1.0),mesa+Vector3(-2.2,.3,-1.0),mesa+Vector3(1.4,.3,-1.3)]),ch,48.0)
+  if clock<Q3+1.6: return _vista(_longe_da_porta([cultista.position+Vector3(1.6,.35,-1.1),cultista.position+Vector3(-1.6,.35,-1.1)]),ch,46.0)
+  if clock<Q3+2.0: return _vista(_longe_da_porta([cultista.position+Vector3(2.0,1.6,-1.2),cultista.position+Vector3(-2.0,1.6,-1.2)]),ch,50.0)
  if estado=="visto" and is_instance_valid(observador):
   var oh: Vector3=observador.position+Vector3.UP*2.2
   if clock<2.0: return [head+(head-oh).normalized()*.9+Vector3(.35,.15,0),oh,50.0]
   if clock<VISTO_SOME: return [head+Vector3(0,.05,0),oh,16.0]
   return [head+(oh-head).normalized()*1.1+Vector3(.2,0,.2),head,40.0]
- # Q5 e jogo: plano vertical, Miguel colado na parede, cultista do outro lado.
- var meio: Vector3=(p.position+cultista.position)*.5
- var fundo: float=game.school.rooms["Cozinha"]["rect"].end.y+game.school.ORIGEM.z-.4
- return [Vector3(meio.x+.8,2.3,minf(meio.z+2.6,fundo)),Vector3(meio.x,.9,p.position.z),60.0]
+ # Q5 e jogo: câmera fixa no fundo da cozinha, olhando de volta para a porta
+ # ao longo do corredor da sala; Miguel vem agachado na direção dela, atrás dos
+ # móveis, e o cultista fica do outro lado. Os dois sempre no quadro.
+ var rect: Rect2=game.school.rooms["Cozinha"]["rect"]
+ var o: Vector3=game.school.ORIGEM
+ var ultimo: Vector3=coberturas[-1]
+ var lado: float=signf(ultimo.x-porta.x)
+ var x: float=clampf(ultimo.x+lado*1.4,rect.position.x+o.x+.5,rect.end.x+o.x-.5)
+ var z_meio: float=(p.position.z+cultista.position.z)*.5
+ var cam: Vector3=Vector3(x,1.95,z_meio)
+ var alvo: Vector3=Vector3((p.position.x+cultista.position.x)*.5-lado*.5,.7,z_meio)
+ return [cam,alvo,64.0]
+
+## A folha da porta aberta não tem colisão no raio, mas tapa a lente: as
+## posições a menos de 1,6 m da porta vão para o fim da lista.
+func _longe_da_porta(cands: Array) -> Array:
+ var bons: Array=cands.filter(func(c): return Vector2(c.x-porta.x,c.z-porta.z).length()>1.6)
+ return bons+cands.filter(func(c): return not c in bons)
+
+## Primeira posição com vista livre até o alvo (nos dois sentidos).
+func _vista(cands: Array,alvo: Vector3,fov: float) -> Array:
+ for c in cands:
+  if game.visible_between(c,alvo) and game.visible_between(alvo,c) and game.visible_between(c,game.player.position+Vector3.UP*.7): return [c,alvo,fov]
+ return [cands[0],alvo,fov]
 
 func save_state() -> Dictionary: return {"estado":estado if estado=="feito" else "espera"}
 func load_state(data: Dictionary) -> void:

@@ -86,8 +86,11 @@ func update(dt: float) -> void:
  elif game.phase=="cozinha" and game.cozinha!=null:
   var cz=game.cozinha
   if cz.estado=="jogo":
-   message.text=game.objectives.text("cozinha_agora") if cz.janela_aberta() else game.objectives.text("cozinha_espera")
-   message.modulate=Color(1,.95,.55) if cz.janela_aberta() else Color(.7,.7,.72)
+   # Legenda segue o estado (antes dizia "espere" até enquanto Miguel andava).
+   if cz.janela_aberta(): message.text=game.objectives.text("cozinha_agora"); message.modulate=Color(1,.95,.55)
+   elif cz.passo>=0: message.text=""
+   elif cz.olhar=="virando": message.text=game.objectives.text("cozinha_vira"); message.modulate=Color(1,.7,.35)
+   else: message.text=game.objectives.text("cozinha_espera"); message.modulate=Color(.7,.7,.72)
   else: message.text=""
   _olho(cz,size)
  elif game.phase=="laboratorio" and game.laboratorio!=null:
