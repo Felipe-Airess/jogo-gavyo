@@ -1,4 +1,4 @@
-# Prompts do Uthana — dança do empanado e morte com punhal
+# Prompts do Uthana — dança, morte com punhal, flash, faca e mancar
 
 Para Felipe gerar no Uthana (mesmo jeito das 12 de 09/11: texto → movimento,
 exportar FBX, nomear como abaixo e colocar em
@@ -16,6 +16,10 @@ punhal ritual explícito, depois Miguel sendo levado para o ritual + GAME OVER.
 | `15_cultista_punhal.fbx` | Cultista | A tall hooded cultist grabs someone by the shoulder with the left hand and thrusts a dagger forward into their stomach with the right hand, holds it, then pulls it out slowly. Ritualistic, deliberate. | 4 s |
 | `16_arrastado.fbx` | Miguel | An unconscious body being dragged on the floor by the arms, limp, head hanging, legs sliding behind. | 4 s (ciclo) |
 | `17_cultista_arrasta.fbx` | Cultista | A hooded cultist walks backwards slowly, bent over, dragging a heavy body by both wrists. | 4 s (ciclo) |
+| `18_flash_cobre_rosto.fbx` | Cultista | A hooded cultist is blinded by a bright flash: he flinches, raises both arms to cover his face, staggers back one step, then lowers his arms and looks forward again. | 4 s |
+| `19_faca_costas.fbx` | Miguel | A teenage boy sneaks up behind someone, grabs their shoulder with his left hand and stabs them in the back with a knife in his right hand, then steps back. | 4 s |
+| `20_faca_soltar.fbx` | Miguel | A teenage boy held in a grab stabs the attacker's arm with a knife, twists free and pushes away, stumbling backwards. | 4 s |
+| `21_mancar.fbx` | Miguel | A teenage boy walks while limping, favoring his right leg, slightly hunched and holding his side. | 4 s (ciclo) |
 
 Dicas (iguais às de antes): personagem parado no lugar (sem andar pela cena,
 exceto 16/17, que podem ser "in place"), câmera de lado no preview para
