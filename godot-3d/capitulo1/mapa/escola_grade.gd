@@ -674,6 +674,8 @@ func _marcas() -> void:
   var d: float=luz.global_position.distance_to(gate_at)
   if d<melhor: melhor=d; flicker=luz
 
+const ARMARIO_CORPO=preload("res://capitulo1/assets/modelos/armario_esconderijo_corpo.glb")
+const ARMARIO_PORTA=preload("res://capitulo1/assets/modelos/armario_esconderijo_porta.glb")
 ## Armário encostado na parede vizinha, aberto para o lado livre.
 ## Armário do capítulo com folha móvel; mantém as medidas do modelo anterior.
 func locker(at: Vector3,normal: Vector3) -> void:
@@ -690,6 +692,12 @@ func locker(at: Vector3,normal: Vector3) -> void:
   [Vector3(1,1,.08),Vector3(.5,.5,0)]]:
   var node=box(part[0],Vector3.ZERO,"metal")
   remove_child(node); hinge.add_child(node); node.position=part[1]
+ # Visual modelado no Blender (10/11/2026): corpo e porta nas mesmas medidas;
+ # as caixas continuam só como colisão (a porta abre pela mesma dobradiça).
+ if ARMARIO_CORPO!=null:
+  for m in cabinet.find_children("*","MeshInstance3D",true,false): m.visible=false
+  cabinet.add_child(ARMARIO_CORPO.instantiate())
+  hinge.add_child(ARMARIO_PORTA.instantiate())
  hides.append({"inside":at,"entry":at+normal*.95,"normal":normal,"hinge":hinge,"opened":false})
 
 func set_hide_open(index: int,on: bool,instant:=false) -> void:

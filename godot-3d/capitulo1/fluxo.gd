@@ -79,11 +79,11 @@ func _acesso() -> void:
 
 func _lousa() -> void:
  var s=game.school
- lousa=_peca(Vector3(3,1.4,.07),s.cel(7,4.7,s.LEVEL+1.65),Color(.06,.19,.13))
+ lousa=_peca(Vector3(3,1.4,.07),s.cel(7,4.7,s.LEVEL+1.65),Color(.80,.80,.77))   # quadro branco (10/11)
  lousa.name="SenhaNaLousa"
  var label=Label3D.new();label.text="[PROVISÓRIO]  3 x 9 = 27\n"+CODIGO+"      7 x 2 = 14"
  label.font=load("res://prototipo/interface.ttf");label.font_size=40;label.pixel_size=.005
- label.modulate=Color(.8,.84,.74);label.position.z=.05;lousa.add_child(label)
+ label.modulate=Color(.10,.18,.50);label.outline_size=0;label.position.z=.05;lousa.add_child(label)   # pincel azul
 
 func _fechaduras() -> void:
  var d=game.objectives.bag_door

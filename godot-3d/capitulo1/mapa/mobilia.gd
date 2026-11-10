@@ -12,6 +12,8 @@ const DIR:="res://capitulo1/assets/kenney/"
 ## nome → [arquivo, largura real em m (eixo x do modelo)]
 const MODELOS:={
  "carteira":["moveis/desk.glb",1.0],
+ # Modelados no Blender (10/11/2026, tools/blender/): caminho completo.
+ "carteira_conjunto":["res://capitulo1/assets/modelos/carteira_conjunto.glb",.61],
  "cadeira_carteira":["moveis/chairDesk.glb",.48],
  "mesa_professor":["moveis/desk.glb",1.3],
  "mesa":["moveis/table.glb",1.6],
@@ -170,7 +172,7 @@ func livre(p: Vector3,raio:=.5) -> bool:
 func _modelo(chave: String) -> Dictionary:
  if _cache.has(chave): return _cache[chave]
  var info: Array=MODELOS[chave]
- var cena: Node=load(DIR+info[0]).instantiate()
+ var cena: Node=load(info[0] if String(info[0]).begins_with("res://") else DIR+info[0]).instantiate()
  var partes: Array=[]; var caixa:=AABB(); var primeiro:=true
  for m in cena.find_children("*","MeshInstance3D",true,false):
   var t:=Transform3D(); var n: Node=m
@@ -268,16 +270,27 @@ func _aula(nome: String,r: Dictionary) -> void:
   while col<meia_larg-.6:
    var p: Vector3=centro+para_lousa*fila+lateral*col
    if livre(p,.55):
-    por("carteira",p,yaw,true)
-    por("cadeira_carteira",p-para_lousa*.55,yaw)
+    # Mesa e cadeira presas (conjunto do Blender); a mesa fica em "p".
+    por("carteira_conjunto",p-para_lousa*.28,yaw,true)
    col+=1.25
   fila-=1.3
 
+## Quadro branco de pincel (Felipe, 10/11/2026): superfície branca um pouco
+## manchada, moldura de alumínio, bandeja com dois pincéis e apagador.
 func _lousa(parede: Vector3,normal: Vector3,largura: float) -> void:
- var verde:=Color(.10,.22,.15); var madeira:=Color(.38,.27,.17)
+ var branco:=Color(.80,.80,.77); var aluminio:=Color(.55,.56,.58)
  var lateral:=Vector3(absf(normal.z),0,absf(normal.x))
- _caixa(parede-normal*.0+Vector3.UP*1.55,lateral*largura+Vector3.UP*1.15+normal.abs()*.03,verde)
- _caixa(parede-normal*.04+Vector3.UP*.95,lateral*largura+Vector3.UP*.05+normal.abs()*.1,madeira)
+ var meio: Vector3=parede+Vector3.UP*1.55
+ _caixa(meio,lateral*largura+Vector3.UP*1.15+normal.abs()*.025,branco)
+ # Moldura: topo, base e laterais.
+ for dy in [.6,-.6]: _caixa(meio+Vector3.UP*dy-normal*.012,lateral*(largura+.06)+Vector3.UP*.04+normal.abs()*.04,aluminio)
+ for dx in [-.5,.5]: _caixa(meio+lateral*(largura+.02)*dx-normal*.012,lateral*.04+Vector3.UP*1.24+normal.abs()*.04,aluminio)
+ # Bandeja com pincéis (azul e preto) e apagador.
+ var bandeja: Vector3=meio-Vector3.UP*.66-normal*.05
+ _caixa(bandeja,lateral*largura*.9+Vector3.UP*.02+normal.abs()*.08,aluminio)
+ _caixa(bandeja+lateral*largura*.2-normal*.01+Vector3.UP*.025,lateral*.13+Vector3.UP*.02+normal.abs()*.02,Color(.10,.18,.45))
+ _caixa(bandeja+lateral*largura*.26-normal*.01+Vector3.UP*.025,lateral*.13+Vector3.UP*.02+normal.abs()*.02,Color(.06,.06,.07))
+ _caixa(bandeja-lateral*largura*.25-normal*.01+Vector3.UP*.03,lateral*.15+Vector3.UP*.04+normal.abs()*.05,Color(.30,.30,.32))
 
 ## Caixa simples (lousa, moldura) direto no visual mesclado.
 func _caixa(centro: Vector3,tam: Vector3,cor: Color) -> void:

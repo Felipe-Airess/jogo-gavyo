@@ -973,3 +973,14 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   `user://configuracao.cfg` (contadores de mortes, danças e pulos também).
 - "Sem flash" entra junto com o flash da câmera.
 - Teste `capitulo1_conquistas_test.gd` (13).
+
+### Blender na nuvem e primeiros modelos — 10/11/2026 (Claude)
+- Blender 4.0.2 instalado na máquina da nuvem (apt; some ao fim da sessão).
+  Scripts em `tools/blender/` (modelar → renderizar 4 vistas → exportar .glb).
+- [x] Armário-esconderijo (corpo + porta na mesma dobradiça; colisão e lógica
+  iguais), carteira em conjunto (mesa + cadeira de tubo) e quadro branco de
+  pincel (salas e a lousa da senha, em pincel azul).
+- Felipe tem modelos prontos dessas coisas: trocar quando ele mandar. Foco
+  agora: level design.
+- Testes rodados: capitulo1 (37), caça (34), fluxo (31), nível (15). Suíte
+  completa não rodada depois desta troca.
