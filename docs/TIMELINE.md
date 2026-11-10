@@ -1006,3 +1006,8 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
 - O clipe U_MortePunhal da Uthana ajoelha e depois levanta: por isso o corte vem logo após ele cair sentado.
 - O painel "MIGUEL MORREU" e a legenda do agarrão ficam escondidos durante a cena.
 - Captura: `docs/capturas/morte-punhal-20261110.png`.
+
+## 2026-11-10 — Cadeado da grade com 4 rodas
+- `capitulo1/cadeado_ui.gd` substitui o teclado numérico: cadeado desenhado com haste, quatro rodas que giram animadas, roda escolhida em âmbar, tremor ao errar.
+- PC: ←→ escolhem a roda, ↑↓ giram, números escrevem e avançam, Backspace volta, Enter testa, Esc fecha. Toque/mouse: ▲▼ em cada roda (alvos 64×48), ABRIR e FECHAR.
+- Senha e abertura continuam em `fluxo.gd` (`digitar`). Captura: `docs/capturas/cadeado-rodas-20261110.png`.

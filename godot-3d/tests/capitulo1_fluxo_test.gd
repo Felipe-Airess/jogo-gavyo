@@ -75,9 +75,12 @@ func run() -> void:
  check(f.modal and f.painel.visible,"interação real abre o cadeado pelo corredor superior")
  await process_frame
  await key(KEY_1);await key(KEY_1);await key(KEY_1);await key(KEY_1);await key(KEY_ENTER)
- check(not f.grade_aberta and f.grade_corpo.collision_layer==1 and f.entrada=="","senha errada mantém colisão e limpa o teclado")
+ check(not f.grade_aberta and f.grade_corpo.collision_layer==1 and f.entrada=="0000","senha errada mantém colisão e zera as rodas")
  await key(KEY_9);await key(KEY_BACKSPACE)
- check(f.entrada.is_empty(),"Backspace apaga o dígito do cadeado no PC")
+ check(f.entrada=="0000","Backspace zera a roda do cadeado no PC")
+ await key(KEY_UP);await key(KEY_UP);await key(KEY_RIGHT);await key(KEY_DOWN)
+ check(f.entrada=="2900","setas giram e trocam a roda do cadeado")
+ await key(KEY_LEFT);await key(KEY_LEFT)
  for digit in f.CODIGO:await key(KEY_0+int(digit))
  await key(KEY_ENTER);await physics_frame
  check(f.grade_aberta and not f.modal and f.grade_corpo.collision_layer==0 and is_equal_approx(f.grade_pivo.rotation.y,PI*.5),"teclado PC abre a grade articulada com a senha correta")
@@ -89,9 +92,10 @@ func run() -> void:
  f.abrir_teclado();await process_frame;await process_frame
  print("FLUXO_INPUT tela=%s viewport=%s transform=%s processa=%s"%[root.size,root.get_visible_rect(),root.get_screen_transform(),game.touch.is_processing_input()])
  check(not Input.emulate_mouse_from_touch and f.botoes.all(func(b):return b.size.x>=64 and b.size.y>=48),"cadeado oferece alvos grandes no toque sem emular mouse")
- for digit in f.CODIGO:await touch_value(digit)
+ for i in 4:
+  for n in int(f.CODIGO[i]):await tap(f.botoes[i*2])
  check(f.entrada==f.CODIGO,"toques reais preenchem os quatro dígitos")
- await touch_value("OK");await physics_frame
+ await touch_value("ABRIR");await physics_frame
  check(f.grade_aberta and not f.modal and f.grade_corpo.collision_layer==0,"OK por toque abre a grade e devolve o controle")
  f.restore_state(layout);f.abrir_teclado();await process_frame
  for digit in f.CODIGO:await key(KEY_0+int(digit))

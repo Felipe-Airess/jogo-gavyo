@@ -24,8 +24,7 @@ var mascara:=1
 var modal:=false
 var entrada:=""
 var camada: CanvasLayer
-var painel: PanelContainer
-var visor: Label
+var painel: Control
 var botoes: Array[Button]=[]
 
 func setup(owner_game: Node3D) -> void:
@@ -225,44 +224,52 @@ func cancelar() -> void:
  fechar_teclado()
  if modo!="":_sair()
 
+const CADEADO:=preload("res://capitulo1/cadeado_ui.gd")
 func _teclado() -> void:
  camada=CanvasLayer.new();camada.layer=85;game.add_child(camada)
- painel=PanelContainer.new();painel.visible=false;camada.add_child(painel)
- var column=VBoxContainer.new();painel.add_child(column)
- visor=Label.new();visor.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;visor.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;visor.custom_minimum_size=Vector2(336,64);column.add_child(visor)
- var grid=GridContainer.new();grid.columns=4;column.add_child(grid)
- for value in ["1","2","3","4","5","6","7","8","9","←","0","OK"]:
-  var b=Button.new();b.text=value;b.custom_minimum_size=Vector2(84,64);grid.add_child(b);botoes.append(b)
-  b.pressed.connect(digitar.bind(value))
- var close=Button.new();close.text=game.objectives.text("fechar");close.custom_minimum_size.y=52;column.add_child(close);botoes.append(close);close.pressed.connect(fechar_teclado)
+ painel=CADEADO.new();painel.visible=false;camada.add_child(painel)
+ botoes=painel.botoes
+ painel.testar.connect(func(_c):digitar("OK"))
+ painel.fechar.connect(fechar_teclado)
+ painel.mudou.connect(func():entrada=painel.codigo())
 func abrir_teclado() -> void:
- modal=true;entrada="";_visor();painel.visible=true
- painel.reset_size()
- painel.position=(game.get_viewport().get_visible_rect().size-painel.get_combined_minimum_size())*.5
+ modal=true;painel.reiniciar();_visor();painel.visible=true
+ painel.position=((game.get_viewport().get_visible_rect().size-painel.size)*.5-Vector2(0,40)).max(Vector2.ZERO)
  if game.touch!=null:game.touch.release_all()
  Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-func _visor() -> void:visor.text=game.objectives.text("fluxo_grade")+"\n"+entrada.rpad(4,"_")
+func _visor() -> void:
+ entrada=painel.codigo();painel.titulo="CADEADO DA GRADE"
+## Compatível com o teclado antigo: dígito escreve na roda escolhida e avança,
+## "←" volta uma roda, "OK" testa a combinação das quatro rodas.
 func digitar(value: String) -> void:
  if value=="OK":
-  if entrada==CODIGO:
+  if painel.codigo()==CODIGO:
+   painel.acertou()
    grade_aberta=true;grade_pivo.rotation.y=PI*.5;grade_corpo.collision_layer=0
    game.sound.emit_at("portao",ponto_grade(),-8);fechar_teclado();game._build_paths()
    if game.caminho!=null:game.caminho._montar_grade()
-  else:entrada="";game.hud.say(game.objectives.text("fluxo_codigo_errado"),3);_visor()
- elif value=="←":entrada=entrada.left(maxi(0,entrada.length()-1));_visor()
- elif entrada.length()<4:entrada+=value;_visor()
+  else:
+   painel.errou();painel.reiniciar();painel.tremor=.45
+   game.hud.say(game.objectives.text("fluxo_codigo_errado"),3)
+ elif value=="←":painel.voltar()
+ elif value.is_valid_int():painel.escrever(int(value))
+ _visor()
 func fechar_teclado() -> void:
  modal=false
  if painel!=null:painel.visible=false
  if game!=null:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if game.touch!=null or game.qa_mode or game.paused else Input.MOUSE_MODE_CAPTURED
 func handle_key(event: InputEvent) -> bool:
  if not modal:return false
- if event is InputEventKey and event.pressed and not event.echo:
-  if event.keycode==KEY_ESCAPE:fechar_teclado()
+ if event is InputEventKey and event.pressed:
+  if event.keycode==KEY_ESCAPE and not event.echo:fechar_teclado()
   elif event.keycode==KEY_BACKSPACE:digitar("←")
-  elif event.keycode in [KEY_ENTER,KEY_KP_ENTER]:digitar("OK")
-  elif event.keycode>=KEY_0 and event.keycode<=KEY_9:digitar(str(event.keycode-KEY_0))
-  elif event.keycode>=KEY_KP_0 and event.keycode<=KEY_KP_9:digitar(str(event.keycode-KEY_KP_0))
+  elif event.keycode in [KEY_ENTER,KEY_KP_ENTER] and not event.echo:digitar("OK")
+  elif event.keycode in [KEY_UP,KEY_W]:painel.girar_roda(painel.sel,1);_visor()
+  elif event.keycode in [KEY_DOWN,KEY_S]:painel.girar_roda(painel.sel,-1);_visor()
+  elif event.keycode in [KEY_LEFT,KEY_A]:painel.mover(-1)
+  elif event.keycode in [KEY_RIGHT,KEY_D]:painel.mover(1)
+  elif event.keycode>=KEY_0 and event.keycode<=KEY_9 and not event.echo:digitar(str(event.keycode-KEY_0))
+  elif event.keycode>=KEY_KP_0 and event.keycode<=KEY_KP_9 and not event.echo:digitar(str(event.keycode-KEY_KP_0))
  return true
 func handle_touch(event: InputEvent) -> bool:
  if not modal or not (event is InputEventScreenTouch or event is InputEventScreenDrag):return false
