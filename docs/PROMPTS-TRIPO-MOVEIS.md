@@ -15,9 +15,9 @@ Comece pelos que aparecem na rota principal: 1, 2, 3, 5, 6, 7.
    ```
    low poly game asset, Brazilian public school student desk with chair attached, grey tubular steel frame, light beige laminate tabletop, worn, simple shapes, isolated, no background
    ```
-2. `lousa.glb`: lousa verde
+2. `lousa.glb`: quadro branco (Felipe, 10/11: lousa branca de pincel)
    ```
-   low poly game asset, wide dark green school chalkboard with thin wooden frame and chalk tray, wall mounted, faint chalk smudges, isolated
+   low poly game asset, wide white dry-erase whiteboard for a Brazilian school classroom, about 3 meters wide and 1.2 meters tall, thin silver aluminum frame, narrow aluminum marker tray along the bottom edge holding two whiteboard markers (one blue, one black) and a grey felt eraser, glossy white surface with faint grey ghost marks of old erased writing, wall mounted, front view, isolated, no background
    ```
 3. `armario_aco.glb`: armário de aço
    ```
