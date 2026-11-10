@@ -67,3 +67,30 @@ Comece pelos que aparecem na rota principal: 1, 2, 3, 5, 6, 7.
 Depois de gerar: se algum sair ruim, gere de novo com o mesmo prompt (varia
 bastante). Eu reduzo os polígonos, acerto a escala e passo tudo para a paleta
 do jogo.
+
+## Objetos da história (hoje são caixas improvisadas) — 10/11/2026
+
+14. `empanado.glb`: empanado colecionável
+    ```
+    low poly game asset, single golden fried chicken nugget, crispy breaded texture, slightly irregular shape, isolated
+    ```
+15. `punhal.glb`: punhal ritual do perseguidor
+    ```
+    low poly game asset, ritual dagger with long thin curved blade, dark wooden handle wrapped in black cloth, small bird skull pommel, isolated
+    ```
+16. `faca.glb`: faca de cozinha (item de Miguel)
+    ```
+    low poly game asset, common kitchen knife with black plastic handle and steel blade, isolated
+    ```
+17. `celular.glb`: celular de Miguel
+    ```
+    low poly game asset, cheap black Android smartphone with cracked screen protector and a simple phone case, isolated
+    ```
+18. `bolsa.glb`: bolsa de Miguel
+    ```
+    low poly game asset, worn black school backpack with green details, half zipped, isolated
+    ```
+19. `rede.glb`: rede de dormir (quarto do Felipe, final)
+    ```
+    low poly game asset, Brazilian cotton hammock hanging between two wooden posts, striped green and white fabric, isolated
+    ```
