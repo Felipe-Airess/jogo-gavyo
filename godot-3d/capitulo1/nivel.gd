@@ -41,6 +41,8 @@ const BEATS:=[
 ## estacionamento -> corredor aberto. Sul: corredorzinho -> frente de 2/1
 ## Contabilidade -> rampa -> corredor aberto. (Há ainda a volta pelo refeitório
 ## e pela passagem do portão, que cai no mesmo corredor sul.)
+## Rota norte FECHADA por Felipe (10/11/2026): a faixa ao lado da sala virou
+## parede/vazio. Fica só como início/fim de referência; o ritual é pelo sul.
 const ROUTE_NORTH:=[Vector2(62,20),Vector2(54,16),Vector2(49,14),Vector2(43,13),Vector2(39,12)]
 const ROUTE_SOUTH:=[Vector2(62,30),Vector2(54,33),Vector2(54,38),Vector2(54,41),Vector2(45,41),Vector2(39,41),Vector2(39,27),Vector2(39,12)]
 ## Gargalos (células) para provar que uma rota não depende da outra.
@@ -60,7 +62,7 @@ const PONTOS:={
  "vao_do_patio":[Vector2(38,11),0],       # vão para o corredor aberto
  "patio_aberto":[Vector2(70,27),0],
  "corredor_aberto":[Vector2(39,27),0],
- "saida":[Vector2(60,65),0],
+ "saida":[Vector2(78,65),0],          # corredor do portão (pátio do sul removido, 10/11)
  "passagem_portao":[Vector2(78,63),0],
  "refeitorio":[Vector2(90,23),0],
  "avistamento":[Vector2(53,41),0],       # vê o primeiro cultista entrar no corredor

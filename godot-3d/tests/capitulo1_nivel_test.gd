@@ -48,7 +48,8 @@ func run() -> void:
  var acorda: Vector2i=s.celula_de(s.spawn)
  var portao: Vector2i=s.celula_de(s.gate_at-Vector3(0,0,1.0))
  check(reachable(g,s,start,goal,Rect2i()),"pátio aberto alcança o pátio de química")
- check(reachable(g,s,start,goal,NIVEL.CHOKE_SOUTH),"rota norte funciona sozinha (sul bloqueada)")
+ # Felipe (10/11): a rota norte foi fechada no mapa; só existe a do sul.
+ check(not reachable(g,s,start,goal,NIVEL.CHOKE_SOUTH),"rota norte fechada (decisão de Felipe)")
  check(reachable(g,s,start,goal,NIVEL.CHOKE_NORTH),"rota sul funciona sozinha (norte bloqueada)")
  check(reachable(g,s,Vector2(acorda),goal,Rect2i()),"de onde Miguel acorda até o pátio de química")
  check(reachable(g,s,goal,Vector2(portao),Rect2i()),"do pátio de química até o portão 1")
@@ -84,7 +85,6 @@ func run() -> void:
     var v=middle+Vector2i(dx,dz)
     if Vector2(dx,dz).length()>2 or not g.is_in_boundsv(v) or g.is_point_solid(v): continue
     g.set_point_solid(v,true); occupied.append(v)
- check(reachable(g,s,start,goal,NIVEL.CHOKE_SOUTH),"rota norte desvia dos oito postos ocupados")
  check(reachable(g,s,start,goal,NIVEL.CHOKE_NORTH),"rota sul desvia dos oito postos ocupados")
  check(reachable(g,s,Vector2(acorda),goal,Rect2i()) and reachable(g,s,goal,Vector2(portao),Rect2i()),"postos ocupados não bloqueiam caminho obrigatório nem fuga")
  for v in occupied: g.set_point_solid(v,false)
@@ -99,7 +99,7 @@ func run() -> void:
     var top: float=body.to_global(c.position).y+w.y*.5
     if top>.8 and top<3.3 and w.x<4.5 and w.z<4.5 and body.to_global(c.position).y<2: covers.append(body.to_global(c.position))
  var bare: Array=[]
- for route in [NIVEL.ROUTE_NORTH,NIVEL.ROUTE_SOUTH]:
+ for route in [NIVEL.ROUTE_SOUTH]:
   for i in route.size()-1:
    var a: Vector3=s.cel(route[i].x,route[i].y); var b: Vector3=s.cel(route[i+1].x,route[i+1].y)
    var steps:=int(a.distance_to(b))

@@ -212,7 +212,7 @@ func ceu_aberto(pos: Vector3) -> bool:
 ## Pontos do caminho principal (células do nível + marcas do mapa).
 func _caminho_principal() -> Array:
  var pts: Array=[spawn,ritual_approach,stairs_bottom,stairs_top,gate_at]
- for c in NIVEL.ROUTE_NORTH: pts.append(cel(c.x,c.y))
+ for c in NIVEL.ROUTE_SOUTH: pts.append(cel(c.x,c.y))   # rota norte fechada (10/11)
  for nome in ["frente_3_informatica","patamar","corredor_superior","patio_aberto","refeitorio","vao_do_patio","corredor_aberto"]:
   if NIVEL.PONTOS.has(nome): pts.append(NIVEL.ponto(self,nome))
  for nome in ["Cozinha","Estoque da cozinha","Materiais de esportes"]:

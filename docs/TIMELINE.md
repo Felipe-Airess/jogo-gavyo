@@ -984,3 +984,19 @@ Felipe: "travam, são injustos, parecem robôs"; ao perder Miguel: "procurar de 
   agora: level design.
 - Testes rodados: capitulo1 (37), caça (34), fluxo (31), nível (15). Suíte
   completa não rodada depois desta troca.
+
+### Mapa revisado por Felipe — 10/11/2026
+Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
+- [x] Pátio grande do sul ("Área de saída") removido; sobra o corredor coberto
+  até o portão 1. Ponto "saida" movido para esse corredor.
+- [x] Jardim do refeitório maior (o anel de relevo e colunas virou jardim).
+- [x] Faixa ao lado da sala (colunas 47–51): vazio em cima e a sala estendida
+  até a linha 15. Com isso a **rota norte até o ritual foi fechada**; só existe
+  a do sul. Quina da sala fechada (passava gente na diagonal).
+- [x] Parede nova no corredor ao lado da cozinha (coluna 76, linhas 40–43).
+- Portas mantidas como estavam (sumiram só no desenho).
+- Armário que estava na faixa foi para (45,12); posto 8 para (44,15), com
+  esconderijo a ~3 m.
+- Consequências: chave da secretaria → coordenação passa de 27 para 61 m
+  (contorna o jardim); fuga ritual → portão de 103 para 121 m.
+- Mapa da rota: [capturas/rota-principal-mapa-novo-20261110.png](capturas/rota-principal-mapa-novo-20261110.png).
