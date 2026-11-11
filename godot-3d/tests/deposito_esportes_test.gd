@@ -98,25 +98,39 @@ func run() -> void:
  game._build_paths()
  check(path_to(Vector3(41.5,0,-19)),"grade de navegação encontra saída para o refeitório")
  check(path_to(acesso),"grade de navegação alcança a aproximação do esconderijo")
- check(game.medo.caixa.position.is_equal_approx(Vector3(46.5,.25,-20.5)),"caixa roteirizada e seu gatilho preservados nas coordenadas originais")
+ check(game.medo.caixa.position.is_equal_approx(Vector3(46.5,.25,-19.5)),"caixa do susto na célula (99,16), fora da boca do armário")
  # Física dos móveis: prateleiras não são só decoração atravessável.
  p.position=Vector3(44.35,.005,-20.30)
  check(p.test_move(p.global_transform,Vector3(0,0,-1)),"nova estante tem colisão simples funcional")
- # Auditoria adicional separada: falha também na versão original, conforme
- # docs/modelagem-deposito-20261111/RELATORIO.md. Não mascarar como teste verde.
- # --auditar-armario mantém a reprovação reproduzível, sem alterar animações.
- if "--auditar-armario" in OS.get_cmdline_user_args():
-  game.medo.caixa_aberta=true
-  for tentativa in [acesso,Vector3(45.7,.005,-19.75),Vector3(46.2,.005,-19.5),Vector3(46.5,.005,-19.5),Vector3(45.5,.005,-20.8)]:
-   p.position=tentativa; p.state="idle"; look(hide["inside"]+Vector3.UP*.9)
-   game.interact()
-   print("HIDE_TRY ",tentativa," interaction=",game.interaction)
-   for i in 300:
-    if p.state!="interaction" or p.hidden: break
-    game._interaction_tick(1.0/60.0)
-    await physics_frame
-   if p.hidden: break
-  check(p.hidden,"auditoria: animação original permite entrar no armário")
+ # Entrar no armário com a caixa do susto ainda FECHADA (antes de 11/11 a
+ # caixa ficava na boca do armário e roubava o Espaço).
+ # Coordenadas fixas do depósito (deposito_esportes.gd) têm de bater com a grade:
+ # se a sala mudar de lugar no terreo.txt, este teste acusa.
+ var sala: Dictionary=s.rooms["Materiais de esportes"]
+ var DEP=load("res://capitulo1/mapa/deposito_esportes.gd")
+ check(Vector2(sala["center"].x,sala["center"].z).is_equal_approx(Vector2(DEP.ORIGEM.x,DEP.ORIGEM.z)),"ORIGEM do depósito = centro da sala na grade")
+ var r: Rect2=sala["rect"]
+ check(is_equal_approx(DEP.RECORTE.size.x,r.size.x+.802) and is_equal_approx(DEP.RECORTE.size.z,r.size.y+.802),"RECORTE do depósito = tamanho da sala na grade")
+ check(not game.medo.caixa_aberta,"caixa do susto começa fechada")
+ p.position=hide["entry"]+hide["normal"]*.5+Vector3(0,.005,0); p.state="idle"; p.velocity=Vector3.ZERO
+ look(hide["inside"]+Vector3.UP*.9)
+ await physics_frame
+ check(not game.medo.perto_da_caixa(),"mirando o armário, o Espaço não vai para a caixa")
+ game.interact()
+ for i in 300:
+  if p.hidden or game.interaction.is_empty(): break
+  game._interaction_tick(1.0/60.0)
+  await physics_frame
+ check(p.hidden,"Miguel entra no armário da salinha")
+ if p.hidden: game.interact()
+ for i in 120:
+  if not p.hidden and game.interaction.is_empty(): break
+  game._interaction_tick(1.0/60.0); await physics_frame
+ # A caixa continua abrível de frente.
+ p.state="idle"; p.position=game.medo.caixa.position+Vector3(-1.0,-.245,0); p.velocity=Vector3.ZERO
+ look(game.medo.caixa.position+Vector3.UP*.3)
+ await physics_frame
+ check(game.medo.perto_da_caixa(),"de frente para a caixa, o Espaço abre a caixa")
  print("DEPOSITO_ESPORTES: %d passed, %d failed"%[passed,failed])
  game.queue_free(); for i in 3: await process_frame
  quit(1 if failed else 0)

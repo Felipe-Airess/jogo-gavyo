@@ -60,13 +60,25 @@ func _montar_caixa() -> void:
  var s=game.school
  if not s.rooms.has("Materiais de esportes"): return
  var r: Rect2=s.rooms["Materiais de esportes"]["rect"]
- var at: Vector3=s.cel(r.end.x-1,r.position.y)  # canto do fundo
+ # Parede do fundo, uma célula ao sul do canto: o canto é do armário-esconderijo
+ # (marca & na grade). Na mesma célula a caixa tampava a boca do armário e
+ # impedia Miguel de entrar (achado de 11/11/2026).
+ var at: Vector3=s.cel(r.end.x-1,r.position.y+1)
  caixa=s.box(Vector3(.8,.5,.55),at+Vector3.UP*.25,"wood",true)
  tampa=Node3D.new(); tampa.position=at+Vector3(0,.5,-.27); s.add_child(tampa)
  var t=s.box(Vector3(.82,.05,.57),Vector3.ZERO,"wood",false); t.reparent(tampa,false); t.position=Vector3(0,.02,.27)
 
 func perto_da_caixa() -> bool:
- return caixa!=null and not caixa_aberta and game._near_looking(caixa.position+Vector3.UP*.3,1.5)
+ if caixa==null or caixa_aberta or not game._near_looking(caixa.position+Vector3.UP*.3,1.5): return false
+ # Armário ao lado: o Espaço vai para o que estiver mais no centro da mira.
+ var mira: float=_mira(caixa.position+Vector3.UP*.3)
+ for h in game.school.hides:
+  if game._near_looking(h["entry"]+Vector3.UP*.9,1.5) and _mira(h["inside"]+Vector3.UP*.9)>mira: return false
+ return true
+
+func _mira(at: Vector3) -> float:
+ var delta: Vector3=at-(game.player.position+Vector3.UP*.9)
+ return game.view.direction().dot(delta.normalized())
 
 func texto() -> String:
  return "[Espaço] Abrir caixa de materiais" if perto_da_caixa() else ""
