@@ -1074,3 +1074,22 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
   - A regra dos pés passava antes sem medir nada (o osso do tornozelo fica a 16 cm do chão); corrigido.
 - **Originais preservados:** `U_MortePunhal` e `U_CultistaPunhal` continuam na biblioteca.
 - **Capturas:** `docs/capturas/morte-punhal-rig-20261111.png` (jogo) e `docs/capturas/morte-punhal-blender-dois-corpos-20261111.png` (Blender, duas vistas).
+
+### Decisões de Felipe — formulários de 11/11/2026
+- **Corrida do Miguel:** Claude corrige no rig novo (braços, postura), com medição e prancha antes de integrar. Não espera mais a Uthana.
+- **Morte:** a pose final de lado, encolhido, fica.
+- **Flash da câmera e mancar:** Claude anima no rig (os clipes 18 e 21 da Uthana não vêm).
+- **Próximo bloco: minigames e cutscenes.**
+  - Cutscenes a revisar, todas: avistamento, descoberta do ritual, laboratório/biblioteca, duto e portão.
+  - Cozinha:
+    - o olho desenhado;
+    - mais difícil (vira mais rápido, sem padrão fixo);
+    - esconderijos destacados quando ele está de costas;
+    - medidor de ruído dos passos;
+    - **microfone real**.
+  - Ferramentas: anel de progresso (segurar enche; soltar cancela).
+  - Agarrão: refazer a animação da luta dos dois corpos no rig, como na morte.
+- **Microfone real do jogador:**
+  - vale no jogo todo: cultistas perto ouvem o barulho de verdade;
+  - opcional, começa desligado, liga no app Opções;
+  - o sistema pede permissão.
