@@ -15,7 +15,7 @@ func run() -> void:
  for i in 3: await physics_frame
  var s=game.school; var g=s.andares[0]
  var expected: Dictionary={}
- var specs: Array=L.MESAS.duplicate(); specs.append_array([L.CARRINHO,L.ESCADA,L.SOFA])
+ var specs: Array=L.MESAS.duplicate(); specs.append_array([L.CARRINHO,L.SOFA])
  for rect in specs:
   for r in range(rect.position.y,rect.end.y):
    for c in range(rect.position.x,rect.end.x): expected[Vector2i(c,r)]="%"
@@ -59,7 +59,8 @@ func run() -> void:
  check(g.ch(91,37)=="%" and game.cozinha.mesa.is_equal_approx(s.cel(91,37)),"mesa do cultista e interior da cozinha preservados")
  check(preload("res://capitulo1/fluxo.gd").PAINEL==Rect2i(87,36,3,3),"painel removível da cantina preservado")
  check(s.palco_topo.is_equal_approx(s.cel(NIVEL.PALCO_SOFA.x,NIVEL.PALCO_SOFA.y,s.KIT.PALCO)) and game.mobilia.sofa_at.is_equal_approx(s.palco_topo),"sofá acompanha o novo palco, com âncora documentada em nivel.gd")
- check(s.get_node_or_null("RampaPalco")!=null,"escadinha do palco continua com rampa física")
+ var rampa=s.get_node_or_null("RampaPalco")
+ check(rampa!=null and rampa.position.is_equal_approx(Vector3(29.5,.65,-20.5)),"escadinha e rampa traseiras mantêm a posição da versão anterior")
  var pp:=true
  for c in range(83,87): pp=pp and g.ch(c,35)=="P"
  check(pp and "P" in GRADE.PAREDES and "P" in GRADE.RETAS and "P" in GRADE.RESERVADOS,"passa-prato P registrado na grade e na parede norte da cozinha")
