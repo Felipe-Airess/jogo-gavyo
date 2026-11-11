@@ -73,6 +73,10 @@ const PONTOS:={
  "batida_passos":[Vector2(57,41),0],
 }
 
+## Refeitório 11/11: sofá acompanha o palco recuado; altura continua KIT.PALCO.
+## Coordenada fracionária = centro do suporte % (84–85,16), testada na integração.
+const PALCO_SOFA:=Vector2(84.5,16)
+
 ## Itens sobre blocos (%) ou sobre a mesa da bolsa ($): [tipo, célula, andar].
 const ITENS:=[
  ["empanado",Vector2(80,21),0],

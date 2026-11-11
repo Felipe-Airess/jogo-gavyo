@@ -10,7 +10,11 @@ var out:=""
 var modo:="clara"
 var info:=PackedStringArray()
 
-func _initialize() -> void: call_deferred("run")
+func _initialize() -> void:
+ if DisplayServer.get_name()!="headless":
+  DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS,true)
+  DisplayServer.window_set_position(Vector2i(-12000,-12000))
+ call_deferred("run")
 
 func shot(game,nome: String) -> void:
  for i in 24: await process_frame
@@ -21,7 +25,20 @@ func shot(game,nome: String) -> void:
  var dc:=lv.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
  var pr:=lv.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)
  var ob:=lv.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME)
- info.append("%s\tdesenhos=%d\tprimitivas=%d\tobjetos=%d"%[nome,dc,pr,ob])
+ var omni:=0
+ var cam: Camera3D=game.low_camera
+ for light in game.school.find_children("*","OmniLight3D",true,false):
+  if not light.is_visible_in_tree() or light.light_energy<=0: continue
+  var p: Vector3=cam.to_local(light.global_position)
+  var reach: float=light.omni_range; var depth: float=-p.z
+  if depth+reach<cam.near or depth-reach>cam.far: continue
+  if cam.projection==Camera3D.PROJECTION_ORTHOGONAL:
+   if absf(p.y)>cam.size*.5+reach or absf(p.x)>cam.size*.5*float(lv.size.x)/lv.size.y+reach: continue
+  else:
+   var v:=deg_to_rad(cam.fov*.5); var h:=atan(tan(v)*float(lv.size.x)/lv.size.y)
+   if absf(p.y)>depth*tan(v)+reach/cos(v) or absf(p.x)>depth*tan(h)+reach/cos(h): continue
+  omni+=1
+ info.append("%s\tdesenhos=%d\tprimitivas=%d\tobjetos=%d\tomni_esfera_frustum=%d"%[nome,dc,pr,ob,omni])
  print("CAPTURA ",arq)
 
 ## Câmera livre na altura do olho (1,6 m), Miguel escondido.
@@ -54,7 +71,11 @@ var _originais:={}
 var _escondidos:=[]
 func cortar(game,y: float) -> void:
  var s=game.school
- for mi in s.visual_mesclado.get_children():
+ var candidates: Array=s.visual_mesclado.get_children()
+ for node_name in ["DepositoEsportesModelado","RefeitorioModelado"]:
+  var sector=s.get_node_or_null(node_name)
+  if sector!=null: candidates.append_array(sector.get_children())
+ for mi in candidates:
   if not mi is MeshInstance3D or mi.mesh==null: continue
   var src: Mesh=mi.mesh
   var novo:=ArrayMesh.new()
@@ -66,7 +87,7 @@ func cortar(game,y: float) -> void:
     for k in v.size(): idx.append(k)
    var fica:=PackedInt32Array()
    for t in range(0,idx.size(),3):
-    if v[idx[t]].y>y and v[idx[t+1]].y>y and v[idx[t+2]].y>y: continue
+    if mi.to_global(v[idx[t]]).y>y and mi.to_global(v[idx[t+1]]).y>y and mi.to_global(v[idx[t+2]]).y>y: continue
     fica.append(idx[t]); fica.append(idx[t+1]); fica.append(idx[t+2])
    if fica.is_empty(): continue
    a[Mesh.ARRAY_INDEX]=fica
@@ -136,6 +157,10 @@ func run() -> void:
  await jogo(game,"11-jogo-porta-cozinha",Vector2(88.5,32.5),Vector2(88.5,36))
  await olho(game,"12-cozinha-porta-para-leste",Vector2(88.5,36.4),Vector2(98,38.5))
  await olho(game,"13-cozinha-porta-para-oeste",Vector2(88.5,36.4),Vector2(82,38.5))
+ # Enquadramentos adicionais; os 16 originais continuam preservados.
+ await olho(game,"14-passa-prato-observacao",Vector2(80.2,33.1),Vector2(94,37.75),1.6,1.6)
+ await olho(game,"15-frente-palco",Vector2(85,23),Vector2(85,16),1.6,1.65)
+ await olho(game,"16-passa-prato-cultista",Vector2(80,34),Vector2(91,37.75),1.6,1.45)
  var f:=FileAccess.open(out+"/"+modo+"-desempenho.tsv",FileAccess.WRITE)
  f.store_string("\n".join(info)+"\n")
  f.store_string("solidos_colisao\t%d\nportas\t%d\nmalhas_visual_mesclado\t%d\nluzes_omni\t%d\n"%[s.solidos,s.doors.size(),s.visual_mesclado.get_child_count(),s.find_children("*","OmniLight3D",true,false).size()])

@@ -25,7 +25,7 @@ func andar_livre(g,inicio: Vector2i) -> Dictionary:
    # Do alto da escada se chega ao andar de cima, não ao vão sob o patamar.
    if g.e_escada(v.x,v.y) and g.SOBE[g.chv(v)]==d and not g.e_escada(n.x,n.y): continue
    var s: String=g.chv(n)
-   if s in "#-WG%CT_" or s==" ":
+   if s in "#-WGP%CT_" or s==" ":
     if s==" ": visto[n]=true
     continue
    visto[n]=true; fila.append(n)

@@ -98,6 +98,12 @@ static func pecas() -> Dictionary:
   caixas.append(["janela",Vector3(-.5,1.55,-.02),Vector3(fim,1.58,.02)])
   p[nome]=caixas
  # Portão de grade.
+ # Passa-prato: sem barras no vão; física vem da mesma faixa da grade.
+ for nome in ["passa_prato","passa_prato_1m"]:
+  var fim:=1.5 if nome=="passa_prato" else .5
+  p[nome]=[["parede",Vector3(-.5,0,-t),Vector3(fim,PEITORIL,t)],
+   ["parede",Vector3(-.5,VERGA_PORTA,-t),Vector3(fim,h,t)]]
+ # Portão de grade.
  for nome in ["grade","grade_1m"]:
   var fim:=1.5 if nome=="grade" else .5
   var caixas: Array=[["grade",Vector3(-.5,.05,-.04),Vector3(fim,.13,.04)],["grade",Vector3(-.5,GRADE-.08,-.04),Vector3(fim,GRADE,.04)],["grade",Vector3(-.5,1.15,-.04),Vector3(fim,1.23,.04)]]
