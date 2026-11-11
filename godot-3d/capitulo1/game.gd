@@ -421,7 +421,7 @@ func morte_direta(quem: CharacterBody3D=null) -> void:
 
 ## Morte (animação do Uthana, 09/11): Miguel desaba por MORTE_CENA s e só
 ## então vem a tela preta de 1,5 s antes do checkpoint.
-const MORTE_CENA:=6.05   # punhalada + corte + arrastado (morte.gd)
+const MORTE_CENA:=7.97   # punhalada + corte + arrastado (morte.gd)
 const PRETO:=1.5
 ## Porta (Felipe, 10/11): Miguel não anda até a maçaneta; vira, estica o braço
 ## de onde está e a porta abre no meio do gesto. Mais rápido e sem travar.

@@ -5,15 +5,22 @@ extends RefCounted
 ## U_MortePunhal, U_CultistaArrasta, U_Arrastado. Pulável com [Espaço].
 ## Só posiciona atores, toca clipes e enquadra; nunca escreve pose de osso.
 
-## Medido quadro a quadro nos dois corpos (11/11): o clipe da Uthana não tinha
-## estocada; a descida foi refeita no Blender (tools/blender/punhalada.py) e as
-## mãos chegam juntas ao peito aos 2,1 s, cotovelos a 28°.
-const GOLPE:=3.0          # sobe, crava (2,1 s), Miguel desaba
-const DISTANCIA:=.45      # quadril a quadril: punho a 27 cm do peito + lâmina
-const ATRASO_MIGUEL:=.35  # Miguel só desaba depois que a lâmina entra
-## Direção da lâmina no espaço do osso RightHand: aponta da mão à base da nuca do
-## Miguel curvado no quadro do golpe (medido no jogo, 2,15 s; não chutado).
-const LAMINA_LOCAL:=Vector3(-.609,.708,-.357)
+## Segue docs/PADRAO-ANIMACAO-MORTE.md (medido em tests/capitulo1_morte_test.gd).
+## O golpe do cultista foi refeito no Blender (tools/blender/punhalada.py): o
+## tronco conduz, as duas mãos descem juntas e a lâmina entra de frente.
+## U_MortePunhal (Uthana) leva as mãos à barriga em 0,45 s do clipe: por isso
+## a reação de Miguel começa exatamente no contato.
+const CONTATO:=2.13       # contato medido no jogo (f63 do clipe editado)
+const REACAO_CLIPE:=.45   # ponto do U_MortePunhal em que ele leva as mãos à ferida
+const ATRASO_MIGUEL:=CONTATO-REACAO_CLIPE
+const GOLPE:=ATRASO_MIGUEL+3.3   # corte só com Miguel de bruços no chão
+const DISTANCIA:=.62      # quadril a quadril: sem empurrar Miguel antes do golpe (medido)
+const RECUO:=.45          # o cultista recua enquanto Miguel dobra para a frente
+const RECUO_INICIO:=CONTATO+.25
+const RECUO_DUR:=1.1
+## Direção da lâmina no espaço do osso RightHand: da mão ao peito de Miguel em
+## pé no quadro do golpe (medido no jogo; não chutado).
+const LAMINA_LOCAL:=Vector3(-.451,.645,-.617)
 const CORTE:=.25          # corte seco para preto
 const ARRASTO:=2.8        # sendo arrastado
 const DURACAO:=GOLPE+CORTE+ARRASTO
@@ -28,6 +35,8 @@ var _salvo: Dictionary={}
 var _dir: Vector3
 var _punhal: Node3D
 var _miguel_caiu:=false
+var _recuado:=0.0
+var _para:=Vector3.FORWARD
 
 func setup(owner_game: Node3D) -> void:
  game=owner_game
@@ -46,10 +55,13 @@ func iniciar(quem: CharacterBody3D) -> void:
  var para: Vector3=p.position-a.position; para.y=0
  if para.length()<.1: para=-p.facing
  para=para.normalized()
+ _para=para
  a.position=p.position-para*DISTANCIA; a.velocity=Vector3.ZERO
  a.face(p.position,1.0); p.face(a.position,1.0)
  a.start_action("novo/U_CultistaPunhal",1.0)
- _miguel_caiu=false
+ _miguel_caiu=false; _recuado=0.0
+ # Antecipação: Miguel paralisado, em pé, de frente (U_Encurralado é
+ # agachado e o fazia levantar antes do golpe).
  p.play("novo/Idle")
  if a.held_knife==null:
   var preso=BoneAttachment3D.new(); preso.bone_name="RightHand"; a.rig.add_child(preso)
@@ -69,6 +81,9 @@ func _cultista_temporario() -> CharacterBody3D:
  for area in c.hurt_areas: area.collision_layer=0; area.collision_mask=0
  return c
 
+func em_contato() -> bool:
+ return ativa and clock>=CONTATO-.05 and clock<CONTATO+.3
+
 func preto() -> bool:
  return ativa and clock>=GOLPE and clock<GOLPE+CORTE
 
@@ -87,6 +102,11 @@ func tick(dt: float) -> void:
   a.position=p.position+_dir*1.25
   a.start_action("novo/U_CultistaArrasta")
   p.start_action("novo/U_Arrastado")
+ if clock>=RECUO_INICIO and clock<GOLPE:
+  # Recua um passo enquanto Miguel dobra sobre a ferida (o manto cobre os pés).
+  var k: float=clampf((clock-RECUO_INICIO)/RECUO_DUR,0,1); k=k*k*(3-2*k)
+  var alvo: float=RECUO*k
+  a.position-=_para*(alvo-_recuado); _recuado=alvo
  if clock<GOLPE: _sem_atravessar(p,a)
  if clock>=GOLPE+CORTE:
   var passo: Vector3=_dir*VEL_ARRASTO*dt
@@ -127,14 +147,15 @@ func shot() -> Array:
  var eixo: Vector3=a.position-p.position; eixo.y=0
  eixo=eixo.normalized() if eixo.length()>.05 else Vector3.FORWARD
  var lado: Vector3=eixo.cross(Vector3.UP).normalized()
- if clock>=1.85 and clock<2.45:
-  # Golpe: 3/4 por cima do ombro de Miguel, o punhal desce dentro do quadro.
-  return [p.position-eixo*.95+lado*1.05+Vector3.UP*1.55,a.position+Vector3.UP*1.25-eixo*.15,46.0]
- if clock<2.45:
-  # Lateral aberto: sobe as mãos e crava (2,1 s).
-  return [meio+lado*2.5+Vector3.UP*1.35,meio+Vector3.UP*1.05,48.0]
+ if clock<1.7:
+  # Antecipação: lateral aberto, os dois inteiros, o punhal subindo.
+  return [meio+lado*2.6+Vector3.UP*1.35,meio+Vector3.UP*1.15,48.0]
+ if clock<CONTATO+.45:
+  # Golpe: reverso por cima do ombro do cultista; rosto e peito de Miguel e o
+  # punhal entrando (por trás de Miguel o próprio corpo dele escondia a lâmina).
+  return [a.position+eixo*.25+lado*1.55+Vector3.UP*1.5,(p.position*.7+a.position*.3)+Vector3.UP*1.15,50.0]
  if clock<GOLPE:
-  # Baixo: Miguel desabando.
-  return [p.position+lado*2.3-eixo*.9+Vector3.UP*.7,p.position+Vector3.UP*.75,52.0]
+  # Queda: lateral baixo aberto; Miguel dobra, ajoelha e cai de bruços.
+  return [meio+lado*2.8-eixo*.3+Vector3.UP*.95,p.position+Vector3.UP*.6,52.0]
  # Arrastado: câmera baixa à frente, o cultista vindo de costas.
  return [a.position+_dir*2.2+lado*.9+Vector3.UP*.6,(p.position+a.position)*.5+Vector3.UP*.4,50.0]

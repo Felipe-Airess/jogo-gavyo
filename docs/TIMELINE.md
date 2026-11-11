@@ -1027,3 +1027,29 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
 - Medido no jogo real: a ponta do punhal chega a 1 cm do tronco aos 2,18 s; a cabeça e o tronco ficam a no mínimo 0,32 m do eixo do cultista. A lâmina mira a base da nuca (Miguel está curvado no golpe).
 - Câmera do golpe: 3/4 por cima do ombro do Miguel (1,85–2,45 s). Cena total de 6,05 s; continua pulável.
 - Captura: `docs/capturas/morte-punhal-20261111.png`.
+
+## 2026-11-11 — Punhalada, segunda passada (anatomia e interação dos dois corpos)
+- Pedido do Felipe: corrigir no Blender pensando em anatomia e na interação dos dois corpos, usando as skills. Usadas: `game-dev-combat-animation` (padrão escrito antes das chaves, medir antes de olhar, regras de braço, duas câmeras) e `blender-character-workflow` (contrato de pose, contato e alcance).
+- Padrão escrito em `docs/PADRAO-ANIMACAO-MORTE.md`; as regras marcadas **teste** ficam em `tests/capitulo1_morte_test.gd` (11 verificações; entrou na suíte).
+- Leitura do clipe do Miguel (Uthana) no Blender:
+  - mãos na barriga em 0,45 s, tronco dobrado até 58° em 1,7 s, ajoelha em 1,9–2,3 s e cai de bruços em 3,2 s;
+  - ou seja, é a reação a uma facada de frente;
+  - a passada anterior (punhal na nuca com ele já curvado) contrariava o clipe.
+- Cultista (`tools/blender/punhalada.py`, reescrito):
+  - o tronco flexiona 22° começando 5 quadros antes da descida dos braços (cadeia cinética);
+  - as duas mãos descem juntas no cabo, do alto ao contato em 0,1 s no jogo;
+  - empurra 2 cm, depois o tronco estende e ele puxa o punhal de volta ao próprio peito, respirando (sem pose morta);
+  - cotovelos de 13° a 119°, 33° no golpe.
+- Sincronia (`morte.gd`):
+  - Miguel parado em pé até o golpe;
+  - a reação dele começa no contato (2,13 s);
+  - o cultista recua 45 cm enquanto Miguel dobra;
+  - o corte para o preto só vem com Miguel no chão;
+  - distância de 0,62 m, escolhida para Miguel não deslizar (0,000 m medido).
+- Medido: ponta da lâmina a 2,7 cm do osso do peito no contato; cabeça e tronco a no mínimo 0,326 m do eixo do cultista.
+- Achado de medição: no headless o `BoneAttachment3D` não acompanha o osso; o teste calcula a ponta pela pose do osso.
+- Câmera do golpe: 3/4 do lado do cultista, com o rosto e o peito de Miguel no quadro.
+- Em aberto:
+  - no instante exato do contato a manga do cultista cobre parte da lâmina;
+  - o recuo do cultista é deslocamento do ator, com os pés cobertos pelo manto.
+- Captura: `docs/capturas/morte-punhal-20261111b.png`.
