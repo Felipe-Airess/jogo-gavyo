@@ -86,6 +86,7 @@ static func montar(escola: Node3D,pai: Node3D) -> int:
      var altura: float=KIT.ALTURA if s=="#" else KIT.MEIA
      # Centro da face: no eixo da parede, recuado para o lado desta célula.
      var centro: Vector3=escola.cel(w.x,w.y,y0)-Vector3(d.x,0,d.y)*AFASTAR
+     if escola.REFEITORIO.ativo() and escola.REFEITORIO.dentro(centro+Vector3.UP): continue
      var normal:=-Vector3(d.x,0,d.y)
      var ao_longo:=Vector3(absf(d.y),0,absf(d.x))
      var bloco:=Vector2i(floori(centro.x/16.0),floori(centro.z/16.0))

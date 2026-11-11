@@ -56,5 +56,9 @@ func run() -> void:
    if game.enemy_sees(guard): visible_length+=path[i-1].distance_to(path[i])
   seen.append(visible_length/maxf(.001,comprimento(path))*100.0)
  var out={"rota_astar_m":comprimento(path),"rota_grade":points,"coberturas_ate_2m":cover,"coberturas_num":cover.size(),"familias_rota":alternatives,"definicao_rotas":"3 familias via pontos no patio / entre fileiras / faixa leste; compartilham o spawn e as portas; nao sao caminhos totalmente disjuntos","visivel_posto6_em_pe_pct":visibilidade(game,path,1.5),"visivel_posto6_agachado_pct":visibilidade(game,path,.65),"ia_posto6_em_pe_pct":seen[0],"ia_posto6_agachado_pct":seen[1],"ia_alcance_m":10.5,"ia_cone_dot":.4,"ia_frente":[guard.facing.x,guard.facing.z],"observacao_lampada_e_cultista":windows,"mesa_cozinha":[game.cozinha.mesa.x,game.cozinha.mesa.y,game.cozinha.mesa.z],"palco_topo":[s.palco_topo.x,s.palco_topo.y,s.palco_topo.z],"sofa":[game.mobilia.sofa_at.x,game.mobilia.sofa_at.y,game.mobilia.sofa_at.z]}
+ var sector=s.get_node_or_null("RefeitorioModelado")
+ if sector!=null:
+  out["materiais_refeitorio"]=sector.get_meta("materiais")
+  out["malhas_refeitorio"]=sector.get_child_count()
  var f:=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE); f.store_string(JSON.stringify(out,"  ")); f.close()
  print("REFEITORIO_METRICAS ",JSON.stringify(out)); game.queue_free(); await process_frame; quit()

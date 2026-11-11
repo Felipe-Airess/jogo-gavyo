@@ -8,6 +8,7 @@ const SOFA:=Rect2i(84,16,2,1)
 const ESCADA:=Rect2i(80,15,5,1)
 ## Felipe corrigiu a foto antiga: duas fileiras de mesas verdes, mantendo
 ## o passo de 3 m anterior; cadeiras escolares verdes soltas, sem pilha.
+const ALTURA_MESA:=.78
 const MESAS:=[Rect2i(80,21,4,2),Rect2i(87,21,4,2),Rect2i(80,24,4,2),Rect2i(87,24,4,2),Rect2i(80,27,4,2),Rect2i(87,27,4,2),Rect2i(80,30,4,2),Rect2i(87,30,4,2)]
 const CARRINHO:=Rect2i(81,33,1,1)
 const PASSA_PRATO:=Rect2i(83,35,4,1)

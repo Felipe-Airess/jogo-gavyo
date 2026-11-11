@@ -1,0 +1,68 @@
+[
+  {
+    "glb": "kit_cadeira.glb",
+    "triangulos_recursos": 484,
+    "triangulos_instanciados": 484,
+    "materiais": 3
+  },
+  {
+    "glb": "kit_carrinho.glb",
+    "triangulos_recursos": 812,
+    "triangulos_instanciados": 812,
+    "materiais": 2
+  },
+  {
+    "glb": "kit_coluna.glb",
+    "triangulos_recursos": 220,
+    "triangulos_instanciados": 220,
+    "materiais": 3
+  },
+  {
+    "glb": "kit_luminaria.glb",
+    "triangulos_recursos": 264,
+    "triangulos_instanciados": 264,
+    "materiais": 3
+  },
+  {
+    "glb": "kit_mesacadeiras.glb",
+    "triangulos_recursos": 392,
+    "triangulos_instanciados": 392,
+    "materiais": 2
+  },
+  {
+    "glb": "kit_passaprato.glb",
+    "triangulos_recursos": 772,
+    "triangulos_instanciados": 772,
+    "materiais": 3
+  },
+  {
+    "glb": "kit_sofa.glb",
+    "triangulos_recursos": 484,
+    "triangulos_instanciados": 484,
+    "materiais": 2
+  },
+  {
+    "glb": "kit_vigabeiral.glb",
+    "triangulos_recursos": 756,
+    "triangulos_instanciados": 756,
+    "materiais": 4
+  },
+  {
+    "glb": "refeitorio_arquitetura.glb",
+    "triangulos_recursos": 16002,
+    "triangulos_instanciados": 19450,
+    "materiais": 5
+  },
+  {
+    "glb": "refeitorio_mobiliario.glb",
+    "triangulos_recursos": 5780,
+    "triangulos_instanciados": 25728,
+    "materiais": 3
+  },
+  {
+    "glb": "refeitorio_sofa_revisao.glb",
+    "triangulos_recursos": 484,
+    "triangulos_instanciados": 484,
+    "materiais": 2
+  }
+]
