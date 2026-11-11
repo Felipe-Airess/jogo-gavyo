@@ -148,6 +148,21 @@ box('Duto_baixo_base',(0,-2.14,.065),(1.165,.52,.035),M['rodape'])
 for xx,yy,zz,sx,sz in [(-1.8,2.375,.63,.32,.018),(-.5,2.375,1.0,.12,.012),(1.2,-2.375,.44,.24,.016),(.85,-2.375,.47,.18,.01)]:
  box('Marca_de_uso',(xx,yy,zz),(sx,.001,sz),M['rodape'],0)
 
+# Sujeira localizada (11/11): infiltração no teto, ferrugem da grelha,
+# soleira encardida e mãos perto da maçaneta. Placas finas, sem colisão.
+M['mancha']=material('Infiltracao_amarelada',(.46,.40,.27))
+M['encardido']=material('Encardido_de_uso',(.30,.30,.26))
+for nome,pos,size in [('Infiltracao_teto',(1.75,1.70,3.247),(.95,.70,.002)),('Infiltracao_teto_borda',(1.90,1.95,3.246),(.55,.40,.002)),
+  ('Infiltracao_parede',(2.368,1.75,2.95),(.001,.80,.36))]:
+ box(nome,pos,size,M['mancha'],0)
+M['escorrido']=material('Escorrido_de_ferrugem',(.30,.22,.15))
+for dy,h,w in [(-.21,.30,.010),(-.04,.18,.007),(.17,.38,.012),(.26,.12,.006)]:
+ box('Ferrugem_escorrida',(2.369,.65+dy,2.55-h/2),(.001,w,h),M['escorrido'],0)
+box('Soleira_encardida',(-2.25,0,.0025),(.42,1.40,.002),M['encardido'],0)
+for dy,dz in [(-.55,1.08),(-.62,1.18),(-.49,1.02)]:
+ box('Marca_de_mao',(-2.368,dy,dz),(.001,.10,.07),M['encardido'],0)
+box('Rodape_lascado',(-1.0,-2.36,.07),(.30,.002,.06),M['ferrugem'],0)
+
 ACTIVE='02_MOBILIARIO'
 def shelf(prefix,x,y,w=1.8):
  d=.53; h=1.94
@@ -210,9 +225,19 @@ def ball(name,pos,r=.115,kind='basket'):
      v=center.copy(); v[(axis+1)%3]=math.cos(k*math.tau/5)*r*.40; v[(axis+2)%3]=math.sin(k*math.tau/5)*r*.40; v.normalize(); vs.append(tuple(Vector(pos)+v*(r+.0018)))
     me=bpy.data.meshes.new('Gomo'); me.from_pydata(vs,[],[list(range(5))]); ob=bpy.data.objects.new(name+'_gomo',me); COL[ACTIVE].objects.link(ob); me.materials.append(M['escuro'])
  return o
-for x,y,z,k in [(-1.38,1.99,.86,'futebol'),(-1.08,1.99,.86,'futebol'),(-.75,2.00,.86,'basket'),(-.30,2.0,1.40,'basket'),(.02,2.0,1.40,'futebol')]: ball('Bola_'+k,(x,y,z),kind=k)
+# Desgaste e bagunça (11/11): bolas fora de fila, uma largada na prateleira de baixo.
+for x,y,z,k in [(-1.42,1.96,.86,'futebol'),(-1.13,2.05,.86,'futebol'),(-.83,1.97,.86,'basket'),(-.24,2.04,1.40,'futebol'),(.20,1.99,.31,'basket')]: ball('Bola_'+k,(x,y,z),kind=k)
 # Cordão baixo impede as bolas de rolarem da prateleira.
 rod('Contencao_bolas',(-1.69,1.78,.80),(.39,1.78,.80),.007,M['aresta'])
+def girar_grupo(antes,ang,pivo):
+ from mathutils import Matrix
+ R=Matrix.Rotation(ang,4,'Z'); pv=Vector(pivo)
+ for o in set(bpy.data.objects)-antes:
+  o.location=pv+(R@(o.location-pv)); o.rotation_euler.z+=ang
+def carton_torto(name,pos,size,ang,etiqueta=None):
+ antes=set(bpy.data.objects); carton(name,pos,size)
+ if etiqueta: text(*etiqueta)
+ girar_grupo(antes,ang,(pos[0],pos[1],0))
 def carton(name,pos,size):
  x,y,z=pos; w,d,h=size
  o=box(name,(x,y,z+h/2),(w,d,h),M['caixa'],.009)
@@ -220,20 +245,25 @@ def carton(name,pos,size):
  box(name+'_fita',(x,y,z+h+.011),(.065,d+.012,.003),M['fita'],0)
  box(name+'_etiqueta',(x,y-d/2-.002,z+h*.52),(w*.50,.003,h*.32),M['papel'],0)
  return o
-carton('Caixa_redes',(-1.20,2.02,.195),(.62,.43,.34))
-carton('Caixa_jogos',(-.34,2.04,.195),(.60,.44,.30))
-carton('Caixa_arquivo',(-1.24,2.02,1.815),(.55,.43,.28))
-carton('Caixa_bamboles_acessorios',(-.52,2.02,1.815),(.56,.40,.25))
-text('Etiqueta_redes','REDES',(-1.2,1.799,.36),.047,M['tinta'])
-text('Etiqueta_jogos','JOGOS',(-.34,1.815,.34),.042,M['tinta'])
+carton_torto('Caixa_redes',(-1.20,2.02,.195),(.62,.43,.34),.07,('Etiqueta_redes','REDES',(-1.2,1.799,.36),.047,M['tinta']))
+carton_torto('Caixa_jogos',(-.36,2.05,.195),(.60,.44,.30),-.11,('Etiqueta_jogos','JOGOS',(-.36,1.825,.34),.042,M['tinta']))
+carton_torto('Caixa_arquivo',(-1.26,2.0,1.815),(.55,.43,.28),-.05)
+carton_torto('Caixa_bamboles_acessorios',(-.50,2.03,1.815),(.56,.40,.25),.14)
+# Tampa entreaberta: a caixa de acessórios foi remexida.
+for o in bpy.data.objects:
+ if o.name.startswith('Caixa_bamboles_acessorios_tampa'): o.location.z+=.035; o.location.y-=.05; o.rotation_euler.x=-.32
 for i in range(4):
- x,y,z=2.03,-1.36,.195+i*.055
+ x,y,z=2.03+[0,.022,-.012,.03][i],-1.36+[0,-.018,.014,.006][i],.195+i*.055
  box('Cone_base',(x,y,z+.018),(.28,.28,.035),M['laranja'],.015)
  cylinder('Cone_empilhado',(x,y,z+.14),.115,.24,M['laranja'],12,.025)
  cylinder('Cone_faixa',(x,y,z+.17),.067,.036,M['branco'],12,.054)
+antes=set(bpy.data.objects)
+cylinder('Cone_tombado',(0,0,0),.115,.24,M['laranja'],12,.025); cylinder('Cone_tombado_faixa',(0,0,.03),.067,.036,M['branco'],12,.054)
+for o in set(bpy.data.objects)-antes:
+ o.rotation_euler=(math.pi/2,0,.5); o.location=Vector((2.0,-.42,1.94))+Vector((o.location.x,-o.location.z,o.location.y))
 # Colchonetes dobrados sobre a segunda estante.
 for i in range(3):
- box('Colchonete',(2.03,-.75,.75+i*.07),(.42,.63,.058),M['azul'] if i!=1 else M['vermelho'],.022)
+ o=box('Colchonete',(2.03+[0,.03,-.02][i],-.75+[0,-.04,.03][i],.75+i*.07),(.42,.63,.058),M['azul'] if i!=1 else M['vermelho'],.022); o.rotation_euler.z=[0,.09,-.06][i]
  box('Colchonete_costura',(1.813,-.75,.75+i*.07),(.003,.56,.014),M['aresta'],.001)
 # Rede dobrada: trama geométrica pequena, apoiada e sem transparência cara.
 box('Rede_dobrada_volume',(-1.22,2.03,1.31),(.58,.38,.07),M['rede'],.016)
