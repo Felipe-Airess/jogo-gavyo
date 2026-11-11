@@ -279,21 +279,27 @@ no meio do capítulo, e é ali que o jogador larga. A cena 6 traz uma proposta.
 
 ---
 
-## Perguntas para o Felipe
+## Decisões do Felipe (11/11/2026, caixinhas)
 
-1. Como Miguel acaba dormindo na salinha de materiais? (Cochilou depois da tarefa?
-   Alguém o trancou?)
-2. O primeiro objetivo passa a ser "sair da escola" (portão trancado → fome →
-   cozinha), ou fica só a fome?
-3. Um observador distante no refeitório, antes da cozinha, quebra a regra "nenhum
-   cultista antes da cozinha"?
-4. Onde fica a chave da cozinha dentro da cozinha?
-5. Cozinha com furtividade livre no lugar do minigame: aprova? O olho e o medidor de
-   ruído ficam como ajuda opcional?
-6. O perseguidor observando: cutscene (hoje) ou acontecimento no mundo, que o jogador
-   pode perder?
-7. Mantém as três chaves, cada uma com uma situação diferente (exploração,
-   furtividade, susto)?
-8. O que acontece no ritual? Só a reunião em volta do gavião, ou algo que o celular
-   capta e o olho não?
-9. Abertura de dia jogável (guardar bolas na salinha): aprova?
+Valem sobre as propostas das cenas acima.
+
+| # | Tema | Decisão |
+|---|---|---|
+| 1 | Como dormiu | Cochilou na salinha depois da tarefa; ninguém percebeu. |
+| 2 | Primeiro objetivo | Sair da escola → portão trancado → fome → cozinha. |
+| 3 | Cozinha | Furtividade livre (sem minigame) + olho desenhado e medidor de ruído como ajuda opcional na tela. |
+| 4 | Chave da cozinha | Gancho perto do fogão (obriga a chegar perto do cultista). |
+| 5 | Perseguidor observando | Acontecimento no mundo, sem cutscene; dá para não ver. |
+| 6 | Três chaves | Mantém as três, cada uma diferente: Secretaria = exploração (quadro de chaves); Coordenação = furtividade (patrulha na porta); Professores = susto (telefone toca, caçador investiga). |
+| 7 | Ritual | Durante a gravação o gavião vira e encara a câmera do celular; isso dispara o perseguidor. |
+| 8 | Abertura | Jogável: Miguel guarda as bolas na salinha (1–2 min). |
+| 9 | Observador antes da cozinha | Sim: uma silhueta longe no pátio, que some. A regra antiga passa a ser "nenhum cultista **de perto** antes da cozinha". |
+| 10 | Fuga final | Ventilação achada antes = atalho; perseguidor perde tempo de verdade (arromba portas, obstáculos), sem distância fixa. **Não** entra "visto muito = mais portas trancadas". |
+| 11 | Portão 1 | O perseguidor para no portão e só olha. |
+| 12 | Saída do 3º Informática | Nada acontece: o alívio fica inteiro. |
+
+## Ainda em aberto
+
+- Todas as falas `[FALA — FELIPE]`.
+- Fotos: salinha de materiais, refeitório por dentro, cozinha, corredor de cima.
+- Câmera definitiva (1ª pessoa) depois do protótipo.
