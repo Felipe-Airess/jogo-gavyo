@@ -41,8 +41,9 @@ mesas com cadeiras escolares verdes soltas e um carrinho sobre `%`, pilares
 sobre `C` a cada 3 m. Felipe corrigiu a foto histórica: pintura alta verde,
 sem as pilhas de cadeiras brancas. Cada grupo de mesa/cadeiras ocupa 4×2 m,
 com passo de 3 m entre grupos, próximo ao espaçamento anterior. Há também
-escadinha frontal e suporte do sofá. Os `%` sob a escadinha usam a rampa
-BoxShape3D existente reorientada; os `%` do sofá continuam sobre o palco a
+escadinha traseira e suporte do sofá. A escadinha estrutural mantém o código,
+os cinco degraus e a rampa BoxShape3D originais (80–84,15), conforme correção
+de Felipe; não há escada frontal. Os `%` do sofá continuam sobre o palco a
 1,4 m, com a colisão do sofá original. O palco é estrutura, não outro móvel
 de chão. Testes conferem cada grupo contra o texto e os corpos físicos.
 

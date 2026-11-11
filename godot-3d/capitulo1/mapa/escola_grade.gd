@@ -382,7 +382,6 @@ func _volumes(n: int) -> void:
  var g=andares[n]
  for v in g.celulas("C"): _por(n,v.x,v.y,"coluna")
  for v in g.celulas("%"):
-  if n==0 and REFEITORIO_LAYOUT.escada(v): continue # escadinha montada abaixo
   _por(n,v.x,v.y,"palco" if n==0 and REFEITORIO_LAYOUT.sofa(v) else "bloco_baixo")
  for v in g.celulas("_"): _por(n,v.x,v.y,"palco")
  for v in g.celulas("="): _por(n,v.x,v.y,"relevo")
@@ -488,7 +487,7 @@ func _colisoes() -> void:
   for caixa in _mesclar(caixas):
    _solido(Vector3(caixa[0]+ORIGEM.x,caixa[4]+y0,caixa[2]+ORIGEM.z),Vector3(caixa[1]+ORIGEM.x,caixa[5]+y0,caixa[3]+ORIGEM.z))
   # Volumes baixos e colunas.
-  for rect in g.retangulos(func(c,r): return g.ch(c,r)=="%" and not (n==0 and (REFEITORIO_LAYOUT.escada(Vector2i(c,r)) or REFEITORIO_LAYOUT.sofa(Vector2i(c,r))))):
+  for rect in g.retangulos(func(c,r): return g.ch(c,r)=="%" and not (n==0 and REFEITORIO_LAYOUT.sofa(Vector2i(c,r)))):
    _solido(_canto(rect.position,y0),_canto(rect.end,y0+KIT.BLOCO),"Bloco")
   for rect in g.retangulos(func(c,r): return REFEITORIO_LAYOUT.palco(Vector2i(c,r),g) if n==0 else g.ch(c,r)=="_"):
    _solido(_canto(rect.position,y0),_canto(rect.end,y0+KIT.PALCO),"Palco")
@@ -808,10 +807,6 @@ func _escadinha_palco() -> void:
   lo=Vector2i(mini(lo.x,v.x),mini(lo.y,v.y)); hi=Vector2i(maxi(hi.x,v.x),maxi(hi.y,v.y))
  for v in celulas: if v.y==tras: c0=mini(c0,v.x)
  palco_topo=Vector3((lo.x+hi.x+1)*.5+ORIGEM.x,KIT.PALCO,(lo.y+hi.y+1)*.5+ORIGEM.z)
- # Refeitório 11/11: mesma escadinha funcional, agora na frente do palco.
- if g.chv(REFEITORIO_LAYOUT.ESCADA.position)=="%":
-  _escada_frontal_palco()
-  return
  var n:=5
  for k in n:
   var altura: float=KIT.PALCO*float(k+1)/float(n+1)
@@ -827,13 +822,3 @@ func _escadinha_palco() -> void:
  rampa.position=Vector3((x0+x1)*.5,KIT.PALCO*.5-.05,tras+.5+ORIGEM.z)
  rampa.rotation.z=atan2(KIT.PALCO,x1-x0)
 
-func _escada_frontal_palco() -> void:
- var r: Rect2i=REFEITORIO_LAYOUT.ESCADA
- var meio:=Vector2(r.position)+Vector2(r.size)*.5
- var centro: Vector3=Vector3(meio.x+ORIGEM.x,0,meio.y+ORIGEM.z)
- for k in 10:
-  var altura: float=KIT.PALCO*float(k+1)/10.0
-  box(Vector3(r.size.x,altura,float(r.size.y)/10.0),Vector3(centro.x,altura*.5,r.end.y+ORIGEM.z-(k+.5)*r.size.y/10.0),"tile",false)
- var body:=StaticBody3D.new(); body.name="RampaPalco"; body.collision_layer=1; body.collision_mask=2
- var cs:=CollisionShape3D.new(); var shape:=BoxShape3D.new(); shape.size=Vector3(r.size.x,.1,Vector2(r.size.y,KIT.PALCO).length()); cs.shape=shape; body.add_child(cs); add_child(body)
- body.position=centro+Vector3.UP*(KIT.PALCO*.5-.05); body.rotation.x=atan2(KIT.PALCO,float(r.size.y))

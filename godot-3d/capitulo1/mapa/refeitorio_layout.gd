@@ -4,7 +4,8 @@ extends RefCounted
 const AREA:=Rect2i(74,13,21,23)
 const PALCO:=Rect2i(80,15,10,3)
 const SOFA:=Rect2i(84,16,2,1)
-const ESCADA:=Rect2i(85,18,2,5)
+## Escada traseira original, subindo de oeste para leste (correção de Felipe).
+const ESCADA:=Rect2i(80,15,5,1)
 ## Felipe corrigiu a foto antiga: duas fileiras de mesas verdes, mantendo
 ## o passo de 3 m anterior; cadeiras escolares verdes soltas, sem pilha.
 const MESAS:=[Rect2i(80,21,4,2),Rect2i(87,21,4,2),Rect2i(80,24,4,2),Rect2i(87,24,4,2),Rect2i(80,27,4,2),Rect2i(87,27,4,2),Rect2i(80,30,4,2),Rect2i(87,30,4,2)]
