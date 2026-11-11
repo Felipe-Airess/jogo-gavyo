@@ -73,7 +73,7 @@ func montar(owner_game: Node3D) -> void:
   elif nome.substr(0,1).is_valid_int() or nome=="Informática 1": _aula(nome,r)
   elif nome in ADMIN: _admin(nome,r,false)
   elif nome=="Sala dos professores": _admin(nome,r,true)
-  elif nome=="Materiais de esportes": _deposito(nome,r)
+  elif nome=="Materiais de esportes" and not escola.DEPOSITO.ativo(): _deposito(nome,r)
   elif nome=="Estoque da cozinha": _deposito(nome,r)
  _palco()
  _barricada()

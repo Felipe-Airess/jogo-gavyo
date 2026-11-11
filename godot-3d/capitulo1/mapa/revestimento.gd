@@ -76,6 +76,7 @@ static func montar(escola: Node3D,pai: Node3D) -> int:
    for c in g.largura:
     if g.e_vazio(c,r) or g.e_parede(c,r) or g.e_escada(c,r): continue
     var nome: String=escola.ambiente_celula[n].get(Vector2i(c,r),"")
+    if nome=="Materiais de esportes" and escola.DEPOSITO.ativo(): continue
     var sala: bool=escola.rooms.has(nome) and escola.rooms[nome]["sala"]
     var t:=tipo(nome,g.piso(c,r),sala)
     for d in dirs:
