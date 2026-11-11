@@ -8,6 +8,8 @@ var escape_row: Control
 var escape_black: ColorRect
 
 var luz_label: Label
+var olho_arte: Control  # olho desenhado + arco de vigilância
+var _olho_abertura:=1.0
 var olho: Label      # cozinha: OLHANDO / DE COSTAS / AGORA, grande e central
 var marcador: Control  # objetivo no [Tab]: losango no próximo ponto da rota
 var marcador_texto: Label
@@ -45,7 +47,9 @@ func setup(owner_game: Node3D) -> void:
  marcador.draw.connect(_desenhar_marcador)
  marcador_texto=label(root,16); marcador_texto.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  marcador_texto.add_theme_color_override("font_outline_color",Color(0,0,0,.85)); marcador_texto.add_theme_constant_override("outline_size",6)
- olho=label(root,40); olho.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; olho.visible=false
+ olho=label(root,24); olho.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; olho.visible=false
+ olho_arte=Control.new(); olho_arte.mouse_filter=Control.MOUSE_FILTER_IGNORE; olho_arte.visible=false; root.add_child(olho_arte)
+ olho_arte.draw.connect(_desenhar_olho)
  olho.add_theme_color_override("font_outline_color",Color(0,0,0,.9)); olho.add_theme_constant_override("outline_size",10)
  titulo=label(root,72); titulo.text="G A V I Ã O"; titulo.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  titulo.add_theme_color_override("font_color",Color(.86,.88,.92))
@@ -106,7 +110,7 @@ func update(dt: float) -> void:
   if t>=3.5 and t<6.5: message.text="Enviando vídeo…  %d%%"%int(clampf((t-3.5)/2.6,0,1)*100)
   elif t>=16.0: message.text="CAPÍTULO 1 CONCLUÍDO"
   else: message.text=""
- if game.phase!="cozinha" and olho!=null: olho.visible=false
+ if game.phase!="cozinha" and olho!=null: olho.visible=false; olho_arte.visible=false
  _marcador()
  suspicion.position=Vector2(18,70)
  var level=game.vigilance_level()
@@ -287,18 +291,23 @@ func touch_text(text: String) -> String:
 ## Indicador grande da cozinha: o jogador sempre sabe para onde ele olha.
 func _olho(cz,size: Vector2) -> void:
  olho.visible=cz.estado=="jogo" and not game.paused
+ olho_arte.visible=olho.visible
  if not olho.visible: return
- olho.size=Vector2(size.x,60); olho.position=Vector2(0,size.y*.16)
+ olho_arte.size=Vector2(150,150); olho_arte.position=Vector2(size.x*.5-75,size.y*.03)
+ olho.size=Vector2(size.x,36); olho.position=Vector2(0,size.y*.03+150)
+ var alvo:=0.0 if cz.olhar=="longe" else (.45 if cz.olhar in ["virando","desvirando"] else 1.0)
+ _olho_abertura=lerpf(_olho_abertura,alvo,.18)
+ olho_arte.queue_redraw()
  var pulso:=.75+.25*sin(Time.get_ticks_msec()*.012)
  match cz.olhar:
   "longe":
-   olho.text="◌  DE COSTAS — AGORA  ◌" if cz.passo<0 else "◌  DE COSTAS  ◌"
+   olho.text="DE COSTAS — AGORA" if cz.passo<0 else "DE COSTAS"
    olho.add_theme_color_override("font_color",Color(.55,1,.55).lerp(Color.WHITE,.35*pulso))
   "virando":
-   olho.text="◐  VAI VIRAR…  ◐"
+   olho.text="VAI VIRAR…"
    olho.add_theme_color_override("font_color",Color(1,.75,.3))
   _:
-   olho.text="◉  OLHANDO  ◉"
+   olho.text="OLHANDO"
    olho.add_theme_color_override("font_color",Color(1,.3,.25,pulso))
 
 ## Marcador do objetivo (Felipe, 09/11): segurando [Tab], um losango no próximo
@@ -342,3 +351,37 @@ func _desenhar_marcador() -> void:
   marcador.draw_colored_polygon(pts,Color(0,0,0,.5))
   marcador.draw_polyline(PackedVector2Array([pts[0],pts[1],pts[2],pts[3],pts[0]]),cor,2.5)
   marcador.draw_circle(p,3.0,cor)
+
+## Olho da cozinha: aberto e vermelho quando ele olha, semicerrado quando vira,
+## fechado (verde) de costas. O arco em volta enche com a vigilância.
+func _desenhar_olho() -> void:
+ var cz=game.cozinha
+ if cz==null: return
+ var c:=olho_arte.size*.5; var r:=62.0
+ var v: float=clampf(cz.vigilancia,0,1)
+ var pulso:=.5+.5*sin(Time.get_ticks_msec()*.012)
+ olho_arte.draw_circle(c,r+10,Color(0,0,0,.45))
+ olho_arte.draw_arc(c,r+4,0,TAU,64,Color(1,1,1,.12),6,true)
+ if v>.005:
+  var cor_v:=Color(1,.85,.3).lerp(Color(1,.15,.1),v)
+  if v>.7: cor_v.a=.7+.3*pulso
+  olho_arte.draw_arc(c,r+4,-PI*.5,-PI*.5+TAU*v,64,cor_v,6,true)
+ var ab:=_olho_abertura
+ var cor:=Color(.5,1,.55) if ab<.2 else (Color(1,.7,.3) if ab<.8 else Color(1,.28,.22))
+ var w:=46.0; var h:=maxf(2.0,30.0*ab)
+ var pts:=PackedVector2Array()
+ for i in 25:
+  var t:=float(i)/24.0; pts.append(c+Vector2(lerpf(-w,w,t),-sin(t*PI)*h))
+ for i in range(1,24):
+  var t:=1.0-float(i)/24.0; pts.append(c+Vector2(lerpf(-w,w,t),sin(t*PI)*h))
+ if ab>.15:
+  olho_arte.draw_colored_polygon(pts,Color(.92,.88,.82,.9))
+  var ir:=minf(h,20.0)
+  olho_arte.draw_circle(c,ir,cor.darkened(.15))
+  olho_arte.draw_circle(c,ir*.45,Color(0,0,0))
+  olho_arte.draw_circle(c+Vector2(-ir*.35,-ir*.35),ir*.18,Color(1,1,1,.8))
+ pts.append(pts[0])
+ olho_arte.draw_polyline(pts,cor,3,true)
+ if ab<.2:
+  for k in [-30,-12,12,30]:
+   olho_arte.draw_line(c+Vector2(k,2),c+Vector2(k*1.15,14),cor,3,true)

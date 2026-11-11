@@ -1011,3 +1011,7 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
 - `capitulo1/cadeado_ui.gd` substitui o teclado numérico: cadeado desenhado com haste, quatro rodas que giram animadas, roda escolhida em âmbar, tremor ao errar.
 - PC: ←→ escolhem a roda, ↑↓ giram, números escrevem e avançam, Backspace volta, Enter testa, Esc fecha. Toque/mouse: ▲▼ em cada roda (alvos 64×48), ABRIR e FECHAR.
 - Senha e abertura continuam em `fluxo.gd` (`digitar`). Captura: `docs/capturas/cadeado-rodas-20261110.png`.
+
+## 2026-11-11 — Olho da cozinha + diagnóstico da morte
+- HUD da cozinha: olho desenhado (aberto/vermelho olhando, semicerrado virando, fechado/verde de costas) com arco de vigilância em volta. Ainda sem captura de tela revisada.
+- Medição da morte por punhalada (mãos do cultista × peito do Miguel, quadro a quadro, clipes inteiros): U_CultistaPunhal ergue as duas mãos acima da cabeça (0,9–2,0 s) e baixa rente ao próprio corpo; as mãos nunca passam de 0,57 m à frente dele. Com os corpos a 0,40 m, a mão fica no mínimo a 0,36 m do peito: não há contato possível. U_MortePunhal: Miguel desaba de 1,9 s a 3,2 s. Conclusão: o clipe do cultista não é uma punhalada para a frente; ajustar distância/tempo não resolve.
