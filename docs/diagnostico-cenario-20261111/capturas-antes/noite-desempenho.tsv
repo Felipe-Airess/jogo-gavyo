@@ -1,0 +1,20 @@
+00a-aerea-planta	desenhos=234	primitivas=68661	objetos=234
+00b-aerea-sudoeste	desenhos=237	primitivas=74086	objetos=237
+00c-aerea-noroeste	desenhos=292	primitivas=85925	objetos=292
+01-sala-fundo-para-porta	desenhos=536	primitivas=179171	objetos=536
+02-sala-porta-para-fundo	desenhos=89	primitivas=28397	objetos=89
+03-jogo-acorda	desenhos=563	primitivas=152982	objetos=563
+04-porta-sala-para-refeitorio	desenhos=609	primitivas=171297	objetos=609
+05-refeitorio-entrada-para-cozinha	desenhos=415	primitivas=112047	objetos=415
+06-refeitorio-para-palco	desenhos=185	primitivas=36664	objetos=185
+07-refeitorio-para-patio	desenhos=582	primitivas=163721	objetos=582
+08-patio-para-refeitorio	desenhos=295	primitivas=68715	objetos=295
+09-jogo-refeitorio	desenhos=314	primitivas=101536	objetos=314
+10-chegada-porta-cozinha	desenhos=248	primitivas=78593	objetos=248
+11-jogo-porta-cozinha	desenhos=242	primitivas=81078	objetos=242
+12-cozinha-porta-para-leste	desenhos=80	primitivas=35031	objetos=80
+13-cozinha-porta-para-oeste	desenhos=587	primitivas=157742	objetos=587
+solidos_colisao	373
+portas	30
+malhas_visual_mesclado	480
+luzes_omni	63
