@@ -1053,3 +1053,24 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
   - no instante exato do contato a manga do cultista cobre parte da lâmina;
   - o recuo do cultista é deslocamento do ator, com os pés cobertos pelo manto.
 - Captura: `docs/capturas/morte-punhal-20261111b.png`.
+
+## 2026-11-11 — Punhalada com os dois corpos no Blender (rig novo)
+- **Rig:** `rig_miguel.py` também monta o cultista (mesmo esqueleto de 65 ossos) → `tools/blender/cultista_rig.blend`. Exportador do jogo com `--modelo=id`.
+- **Cena a dois** (`tools/blender/cena_punhalada.py` → `tools/blender/cena_punhalada.blend`):
+  - os dois rigs são posicionados e sincronizados como em `morte.gd`;
+  - mede nas malhas deformadas: interpenetração manto × corpo, profundidade, ponta da lâmina dentro do corpo e mãos × ferida.
+- **Erros de montagem achados e corrigidos (medidos, não supostos):**
+  - o glTF cria objetos em modo quatérnio e `rotation_euler` era ignorado: o cultista estava de costas para o Miguel. A cena agora verifica a frente pelos pés (do tornozelo aos dedos);
+  - o importador glTF desloca o corpo deformado para cima, cada modelo de um jeito (7 cm de diferença entre os dois). Cada raiz é calibrada pela altura do quadril medida no jogo no quadro do golpe;
+  - resultado: peito, mão e ponta batem com o jogo com 1 cm ou menos.
+- **Edições com o rig (achados da medição de malha):**
+  - **Mãos do Miguel na ferida:** o clipe as levava à barriga, 24 cm longe do ponto do golpe. Agora o IK as leva à ferida, que segue o peito dele. Elas só chegam quando o cultista puxa a lâmina (antes disso o antebraço atravessava as mãos do cultista). Clipe `U_MortePunhalMaos`.
+  - **Cabeça do Miguel dentro do manto:** entrava até 3,9 cm ao dobrar. O cultista agora recua 45 cm com dois passos de verdade: pé plantado por IK, o pé descola antes de andar e assenta antes de parar. Fica no máximo 1,9 cm de contato encostando no tecido. Clipe `U_CultistaPunhalRecuo`; o ator faz a mesma curva em `morte.gd`.
+  - **Pés do cultista arrastavam ao erguer o punhal:** o clipe original recuava 1,1 m e o jogo descarta o quadril horizontal. Agora ficam plantados. O clipe segura a pose final, respirando, até o corte.
+  - **Crossfade de 0,22 s na entrada da cena fazia os pés deslizarem:** novo `iniciar_seco` no controlador, usado no corte de câmera.
+- **Teste `capitulo1_morte_test.gd`:** 13 regras. Novas:
+  - mãos na ferida (≤12 cm; medido 8,8 cm);
+  - pés apoiados do cultista sem deslizar (≤6 mm/quadro; medido 2,7 mm).
+  - A regra dos pés passava antes sem medir nada (o osso do tornozelo fica a 16 cm do chão); corrigido.
+- **Originais preservados:** `U_MortePunhal` e `U_CultistaPunhal` continuam na biblioteca.
+- **Capturas:** `docs/capturas/morte-punhal-rig-20261111.png` (jogo) e `docs/capturas/morte-punhal-blender-dois-corpos-20261111.png` (Blender, duas vistas).

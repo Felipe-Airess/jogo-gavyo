@@ -64,3 +64,32 @@ aceitação de dobra, alcance e torção, exportar e reimportar e comparar) e
 - **Torção do antebraço:** não há osso de torção (o rig do jogo não tem). Torções fortes do antebraço dependem dos pesos atuais.
 - **Fundo do tronco:** a raiz do personagem continua no `Hips`. Não há osso de raiz separado; o jogo descarta o deslocamento horizontal do quadril.
 - **Pés:** sem controles de pé com rolagem de calcanhar ou ponta. Por enquanto o pé é girado pelo `CTRL_pe`.
+
+## Cena a dois (11/11)
+
+`tools/blender/cena_punhalada.py`. Os comandos ficam em blocos separados e rodam nesta ordem:
+
+1. **Montar a cena** com os dois rigs (`montar`):
+   ```
+   blender -b --python tools/blender/cena_punhalada.py -- montar tools/blender/miguel_rig.blend tools/blender/cultista_rig.blend cena.blend
+   ```
+2. **Aplicar as edições** (`corrigir`): mãos na ferida, recuo em passos, pés plantados.
+   ```
+   blender -b --python tools/blender/cena_punhalada.py -- corrigir cena.blend tools/blender/cena_punhalada.blend
+   ```
+3. **Medir** nas malhas deformadas e gerar fotos de lado e 3/4 (`medir`):
+   ```
+   blender -b --python tools/blender/cena_punhalada.py -- medir tools/blender/cena_punhalada.blend pasta
+   ```
+4. **Exportar os dois clipes** (`exportar` e `exportar_cultista`), depois `importar_clipe_blender.gd ... --salvar`:
+   ```
+   blender -b --python tools/blender/cena_punhalada.py -- exportar tools/blender/cena_punhalada.blend miguel.glb
+   ```
+   ```
+   blender -b --python tools/blender/cena_punhalada.py -- exportar_cultista tools/blender/cena_punhalada.blend cultista.glb
+   ```
+
+**Cuidados aprendidos:**
+- Objetos do glTF vêm em modo quatérnio. Mude para `XYZ` antes de girar.
+- O corpo deformado vem deslocado para cima, e cada modelo de um jeito. Calibre pela altura do quadril medida no jogo (`QUADRIL_JOGO`; refaça se o modelo mudar).
+- A frente de um corpo se mede pelos pés, do tornozelo aos dedos. A medida pelo nariz dava uma diagonal.

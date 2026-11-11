@@ -104,6 +104,12 @@ func request(clip: String,rate:=1.0,restart:=false) -> void:
  if previous!=key and not machine.has_transition(previous,key): _transition(previous,key,.22)
  playback.travel(key)
 
+## Começa o clipe já no quadro 0, sem crossfade. Só para quando a câmera corta
+## (ex.: entrada da cena de morte); a mistura de 0,22 s fazia os pés deslizarem.
+func iniciar_seco(clip: String,rate:=1.0) -> void:
+ request(clip,rate,true)
+ playback.start(String(playback.get_travel_path()[-1]) if not playback.get_travel_path().is_empty() else _key(requested),true)
+
 func _parameter(path: String,value) -> void:
  if tree.get(path)!=value: tree.set(path,value)
 func stair_direction() -> int:

@@ -15,9 +15,17 @@ const REACAO_CLIPE:=.45   # ponto do U_MortePunhal em que ele leva as mãos à f
 const ATRASO_MIGUEL:=CONTATO-REACAO_CLIPE
 const GOLPE:=ATRASO_MIGUEL+3.3   # corte só com Miguel de bruços no chão
 const DISTANCIA:=.62      # quadril a quadril: sem empurrar Miguel antes do golpe (medido)
-const RECUO:=.45          # o cultista recua enquanto Miguel dobra para a frente
-const RECUO_INICIO:=CONTATO+.25
-const RECUO_DUR:=1.1
+## Clipe do Miguel editado no rig do Blender (tools/blender/cena_punhalada.py):
+## as mãos cobrem a ferida quando a lâmina sai (antes seguravam a barriga, 24 cm
+## longe de onde o punhal entrou). O U_MortePunhal original fica na biblioteca.
+const CLIPE_MIGUEL:="U_MortePunhalMaos"
+## Clipe do cultista com o recuo em dois passos (pés plantados pelo IK do rig).
+## O ator faz a mesma curva da raiz da cena do Blender: recua RECUO metros
+## entre os quadros 68 e 98, suave (smoothstep).
+const CLIPE_CULTISTA:="U_CultistaPunhalRecuo"
+const RECUO:=.45
+const RECUO_INICIO:=68.0/30.0
+const RECUO_DUR:=1.0
 ## Direção da lâmina no espaço do osso RightHand: da mão ao peito de Miguel em
 ## pé no quadro do golpe (medido no jogo; não chutado).
 const LAMINA_LOCAL:=Vector3(-.451,.645,-.617)
@@ -58,7 +66,7 @@ func iniciar(quem: CharacterBody3D) -> void:
  _para=para
  a.position=p.position-para*DISTANCIA; a.velocity=Vector3.ZERO
  a.face(p.position,1.0); p.face(a.position,1.0)
- a.start_action("novo/U_CultistaPunhal",1.0)
+ a.motion.iniciar_seco("novo/"+CLIPE_CULTISTA,1.0)  # entra num corte de câmera
  _miguel_caiu=false; _recuado=0.0
  # Antecipação: Miguel paralisado, em pé, de frente (U_Encurralado é
  # agachado e o fazia levantar antes do golpe).
@@ -92,7 +100,7 @@ func tick(dt: float) -> void:
  clock+=dt
  var p=game.player; var a=assassino
  if not _miguel_caiu and clock>=ATRASO_MIGUEL:
-  _miguel_caiu=true; p.start_action("novo/U_MortePunhal",1.0)
+  _miguel_caiu=true; p.start_action("novo/"+CLIPE_MIGUEL,1.0)
  if clock>=GOLPE and clock-dt<GOLPE+CORTE and clock>=GOLPE+CORTE:
   pass
  if clock>=GOLPE+CORTE and p.motion.requested!="novo/U_Arrastado":
@@ -102,11 +110,9 @@ func tick(dt: float) -> void:
   a.position=p.position+_dir*1.25
   a.start_action("novo/U_CultistaArrasta")
   p.start_action("novo/U_Arrastado")
- if clock>=RECUO_INICIO and clock<GOLPE:
-  # Recua um passo enquanto Miguel dobra sobre a ferida (o manto cobre os pés).
+ if clock>=RECUO_INICIO-.05 and clock<GOLPE:
   var k: float=clampf((clock-RECUO_INICIO)/RECUO_DUR,0,1); k=k*k*(3-2*k)
-  var alvo: float=RECUO*k
-  a.position-=_para*(alvo-_recuado); _recuado=alvo
+  a.position-=_para*(RECUO*k-_recuado); _recuado=RECUO*k
  if clock<GOLPE: _sem_atravessar(p,a)
  if clock>=GOLPE+CORTE:
   var passo: Vector3=_dir*VEL_ARRASTO*dt

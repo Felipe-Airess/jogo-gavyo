@@ -2,16 +2,22 @@ extends SceneTree
 ## Exporta o Miguel EXATAMENTE como no jogo (malha, skin, esqueleto com nomes
 ## do perfil humanoide do Godot e postura de repouso do jogo) mais clipes da
 ## biblioteca já retargetados para o corpo dele, para editar no Blender.
-## Uso: godot --headless --path . -s tools/exportar_miguel_blender.gd -- <saida.glb> [clipe ...]
-## Sem clipes: exporta U_MortePunhal e Idle. Lê; não altera assets do jogo.
+## Uso: godot --headless --path . -s tools/exportar_miguel_blender.gd -- <saida.glb> [--modelo=id] [clipe ...]
+## --modelo: id do catálogo (padrão miguel; ex. cultista). Sem clipes: U_MortePunhal e Idle.
+## Lê; não altera assets do jogo.
 const DEF:=preload("res://capitulo1/modelos_definitivos.gd")
 func _initialize() -> void: call_deferred("run")
 func run() -> void:
  var args:=OS.get_cmdline_user_args()
  var saida: String=args[0] if args.size()>0 else "user://miguel.glb"
- var clipes: Array=args.slice(1) if args.size()>1 else ["U_MortePunhal","Idle"]
- var raiz:=Node3D.new(); raiz.name="Miguel"; root.add_child(raiz)
- var modelo: Node3D=DEF.instantiate("miguel"); raiz.add_child(modelo); modelo.name="Modelo"
+ var id:="miguel"
+ var clipes: Array=[]
+ for x in args.slice(1):
+  if x.begins_with("--modelo="): id=x.substr(9)
+  else: clipes.append(x)
+ if clipes.is_empty(): clipes=["U_MortePunhal","Idle"]
+ var raiz:=Node3D.new(); raiz.name=id.capitalize(); root.add_child(raiz)
+ var modelo: Node3D=DEF.instantiate(id); raiz.add_child(modelo); modelo.name="Modelo"
  for ap in modelo.find_children("*","AnimationPlayer",true,false): ap.get_parent().remove_child(ap); ap.free()
  var ap:=AnimationPlayer.new(); ap.name="AnimationPlayer"; raiz.add_child(ap); ap.root_node=NodePath("..")
  var lib_jogo: AnimationLibrary=load("res://capitulo1/animacoes/biblioteca.res")
