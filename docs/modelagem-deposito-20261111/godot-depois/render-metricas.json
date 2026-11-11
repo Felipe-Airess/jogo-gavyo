@@ -1,0 +1,66 @@
+{
+  "adapter": "Intel(R) UHD Graphics 620",
+  "frozen_review_frames": true,
+  "godot": {
+    "build": "official",
+    "hash": "f62fdbde15035c5576dad93e586201f4d41ef0cb",
+    "hex": 263425,
+    "major": 4,
+    "minor": 5,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.5.1-stable (official)",
+    "timestamp": 0
+  },
+  "renderer": "gl_compatibility",
+  "views": [
+    {
+      "draw_calls": 58,
+      "frame_ms_median": 16.637,
+      "frame_ms_p95": 17.245,
+      "objects": 58,
+      "primitives": 21419,
+      "view": "clara-01-geral"
+    },
+    {
+      "draw_calls": 107,
+      "frame_ms_median": 16.67,
+      "frame_ms_p95": 17.089,
+      "objects": 107,
+      "primitives": 36450,
+      "view": "clara-02-porta-para-fundo"
+    },
+    {
+      "draw_calls": 547,
+      "frame_ms_median": 16.644,
+      "frame_ms_p95": 17.295,
+      "objects": 547,
+      "primitives": 194186,
+      "view": "clara-03-fundo-para-porta"
+    },
+    {
+      "draw_calls": 594,
+      "frame_ms_median": 16.661,
+      "frame_ms_p95": 22.377,
+      "objects": 594,
+      "primitives": 222778,
+      "view": "clara-04-spawn-jogo"
+    },
+    {
+      "draw_calls": 58,
+      "frame_ms_median": 16.663,
+      "frame_ms_p95": 16.949,
+      "objects": 58,
+      "primitives": 21419,
+      "view": "noite-01-geral"
+    },
+    {
+      "draw_calls": 594,
+      "frame_ms_median": 16.653,
+      "frame_ms_p95": 17.223,
+      "objects": 594,
+      "primitives": 222778,
+      "view": "noite-02-spawn-jogo"
+    }
+  ]
+}

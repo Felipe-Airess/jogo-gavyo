@@ -1,0 +1,63 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASS as duas grades são lidas sem erro
+TAMANHO terreo=101x85 superior=100x40
+PASS acordar, ritual, checkpoint 2 e bolsa aparecem uma vez cada
+PASS sete postos comuns, perseguidor condicional e portão marcados
+PASS cada nome da legenda marca exatamente um lugar
+PASS portas em pares DD
+VAZAMENTOS []
+PASS térreo fechado: não se sai para fora do mapa
+SEM_ACESSO []
+PASS todas as salas e áreas do térreo são alcançáveis
+PASS pé da escada e ritual no mesmo térreo andável
+PASS uma escada no térreo
+PASS topo da escada chega ao patamar (piso em cima, vão embaixo)
+PASS sobre a escada o andar de cima é vão (sem laje na cabeça)
+PASS kit tem parede, porta, janela gradeada, canto, coluna, pisos, meia-parede, telhado e degrau
+KIT_FORA_DO_MODULO []
+PASS peças de 2 m com pivô na base
+PASS MeshLibrary salva em dia (tools/gerar_kit.gd)
+PASSO_MEDIDO Walk ciclo=1.333 s passo=0.923 m nativo=0.692 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.565 m nativo=5.348 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.207 m nativo=0.604 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.885 m nativo=0.916 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.394 m nativo=0.288 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.413 m nativo=0.688 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.169 m nativo=0.181 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.990 m nativo=2.038 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.698 m nativo=0.428 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.208 m nativo=0.906 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.206 m nativo=6.308 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.443 m nativo=0.721 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.136 m nativo=1.175 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.441 m nativo=0.322 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.435 m nativo=0.724 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.269 m nativo=0.288 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.717 m nativo=2.534 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.099 m nativo=0.529 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.050 m nativo=0.788 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.323 m nativo=4.984 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.004 m nativo=0.502 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.003 m nativo=1.037 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.373 m nativo=0.273 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.350 m nativo=0.584 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.239 m nativo=0.256 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.966 m nativo=2.022 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.823 m nativo=0.460 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.168 m nativo=0.876 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.809 m nativo=5.713 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.137 m nativo=0.569 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.107 m nativo=1.145 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.415 m nativo=0.303 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.382 m nativo=0.637 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.274 m nativo=0.293 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.111 m nativo=2.121 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.013 m nativo=0.508 m/s
+PASS montagem sem avisos do mapa
+PAREDE_SEM_COLISAO [] PISO_COM_COLISAO []
+PASS toda célula # tem colisão
+PASS célula de piso . fica livre a 1,5 m
+GRIDMAP celulas=4064 colisores=373
+PASS geometria do kit no GridMap e colisão mesclada
+CAPITULO1_MAPA: 18 passed, 0 failed

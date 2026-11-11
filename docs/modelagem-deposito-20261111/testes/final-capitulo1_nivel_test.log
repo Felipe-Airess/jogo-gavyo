@@ -1,0 +1,64 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASSO_MEDIDO Walk ciclo=1.333 s passo=0.923 m nativo=0.692 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.565 m nativo=5.348 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.207 m nativo=0.604 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.885 m nativo=0.916 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.394 m nativo=0.288 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.413 m nativo=0.688 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.169 m nativo=0.181 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.990 m nativo=2.038 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.698 m nativo=0.428 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.208 m nativo=0.906 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.206 m nativo=6.308 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.443 m nativo=0.721 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.136 m nativo=1.175 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.441 m nativo=0.322 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.435 m nativo=0.724 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.269 m nativo=0.288 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.717 m nativo=2.534 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.099 m nativo=0.529 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.050 m nativo=0.788 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.323 m nativo=4.984 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.004 m nativo=0.502 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.003 m nativo=1.037 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.373 m nativo=0.273 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.350 m nativo=0.584 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.239 m nativo=0.256 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.966 m nativo=2.022 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.823 m nativo=0.460 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.168 m nativo=0.876 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.809 m nativo=5.713 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.137 m nativo=0.569 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.107 m nativo=1.145 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.415 m nativo=0.303 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.382 m nativo=0.637 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.274 m nativo=0.293 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.111 m nativo=2.121 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.013 m nativo=0.508 m/s
+PASS pátio aberto alcança o pátio de química
+PASS rota norte fechada (decisão de Felipe)
+PASS rota sul funciona sozinha (norte bloqueada)
+PASS de onde Miguel acorda até o pátio de química
+PASS do pátio de química até o portão 1
+PASS vão das portas comporta Miguel
+POSTOS_SEM_ESCONDERIJO []
+PASS sete postos, todos com esconderijo a até 10 m
+POSTO 1 celula=(38, 41) abrigo_por_caminho=4.62 m
+POSTO 2 celula=(39, 25) abrigo_por_caminho=3.50 m
+POSTO 3 celula=(45, 9) abrigo_por_caminho=4.91 m
+POSTO 4 celula=(44, 22) abrigo_por_caminho=5.50 m
+POSTO 5 celula=(72, 34) abrigo_por_caminho=5.21 m
+POSTO 6 celula=(88, 32) abrigo_por_caminho=4.62 m
+POSTO 7 celula=(12, 38) abrigo_por_caminho=7.33 m
+POSTO 8 celula=(44, 15) abrigo_por_caminho=2.91 m
+PASS oito postos têm caminho de até 10 m até um esconderijo
+PASS grade tem sete comuns, o leitor da biblioteca e um posto condicional, sem perseguidor inicial
+PASS rota sul desvia dos oito postos ocupados
+PASS postos ocupados não bloqueiam caminho obrigatório nem fuga
+TRECHOS_VIGIADOS_SEM_COBERTURA []
+PASS trechos vigiados das rotas têm cobertura a cada ~5 m
+PASS ritmo em dente de serra com clímax no fim
+PONTOS_EM_SOLIDO []
+PASS pontos de roteiro em chão livre
+CAPITULO1_NIVEL: 14 passed, 0 failed

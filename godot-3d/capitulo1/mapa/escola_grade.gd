@@ -11,6 +11,7 @@ const GRADE=preload("res://capitulo1/mapa/grade.gd")
 const KIT=preload("res://capitulo1/mapa/kit.gd")
 const NIVEL=preload("res://capitulo1/nivel.gd")
 const REVESTIMENTO=preload("res://capitulo1/mapa/revestimento.gd")
+const DEPOSITO=preload("res://capitulo1/mapa/deposito_esportes.gd")
 const ARQUIVOS:=["res://capitulo1/mapa/terreo.txt","res://capitulo1/mapa/superior.txt"]
 const LEVEL:=KIT.ALTURA
 ## Compatibilidade com p() (pixels do desenho de Felipe, 0,12 m/px).
@@ -131,6 +132,7 @@ func build(owner_game: Node3D) -> void:
  _trilha_do_culto()
  limitar_alcance()
  _iluminacao_noite()
+ if DEPOSITO.ativo(): DEPOSITO.montar(self)
  for a in avisos: push_warning("MAPA: "+a)
 
 ## Desempenho (web): o GridMap desenha cada tipo de peça em cada octante
@@ -157,7 +159,8 @@ func _mesclar_visual() -> void:
     var chave=[bloco,mat,externo]
     if not grupos.has(chave):
      var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(_luar(mat) if externo else mat);grupos[chave]=st
-    grupos[chave].append_from(mesh,i,xf)
+    if DEPOSITO.ativo(): DEPOSITO.append_sem_interior(grupos[chave],mesh,i,xf)
+    else: grupos[chave].append_from(mesh,i,xf)
  for chave in grupos:
   var mi=MeshInstance3D.new();mi.mesh=grupos[chave].commit()
   mi.layers=CAMADA_EXTERNA if chave[2] else CAMADA_INTERNA

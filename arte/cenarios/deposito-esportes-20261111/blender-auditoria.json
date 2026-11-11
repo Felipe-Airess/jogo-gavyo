@@ -1,0 +1,15 @@
+{
+  "blender": "4.5.15 LTS",
+  "new_mesh_objects": 290,
+  "new_nonunit_scales": [],
+  "nonpacked_images": [],
+  "collections": {
+    "00_ESTRUTURA_BASE_REFERENCIA": 6,
+    "01_ARQUITETURA": 62,
+    "02_MOBILIARIO": 111,
+    "03_EQUIPAMENTOS": 95,
+    "04_PORTA_MOVEL": 22,
+    "05_REVISAO": 24
+  },
+  "unit_scale": 1.0
+}

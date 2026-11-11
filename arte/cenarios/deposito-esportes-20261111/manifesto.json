@@ -1,0 +1,23 @@
+{
+  "objects": 290,
+  "mesh_objects": 290,
+  "interior_m": [
+    4.8,
+    4.8
+  ],
+  "wall_height_m": 3.4,
+  "ceiling_underside_m": 3.25,
+  "origin_godot": [
+    45,
+    0,
+    -19
+  ],
+  "spawn_godot": [
+    44.5,
+    0,
+    -18.5
+  ],
+  "seed": 1138,
+  "blender": "4.5.15 LTS",
+  "wall_thickness_m": 0.2
+}
