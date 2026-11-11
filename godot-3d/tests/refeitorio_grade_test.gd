@@ -54,7 +54,7 @@ func run() -> void:
   for i in range(1,cells.size()): spaced=spaced and cells[i]-cells[i-1]==3
   check(spaced and cells.size()>=6,"linha de pilares %d mantém passo de 3 m"%column)
  check(g.ch(88,35)=="D" and g.ch(89,35)=="D" and g.ch(95,31)=="D" and g.ch(95,32)=="D","portas da cozinha e do estoque preservadas")
- check(g.ch(88,32)=="6" and g.ch(84,34)=="&","posto 6 e armário preservados")
+ check(g.ch(88,32)!="6" and g.celulas("6")==[Vector2i(70,41)] and g.ch(84,34)=="&","posto 6 fora do refeitório (corredor da Coordenação, Felipe 11/11); armário preservado")
  check(g.ch(86,23)=="L" and g.ch(78,31)=="L","duas marcas L preservadas")
  check(NIVEL.PONTOS["refeitorio"][0]==Vector2(90,23) and NIVEL.PONTOS["batida_metal"][0]==Vector2(84,25),"pontos de roteiro preservados no nivel.gd")
  check(NIVEL.ITENS[0][1]==Vector2(80,21) and Vector2(86,31) in NIVEL.OBJETOS,"empanado e objeto arremessável preservados")
@@ -86,9 +86,12 @@ func run() -> void:
  if FileAccess.file_exists(old_path):
   var old=GRADE.new(); old._ler_texto(FileAccess.get_file_as_string(old_path))
   var outside_same:=true
+  # Exceções aprovadas por Felipe (11/11): posto 6 levado do refeitório para o
+  # corredor da Coordenação, com um armário-esconderijo junto.
+  var excecoes:=[Vector2i(70,41),Vector2i(72,43)]
   for r in old.altura:
    for c in old.largura:
-    if not L.AREA.has_point(Vector2i(c,r)) and old.ch(c,r)!=g.ch(c,r): outside_same=false
+    if not L.AREA.has_point(Vector2i(c,r)) and not Vector2i(c,r) in excecoes and old.ch(c,r)!=g.ch(c,r): outside_same=false
   check(outside_same,"nenhuma célula fora do retângulo autorizado mudou")
  var sector=s.get_node_or_null("RefeitorioModelado")
  if sector!=null:

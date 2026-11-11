@@ -100,7 +100,7 @@ ritual foram preservados; não são novos patrulheiros.
 | 3 | (45, 9) | Laboratório de química | 7,33 m |
 | 4 | (44, 22) | Corredor junto aos laboratórios | 5,50 m |
 | 5 | (72, 34) | Borda do pátio/refeitório | 5,21 m |
-| 6 | (88, 32) | Refeitório | 4,62 m |
+| 6 | (70, 41) | Corredor em frente à Coordenação (saiu do refeitório em 11/11: via a porta da cozinha e travava a cena) | armário em (72,43) |
 | 7 | (31, 17) | Sala opcional de Contabilidade oeste | 5,33 m |
 | 8 | (46, 14) | Aparição condicional do perseguidor | 2,62 m |
 
