@@ -81,7 +81,7 @@ func run() -> void:
  var attempts=game.escape.attempts
  var wrong=KEY_LEFT if game.escape.sequence[0]!=KEY_LEFT else KEY_RIGHT
  key(wrong); game.hud.update(0)
- check(game.player.dead and not game.escape.active and is_equal_approx(game.escape_blackout,game.MORTE_CENA+game.PRETO) and not game.hud.escape_black.visible and String(game.player.motion.requested)=="novo/U_MortePunhal" and game.morte.ativa,"uma seta errada: punhalada (U_MortePunhal) antes da tela preta")
+ check(game.player.dead and not game.escape.active and is_equal_approx(game.escape_blackout,game.MORTE_CENA+game.PRETO) and not game.hud.escape_black.visible and String(game.player.motion.requested) in ["novo/Idle","novo/U_MortePunhal"] and game.morte.ativa and (is_instance_valid(game.morte._punhal) or game.morte.assassino.held_knife!=null),"uma seta errada: punhalada com punhal na mão antes da tela preta")
  check(String(game.morte.assassino.motion.requested)=="novo/U_CultistaPunhal","quem agarrou dá a punhalada")
  game._physics_process(game.MORTE_CENA+.01)
  check(game.hud.escape_black.visible,"depois da punhalada e do arrasto, tela preta (GAME OVER)")

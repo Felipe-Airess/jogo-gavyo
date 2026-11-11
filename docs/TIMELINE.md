@@ -1015,3 +1015,15 @@ Felipe redesenhou o mapa (imagem enviada no chat); aplicado em `terreo.txt`:
 ## 2026-11-11 — Olho da cozinha + diagnóstico da morte
 - HUD da cozinha: olho desenhado (aberto/vermelho olhando, semicerrado virando, fechado/verde de costas) com arco de vigilância em volta. Ainda sem captura de tela revisada.
 - Medição da morte por punhalada (mãos do cultista × peito do Miguel, quadro a quadro, clipes inteiros): U_CultistaPunhal ergue as duas mãos acima da cabeça (0,9–2,0 s) e baixa rente ao próprio corpo; as mãos nunca passam de 0,57 m à frente dele. Com os corpos a 0,40 m, a mão fica no mínimo a 0,36 m do peito: não há contato possível. U_MortePunhal: Miguel desaba de 1,9 s a 3,2 s. Conclusão: o clipe do cultista não é uma punhalada para a frente; ajustar distância/tempo não resolve.
+
+## 2026-11-11 — Punhalada refeita com a regra dos dois corpos
+- Felipe: "vê se tá anatômico, comparar os dois corpos". Método da skill `game-dev-combat-animation`: medir antes de olhar, quadro a quadro, nos dois esqueletos.
+- Clipe do cultista: `tools/blender/punhalada.py` refaz no Blender só a descida dos braços de `15_cultista_punhal.fbx` (original preservado) → `15b_cultista_punhal_editado.fbx`. IK de dois ossos analítico (os ossos do FBX são tocos e o IK do Blender mirava errado); influência 0→1 em f55–f63, segura até f78, devolve ao clipe até f98. Cotovelos a 28° no golpe (regra 10–152°, ≥20° no meio do golpe).
+- Bugs achados medindo:
+  - o clipe do Miguel rodava em velocidade dobrada na morte (`_process` e `_escape_tick` avançavam a animação), e ao terminar cedo ele voltava a ficar de pé ("guarda");
+  - o punhal saía 1,95× maior (escala do rig do cultista);
+  - o cultista desta cena não tinha punhal.
+- Regra dos dois corpos em `morte.gd` (`_sem_atravessar`): cabeça e tronco do Miguel nunca entram no manto (raio de 0,32 m); se o clipe o curva para a frente, o ator recua (nenhum osso escrito).
+- Medido no jogo real: a ponta do punhal chega a 1 cm do tronco aos 2,18 s; a cabeça e o tronco ficam a no mínimo 0,32 m do eixo do cultista. A lâmina mira a base da nuca (Miguel está curvado no golpe).
+- Câmera do golpe: 3/4 por cima do ombro do Miguel (1,85–2,45 s). Cena total de 6,05 s; continua pulável.
+- Captura: `docs/capturas/morte-punhal-20261111.png`.

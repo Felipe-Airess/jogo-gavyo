@@ -22,7 +22,7 @@ const CLIPES:={
  "12_portao":["U_Portao",false],
  "13_danca_empanado":["U_Danca",false],
  "14_morte_punhal":["U_MortePunhal",false],
- "15_cultista_punhal":["U_CultistaPunhal",false],
+ "15b_cultista_punhal_editado":["U_CultistaPunhal",false],  # descida refeita no Blender (tools/blender/punhalada.py)
  "16_arrastado":["U_Arrastado",true],
  "17_cultista_arrasta":["U_CultistaArrasta",true],
  "19_faca_costas":["U_FacaCostas",false],
