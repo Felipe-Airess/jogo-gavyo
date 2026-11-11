@@ -35,6 +35,8 @@ func run() -> void:
    var q:=PhysicsPointQueryParameters3D.new(); q.position=s.cel(v.x,v.y,.45); q.collision_mask=1
    var hits: Array=game.get_world_3d().direct_space_state.intersect_point(q)
    if hits.is_empty(): wrong=true
+ var air:=PhysicsPointQueryParameters3D.new(); air.position=s.cel(81,21,.84); air.collision_mask=1
+ check(game.get_world_3d().direct_space_state.intersect_point(air).is_empty(),"colisor das mesas acompanha o tampo a 78 cm, sem bloquear o empanado acima")
  check(not wrong,"todos os móveis de chão possuem colisão real sobre suas células %")
  var bodies_ok:=true
  for body in s.find_children("*","StaticBody3D",true,false):

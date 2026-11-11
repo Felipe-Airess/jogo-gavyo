@@ -1,0 +1,23 @@
+00a-aerea-planta	desenhos=224	primitivas=62038	objetos=224	omni_esfera_frustum=31
+00b-aerea-sudoeste	desenhos=223	primitivas=67365	objetos=223	omni_esfera_frustum=28
+00c-aerea-noroeste	desenhos=281	primitivas=80970	objetos=281	omni_esfera_frustum=30
+01-sala-fundo-para-porta	desenhos=535	primitivas=231750	objetos=535	omni_esfera_frustum=35
+02-sala-porta-para-fundo	desenhos=90	primitivas=27658	objetos=90	omni_esfera_frustum=9
+03-jogo-acorda	desenhos=536	primitivas=238859	objetos=536	omni_esfera_frustum=36
+04-porta-sala-para-refeitorio	desenhos=607	primitivas=270085	objetos=607	omni_esfera_frustum=46
+05-refeitorio-entrada-para-cozinha	desenhos=391	primitivas=157509	objetos=391	omni_esfera_frustum=32
+06-refeitorio-para-palco	desenhos=156	primitivas=91692	objetos=156	omni_esfera_frustum=11
+07-refeitorio-para-patio	desenhos=550	primitivas=249315	objetos=550	omni_esfera_frustum=40
+08-patio-para-refeitorio	desenhos=286	primitivas=119996	objetos=286	omni_esfera_frustum=23
+09-jogo-refeitorio	desenhos=298	primitivas=152310	objetos=298	omni_esfera_frustum=27
+10-chegada-porta-cozinha	desenhos=242	primitivas=121680	objetos=242	omni_esfera_frustum=19
+11-jogo-porta-cozinha	desenhos=238	primitivas=125075	objetos=238	omni_esfera_frustum=17
+12-cozinha-porta-para-leste	desenhos=82	primitivas=73799	objetos=82	omni_esfera_frustum=11
+13-cozinha-porta-para-oeste	desenhos=561	primitivas=220266	objetos=561	omni_esfera_frustum=37
+14-passa-prato-observacao	desenhos=175	primitivas=102508	objetos=175	omni_esfera_frustum=18
+15-frente-palco	desenhos=100	primitivas=69159	objetos=100	omni_esfera_frustum=8
+16-passa-prato-cultista	desenhos=175	primitivas=96968	objetos=175	omni_esfera_frustum=18
+solidos_colisao	390
+portas	30
+malhas_visual_mesclado	477
+luzes_omni	63

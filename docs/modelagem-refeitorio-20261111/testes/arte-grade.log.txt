@@ -1,0 +1,63 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+PASSO_MEDIDO Walk ciclo=1.333 s passo=0.923 m nativo=0.692 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.565 m nativo=5.348 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.207 m nativo=0.604 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.885 m nativo=0.916 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.394 m nativo=0.288 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.413 m nativo=0.688 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.169 m nativo=0.181 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.990 m nativo=2.038 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.698 m nativo=0.428 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.208 m nativo=0.906 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.206 m nativo=6.308 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.443 m nativo=0.721 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.136 m nativo=1.175 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.441 m nativo=0.322 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.435 m nativo=0.724 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.269 m nativo=0.288 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.717 m nativo=2.534 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.099 m nativo=0.529 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.050 m nativo=0.788 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.323 m nativo=4.984 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.004 m nativo=0.502 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.003 m nativo=1.037 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.373 m nativo=0.273 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.350 m nativo=0.584 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.239 m nativo=0.256 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.966 m nativo=2.022 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.823 m nativo=0.460 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.168 m nativo=0.876 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.809 m nativo=5.713 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.137 m nativo=0.569 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.107 m nativo=1.145 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.415 m nativo=0.303 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.382 m nativo=0.637 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.274 m nativo=0.293 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.111 m nativo=2.121 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.013 m nativo=0.508 m/s
+PASS grupos de móveis/escada/sofá/colunas batem com os marcadores da grade
+PASS nenhuma célula % ou C do setor fica sem objeto correspondente
+PASS colisor das mesas acompanha o tampo a 78 cm, sem bloquear o empanado acima
+PASS todos os móveis de chão possuem colisão real sobre suas células %
+PASS colisões de móveis e colunas são BoxShape3D na camada 1, legíveis pelo A*
+PASS linha de pilares 77 mantém passo de 3 m
+PASS linha de pilares 92 mantém passo de 3 m
+PASS portas da cozinha e do estoque preservadas
+PASS posto 6 e armário preservados
+PASS duas marcas L preservadas
+PASS pontos de roteiro preservados no nivel.gd
+PASS empanado e objeto arremessável preservados
+PASS mesa do cultista e interior da cozinha preservados
+PASS painel removível da cantina preservado
+PASS sofá acompanha o novo palco, com âncora documentada em nivel.gd
+PASS escadinha e rampa traseiras mantêm a posição da versão anterior
+PASS passa-prato P registrado na grade e na parede norte da cozinha
+PASS P tem peitoril sólido, vão à altura do olho e verga sólida
+PASS cultista pode ser observado pelo passa-prato antes de entrar
+PASS pendente da cozinha pode ser observado antes de entrar
+PASS cápsula real percorre o A* do acordar à porta da cozinha
+PASS nenhuma célula fora do retângulo autorizado mudou
+PASS GLBs não geram colisões duplicadas
+PASS AABBs das malhas importadas cobrem todos os %/C e batem com seus grupos
+REFEITORIO_GRADE: 24 passed, 0 failed

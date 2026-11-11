@@ -1,0 +1,26 @@
+00a-aerea-planta	desenhos=232	primitivas=66196	objetos=232	omni_esfera_frustum=31
+14-passa-prato-observacao	desenhos=170	primitivas=61108	objetos=170	omni_esfera_frustum=18
+15-frente-palco	desenhos=105	primitivas=31202	objetos=105	omni_esfera_frustum=8
+00b-aerea-sudoeste	desenhos=231	primitivas=71523	objetos=231	omni_esfera_frustum=28
+14-passa-prato-observacao	desenhos=170	primitivas=61108	objetos=170	omni_esfera_frustum=18
+15-frente-palco	desenhos=105	primitivas=31202	objetos=105	omni_esfera_frustum=8
+00c-aerea-noroeste	desenhos=294	primitivas=85020	objetos=294	omni_esfera_frustum=30
+14-passa-prato-observacao	desenhos=170	primitivas=61108	objetos=170	omni_esfera_frustum=18
+15-frente-palco	desenhos=105	primitivas=31202	objetos=105	omni_esfera_frustum=8
+01-sala-fundo-para-porta	desenhos=539	primitivas=193680	objetos=539	omni_esfera_frustum=35
+02-sala-porta-para-fundo	desenhos=90	primitivas=31259	objetos=90	omni_esfera_frustum=9
+03-jogo-acorda	desenhos=541	primitivas=200877	objetos=541	omni_esfera_frustum=36
+04-porta-sala-para-refeitorio	desenhos=612	primitivas=232297	objetos=612	omni_esfera_frustum=46
+05-refeitorio-entrada-para-cozinha	desenhos=392	primitivas=118149	objetos=392	omni_esfera_frustum=32
+06-refeitorio-para-palco	desenhos=160	primitivas=53626	objetos=160	omni_esfera_frustum=11
+07-refeitorio-para-patio	desenhos=554	primitivas=211831	objetos=554	omni_esfera_frustum=40
+08-patio-para-refeitorio	desenhos=290	primitivas=82158	objetos=290	omni_esfera_frustum=23
+09-jogo-refeitorio	desenhos=295	primitivas=112542	objetos=295	omni_esfera_frustum=27
+10-chegada-porta-cozinha	desenhos=240	primitivas=80726	objetos=240	omni_esfera_frustum=19
+11-jogo-porta-cozinha	desenhos=239	primitivas=87429	objetos=239	omni_esfera_frustum=17
+12-cozinha-porta-para-leste	desenhos=80	primitivas=35031	objetos=80	omni_esfera_frustum=11
+13-cozinha-porta-para-oeste	desenhos=559	primitivas=179578	objetos=559	omni_esfera_frustum=37
+solidos_colisao	373
+portas	30
+malhas_visual_mesclado	480
+luzes_omni	63

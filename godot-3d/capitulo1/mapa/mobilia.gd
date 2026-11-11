@@ -28,6 +28,7 @@ const MODELOS:={
  "armario_cozinha":["moveis/kitchenCabinetDrawer.glb",.9],
  "geladeira":["moveis/kitchenFridgeLarge.glb",.95],
  "microondas":["moveis/kitchenMicrowave.glb",.5],
+ "sofa_refeitorio":["res://capitulo1/assets/modelos/refeitorio/kit_sofa.glb",2.0],
  "sofa":["moveis/loungeSofa.glb",2.0],
  "banco":["moveis/bench.glb",1.2],
  "caixa":["moveis/cardboardBoxClosed.glb",.5],
@@ -86,7 +87,11 @@ var sofa_at:=Vector3.ZERO
 func _palco() -> void:
  if escola.palco_topo==Vector3.ZERO: return
  sofa_at=escola.palco_topo
- por("sofa",sofa_at,0.0,true,Color(.05,.05,.055))
+ var chave:="sofa_refeitorio" if escola.REFEITORIO.ativo() else "sofa"
+ por(chave,sofa_at,0.0,true,Color(.05,.05,.055))
+ if escola.REFEITORIO.ativo():
+  var tam: Vector3=_modelo(chave)["tam"]
+  escola.REFEITORIO.vincular_sofa(escola,AABB(sofa_at-Vector3(tam.x*.5,0,tam.z*.5),tam))
 
 ## Barricada de carteiras no corredor de cima (level design 10/11): a parede
 ## da grade (superior.txt, linha 27) ganha um monte de carteiras e cadeiras na

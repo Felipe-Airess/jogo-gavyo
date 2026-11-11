@@ -12,6 +12,7 @@ const KIT=preload("res://capitulo1/mapa/kit.gd")
 const NIVEL=preload("res://capitulo1/nivel.gd")
 const REVESTIMENTO=preload("res://capitulo1/mapa/revestimento.gd")
 const DEPOSITO=preload("res://capitulo1/mapa/deposito_esportes.gd")
+const REFEITORIO=preload("res://capitulo1/mapa/refeitorio_visual.gd")
 const REFEITORIO_LAYOUT=preload("res://capitulo1/mapa/refeitorio_layout.gd")
 const ARQUIVOS:=["res://capitulo1/mapa/terreo.txt","res://capitulo1/mapa/superior.txt"]
 const LEVEL:=KIT.ALTURA
@@ -134,6 +135,7 @@ func build(owner_game: Node3D) -> void:
  limitar_alcance()
  _iluminacao_noite()
  if DEPOSITO.ativo(): DEPOSITO.montar(self)
+ if REFEITORIO.ativo(): REFEITORIO.montar(self)
  for a in avisos: push_warning("MAPA: "+a)
 
 ## Desempenho (web): o GridMap desenha cada tipo de peça em cada octante
@@ -147,6 +149,7 @@ func _mesclar_visual() -> void:
  var grupos:={}
  for gm in [mapa,pisos,telhados]:
   for cell in gm.get_used_cells():
+   if REFEITORIO.ativo() and gm==mapa and cell.y==0 and REFEITORIO_LAYOUT.AREA.has_point(Vector2i(cell.x,cell.z)) and andares[0].ch(cell.x,cell.z) in ["%","C","_"]: continue
    var item=gm.get_cell_item(cell)
    var mesh: Mesh=gm.mesh_library.get_item_mesh(item)
    if mesh==null: continue
@@ -160,7 +163,8 @@ func _mesclar_visual() -> void:
     var chave=[bloco,mat,externo]
     if not grupos.has(chave):
      var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(_luar(mat) if externo else mat);grupos[chave]=st
-    if DEPOSITO.ativo(): DEPOSITO.append_sem_interior(grupos[chave],mesh,i,xf)
+    if REFEITORIO.ativo(): REFEITORIO.append_sem_interiores(grupos[chave],mesh,i,xf)
+    elif DEPOSITO.ativo(): DEPOSITO.append_sem_interior(grupos[chave],mesh,i,xf)
     else: grupos[chave].append_from(mesh,i,xf)
  for chave in grupos:
   var mi=MeshInstance3D.new();mi.mesh=grupos[chave].commit()
@@ -488,7 +492,8 @@ func _colisoes() -> void:
    _solido(Vector3(caixa[0]+ORIGEM.x,caixa[4]+y0,caixa[2]+ORIGEM.z),Vector3(caixa[1]+ORIGEM.x,caixa[5]+y0,caixa[3]+ORIGEM.z))
   # Volumes baixos e colunas.
   for rect in g.retangulos(func(c,r): return g.ch(c,r)=="%" and not (n==0 and REFEITORIO_LAYOUT.sofa(Vector2i(c,r)))):
-   _solido(_canto(rect.position,y0),_canto(rect.end,y0+KIT.BLOCO),"Bloco")
+   var h: float=REFEITORIO_LAYOUT.ALTURA_MESA if n==0 and REFEITORIO_LAYOUT.mesa(rect.position) else KIT.BLOCO
+   _solido(_canto(rect.position,y0),_canto(rect.end,y0+h),"Bloco")
   for rect in g.retangulos(func(c,r): return REFEITORIO_LAYOUT.palco(Vector2i(c,r),g) if n==0 else g.ch(c,r)=="_"):
    _solido(_canto(rect.position,y0),_canto(rect.end,y0+KIT.PALCO),"Palco")
   # Relevo: 8 cm, a cápsula passa por cima (a grade de rotas o ignora).
@@ -752,6 +757,8 @@ func topo(celula: Vector2,andar:=0) -> Vector3:
  var g=andares[andar]
  var s: String=g.ch(int(celula.x),int(celula.y))
  var y:=andar*LEVEL+(KIT.BLOCO if s=="%" else (.85 if s=="$" else (KIT.PALCO if s=="_" else 0.0)))
+ if andar==0 and REFEITORIO.ativo() and REFEITORIO_LAYOUT.mesa(Vector2i(celula)):
+  y=REFEITORIO_LAYOUT.ALTURA_MESA
  return cel(celula.x,celula.y,y)
 
 # --------------------------------------------------------------------------- ritual (elementos de jogo)
@@ -812,7 +819,8 @@ func _escadinha_palco() -> void:
   var altura: float=KIT.PALCO*float(k+1)/float(n+1)
   var c: int=c0-n+k
   var a:=Vector3(c+ORIGEM.x,0,tras+ORIGEM.z)
-  box(Vector3(1,altura,1),a+Vector3(.5,altura*.5,.5),"tile",false)
+  var visual=box(Vector3(1,altura,1),a+Vector3(.5,altura*.5,.5),"tile",false)
+  visual.visible=not REFEITORIO.ativo()
  # Rampa de colisão: do chão (c0-n) até o topo (c0), na largura da faixa.
  var x0: float=c0-n+ORIGEM.x; var x1: float=c0+ORIGEM.x
  var comp:=Vector2(x1-x0,KIT.PALCO).length()
@@ -821,4 +829,3 @@ func _escadinha_palco() -> void:
  add_child(rampa)
  rampa.position=Vector3((x0+x1)*.5,KIT.PALCO*.5-.05,tras+.5+ORIGEM.z)
  rampa.rotation.z=atan2(KIT.PALCO,x1-x0)
-
