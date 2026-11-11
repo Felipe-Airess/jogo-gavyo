@@ -20,6 +20,7 @@ A legenda completa está no topo de cada `.txt`. Resumo:
 
 ```
 #  parede        -  mureta       D  porta (sempre DD)   W  janela gradeada
+P  passa-prato: peitoril sólido até 1,0 m; vão entre 1,0 e 2,3 m; verga acima
 O  vão com verga G  portão       C  coluna              T  árvore
 %  bloco baixo   L  lâmpada      =  relevo no chão (8 cm)   < > ^ v  escada (seta = sobe)
 .  azulejo coberto  ;  cimento coberto  ,  céu aberto  :  quadra  _  palco
@@ -28,6 +29,22 @@ O  vão com verga G  portão       C  coluna              T  árvore
 
 Letras listadas na legenda (`sala x Nome`, `area X Nome`) dão nome ao ambiente
 em que estão.
+
+## Refeitório — espaço de 11/11/2026
+
+Alterações limitadas às colunas 74–94 e linhas 13–35. `P` é parede na
+delimitação de ambientes e na leitura de eixos; sua colisão bloqueia o pé,
+mas deixa ver pelo vão. O kit possui módulos de 1 e 2 m desse perfil.
+
+`refeitorio_layout.gd` agrupa os marcadores da grade: duas fileiras de quatro
+mesas com cadeiras escolares verdes soltas e um carrinho sobre `%`, pilares
+sobre `C` a cada 3 m. Felipe corrigiu a foto histórica: pintura alta verde,
+sem as pilhas de cadeiras brancas. Cada grupo de mesa/cadeiras ocupa 4×2 m,
+com passo de 3 m entre grupos, próximo ao espaçamento anterior. Há também
+escadinha frontal e suporte do sofá. Os `%` sob a escadinha usam a rampa
+BoxShape3D existente reorientada; os `%` do sofá continuam sobre o palco a
+1,4 m, com a colisão do sofá original. O palco é estrutura, não outro móvel
+de chão. Testes conferem cada grupo contra o texto e os corpos físicos.
 
 ## Como mudar o mapa
 

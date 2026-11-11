@@ -4,15 +4,15 @@ extends RefCounted
 ## grade; quem monta a geometria é escola_grade.gd.
 
 ## Bloqueiam a passagem entre ambientes (delimitam salas).
-const PAREDES:="#-DWOG"
+const PAREDES:="#-DWOGP"
 ## Paredes com eixo próprio (peças retas de 2 m): o eixo vem dos vizinhos.
-const RETAS:="DWOG"
+const RETAS:="DWOGP"
 const PISOS:=".,;:_"
 const ESCADA:="<>^v"
 ## Direção para onde a escada sobe.
 const SOBE:={"<":Vector2i(-1,0),">":Vector2i(1,0),"^":Vector2i(0,-1),"v":Vector2i(0,1)}
 ## Símbolos com significado próprio: não podem nomear ambientes.
-const RESERVADOS:="#-DWOG.,;:_=<>^vCLT%@$*+&0123456789"
+const RESERVADOS:="#-DWOGP.,;:_=<>^vCLT%@$*+&0123456789"
 const VIZINHOS:=[Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1)]
 
 var linhas: PackedStringArray=[]

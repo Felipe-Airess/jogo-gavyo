@@ -36,8 +36,8 @@ def fonte(tamanho, negrito=False):
 F_PEQ, F_MED, F_GRD, F_TIT = fonte(10), fonte(12), fonte(14, True), fonte(20, True)
 
 PISO = {".": (232, 232, 226), ";": (214, 208, 192), ",": (244, 247, 238), ":": (204, 226, 212), "_": (196, 184, 160)}
-PAREDE = "#-DWOG"
-RETAS = "DWOG"
+PAREDE = "#-DWOGP"
+RETAS = "DWOGP"
 SETAS = {"<": (-1, 0), ">": (1, 0), "^": (0, -1), "v": (0, 1)}
 
 
@@ -172,9 +172,9 @@ def desenhar_andar(img, draw, g, ox, oy, S, fundo=None, titulo=""):
             b = (x0 + S, cy) if ax else (cx, y0 + S)
             if s == "D":
                 draw.line([a, b], fill=(200, 40, 40), width=t + 2)
-            elif s == "W":
+            elif s in "WP":
                 draw.line([a, b], fill=(35, 35, 35), width=t)
-                draw.line([a, b], fill=(110, 160, 230), width=max(1, t - 2))
+                draw.line([a, b], fill=(50, 175, 180) if s == "P" else (110, 160, 230), width=max(1, t - 2))
             elif s == "O":
                 draw.line([a, b], fill=(235, 140, 30), width=2)
             elif s == "G":
