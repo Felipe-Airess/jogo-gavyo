@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "setores": [
+    {
+      "setor": "refeitorio",
+      "texturas": [
+        {
+          "altura": 1024,
+          "camadas": 2,
+          "largura": 1024
+        }
+      ],
+      "usuarios": 6
+    },
+    {
+      "setor": "deposito",
+      "texturas": [
+        {
+          "altura": 256,
+          "camadas": 2,
+          "largura": 512
+        }
+      ],
+      "usuarios": 24
+    }
+  ]
+}

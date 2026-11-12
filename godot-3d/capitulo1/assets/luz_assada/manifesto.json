@@ -1,0 +1,51 @@
+{
+  "base": "c656db1e8fc670b21b08ac8d7b64910384c9aa06",
+  "renderer_runtime": "gl_compatibility",
+  "setores": [
+    {
+      "arquivo": "refeitorio",
+      "luzes": [
+        {
+          "alcance": 6.0,
+          "energia_bake": 1.39999997615814,
+          "energia_original": 0.699999988079071,
+          "pos": [
+            33.5,
+            2.75,
+            -12.5
+          ]
+        },
+        {
+          "alcance": 6.90000009536743,
+          "energia_bake": 2.24000000953674,
+          "energia_original": 1.12000000476837,
+          "pos": [
+            25.5,
+            2.75,
+            -4.5
+          ]
+        }
+      ],
+      "malhas": 6,
+      "nome": "RefeitorioModelado"
+    },
+    {
+      "arquivo": "deposito",
+      "luzes": [
+        {
+          "alcance": 5.17500019073486,
+          "energia_bake": 1.80000007152557,
+          "energia_original": 1.20000004768372,
+          "pos": [
+            45.0,
+            2.90000009536743,
+            -19.5
+          ]
+        }
+      ],
+      "malhas": 24,
+      "nome": "DepositoEsportesModelado"
+    }
+  ],
+  "texel_m": 0.1
+}

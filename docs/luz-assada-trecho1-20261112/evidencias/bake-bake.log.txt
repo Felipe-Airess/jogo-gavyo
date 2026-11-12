@@ -1,0 +1,26 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+Vulkan 1.2.177 - Forward Mobile - Using Device #0: Intel - Intel(R) UHD Graphics 620
+
+res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Azulejo_branco_20cm_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Pintura_verde_atual_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Granilite_concreto_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Aco_verde_gasto_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Tubo_luz_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Mesas_cadeiras_verdes_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://prototipo/arquivo/miguel_animado_miguel_v2_uniforme.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Pintura_verde_escola_gasta_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Reboco_cal_quente_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Teto_cal_sujo_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Granilite_cinza_agregado_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_mobiliario_Banco_madeira_envernizada_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_mobiliario_Papelao_pardo_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/deposito/deposito_porta_Pintura_verde_escola_gasta_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Aco_verde_gasto_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Granilite_concreto_256.png: Foi detectado que a textura está sendo utilizada em 3D. Habilitando a geração de mipmaps e configurando a compressão de textura para VRAM Compressed (S3TC/ETC/BPTC).
+NATIVE_BAKE_START refeitorio
+Done baking lightmaps in 00:00:26.
+NATIVE_BAKE_SAVED refeitorio users=6 err=0
+NATIVE_BAKE_START deposito
+Done baking lightmaps in 00:00:09.
+NATIVE_BAKE_SAVED deposito users=24 err=0
+TRECHO_BAKE_OK [{"setor":"refeitorio","texturas":[{"altura":1024,"camadas":2,"largura":1024}],"usuarios":6},{"setor":"deposito","texturas":[{"altura":256,"camadas":2,"largura":512}],"usuarios":24}]

@@ -1,0 +1,122 @@
+[
+  {
+    "log": "luz-final",
+    "suites": 1,
+    "passou": 16,
+    "falhou": 0
+  },
+  {
+    "log": "luz-32m-final",
+    "suites": 1,
+    "passou": 16,
+    "falhou": 0
+  },
+  {
+    "log": "refeitorio-final",
+    "suites": 1,
+    "passou": 24,
+    "falhou": 0
+  },
+  {
+    "log": "deposito-final",
+    "suites": 1,
+    "passou": 32,
+    "falhou": 0
+  },
+  {
+    "log": "refeitorio-32m",
+    "suites": 1,
+    "passou": 24,
+    "falhou": 0
+  },
+  {
+    "log": "correcoes-final",
+    "suites": 1,
+    "passou": 22,
+    "falhou": 0
+  },
+  {
+    "log": "fallback--deposito-antes",
+    "suites": 1,
+    "passou": 2,
+    "falhou": 0
+  },
+  {
+    "log": "fallback--refeitorio-sem-arte",
+    "suites": 1,
+    "passou": 2,
+    "falhou": 0
+  },
+  {
+    "log": "fallback--luz-assada-antes",
+    "suites": 1,
+    "passou": 1,
+    "falhou": 0
+  },
+  {
+    "log": "teste-final-capitulo1",
+    "suites": 34,
+    "passou": 743,
+    "falhou": 1
+  },
+  {
+    "log": "teste-verificacao-capitulo1",
+    "suites": 34,
+    "passou": 743,
+    "falhou": 1
+  },
+  {
+    "log": "teste-final-rota",
+    "suites": 1,
+    "passou": 22,
+    "falhou": 0
+  },
+  {
+    "log": "teste-final-real",
+    "suites": 1,
+    "passou": 5,
+    "falhou": 14
+  },
+  {
+    "log": "teste-base-real",
+    "suites": 1,
+    "passou": 5,
+    "falhou": 14
+  },
+  {
+    "log": "biblioteca-antes-1",
+    "suites": 1,
+    "passou": 8,
+    "falhou": 0
+  },
+  {
+    "log": "biblioteca-antes-2",
+    "suites": 1,
+    "passou": 8,
+    "falhou": 0
+  },
+  {
+    "log": "biblioteca-depois-1",
+    "suites": 1,
+    "passou": 8,
+    "falhou": 0
+  },
+  {
+    "log": "biblioteca-depois-2",
+    "suites": 1,
+    "passou": 8,
+    "falhou": 0
+  },
+  {
+    "log": "audio-antes",
+    "suites": 1,
+    "passou": 30,
+    "falhou": 0
+  },
+  {
+    "log": "audio-depois",
+    "suites": 1,
+    "passou": 30,
+    "falhou": 0
+  }
+]

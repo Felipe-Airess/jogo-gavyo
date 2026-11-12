@@ -78,7 +78,7 @@ func _estourar_luzes(game: Node3D) -> void:
  var p=game.player; var apagou:=0
  for item in game.school.lampadas:
   var l: OmniLight3D=item["luz"]
-  if l.visible and l.global_position.distance_to(p.position)<12.0:
+  if (l.visible or bool(l.get_meta("luz_assada_ativa",false))) and l.global_position.distance_to(p.position)<12.0:
    l.visible=false; l.light_energy=0.0; game.school.lampadas_falhando.erase(item); apagou+=1
  game.sound.emit_at("impacto_metal",p.position+Vector3.UP*2.8,2)
  game.view.trauma=maxf(game.view.trauma,.3)

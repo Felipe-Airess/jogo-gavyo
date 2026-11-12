@@ -41,7 +41,7 @@ func atualizar_luz(game: Node3D,dt: float) -> void:
  var peito: Vector3=p.position+Vector3.UP*(.7 if p.crouched else 1.1)
  var total:=.12 # luar/ambiente: nunca é breu absoluto
  for l in _lampadas:
-  if not is_instance_valid(l) or not l.visible or l.light_energy<=.01: continue
+  if not is_instance_valid(l) or not (l.visible or bool(l.get_meta("luz_assada_ativa",false))) or l.light_energy<=.01: continue
   var d: float=l.global_position.distance_to(peito)
   if d>l.omni_range: continue
   var forca: float=l.light_energy*pow(1.0-d/l.omni_range,1.4)

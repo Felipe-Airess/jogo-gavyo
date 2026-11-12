@@ -136,6 +136,7 @@ func build(owner_game: Node3D) -> void:
  _iluminacao_noite()
  if DEPOSITO.ativo(): DEPOSITO.montar(self)
  if REFEITORIO.ativo(): REFEITORIO.montar(self)
+ preload("res://capitulo1/mapa/luz_assada.gd").montar(self)
  for a in avisos: push_warning("MAPA: "+a)
 
 ## Desempenho (web): o GridMap desenha cada tipo de peça em cada octante
@@ -147,6 +148,8 @@ var visual_mesclado: Node3D
 func _mesclar_visual() -> void:
  visual_mesclado=Node3D.new();visual_mesclado.name="VisualMesclado";add_child(visual_mesclado)
  var grupos:={}
+ # Comparacao explicita; 16 m continua sendo o padrao da entrega.
+ var tamanho:=32.0 if "--luz-assada-comparar-32m" in OS.get_cmdline_user_args() else BLOCO_VISUAL
  for gm in [mapa,pisos,telhados]:
   for cell in gm.get_used_cells():
    if REFEITORIO.ativo() and gm==mapa and cell.y==0 and REFEITORIO_LAYOUT.AREA.has_point(Vector2i(cell.x,cell.z)) and andares[0].ch(cell.x,cell.z) in ["%","C","_"]: continue
@@ -155,7 +158,7 @@ func _mesclar_visual() -> void:
    if mesh==null: continue
    var base=gm.get_basis_with_orthogonal_index(gm.get_cell_item_orientation(cell))
    var xf: Transform3D=gm.transform*Transform3D(base,gm.map_to_local(cell))*gm.mesh_library.get_item_mesh_transform(item)
-   var bloco=Vector2i(floori(xf.origin.x/BLOCO_VISUAL),floori(xf.origin.z/BLOCO_VISUAL))
+   var bloco=Vector2i(floori(xf.origin.x/tamanho),floori(xf.origin.z/tamanho))
    # Luar só no que está a céu aberto (pisos externos e telhados vistos de cima).
    var externo: bool=gm==telhados or (gm==pisos and cell.y==0 and _cobertura(andares[0],cell.x,cell.z)=="")
    for i in mesh.get_surface_count():

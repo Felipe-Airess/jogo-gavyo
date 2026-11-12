@@ -1,0 +1,1078 @@
+WorkerThreadPool: 8 threads, 2 max low-priority.
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Unrecognized output string "misc2" in mapping:
+030000000d0f00000202000000000000,Horipad O Nintendo Switch 2 Controller,a:b1,b:b0,back:b8,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b4,leftstick:b10,lefttrigger:b6,leftx:a0,lefty:a1,misc1:b13,misc2:b14,rightshoulder:b5,rightstick:b11,righttrigger:b7,rightx:a2,righty:a3,start:b9,x:b3,y:b2,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000000d0f00009601000000000000,Horipad Steam,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,misc2:b2,paddle1:b5,paddle2:b15,paddle3:b18,paddle4:b19,rightshoulder:b7,rightstick:b14,righttrigger:b9,rightx:a3,righty:a4,start:b11,x:b3,y:b4,platform:Windows,
+Unrecognized output string "misc2" in mapping:
+030000007e0500006920000000000000,Nintendo Switch 2 Pro Controller,a:b0,b:b1,back:b14,dpdown:b8,dpleft:b10,dpright:b9,dpup:b11,guide:b16,leftshoulder:b12,leftstick:b15,lefttrigger:b13,leftx:a0,lefty:a1~,misc1:b17,misc2:b20,paddle1:b18,paddle2:b19,rightshoulder:b4,rightstick:b7,righttrigger:b5,rightx:a2,righty:a3~,start:b6,x:b2,y:b3,platform:Windows,
+Using "default" pen tablet driver...
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 937899573
+EDITOR API HASH: 1777164193
+Loading resource: res://tests/capitulo1_audio_test.gd
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://capitulo1/main.tscn
+Loading resource: res://capitulo1/game.gd
+Loading resource: res://prototipo/arquivo/miguel_animado.glb
+Loading resource: res://.godot/imported/miguel_animado.glb-474fd472766a1b3df45d7504414c4f2a.scn
+Loading resource: res://prototipo/arquivo/miguel_animado_miguel_v2_uniforme.png
+Loading resource: res://.godot/imported/miguel_animado_miguel_v2_uniforme.png-65916994cca888252bfb6596d4b0343f.s3tc.ctex
+Loading resource: res://capitulo1/animacoes/prototipo_compativel.res
+Loading resource: res://capitulo1/assets/modelos/armario_esconderijo_corpo.glb
+Loading resource: res://.godot/imported/armario_esconderijo_corpo.glb-3da9eb0805c2e36f1c848e9098abf50f.scn
+Loading resource: res://capitulo1/assets/modelos/armario_esconderijo_porta.glb
+Loading resource: res://.godot/imported/armario_esconderijo_porta.glb-1ff9fa4fd38b2ac90a5cc9148e64b975.scn
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_arquitetura.glb
+Loading resource: res://.godot/imported/deposito_arquitetura.glb-b5a5f61965716e16ef40b3e19204583d.scn
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Pintura_verde_escola_gasta_256.png
+Loading resource: res://.godot/imported/deposito_arquitetura_Pintura_verde_escola_gasta_256.png-673f0808bcde9dd46d5a776325744820.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Reboco_cal_quente_256.png
+Loading resource: res://.godot/imported/deposito_arquitetura_Reboco_cal_quente_256.png-2b8b4c79b4cb95383686198a9eae950b.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Teto_cal_sujo_256.png
+Loading resource: res://.godot/imported/deposito_arquitetura_Teto_cal_sujo_256.png-fe74e4a6c030fa9b49df89e4e19519d9.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_arquitetura_Granilite_cinza_agregado_256.png
+Loading resource: res://.godot/imported/deposito_arquitetura_Granilite_cinza_agregado_256.png-fdd7e6d7f3e02120b59e8cf790723b49.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_mobiliario.glb
+Loading resource: res://.godot/imported/deposito_mobiliario.glb-bb168a754f927ff1bbb871ec87c4c48f.scn
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_mobiliario_Banco_madeira_envernizada_256.png
+Loading resource: res://.godot/imported/deposito_mobiliario_Banco_madeira_envernizada_256.png-79aa2f184e395a23a66749c8743833f1.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_mobiliario_Papelao_pardo_256.png
+Loading resource: res://.godot/imported/deposito_mobiliario_Papelao_pardo_256.png-c53c3e4a6bb3400d748f87c8b209d66e.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_porta.glb
+Loading resource: res://.godot/imported/deposito_porta.glb-5af0db673a0c08e95f3032560f1197d7.scn
+Loading resource: res://capitulo1/assets/modelos/deposito/deposito_porta_Pintura_verde_escola_gasta_256.png
+Loading resource: res://.godot/imported/deposito_porta_Pintura_verde_escola_gasta_256.png-dc2a2438f659825320ebc67369e0a806.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura.glb
+Loading resource: res://.godot/imported/refeitorio_arquitetura.glb-60fe79eed510c4432b72d81d915a5cac.scn
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Azulejo_branco_20cm_256.png
+Loading resource: res://.godot/imported/refeitorio_arquitetura_REF_Azulejo_branco_20cm_256.png-1b4dbcbdb9cdfc377bd061e693997625.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Pintura_verde_atual_256.png
+Loading resource: res://.godot/imported/refeitorio_arquitetura_REF_Pintura_verde_atual_256.png-021b6123c715054505f25f38256a95e6.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Granilite_concreto_256.png
+Loading resource: res://.godot/imported/refeitorio_arquitetura_REF_Granilite_concreto_256.png-d451a2294b26dd2ce1db21c51260e7f9.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Aco_verde_gasto_256.png
+Loading resource: res://.godot/imported/refeitorio_arquitetura_REF_Aco_verde_gasto_256.png-378efe5cc142aba29af2d3e792a31100.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_arquitetura_REF_Tubo_luz_256.png
+Loading resource: res://.godot/imported/refeitorio_arquitetura_REF_Tubo_luz_256.png-8d3788694e9b0346df1eb153f75f7424.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario.glb
+Loading resource: res://.godot/imported/refeitorio_mobiliario.glb-e6ddcd407f222438bd1643a6599bfbeb.scn
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Mesas_cadeiras_verdes_256.png
+Loading resource: res://.godot/imported/refeitorio_mobiliario_REF_Mesas_cadeiras_verdes_256.png-e94cf000464571a53f5dd81855ee6acf.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Aco_verde_gasto_256.png
+Loading resource: res://.godot/imported/refeitorio_mobiliario_REF_Aco_verde_gasto_256.png-901f1a6ca67029a328e55451ead29d07.s3tc.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/refeitorio_mobiliario_REF_Granilite_concreto_256.png
+Loading resource: res://.godot/imported/refeitorio_mobiliario_REF_Granilite_concreto_256.png-3f5b2b020a43b7d34d3c29bbfe208492.s3tc.ctex
+Loading resource: res://capitulo1/mapa/patio_neblina.gdshader
+Loading resource: res://capitulo1/animacoes/biblioteca.res
+Loading resource: res://capitulo1/assets/modelos/cozinha_tabua.glb
+Loading resource: res://.godot/imported/cozinha_tabua.glb-0efa5e89a40931f05908c3e7d79f9ab2.scn
+Loading resource: res://capitulo1/assets/modelos/cutelo.glb
+Loading resource: res://.godot/imported/cutelo.glb-3b5b754fb8c4762022a63b0f070a48af.scn
+Loading resource: res://capitulo1/porta_som.gd
+Loading resource: res://prototipo/interface.ttf
+Loading resource: res://.godot/imported/interface.ttf-416c5caf79a4f5542b60d50e2cd4cd40.fontdata
+Loading resource: res://capitulo1/assets/definitivos/miguel/miguel_leve.fbx
+Loading resource: res://.godot/imported/miguel_leve.fbx-486e9612ed9858ca2466f4df28c62642.scn
+Loading resource: res://capitulo1/assets/definitivos/miguel/miguel_leve_0.png
+Loading resource: res://.godot/imported/miguel_leve_0.png-e86ddfa4b8f13eddd3112d049137aadd.ctex
+Loading resource: res://capitulo1/animacoes/controlador.gd
+PASSO_MEDIDO Walk ciclo=1.333 s passo=0.923 m nativo=0.692 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.565 m nativo=5.348 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.207 m nativo=0.604 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.885 m nativo=0.916 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.394 m nativo=0.288 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.413 m nativo=0.688 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.169 m nativo=0.181 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.990 m nativo=2.038 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.698 m nativo=0.428 m/s
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve_0.png
+Loading resource: res://.godot/imported/cultista_leve_0.png-3e31e222c31c0221ac00e4594d4a0946.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.208 m nativo=0.906 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.206 m nativo=6.308 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.443 m nativo=0.721 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.136 m nativo=1.175 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.441 m nativo=0.322 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.435 m nativo=0.724 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.269 m nativo=0.288 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.717 m nativo=2.534 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.099 m nativo=0.529 m/s
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/sons.gd
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep00.ogg
+Loading resource: res://.godot/imported/footstep00.ogg-1365e2a9ffbd14396dce9be3f13c1826.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep01.ogg
+Loading resource: res://.godot/imported/footstep01.ogg-5f85881e2e492b3df6ff0bcdd7fc0f47.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep02.ogg
+Loading resource: res://.godot/imported/footstep02.ogg-e2f73fb8d457dbd5ac6be0d4d7905059.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep03.ogg
+Loading resource: res://.godot/imported/footstep03.ogg-aa429e0006a1e6c55727204f8b6dd8a2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep04.ogg
+Loading resource: res://.godot/imported/footstep04.ogg-58bea298049da2a0983dbc8215feb096.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep05.ogg
+Loading resource: res://.godot/imported/footstep05.ogg-0f383d23aea21ba035d1ee2dd1b15a94.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep06.ogg
+Loading resource: res://.godot/imported/footstep06.ogg-c8c18d26f80eebd3e7af8610234f2530.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep07.ogg
+Loading resource: res://.godot/imported/footstep07.ogg-e4dcbaf16c0bf73f5c7cc44174e376b5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep08.ogg
+Loading resource: res://.godot/imported/footstep08.ogg-1871da388adb39cffb551008f4077511.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/rpg-audio/footstep09.ogg
+Loading resource: res://.godot/imported/footstep09.ogg-894e49f22334978f430c892c241943c8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_concrete_000.ogg
+Loading resource: res://.godot/imported/footstep_concrete_000.ogg-79a6fdbccdd0d0951289249cb88f09ee.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_concrete_001.ogg
+Loading resource: res://.godot/imported/footstep_concrete_001.ogg-a1f280721f080f9c89c742d01ed33e06.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_concrete_002.ogg
+Loading resource: res://.godot/imported/footstep_concrete_002.ogg-a63541ba6a2d0873b682411f035e11c7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_concrete_003.ogg
+Loading resource: res://.godot/imported/footstep_concrete_003.ogg-fc80f490dd69f62bfd78bea01c73fed8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_concrete_004.ogg
+Loading resource: res://.godot/imported/footstep_concrete_004.ogg-fb190a845d21c9442cd81e6f8b4f6526.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/stone01.ogg
+Loading resource: res://.godot/imported/stone01.ogg-c2bb7a5bf82e3831c64f858acabb2b6e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorOpen_1.ogg
+Loading resource: res://.godot/imported/doorOpen_1.ogg-bdf4d4ae4de0e383856168a160dee735.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorOpen_2.ogg
+Loading resource: res://.godot/imported/doorOpen_2.ogg-92b1d90700273d75c5a6a06e709727ed.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorClose_1.ogg
+Loading resource: res://.godot/imported/doorClose_1.ogg-652bb11b2c62174d2f88dad72ca2359f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorClose_2.ogg
+Loading resource: res://.godot/imported/doorClose_2.ogg-94f6750acf2b8f02c49326fb05c507b6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorClose_3.ogg
+Loading resource: res://.godot/imported/doorClose_3.ogg-85c2b4f6da2d15bf634c135f256e4e27.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/doorClose_4.ogg
+Loading resource: res://.godot/imported/doorClose_4.ogg-7d73c0061694c56d21b748be3eed241a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/creak1.ogg
+Loading resource: res://.godot/imported/creak1.ogg-07268b6c8f50fbc9e301288696b51740.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/creak2.ogg
+Loading resource: res://.godot/imported/creak2.ogg-660d7b40ca391494ad1f29b85e078144.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/creak3.ogg
+Loading resource: res://.godot/imported/creak3.ogg-aac45489127a1fbdb7cce42927bca21d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/02_PORTAS_RANGIDOS/rpg-audio/metalLatch.ogg
+Loading resource: res://.godot/imported/metalLatch.ogg-9785590c84a7a9749203bab4809cabbb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/handleSmallLeather.ogg
+Loading resource: res://.godot/imported/handleSmallLeather.ogg-36b51a4f7694f8195754e4ad4a69f98b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/handleSmallLeather2.ogg
+Loading resource: res://.godot/imported/handleSmallLeather2.ogg-d0b48d0622a7b09901ad07a70dd0d0e6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/cloth1.ogg
+Loading resource: res://.godot/imported/cloth1.ogg-4f588ea9621b0dc22f64caed4b206fe4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/cloth2.ogg
+Loading resource: res://.godot/imported/cloth2.ogg-523c58bc4c54b2a5a0900db878ac751a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/cloth3.ogg
+Loading resource: res://.godot/imported/cloth3.ogg-3f458115a99544b82e92b0f139c84f99.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/cloth4.ogg
+Loading resource: res://.godot/imported/cloth4.ogg-6d5dbc251e58f82aa2a3db3bc0a8b348.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_medium_000.ogg
+Loading resource: res://.godot/imported/impactMetal_medium_000.ogg-46f5e9b74c8191097d763b6a1390874b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_000.ogg
+Loading resource: res://.godot/imported/impactSoft_heavy_000.ogg-32469433b8209f9cf477285f763787a1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_001.ogg
+Loading resource: res://.godot/imported/impactSoft_heavy_001.ogg-667d45b1a59470ed7ab50d0a1290f98e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_002.ogg
+Loading resource: res://.godot/imported/impactSoft_heavy_002.ogg-1beaaec2d8a8c6086311f8aac28d4fbf.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_003.ogg
+Loading resource: res://.godot/imported/impactSoft_heavy_003.ogg-354afc13059ed774a1afded77fce29be.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_004.ogg
+Loading resource: res://.godot/imported/impactSoft_heavy_004.ogg-38539105c9454513e497352dc3961743.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_medium_001.ogg
+Loading resource: res://.godot/imported/impactMetal_medium_001.ogg-54e1ca799b2958ef5c83e0c0800aaf32.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_medium_002.ogg
+Loading resource: res://.godot/imported/impactMetal_medium_002.ogg-655f7149cb6b6ed04dbea0d5434e22ff.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_medium_003.ogg
+Loading resource: res://.godot/imported/impactMetal_medium_003.ogg-862df5e729ec5f192347fe091952b967.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_medium_004.ogg
+Loading resource: res://.godot/imported/impactMetal_medium_004.ogg-376ba3de04140ae32dd0ae7b6824c903.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGeneric_light_000.ogg
+Loading resource: res://.godot/imported/impactGeneric_light_000.ogg-0e50e797add89e524f588eaa0f74b2d2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGeneric_light_001.ogg
+Loading resource: res://.godot/imported/impactGeneric_light_001.ogg-1559ce734c785940667e6c37d3f3cb55.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGeneric_light_002.ogg
+Loading resource: res://.godot/imported/impactGeneric_light_002.ogg-667ecbaf7481f0e8b733d8ef331ec705.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGeneric_light_003.ogg
+Loading resource: res://.godot/imported/impactGeneric_light_003.ogg-16ea0b2b63ff0ebdf16efdf9d8e41402.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGeneric_light_004.ogg
+Loading resource: res://.godot/imported/impactGeneric_light_004.ogg-a20984fa0492d1c7ccc58859f6a9f243.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_medium_000.ogg
+Loading resource: res://.godot/imported/impactPunch_medium_000.ogg-66387e4c3bf19bdeb2c7199803399236.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_medium_001.ogg
+Loading resource: res://.godot/imported/impactPunch_medium_001.ogg-6bd1e77aa91e05f2a82d98020e9fab47.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_medium_002.ogg
+Loading resource: res://.godot/imported/impactPunch_medium_002.ogg-e01e1ae48bf7c47f615410226e30031c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_medium_003.ogg
+Loading resource: res://.godot/imported/impactPunch_medium_003.ogg-79a5db5d9570435b8abd15b3cd13982a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_medium_004.ogg
+Loading resource: res://.godot/imported/impactPunch_medium_004.ogg-d93b324d3f5cb53667f3d8871f00dc3a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_medium_000.ogg
+Loading resource: res://.godot/imported/impactWood_medium_000.ogg-dab267789037dfe52e2503aaab13ac19.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_medium_001.ogg
+Loading resource: res://.godot/imported/impactWood_medium_001.ogg-7becc52817339a3dea956cac5c336277.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_medium_002.ogg
+Loading resource: res://.godot/imported/impactWood_medium_002.ogg-3be791b2ec36d23af90aa517eca586d7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_medium_003.ogg
+Loading resource: res://.godot/imported/impactWood_medium_003.ogg-4b8c970fa15e80bd282ab0e6392b1882.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_medium_004.ogg
+Loading resource: res://.godot/imported/impactWood_medium_004.ogg-1bc166a923ca2e6a1a47a8c61ed04e8c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-1.wav
+Loading resource: res://.godot/imported/zombie-1.wav-a6ddd8fb3e22fd6a3ecbabe8284dade6.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-2.wav
+Loading resource: res://.godot/imported/zombie-2.wav-1c6a201f64a73fe58550f07fdbded9d5.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-3.wav
+Loading resource: res://.godot/imported/zombie-3.wav-58a59684c01cdd2bd5f1ea761d0111a8.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-4.wav
+Loading resource: res://.godot/imported/zombie-4.wav-4bb37e9bc2d4ce0c2b7d889e01b40802.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-5.wav
+Loading resource: res://.godot/imported/zombie-5.wav-e3690f0e3fb9325cb1dbb707784dcecc.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-6.wav
+Loading resource: res://.godot/imported/zombie-6.wav-55c10bfa10c14a566ec70ab1b2190f07.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-7.wav
+Loading resource: res://.godot/imported/zombie-7.wav-588fd686ba98db88f470347815d60a70.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-8.wav
+Loading resource: res://.godot/imported/zombie-8.wav-7a9280298f92a10378d2db2474f602cb.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-9.wav
+Loading resource: res://.godot/imported/zombie-9.wav-952323a8c51c5bd76ea7afa8be068a37.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-10.wav
+Loading resource: res://.godot/imported/zombie-10.wav-aec69e8cecd61e277df58b168be8fa57.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-11.wav
+Loading resource: res://.godot/imported/zombie-11.wav-481af037712df838dc3fb2332a8e83fe.sample
+Loading resource: res://capitulo1/assets/sons/07_VOZES_CRIATURAS_REFERENCIA/oga-zombies/zombies/zombie-12.wav
+Loading resource: res://.godot/imported/zombie-12.wav-425ca1ce00b1e67ae92f93f97f1d7b20.sample
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/tick_001.ogg
+Loading resource: res://.godot/imported/tick_001.ogg-fdb38381a7d11d2323b4db8f08de83b7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/tick_002.ogg
+Loading resource: res://.godot/imported/tick_002.ogg-e0ef8705210080cb59bb55f14f1b3abc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/tick_004.ogg
+Loading resource: res://.godot/imported/tick_004.ogg-963ce74417b8c90cbb2c0aac95df9d2b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/confirmation_001.ogg
+Loading resource: res://.godot/imported/confirmation_001.ogg-3e6b2c24af2a168079d15b3192a389e8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/confirmation_002.ogg
+Loading resource: res://.godot/imported/confirmation_002.ogg-24dc132d22029f37a71d709f5be794ff.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_001.ogg
+Loading resource: res://.godot/imported/error_001.ogg-702b0e70f4c399171cbf346f4ad83b85.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_002.ogg
+Loading resource: res://.godot/imported/error_002.ogg-0d71f1f1a793db2ff058e43907b0db80.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/close_001.ogg
+Loading resource: res://.godot/imported/close_001.ogg-94fb2b94ba9541dcee545b83a98d3a0c.oggvorbisstr
+Loading resource: res://prototipo/audio/grilos.wav
+Loading resource: res://.godot/imported/grilos.wav-025271995f8a547724e31016d2829959.sample
+Loading resource: res://capitulo1/assets/culto.wav
+Loading resource: res://.godot/imported/culto.wav-1125bb51e0c92a56c63224eaf5690c81.sample
+Loading resource: res://capitulo1/assets/respiracao.wav
+Loading resource: res://.godot/imported/respiracao.wav-dc82c94615841256e3347bdaed418ee2.sample
+Loading resource: res://capitulo1/assets/tensao_provisoria.wav
+Loading resource: res://.godot/imported/tensao_provisoria.wav-35b887b781063827510c76010519b15f.sample
+Loading resource: res://capitulo1/retro.gdshader
+Loading resource: res://capitulo1/encerramento.gd
+Loading resource: res://capitulo1/assets/definitivos/felipe/felipe_leve.fbx
+Loading resource: res://.godot/imported/felipe_leve.fbx-c71c3be7d62ae8a160fa872a9133ba5a.scn
+Loading resource: res://capitulo1/assets/definitivos/felipe/felipe_leve_0.png
+Loading resource: res://.godot/imported/felipe_leve_0.png-4bc7ba401a589094b3207480e22ded00.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.050 m nativo=0.788 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.323 m nativo=4.984 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.004 m nativo=0.502 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.003 m nativo=1.037 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.373 m nativo=0.273 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.350 m nativo=0.584 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.239 m nativo=0.256 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.966 m nativo=2.022 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.823 m nativo=0.460 m/s
+Loading resource: res://capitulo1/assets/definitivos/bola/bola_leve.fbx
+Loading resource: res://.godot/imported/bola_leve.fbx-121724e33abcda84262c961d337d6601.scn
+Loading resource: res://capitulo1/assets/definitivos/bola/bola_leve_0.png
+Loading resource: res://.godot/imported/bola_leve_0.png-dd18ad9499849736f16ba64aa5485c63.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.168 m nativo=0.876 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.809 m nativo=5.713 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.137 m nativo=0.569 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.107 m nativo=1.145 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.415 m nativo=0.303 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.382 m nativo=0.637 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.274 m nativo=0.293 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.111 m nativo=2.121 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.013 m nativo=0.508 m/s
+Loading resource: res://prototipo/performance_monitor.gd
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/culto.wav
+Loading resource: res://.godot/imported/culto.wav-1125bb51e0c92a56c63224eaf5690c81.sample
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/sons/gerados/cantarolar.wav
+Loading resource: res://.godot/imported/cantarolar.wav-303414b510b33dbb01aeed9bbd5567a4.sample
+Loading resource: res://capitulo1/assets/definitivos/cultista/cultista_leve.fbx
+Loading resource: res://.godot/imported/cultista_leve.fbx-5470e044105bd92f01198a84a34d8662.scn
+Loading resource: res://capitulo1/assets/sons/gerados/coracao.wav
+Loading resource: res://.godot/imported/coracao.wav-4743699ed5a854fbf2a11623f2660949.sample
+Loading resource: res://capitulo1/assets/sons/gerados/susto.wav
+Loading resource: res://.godot/imported/susto.wav-11fc4a32997dbc128e9b8ffe812dfe03.sample
+Loading resource: res://capitulo1/assets/modelos/carteira_conjunto.glb
+Loading resource: res://.godot/imported/carteira_conjunto.glb-b279437c1853c5d684e4b2e4eebda64a.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/desk.glb
+Loading resource: res://.godot/imported/desk.glb-07a824ae8c8177650f188fbe10c56dc6.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/cardboardBoxOpen.glb
+Loading resource: res://.godot/imported/cardboardBoxOpen.glb-4ebc8ce78645ebb2cf62f837657fb61a.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/cardboardBoxClosed.glb
+Loading resource: res://.godot/imported/cardboardBoxClosed.glb-3a34f510da8e2e3c1f6d318e6b19d4cb.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/bench.glb
+Loading resource: res://.godot/imported/bench.glb-22b2e8ec20a9e6753ae1206d0255c528.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/kitchenStove.glb
+Loading resource: res://.godot/imported/kitchenStove.glb-a1a322ec760e24567220ce93aba176a1.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/kitchenCabinetDrawer.glb
+Loading resource: res://.godot/imported/kitchenCabinetDrawer.glb-ad43d9a6f11c647b8cb473c06cd41376.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/kitchenFridgeLarge.glb
+Loading resource: res://.godot/imported/kitchenFridgeLarge.glb-8c75ebff3008400c69cc9809d4b7a0ea.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/computerScreen.glb
+Loading resource: res://.godot/imported/computerScreen.glb-dc4e9442ade3d3f6e78516adca22d364.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/chair.glb
+Loading resource: res://.godot/imported/chair.glb-ae39191897973f92ce8b94c948970122.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/bookcaseClosedWide.glb
+Loading resource: res://.godot/imported/bookcaseClosedWide.glb-bd055c1712209b04ac89d196ba5c596b.scn
+Loading resource: res://capitulo1/assets/kenney/moveis/trashcan.glb
+Loading resource: res://.godot/imported/trashcan.glb-2998b64076559a9fd993b55a0bd22430.scn
+Loading resource: res://capitulo1/assets/modelos/refeitorio/kit_sofa.glb
+Loading resource: res://.godot/imported/kit_sofa.glb-bab617dfb816f69befdec0e3eafb1389.scn
+Loading resource: res://capitulo1/assets/modelos/refeitorio/kit_sofa_REF_Sofa_preto_256.png
+Loading resource: res://.godot/imported/kit_sofa_REF_Sofa_preto_256.png-7202ec6f12e4901c8958d34e5a35a780.ctex
+Loading resource: res://capitulo1/assets/modelos/refeitorio/kit_sofa_REF_Aco_verde_gasto_256.png
+Loading resource: res://.godot/imported/kit_sofa_REF_Aco_verde_gasto_256.png-270f9defc470a73ab6cf8f7fdcc05dbe.ctex
+Loading resource: res://capitulo1/assets/kenney/carros/sedan.glb
+Loading resource: res://.godot/imported/sedan.glb-2ecb0ead88ef8b732c05e6090680620b.scn
+Loading resource: res://capitulo1/assets/kenney/carros/Textures/colormap.png
+Loading resource: res://.godot/imported/colormap.png-1696a766065060899c6ee9fb42f08644.ctex
+Loading resource: res://capitulo1/assets/kenney/carros/van.glb
+Loading resource: res://.godot/imported/van.glb-61880259c065d68de1bd7382e251ece6.scn
+Loading resource: res://capitulo1/assets/kenney/rua/building-type-a.glb
+Loading resource: res://.godot/imported/building-type-a.glb-fb7df4db026d4ec1845cd028b18f8d72.scn
+Loading resource: res://capitulo1/assets/kenney/rua/Textures/colormap.png
+Loading resource: res://.godot/imported/colormap.png-3d0bc5696fefb317543585b99b68086e.ctex
+Loading resource: res://capitulo1/assets/kenney/rua/building-type-d.glb
+Loading resource: res://.godot/imported/building-type-d.glb-031e46e85633fae0a9276429c02a93ba.scn
+Loading resource: res://capitulo1/assets/kenney/rua/building-type-c.glb
+Loading resource: res://.godot/imported/building-type-c.glb-4045079f8eddf20cd7dba5525c4c5353.scn
+Loading resource: res://capitulo1/assets/kenney/rua/building-type-b.glb
+Loading resource: res://.godot/imported/building-type-b.glb-8d03e268280aee96b8704526d83db938.scn
+Loading resource: res://capitulo1/assets/kenney/rua/building-type-e.glb
+Loading resource: res://.godot/imported/building-type-e.glb-d44180eb2dcae04b76765116408d08fe.scn
+Loading resource: res://capitulo1/assets/kenney/fontes/kenney_mini.ttf
+Loading resource: res://.godot/imported/kenney_mini.ttf-52b57e362bcb71107c0fd3fd00a48ca7.fontdata
+Loading resource: res://capitulo1/assets/kenney/fontes/kenney_pixel.ttf
+Loading resource: res://.godot/imported/kenney_pixel.ttf-4ddd4d5d2d1ddb2bf649afaee8be31f2.fontdata
+Loading resource: res://capitulo1/assets/definitivos/felipe/felipe_leve.fbx
+Loading resource: res://.godot/imported/felipe_leve.fbx-c71c3be7d62ae8a160fa872a9133ba5a.scn
+Loading resource: res://capitulo1/assets/definitivos/sorriso/sorriso_leve.fbx
+Loading resource: res://.godot/imported/sorriso_leve.fbx-09426322b9b1547b702b26921c681357.scn
+Loading resource: res://capitulo1/assets/definitivos/sorriso/sorriso_leve_0.png
+Loading resource: res://.godot/imported/sorriso_leve_0.png-7376ad89f10c1378c1c8e8c63f85aa94.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.045 m nativo=0.784 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.359 m nativo=5.038 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.060 m nativo=0.530 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.988 m nativo=1.022 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.375 m nativo=0.274 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.352 m nativo=0.586 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.226 m nativo=0.242 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.856 m nativo=1.948 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.818 m nativo=0.458 m/s
+Loading resource: res://capitulo1/assets/definitivos/alessandro/alessandro_leve.fbx
+Loading resource: res://.godot/imported/alessandro_leve.fbx-7d8829232d84d0ae3b7e40fa4940082e.scn
+Loading resource: res://capitulo1/assets/definitivos/alessandro/alessandro_leve_0.png
+Loading resource: res://.godot/imported/alessandro_leve_0.png-d2f626b794635d382e996bc266845a74.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.215 m nativo=0.911 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.128 m nativo=6.192 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.437 m nativo=0.718 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.143 m nativo=1.182 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.428 m nativo=0.313 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.427 m nativo=0.712 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.268 m nativo=0.287 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.293 m nativo=2.245 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.095 m nativo=0.528 m/s
+Loading resource: res://capitulo1/assets/definitivos/passa marcha/passa_marcha_leve.fbx
+Loading resource: res://.godot/imported/passa_marcha_leve.fbx-45357bc2b655be10e3369855bb3f8bc3.scn
+Loading resource: res://capitulo1/assets/definitivos/passa marcha/passa_marcha_leve_0.png
+Loading resource: res://.godot/imported/passa_marcha_leve_0.png-5fdf5a01e0710cc12e51cce87376acfa.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.065 m nativo=0.798 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.599 m nativo=5.399 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.303 m nativo=0.651 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.000 m nativo=1.035 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.407 m nativo=0.298 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.383 m nativo=0.638 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.221 m nativo=0.236 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.905 m nativo=1.981 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.843 m nativo=0.465 m/s
+Loading resource: res://capitulo1/assets/definitivos/bola/bola_leve.fbx
+Loading resource: res://.godot/imported/bola_leve.fbx-121724e33abcda84262c961d337d6601.scn
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_carpet_000.ogg
+Loading resource: res://.godot/imported/footstep_carpet_000.ogg-7c78a9352acfd1e0449cb2286565322b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_carpet_001.ogg
+Loading resource: res://.godot/imported/footstep_carpet_001.ogg-6511691976ef6a7a2a9e186d103910dd.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_carpet_002.ogg
+Loading resource: res://.godot/imported/footstep_carpet_002.ogg-8994c0323c9875c88ae4047e000ebae1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_carpet_003.ogg
+Loading resource: res://.godot/imported/footstep_carpet_003.ogg-e8cb95020cdce3869e6be2cb82c31462.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_carpet_004.ogg
+Loading resource: res://.godot/imported/footstep_carpet_004.ogg-29266abc4f0360afb822d98169aeda88.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_grass_000.ogg
+Loading resource: res://.godot/imported/footstep_grass_000.ogg-4cdfbf608e2cebd71b315729885326bd.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_grass_001.ogg
+Loading resource: res://.godot/imported/footstep_grass_001.ogg-2a0fb0a17a9203a2524b63bf78fe8135.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_grass_002.ogg
+Loading resource: res://.godot/imported/footstep_grass_002.ogg-14d4df25e0c6ccb2d465c7d367f4eafc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_grass_003.ogg
+Loading resource: res://.godot/imported/footstep_grass_003.ogg-88dd513ef9503befd38462391b558e75.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_grass_004.ogg
+Loading resource: res://.godot/imported/footstep_grass_004.ogg-5b35596af00f4f24feab0c636de24ceb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_snow_000.ogg
+Loading resource: res://.godot/imported/footstep_snow_000.ogg-264af95fe7810f988436138e933dcee1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_snow_001.ogg
+Loading resource: res://.godot/imported/footstep_snow_001.ogg-c0572552ec31778d4990a33373e92819.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_snow_002.ogg
+Loading resource: res://.godot/imported/footstep_snow_002.ogg-1a6979142295904062bd5c7796444dd5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_snow_003.ogg
+Loading resource: res://.godot/imported/footstep_snow_003.ogg-e4cb89e0e10ae745d97f4ceb45117c51.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_snow_004.ogg
+Loading resource: res://.godot/imported/footstep_snow_004.ogg-f927c3f4870e74839c74966fbde0c990.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_wood_000.ogg
+Loading resource: res://.godot/imported/footstep_wood_000.ogg-ae8033bcba768b61d2f783f61a59cdcd.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_wood_001.ogg
+Loading resource: res://.godot/imported/footstep_wood_001.ogg-baa78e240a4254280ec4bfaff7b6b5c4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_wood_002.ogg
+Loading resource: res://.godot/imported/footstep_wood_002.ogg-fb2a278e7bc79ede312651de953e9497.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_wood_003.ogg
+Loading resource: res://.godot/imported/footstep_wood_003.ogg-55c1d9812703fd1120dc2ca677ff8a99.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/impact-sounds/footstep_wood_004.ogg
+Loading resource: res://.godot/imported/footstep_wood_004.ogg-40a69c40e5b908232f7efa4dfe9392be.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/gravel.ogg
+Loading resource: res://.godot/imported/gravel.ogg-8713948e7696baa243b95b016a2ba50f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/leaves01.ogg
+Loading resource: res://.godot/imported/leaves01.ogg-391a742f2358ac5bf7958d2f77351d53.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/leaves02.ogg
+Loading resource: res://.godot/imported/leaves02.ogg-2eddd7ef06777bda906623f2a0fde636.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/mud02.ogg
+Loading resource: res://.godot/imported/mud02.ogg-6930371e2b1feb7be40a4299257c68cb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/wood01.ogg
+Loading resource: res://.godot/imported/wood01.ogg-686fb5517d9e5c1a9f0565bad10080f7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/wood02.ogg
+Loading resource: res://.godot/imported/wood02.ogg-560a64031189fcd3ce1c7f70236c07ef.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/01_PASSOS/oga-footsteps/wood03.ogg
+Loading resource: res://.godot/imported/wood03.ogg-a87032c9dc9e38abb42d6abfd865382b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/oga-rpg-pack/RPG Sound Pack/inventory/cloth-heavy.wav
+Loading resource: res://.godot/imported/cloth-heavy.wav-4946259262b1ee497553a262da1ef042.sample
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/oga-rpg-pack/RPG Sound Pack/inventory/cloth.wav
+Loading resource: res://.godot/imported/cloth.wav-d7d9f3f199a22ff282624161e338cd44.sample
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/beltHandle1.ogg
+Loading resource: res://.godot/imported/beltHandle1.ogg-633fedaef15d62026ed965d3632d6d42.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/beltHandle2.ogg
+Loading resource: res://.godot/imported/beltHandle2.ogg-84987a4a27a63183f4808da77ea26f0e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/clothBelt.ogg
+Loading resource: res://.godot/imported/clothBelt.ogg-0c2fb95f10479384c931d644221bbf9a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/clothBelt2.ogg
+Loading resource: res://.godot/imported/clothBelt2.ogg-cc400b9d995037fb6ba2aedb85f74f6e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/03_ROUPAS_MOVIMENTO/rpg-audio/dropLeather.ogg
+Loading resource: res://.godot/imported/dropLeather.ogg-d4e837861043f60b7db963b24254f182.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactBell_heavy_000.ogg
+Loading resource: res://.godot/imported/impactBell_heavy_000.ogg-db083ca9a988f1ec4337c61382fe86c1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactBell_heavy_001.ogg
+Loading resource: res://.godot/imported/impactBell_heavy_001.ogg-68dad5224fd40520af59624c1c28169a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactBell_heavy_002.ogg
+Loading resource: res://.godot/imported/impactBell_heavy_002.ogg-7c81f80c6b6b301c39114feabbc019cc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactBell_heavy_003.ogg
+Loading resource: res://.godot/imported/impactBell_heavy_003.ogg-7ccd2730236dac8c5c800b498ebcdd42.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactBell_heavy_004.ogg
+Loading resource: res://.godot/imported/impactBell_heavy_004.ogg-6394473ef28291389bc551ba4c351ba6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_heavy_000.ogg
+Loading resource: res://.godot/imported/impactGlass_heavy_000.ogg-e8aed89c8dbca61720da1c31c0ac7fad.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_heavy_001.ogg
+Loading resource: res://.godot/imported/impactGlass_heavy_001.ogg-85b38a59e2fd7434d73617e693a43409.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_heavy_002.ogg
+Loading resource: res://.godot/imported/impactGlass_heavy_002.ogg-8d32e87941cb6847b473539ef4732b67.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_heavy_003.ogg
+Loading resource: res://.godot/imported/impactGlass_heavy_003.ogg-05fb1c519d2c77f0cb84870f404e36fc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_heavy_004.ogg
+Loading resource: res://.godot/imported/impactGlass_heavy_004.ogg-0eaff6203269fbf78fe453bdbbf9e74a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_light_000.ogg
+Loading resource: res://.godot/imported/impactGlass_light_000.ogg-8a7eed4110cd3bee783f64b42c408edc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_light_001.ogg
+Loading resource: res://.godot/imported/impactGlass_light_001.ogg-a3dc55cc3c73c4120c3092b83d5d88c7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_light_002.ogg
+Loading resource: res://.godot/imported/impactGlass_light_002.ogg-9bbf86996c5ac2f99c01c2861f4ca9fa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_light_003.ogg
+Loading resource: res://.godot/imported/impactGlass_light_003.ogg-ba239e9c7caa1d294506893a3d6fb2e9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_light_004.ogg
+Loading resource: res://.godot/imported/impactGlass_light_004.ogg-bd3f344257384a9e01b1692de7f418ee.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_medium_000.ogg
+Loading resource: res://.godot/imported/impactGlass_medium_000.ogg-f0b4d0e84768c899c1e3ab2c9983d99b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_medium_001.ogg
+Loading resource: res://.godot/imported/impactGlass_medium_001.ogg-b0ea9f14834be3b35c2530cba91c9169.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_medium_002.ogg
+Loading resource: res://.godot/imported/impactGlass_medium_002.ogg-cd167c35964f82d1b71059de829f71e0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_medium_003.ogg
+Loading resource: res://.godot/imported/impactGlass_medium_003.ogg-11227c649c8980e9816af34e4adfe1a1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactGlass_medium_004.ogg
+Loading resource: res://.godot/imported/impactGlass_medium_004.ogg-ba0a5d9ff5a04568a0f79c69138ff47e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_heavy_000.ogg
+Loading resource: res://.godot/imported/impactMetal_heavy_000.ogg-f725b80629faa1fefdc4af0878199c34.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_heavy_001.ogg
+Loading resource: res://.godot/imported/impactMetal_heavy_001.ogg-284d78c0675023b21cc65baf256967d6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_heavy_002.ogg
+Loading resource: res://.godot/imported/impactMetal_heavy_002.ogg-8153e4fef5c2eeaed0ad8ea26e6c5bb1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_heavy_003.ogg
+Loading resource: res://.godot/imported/impactMetal_heavy_003.ogg-c0e153f9e95bb08534333edcf598380e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_heavy_004.ogg
+Loading resource: res://.godot/imported/impactMetal_heavy_004.ogg-4187b217e1a81226428b2fd5209d65e6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_000.ogg
+Loading resource: res://.godot/imported/impactMetal_light_000.ogg-b60f7eb1bea794914e879f840d123955.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_001.ogg
+Loading resource: res://.godot/imported/impactMetal_light_001.ogg-52ce02dbbba81eaea519d59aa7d58310.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_002.ogg
+Loading resource: res://.godot/imported/impactMetal_light_002.ogg-971a1897557353c6b7ccc53cdb7e46cb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_003.ogg
+Loading resource: res://.godot/imported/impactMetal_light_003.ogg-93e38c72058dd765e9536b55aa00aa32.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_004.ogg
+Loading resource: res://.godot/imported/impactMetal_light_004.ogg-7bf412c70e75d21da4c076637857c5a3.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMining_000.ogg
+Loading resource: res://.godot/imported/impactMining_000.ogg-f604d59aa72fabae678217063b50e0fb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMining_001.ogg
+Loading resource: res://.godot/imported/impactMining_001.ogg-1a72844ab9bbd8e986b3e44aa578aa4d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMining_002.ogg
+Loading resource: res://.godot/imported/impactMining_002.ogg-d1ce43d396af41c3212055ea4a85d094.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMining_003.ogg
+Loading resource: res://.godot/imported/impactMining_003.ogg-007c986b059190d520a4181213ad6d6f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMining_004.ogg
+Loading resource: res://.godot/imported/impactMining_004.ogg-28677f419cd039c818bec68064dfd7cf.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlank_medium_000.ogg
+Loading resource: res://.godot/imported/impactPlank_medium_000.ogg-0e40d182ccb654f7f397adb7f1e6acf7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlank_medium_001.ogg
+Loading resource: res://.godot/imported/impactPlank_medium_001.ogg-089fc6ba83e345cf056ccf4453d3ffba.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlank_medium_002.ogg
+Loading resource: res://.godot/imported/impactPlank_medium_002.ogg-37f4618fae6e6c4a286b1258fff8bc38.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlank_medium_003.ogg
+Loading resource: res://.godot/imported/impactPlank_medium_003.ogg-c846d4a6f68d1182760500b24bd27de8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlank_medium_004.ogg
+Loading resource: res://.godot/imported/impactPlank_medium_004.ogg-3fd12c30dfab1b4c28d9d42860f23855.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_heavy_000.ogg
+Loading resource: res://.godot/imported/impactPlate_heavy_000.ogg-67d06db257da21f2a2c22b8a150faff6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_heavy_001.ogg
+Loading resource: res://.godot/imported/impactPlate_heavy_001.ogg-4d6975fd764b1361ae39105974f09ec2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_heavy_002.ogg
+Loading resource: res://.godot/imported/impactPlate_heavy_002.ogg-c35f33a111efa7a6b013444e2452a1c9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_heavy_003.ogg
+Loading resource: res://.godot/imported/impactPlate_heavy_003.ogg-3e31d3b5159e5b2548781cf974e10f50.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_heavy_004.ogg
+Loading resource: res://.godot/imported/impactPlate_heavy_004.ogg-5d92feb5ff9f50025b61cde491085fb5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_light_000.ogg
+Loading resource: res://.godot/imported/impactPlate_light_000.ogg-a18a123757f365d105f52c63ad4040c2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_light_001.ogg
+Loading resource: res://.godot/imported/impactPlate_light_001.ogg-8cbfe8248c95e7446a65a7c1e900eea0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_light_002.ogg
+Loading resource: res://.godot/imported/impactPlate_light_002.ogg-a8b083af41d08514f567860005e6f523.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_light_003.ogg
+Loading resource: res://.godot/imported/impactPlate_light_003.ogg-a93834bddb1e3f6cec37fe9b36c3ca53.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_light_004.ogg
+Loading resource: res://.godot/imported/impactPlate_light_004.ogg-363e6e2bab0a62a58faf2f2d894c282c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_medium_000.ogg
+Loading resource: res://.godot/imported/impactPlate_medium_000.ogg-74339e50ec1afba3debfab4aa2bcfffa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_medium_001.ogg
+Loading resource: res://.godot/imported/impactPlate_medium_001.ogg-86e4a144af562e83bc822c2cc9316881.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_medium_002.ogg
+Loading resource: res://.godot/imported/impactPlate_medium_002.ogg-d62c9de9d5a86071f27e99f7c6737374.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_medium_003.ogg
+Loading resource: res://.godot/imported/impactPlate_medium_003.ogg-35585024ab228217635a35ac1d70e03e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPlate_medium_004.ogg
+Loading resource: res://.godot/imported/impactPlate_medium_004.ogg-031cacf6c8abffc6c45ccecdf0ab94f2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_heavy_000.ogg
+Loading resource: res://.godot/imported/impactPunch_heavy_000.ogg-ed930398c9731e54106a1d1682eeb4a6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_heavy_001.ogg
+Loading resource: res://.godot/imported/impactPunch_heavy_001.ogg-50a27554e6e9b72785c933a0295ffe1a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_heavy_002.ogg
+Loading resource: res://.godot/imported/impactPunch_heavy_002.ogg-26ee1c797756e672f5bd1b216d823266.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_heavy_003.ogg
+Loading resource: res://.godot/imported/impactPunch_heavy_003.ogg-067d3456910107b0385de8e9a8561300.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactPunch_heavy_004.ogg
+Loading resource: res://.godot/imported/impactPunch_heavy_004.ogg-e630241ac7172c14c766aac164a2988b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_medium_000.ogg
+Loading resource: res://.godot/imported/impactSoft_medium_000.ogg-e3d6d4fae96f5fe81ba0b83aabc67757.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_medium_001.ogg
+Loading resource: res://.godot/imported/impactSoft_medium_001.ogg-eb0baa1f5b72803c4dabbbae575a8cab.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_medium_002.ogg
+Loading resource: res://.godot/imported/impactSoft_medium_002.ogg-fa2ce67fccf6c0375d701d778fb82528.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_medium_003.ogg
+Loading resource: res://.godot/imported/impactSoft_medium_003.ogg-d02300f7743fa2ae356ea2202afb88b2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_medium_004.ogg
+Loading resource: res://.godot/imported/impactSoft_medium_004.ogg-0ccd193969efec572d8d001d75802e2f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactTin_medium_000.ogg
+Loading resource: res://.godot/imported/impactTin_medium_000.ogg-e4ca7739e1619948f82c9bc8ee068b64.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactTin_medium_001.ogg
+Loading resource: res://.godot/imported/impactTin_medium_001.ogg-49ef09c0d37283f5efe469556b365481.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactTin_medium_002.ogg
+Loading resource: res://.godot/imported/impactTin_medium_002.ogg-a605c2a4c7599895e6657a5a88bae134.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactTin_medium_003.ogg
+Loading resource: res://.godot/imported/impactTin_medium_003.ogg-a065ef04e3a66ae8931d8223c945f7f1.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactTin_medium_004.ogg
+Loading resource: res://.godot/imported/impactTin_medium_004.ogg-c90592488a35775ee111dfc826bfd2aa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_heavy_000.ogg
+Loading resource: res://.godot/imported/impactWood_heavy_000.ogg-17f97e92c531d84d099908948479b4b9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_heavy_001.ogg
+Loading resource: res://.godot/imported/impactWood_heavy_001.ogg-20f34444ceef40e5a8c6878fabe662c4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_heavy_002.ogg
+Loading resource: res://.godot/imported/impactWood_heavy_002.ogg-1b4404af0b9aedb4a7f08cb46f8023c5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_heavy_003.ogg
+Loading resource: res://.godot/imported/impactWood_heavy_003.ogg-85de01cce7aebde6f4f1b17f5592638f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_heavy_004.ogg
+Loading resource: res://.godot/imported/impactWood_heavy_004.ogg-9da517729e8ca5b15148a1de9933a723.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_light_000.ogg
+Loading resource: res://.godot/imported/impactWood_light_000.ogg-a2bb470c68889f69affa9cfc53b2fd08.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_light_001.ogg
+Loading resource: res://.godot/imported/impactWood_light_001.ogg-e77bedf919bdfb4774f24a641c403a7e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_light_002.ogg
+Loading resource: res://.godot/imported/impactWood_light_002.ogg-1cb22f8a4d287502fe5b9e41500d4d68.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_light_003.ogg
+Loading resource: res://.godot/imported/impactWood_light_003.ogg-397dd97ff62cead977680595c2211495.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactWood_light_004.ogg
+Loading resource: res://.godot/imported/impactWood_light_004.ogg-e0f9201e2c3244e30ff09af3826b9b46.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/drop_001.ogg
+Loading resource: res://.godot/imported/drop_001.ogg-997f1e8679bf85c865b335d2a532b47e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/drop_002.ogg
+Loading resource: res://.godot/imported/drop_002.ogg-e93111b1c335c0eda038b75f2765b01b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/drop_003.ogg
+Loading resource: res://.godot/imported/drop_003.ogg-3fa768a2ec313b347ce6981f513aaaa2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/drop_004.ogg
+Loading resource: res://.godot/imported/drop_004.ogg-1b153f7ad9aa2ddbae838b43fa21fc05.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_001.ogg
+Loading resource: res://.godot/imported/glass_001.ogg-4e39e56367115b7dae09a8f79d42a05a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_002.ogg
+Loading resource: res://.godot/imported/glass_002.ogg-516901fc8ea6afa6f50846d1b4221ce5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_003.ogg
+Loading resource: res://.godot/imported/glass_003.ogg-a5af035551a7a792a73d4b751b1a6530.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_004.ogg
+Loading resource: res://.godot/imported/glass_004.ogg-e15b06989cd4161b044c320d31deb824.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_005.ogg
+Loading resource: res://.godot/imported/glass_005.ogg-3bd862e508a38702507f6c8bf8ec9139.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/interface-sounds/glass_006.ogg
+Loading resource: res://.godot/imported/glass_006.ogg-c0f06f93e5712b7f18533acdc243e959.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/oga-rpg-pack/RPG Sound Pack/inventory/metal-ringing.wav
+Loading resource: res://.godot/imported/metal-ringing.wav-c337532cd8963acbf73d5b46b2d9c877.sample
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/oga-rpg-pack/RPG Sound Pack/inventory/metal-small1.wav
+Loading resource: res://.godot/imported/metal-small1.wav-418deaa069fba0b574492802fef5606e.sample
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/oga-rpg-pack/RPG Sound Pack/inventory/metal-small2.wav
+Loading resource: res://.godot/imported/metal-small2.wav-39bf069536e83f3469e14502b3944517.sample
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/oga-rpg-pack/RPG Sound Pack/inventory/metal-small3.wav
+Loading resource: res://.godot/imported/metal-small3.wav-7f8fc91cb28b18b007f324b2551b02a7.sample
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/rpg-audio/chop.ogg
+Loading resource: res://.godot/imported/chop.ogg-9d7153b892068774a68244bb25853848.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/rpg-audio/metalClick.ogg
+Loading resource: res://.godot/imported/metalClick.ogg-0e84b47c28bdce3cbcb97421d1d05ad0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/rpg-audio/metalPot1.ogg
+Loading resource: res://.godot/imported/metalPot1.ogg-2f428a1fd2e250ba0f4a3a0e74464216.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/rpg-audio/metalPot2.ogg
+Loading resource: res://.godot/imported/metalPot2.ogg-23c7e3ffc2464e39d5e05dec50357293.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/rpg-audio/metalPot3.ogg
+Loading resource: res://.godot/imported/metalPot3.ogg-391d715e21a36de5ab5a0e8737a33d1f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/05_SINOS_SINAIS/interface-sounds/bong_001.ogg
+Loading resource: res://.godot/imported/bong_001.ogg-e9b9cedfc99a2547f467a7b64ce41847.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/back_001.ogg
+Loading resource: res://.godot/imported/back_001.ogg-3618a23e40e0c7d9ca63acc4111d577d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/back_002.ogg
+Loading resource: res://.godot/imported/back_002.ogg-338ad9b75f19a2fdcc0fdc656d5dc5e9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/back_003.ogg
+Loading resource: res://.godot/imported/back_003.ogg-bf973e68488fac75fdf51e4ead6918ca.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/back_004.ogg
+Loading resource: res://.godot/imported/back_004.ogg-7889f556b4290fd0785e8a585e23b061.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/click_001.ogg
+Loading resource: res://.godot/imported/click_001.ogg-6f61ddadee3a9775458a35bd36abd478.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/click_002.ogg
+Loading resource: res://.godot/imported/click_002.ogg-a99f58d7ebd2f7aeedb742968b59272c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/click_003.ogg
+Loading resource: res://.godot/imported/click_003.ogg-a7b4835eae8660a89cbc121fdeb57ea0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/click_004.ogg
+Loading resource: res://.godot/imported/click_004.ogg-f5859d99d8b82b4f6c183be61f74d3fb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/click_005.ogg
+Loading resource: res://.godot/imported/click_005.ogg-6f68dd3515569223900481f3e331e539.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/close_002.ogg
+Loading resource: res://.godot/imported/close_002.ogg-02677f319c5baef3ee5ee79f6240be98.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/close_003.ogg
+Loading resource: res://.godot/imported/close_003.ogg-05b88b37fdfc05f9806d96e0f51940f6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/close_004.ogg
+Loading resource: res://.godot/imported/close_004.ogg-b91d81cbe392f61ea2b5dc5a7d553d8f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/confirmation_003.ogg
+Loading resource: res://.godot/imported/confirmation_003.ogg-aca0f95aa00e6695419a982b1a3f754e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/confirmation_004.ogg
+Loading resource: res://.godot/imported/confirmation_004.ogg-627aa4d33b814165c37bb3798141d5b8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_003.ogg
+Loading resource: res://.godot/imported/error_003.ogg-70e1f24990d73ada0eb69b102ecdd09d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_004.ogg
+Loading resource: res://.godot/imported/error_004.ogg-38f43ed9a3ede44205ee6b0102968d8c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_005.ogg
+Loading resource: res://.godot/imported/error_005.ogg-b4c9776296cce1ab669677ac6366e1a2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_006.ogg
+Loading resource: res://.godot/imported/error_006.ogg-7e5ebed98c7957b3d5b03d3ec901ed1a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_007.ogg
+Loading resource: res://.godot/imported/error_007.ogg-61819772dea37da4fdf73e3e85de162b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/error_008.ogg
+Loading resource: res://.godot/imported/error_008.ogg-d8da114ca77ad3834aaaad3f1b9cc95e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/glitch_001.ogg
+Loading resource: res://.godot/imported/glitch_001.ogg-230bc568500168c4e2bad006de8b7df3.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/glitch_002.ogg
+Loading resource: res://.godot/imported/glitch_002.ogg-d36d0f50234bc5b2395308e881fcad97.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/glitch_003.ogg
+Loading resource: res://.godot/imported/glitch_003.ogg-a721a63037fa0b8cdd561ca2c109f612.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/glitch_004.ogg
+Loading resource: res://.godot/imported/glitch_004.ogg-6666930781a6d72c00c188eaf70c3201.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_001.ogg
+Loading resource: res://.godot/imported/maximize_001.ogg-703a54f80470cabf487aca0a849eaa08.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_002.ogg
+Loading resource: res://.godot/imported/maximize_002.ogg-b61faeccda0cb6b7496b6cd5f9bb102d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_003.ogg
+Loading resource: res://.godot/imported/maximize_003.ogg-f76687b5068532533edf27254614da4a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_004.ogg
+Loading resource: res://.godot/imported/maximize_004.ogg-274a3bfc7de0ed376945ac82c87a090e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_005.ogg
+Loading resource: res://.godot/imported/maximize_005.ogg-000648dd6c989c4b5dfccf45300b0be0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_006.ogg
+Loading resource: res://.godot/imported/maximize_006.ogg-3d38590c6e853ebe2dd93c2d4816a9e3.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_007.ogg
+Loading resource: res://.godot/imported/maximize_007.ogg-473603b1cd923abad9b8165cd64d233a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_008.ogg
+Loading resource: res://.godot/imported/maximize_008.ogg-2f1ceb54ccb3196381506ecedeb5815e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/maximize_009.ogg
+Loading resource: res://.godot/imported/maximize_009.ogg-4a43fcdf963cbf483c7e74295d4a54aa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_001.ogg
+Loading resource: res://.godot/imported/minimize_001.ogg-b632b3e6d625e010231459ab8b6d8bab.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_002.ogg
+Loading resource: res://.godot/imported/minimize_002.ogg-6972893ddbcfcf7c7cb60773ab8b971c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_003.ogg
+Loading resource: res://.godot/imported/minimize_003.ogg-c1af3bfffd545be568efc8cf75609395.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_004.ogg
+Loading resource: res://.godot/imported/minimize_004.ogg-812e7251fe0732570a8db3d5d899f045.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_005.ogg
+Loading resource: res://.godot/imported/minimize_005.ogg-46ee6d1a21ac85b03bd44a439e06d20e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_006.ogg
+Loading resource: res://.godot/imported/minimize_006.ogg-7293af5fa07acb278aaf43cf075a68ab.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_007.ogg
+Loading resource: res://.godot/imported/minimize_007.ogg-2b8edf5630d4627c2639f5caeb0ca867.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_008.ogg
+Loading resource: res://.godot/imported/minimize_008.ogg-0205f4ad03b49fab9fd18df2dc1690d9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/minimize_009.ogg
+Loading resource: res://.godot/imported/minimize_009.ogg-47eeccc5f4cb8692b4e601c186025ee4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/open_001.ogg
+Loading resource: res://.godot/imported/open_001.ogg-ab12417ce2285e452302aa26432da29d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/open_002.ogg
+Loading resource: res://.godot/imported/open_002.ogg-412a123c82e51130f2da6e34afa37919.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/open_003.ogg
+Loading resource: res://.godot/imported/open_003.ogg-c6dc6e20bbe18a777431d4f43b3df061.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/open_004.ogg
+Loading resource: res://.godot/imported/open_004.ogg-b0c33c5e01e1842d232869e29db854df.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/pluck_001.ogg
+Loading resource: res://.godot/imported/pluck_001.ogg-16f55fd1837d37d3dad695e45a7daef9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/pluck_002.ogg
+Loading resource: res://.godot/imported/pluck_002.ogg-fa44b13bc189c858f0639aa1afedf328.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/question_001.ogg
+Loading resource: res://.godot/imported/question_001.ogg-78746e0cf96b86b54276711bbac075cd.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/question_002.ogg
+Loading resource: res://.godot/imported/question_002.ogg-f793f5f6acf3a574d3d8c9b6cc822878.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/question_003.ogg
+Loading resource: res://.godot/imported/question_003.ogg-b78c64d82ae60e5aaea3b82fe8817ad4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/question_004.ogg
+Loading resource: res://.godot/imported/question_004.ogg-439b2bcea9457b23bc043b7ddf120f0c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scratch_001.ogg
+Loading resource: res://.godot/imported/scratch_001.ogg-c5857a8f23f4648b288899d26e63d90e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scratch_002.ogg
+Loading resource: res://.godot/imported/scratch_002.ogg-cff8518df2559a84bf566e9fd8a3cc50.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scratch_003.ogg
+Loading resource: res://.godot/imported/scratch_003.ogg-76e0b652ccb4bf69bbc53717cdba3805.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scratch_004.ogg
+Loading resource: res://.godot/imported/scratch_004.ogg-dfa85300a0a04b7e63b871f83d66117c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scratch_005.ogg
+Loading resource: res://.godot/imported/scratch_005.ogg-a947b1ff883920e07cb3a5a1d4dad9ee.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scroll_001.ogg
+Loading resource: res://.godot/imported/scroll_001.ogg-2f4416855705fa54bd2d40a7f53961e6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scroll_002.ogg
+Loading resource: res://.godot/imported/scroll_002.ogg-18de29ef35263a6921de1dcc14bfbac0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scroll_003.ogg
+Loading resource: res://.godot/imported/scroll_003.ogg-138b65d3665bacc96a6967c10f03fa98.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scroll_004.ogg
+Loading resource: res://.godot/imported/scroll_004.ogg-d083485c4c7628fe388ee1edfdb3a954.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/scroll_005.ogg
+Loading resource: res://.godot/imported/scroll_005.ogg-0b1ff36242b1db4383ea8c7a9001b90f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_001.ogg
+Loading resource: res://.godot/imported/select_001.ogg-b06cafee6bdb77344d9e6c618021b659.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_002.ogg
+Loading resource: res://.godot/imported/select_002.ogg-c4bbbbe44535e8b35a87ae641189b331.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_003.ogg
+Loading resource: res://.godot/imported/select_003.ogg-d8e14077d0ce363e97ad8b698a98eb72.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_004.ogg
+Loading resource: res://.godot/imported/select_004.ogg-62adce6ce95ba8c3694d48602e5294ec.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_005.ogg
+Loading resource: res://.godot/imported/select_005.ogg-5703b2796f4389dd12d4b0ad0daf8753.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_006.ogg
+Loading resource: res://.godot/imported/select_006.ogg-c83754ca8931d59368e6035afe6cb4eb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_007.ogg
+Loading resource: res://.godot/imported/select_007.ogg-381d381c2440dc6a132231326cd6d969.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/select_008.ogg
+Loading resource: res://.godot/imported/select_008.ogg-caa316c28045987c4aa65ce3684307aa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_001.ogg
+Loading resource: res://.godot/imported/switch_001.ogg-56b6a09981f26b755a4996d1453c0b5b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_002.ogg
+Loading resource: res://.godot/imported/switch_002.ogg-44fec163324794a8352b071cf0856cfa.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_003.ogg
+Loading resource: res://.godot/imported/switch_003.ogg-cdbcd27d80c21594eba99ca636280986.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_004.ogg
+Loading resource: res://.godot/imported/switch_004.ogg-c548f5b6c199f483260ae58db8b68d9f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_005.ogg
+Loading resource: res://.godot/imported/switch_005.ogg-8cc9492ecf2a7b4a55028bca77cbd801.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_006.ogg
+Loading resource: res://.godot/imported/switch_006.ogg-f2db0a5c0587677b3156697a741a632a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/switch_007.ogg
+Loading resource: res://.godot/imported/switch_007.ogg-419dbe672ef8228356d9333b3ce1eb9b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/toggle_001.ogg
+Loading resource: res://.godot/imported/toggle_001.ogg-638d7fc117884d8411574c70197aa5d2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/toggle_002.ogg
+Loading resource: res://.godot/imported/toggle_002.ogg-e8316869d1160913a329f90540f172d9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/toggle_003.ogg
+Loading resource: res://.godot/imported/toggle_003.ogg-3380d01cd06b6965038833d5b66f4de7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/interface-sounds/toggle_004.ogg
+Loading resource: res://.godot/imported/toggle_004.ogg-297b9fb82ff93aa88179181d2f6290fb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/click1.ogg
+Loading resource: res://.godot/imported/click1.ogg-04a876db2bc5680df421082397575e3c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/click2.ogg
+Loading resource: res://.godot/imported/click2.ogg-2528889f8032e58af306b7db5e1ab123.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/click3.ogg
+Loading resource: res://.godot/imported/click3.ogg-02cb0889e039dfdf4291f8859d3f17d5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/click4.ogg
+Loading resource: res://.godot/imported/click4.ogg-2bba6147aedaa11121d401dad41fa07e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/click5.ogg
+Loading resource: res://.godot/imported/click5.ogg-4d5b303603962747e0068fd71e03b68b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/mouseclick1.ogg
+Loading resource: res://.godot/imported/mouseclick1.ogg-07f2bf48da183456fc03e47e30d8ab66.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/mouserelease1.ogg
+Loading resource: res://.godot/imported/mouserelease1.ogg-7355c896ac5355af28704a33f34e070c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover1.ogg
+Loading resource: res://.godot/imported/rollover1.ogg-03d8640fd64d60a638335db07b26e400.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover2.ogg
+Loading resource: res://.godot/imported/rollover2.ogg-c9e86c6489cb7b13c88bb3e191209a1c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover3.ogg
+Loading resource: res://.godot/imported/rollover3.ogg-3b5cae515de9d0023b1577f7f8ec5731.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover4.ogg
+Loading resource: res://.godot/imported/rollover4.ogg-26b9ddd18ba65870d5cf6b2c4ccc058d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover5.ogg
+Loading resource: res://.godot/imported/rollover5.ogg-28ca3416cc4ec25cc7ed190d13fefd4c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/rollover6.ogg
+Loading resource: res://.godot/imported/rollover6.ogg-4bb58d63f8ea02866e417f166a8b4092.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch1.ogg
+Loading resource: res://.godot/imported/switch1.ogg-94349a39d15c3db66fa307bfaad36267.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch10.ogg
+Loading resource: res://.godot/imported/switch10.ogg-30380b6e27b60672b56821d8dc82fb53.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch11.ogg
+Loading resource: res://.godot/imported/switch11.ogg-2ab5057e2eeef59baaa42931265fba0f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch12.ogg
+Loading resource: res://.godot/imported/switch12.ogg-83adf8ba1d2e185b9a7b98f8d59ad940.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch13.ogg
+Loading resource: res://.godot/imported/switch13.ogg-f9c702a801450e295b3d0e8a549072e0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch14.ogg
+Loading resource: res://.godot/imported/switch14.ogg-978d926dbc7904ed1f3e81b137602001.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch15.ogg
+Loading resource: res://.godot/imported/switch15.ogg-0663b1e2649c7d7ce7e026e76b662e73.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch16.ogg
+Loading resource: res://.godot/imported/switch16.ogg-0ac11e201994005a0c5939ff0a0d1881.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch17.ogg
+Loading resource: res://.godot/imported/switch17.ogg-1669128f7e5de9798de1a286394b8cb6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch18.ogg
+Loading resource: res://.godot/imported/switch18.ogg-204c0d83c517a04ffebd69752e8e6b90.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch19.ogg
+Loading resource: res://.godot/imported/switch19.ogg-0431301891153cfdb896b89f890630f3.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch2.ogg
+Loading resource: res://.godot/imported/switch2.ogg-c6876d97f6173c84df66e86b3091aece.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch20.ogg
+Loading resource: res://.godot/imported/switch20.ogg-6ef5f08510758c9603556e4611100fab.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch21.ogg
+Loading resource: res://.godot/imported/switch21.ogg-4826ca8a6a5726d9ad0fd891ee268641.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch22.ogg
+Loading resource: res://.godot/imported/switch22.ogg-b9a1491e263912a1ce15ac58d0fb1aa3.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch23.ogg
+Loading resource: res://.godot/imported/switch23.ogg-4c14cb9495ac8396d7946a6f4bccd8fb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch24.ogg
+Loading resource: res://.godot/imported/switch24.ogg-6cdcbb05427bc7d47fb8d660c5b1b57a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch25.ogg
+Loading resource: res://.godot/imported/switch25.ogg-79a15a1fdc5bb4cf6620190eb1432ac4.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch26.ogg
+Loading resource: res://.godot/imported/switch26.ogg-bcced39578e912012415b12eccb9928b.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch27.ogg
+Loading resource: res://.godot/imported/switch27.ogg-8597d0757322019ddab592eac27df8a8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch28.ogg
+Loading resource: res://.godot/imported/switch28.ogg-adbcf3742e1eb6edcf79b21eab8b9aee.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch29.ogg
+Loading resource: res://.godot/imported/switch29.ogg-e2d7a6bbb92b73fa4436b05a88b8cc32.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch3.ogg
+Loading resource: res://.godot/imported/switch3.ogg-5b36d9a08a565ee7ec9343be19a843c8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch30.ogg
+Loading resource: res://.godot/imported/switch30.ogg-5f7e02807b5e7944cf2cb6826b064ba9.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch31.ogg
+Loading resource: res://.godot/imported/switch31.ogg-7dd626f306ea285f851b7a13170bfe47.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch32.ogg
+Loading resource: res://.godot/imported/switch32.ogg-ccd985543b7f612a51235082e465cd4e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch33.ogg
+Loading resource: res://.godot/imported/switch33.ogg-10a1c4e50908e8f03f2e934d10b29332.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch34.ogg
+Loading resource: res://.godot/imported/switch34.ogg-e785961afbb8368aed842ec5e15415cc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch35.ogg
+Loading resource: res://.godot/imported/switch35.ogg-eb8b8933f0f073fa0d6fccada60dde2a.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch36.ogg
+Loading resource: res://.godot/imported/switch36.ogg-732f466fcefff5187830e0d1e7b7dfc2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch37.ogg
+Loading resource: res://.godot/imported/switch37.ogg-a3e88b858e4ab97ec71d5154d0b669c2.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch38.ogg
+Loading resource: res://.godot/imported/switch38.ogg-d610a9656e05b17a289f965d1388bf02.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch4.ogg
+Loading resource: res://.godot/imported/switch4.ogg-9ca6d2d893c39998659ecd7eeb570253.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch5.ogg
+Loading resource: res://.godot/imported/switch5.ogg-09e1c2f3a07fd78e435adaa500fe41d7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch6.ogg
+Loading resource: res://.godot/imported/switch6.ogg-86d5e40241b39c8796753da4d96076c8.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch7.ogg
+Loading resource: res://.godot/imported/switch7.ogg-b31aa0256166225625a75241f163efde.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch8.ogg
+Loading resource: res://.godot/imported/switch8.ogg-acdbc2e6d4172ca77aad2ee0d95a1c77.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/06_INTERFACE/ui-audio/switch9.ogg
+Loading resource: res://.godot/imported/switch9.ogg-43e9794d6788731aaf2ceacb7359fa2f.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface1.wav
+Loading resource: res://.godot/imported/interface1.wav-8fffdbc16166d9c6ab6833d62fef3c3f.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface2.wav
+Loading resource: res://.godot/imported/interface2.wav-5b99621f26d550023d0e550360fa14fc.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface3.wav
+Loading resource: res://.godot/imported/interface3.wav-85a99eb183d061f92182deee48caf91c.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface4.wav
+Loading resource: res://.godot/imported/interface4.wav-35f0f9310db5a17b52729c353ae31ed0.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface5.wav
+Loading resource: res://.godot/imported/interface5.wav-fdc45d7717db73afd5b574eadc23698a.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/interface/interface6.wav
+Loading resource: res://.godot/imported/interface6.wav-abbdc5b23d09521b52fc1d77a96328c5.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/armor-light.wav
+Loading resource: res://.godot/imported/armor-light.wav-6214fc4b5106e907850011c3c3421410.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/beads.wav
+Loading resource: res://.godot/imported/beads.wav-851907a031e40e184b777b018f63e0fb.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/bottle.wav
+Loading resource: res://.godot/imported/bottle.wav-9e488299e331aa393f3667b3d20dea00.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/bubble.wav
+Loading resource: res://.godot/imported/bubble.wav-b2074fa1f5df183b1e81b1e2b615f6e6.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/bubble2.wav
+Loading resource: res://.godot/imported/bubble2.wav-2e993a10353cbb5d46b54ab1980af49f.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/bubble3.wav
+Loading resource: res://.godot/imported/bubble3.wav-bcf2f6780a64fc91e7d27290a4d6cf05.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/chainmail1.wav
+Loading resource: res://.godot/imported/chainmail1.wav-ec1dcaafc6d95ebb3e394a009cddfd91.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/chainmail2.wav
+Loading resource: res://.godot/imported/chainmail2.wav-d83a97b1263b8b0c46e69c2935ea8e9c.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/coin.wav
+Loading resource: res://.godot/imported/coin.wav-43b2e30124eadb366f4287ecf17a1109.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/coin2.wav
+Loading resource: res://.godot/imported/coin2.wav-07220740a4856b75236fd84f52d66bd8.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/coin3.wav
+Loading resource: res://.godot/imported/coin3.wav-9f0092328ee5b2580eb4a0d472db0fa3.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/oga-rpg-pack/RPG Sound Pack/inventory/wood-small.wav
+Loading resource: res://.godot/imported/wood-small.wav-c66b6bad10503cd5dbcf619db403b7a0.sample
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookClose.ogg
+Loading resource: res://.godot/imported/bookClose.ogg-b5855796ba83afc093ac8df1a181b28d.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookFlip1.ogg
+Loading resource: res://.godot/imported/bookFlip1.ogg-44ab2a60963c0a4bd94868fd828c52b0.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookFlip2.ogg
+Loading resource: res://.godot/imported/bookFlip2.ogg-af987ed5afb074f1459b30b4d1ddc1eb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookFlip3.ogg
+Loading resource: res://.godot/imported/bookFlip3.ogg-467523a1d7aac8cc23a58dcdaa5da777.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookOpen.ogg
+Loading resource: res://.godot/imported/bookOpen.ogg-01e4614a9098f5d85787bb77b7ef0ab5.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookPlace1.ogg
+Loading resource: res://.godot/imported/bookPlace1.ogg-03185ed7b04887892060b4fccf442fdb.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookPlace2.ogg
+Loading resource: res://.godot/imported/bookPlace2.ogg-a4fe8d51da165a64ccfebef8537e1844.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/bookPlace3.ogg
+Loading resource: res://.godot/imported/bookPlace3.ogg-6458c73b16bc797a4f6e4e171dc99aa7.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/drawKnife1.ogg
+Loading resource: res://.godot/imported/drawKnife1.ogg-7ac6c7551bb624dbb96174f0f3b85e5e.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/drawKnife2.ogg
+Loading resource: res://.godot/imported/drawKnife2.ogg-802f161975d7d680b98d0c59c9cc090c.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/drawKnife3.ogg
+Loading resource: res://.godot/imported/drawKnife3.ogg-56ce34cd16b773014b1c64ad6979a575.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/handleCoins.ogg
+Loading resource: res://.godot/imported/handleCoins.ogg-0688969d5916868bf73253afdab748ca.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/handleCoins2.ogg
+Loading resource: res://.godot/imported/handleCoins2.ogg-7e622685d4186080fee991ede47a08bc.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/knifeSlice.ogg
+Loading resource: res://.godot/imported/knifeSlice.ogg-0cc42aa713e202cc327998e14e6fa0f6.oggvorbisstr
+Loading resource: res://capitulo1/assets/sons/08_FOLEY_DIVERSOS/rpg-audio/knifeSlice2.ogg
+Loading resource: res://.godot/imported/knifeSlice2.ogg-f998a34fbbfa04dc8429c605d7e3d559.oggvorbisstr
+AUDIO_RECURSOS carregados=376/376
+PASS todos os 376 áudios do pacote carregam por load e têm duração
+Loading resource: res://prototipo/audio/grilos.wav
+Loading resource: res://.godot/imported/grilos.wav-025271995f8a547724e31016d2829959.sample
+Loading resource: res://capitulo1/assets/culto.wav
+Loading resource: res://.godot/imported/culto.wav-1125bb51e0c92a56c63224eaf5690c81.sample
+Loading resource: res://capitulo1/assets/respiracao.wav
+Loading resource: res://.godot/imported/respiracao.wav-dc82c94615841256e3347bdaed418ee2.sample
+PASS três sons sem equivalente continuam carregando como recursos
+PASS cada som referenciado pelo jogo possui recurso e medição
+AUDIO_NIVEL pico_decodificado_com_ganho=-9.00 dBFS
+PASS decodificação independente confirma pico dos sons usados
+PASS ganho medido limita pico individual a -9 dBFS antes dos buses
+PASS Master tem um limitador de segurança com teto -1 dBFS
+PASS mapa real distingue azulejo e cimento
+PASS lance real da escada seleciona pedra/concreto
+PASS passos variam sem repetir o mesmo arquivo imediatamente
+PASS troca de piso muda o banco de passos
+PASS escada recebe ressonância curta própria
+PASS passos do cultista são 3D, seguem o corpo e chegam a 10 m
+PASS Miguel tem alcance de 7 m; comum tem timbre mais pesado
+Loading resource: res://capitulo1/assets/definitivos/cultista perseguidor/cultista_perseguidor_leve.fbx
+Loading resource: res://.godot/imported/cultista_perseguidor_leve.fbx-60b7d3d8de3f77ed9151b4aa313140e7.scn
+Loading resource: res://capitulo1/assets/definitivos/cultista perseguidor/cultista_perseguidor_leve_0.png
+Loading resource: res://.godot/imported/cultista_perseguidor_leve_0.png-f552e727d3ea0618486e07117c3fc8a2.ctex
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.935 m nativo=1.451 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=5.320 m nativo=7.980 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=2.072 m nativo=1.036 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.885 m nativo=1.950 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.561 m nativo=0.411 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.569 m nativo=0.949 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.502 m nativo=0.538 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=4.924 m nativo=3.357 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=3.611 m nativo=0.910 m/s
+PASS perseguidor tem passos próprios mais graves e espaciais
+PASS grito real do cultista usa voz fornecida e alcance de 10 m
+PASS porta toca abertura e fechamento ao mudar estado
+PASS armário toca rangido e fecho
+PASS bolsa toca manuseio somente no contato confirmado
+PASS portão toca contato metálico durante escalada
+PASS agarrão toca impacto e roupa no corpo correto
+PASS agarrão muda perfil da respiração provisória preservada
+PASS cada acerto e conclusão do minigame têm som
+PASS seta errada toca erro e falha
+PASS prazo esgotado também toca falha
+PASS respiração normal fica ativa em exploração
+PASS corrida muda ritmo e volume da respiração
+PASS deslocamento físico dispara passos pelo piso no process do jogo
+PASS parado não repete passos
+AUDIO_MIX pico_master=-8.55 dBFS
+PASS mistura simultânea permanece abaixo de -1 dBFS
+PASS pausa silencia respiração
+CAPITULO1_AUDIO: 30 passed, 0 failed
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"

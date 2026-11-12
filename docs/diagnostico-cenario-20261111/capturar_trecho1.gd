@@ -11,6 +11,7 @@ var modo:="clara"
 var info:=PackedStringArray()
 
 func _initialize() -> void:
+ AudioServer.set_bus_mute(0,true)
  if DisplayServer.get_name()!="headless":
   DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS,true)
   DisplayServer.window_set_position(Vector2i(-12000,-12000))
@@ -18,6 +19,9 @@ func _initialize() -> void:
 
 func shot(game,nome: String) -> void:
  for i in 24: await process_frame
+ var lightmaps=game.school.get_node_or_null("ControleLuzAssada")
+ if lightmaps!=null:lightmaps.reaplicar_mapas()
+ await process_frame
  await RenderingServer.frame_post_draw
  var arq:=out+"/"+modo+"-"+nome+".png"
  root.get_texture().get_image().save_png(arq)

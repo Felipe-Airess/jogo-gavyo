@@ -1,0 +1,105 @@
+PERCURSO modo real
+PASSO_MEDIDO Walk ciclo=1.333 s passo=0.923 m nativo=0.692 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.565 m nativo=5.348 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.207 m nativo=0.604 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.885 m nativo=0.916 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.394 m nativo=0.288 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.413 m nativo=0.688 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.169 m nativo=0.181 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.990 m nativo=2.038 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.698 m nativo=0.428 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.208 m nativo=0.906 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.206 m nativo=6.308 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.443 m nativo=0.721 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.136 m nativo=1.175 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.441 m nativo=0.322 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.435 m nativo=0.724 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.269 m nativo=0.288 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.717 m nativo=2.534 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.099 m nativo=0.529 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.050 m nativo=0.788 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.323 m nativo=4.984 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.004 m nativo=0.502 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.003 m nativo=1.037 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.373 m nativo=0.273 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.350 m nativo=0.584 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.239 m nativo=0.256 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.966 m nativo=2.022 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.823 m nativo=0.460 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.168 m nativo=0.876 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.809 m nativo=5.713 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.137 m nativo=0.569 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.107 m nativo=1.145 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.415 m nativo=0.303 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.382 m nativo=0.637 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.274 m nativo=0.293 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.111 m nativo=2.121 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.013 m nativo=0.508 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.045 m nativo=0.784 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.359 m nativo=5.038 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.060 m nativo=0.530 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=0.988 m nativo=1.022 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.375 m nativo=0.274 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.352 m nativo=0.586 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.226 m nativo=0.242 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.856 m nativo=1.948 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.818 m nativo=0.458 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.215 m nativo=0.911 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=4.128 m nativo=6.192 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.437 m nativo=0.718 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.143 m nativo=1.182 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.428 m nativo=0.313 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.427 m nativo=0.712 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.268 m nativo=0.287 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=3.293 m nativo=2.245 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=2.095 m nativo=0.528 m/s
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.065 m nativo=0.798 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=3.599 m nativo=5.399 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=1.303 m nativo=0.651 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.000 m nativo=1.035 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.407 m nativo=0.298 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.383 m nativo=0.638 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.221 m nativo=0.236 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=2.905 m nativo=1.981 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=1.843 m nativo=0.465 m/s
+PASS abertura termina sozinha pelo tempo do jogo
+PASSO_MEDIDO Walk ciclo=1.333 s passo=1.935 m nativo=1.451 m/s
+PASSO_MEDIDO Sprint ciclo=0.667 s passo=5.320 m nativo=7.980 m/s
+PASSO_MEDIDO Crouch_Fwd ciclo=2.000 s passo=2.072 m nativo=1.036 m/s
+PASSO_MEDIDO Walking_Backwards ciclo=0.967 s passo=1.885 m nativo=1.950 m/s
+PASSO_MEDIDO Ascending_Stairs ciclo=1.367 s passo=0.561 m nativo=0.411 m/s
+PASSO_MEDIDO Running_Up_Stairs ciclo=0.600 s passo=0.569 m nativo=0.949 m/s
+PASSO_MEDIDO Descending_Stairs ciclo=0.933 s passo=0.502 m nativo=0.538 m/s
+PASSO_MEDIDO Roll ciclo=1.467 s passo=4.924 m nativo=3.357 m/s
+PASSO_MEDIDO U_AndarMedo ciclo=3.967 s passo=3.611 m nativo=0.910 m/s
+PERCURSO cozinha: chave dos fundos: abriu porta Cozinha
+PERCURSO cozinha: chave dos fundos: chegou em (30.67208, 0.000839, 1.906475) após 56.2 s
+PASS cozinha vencida por timing entrega a chave dos fundos
+PERCURSO chave_secretaria: abriu porta Banheiro dos professores
+PERCURSO chave_secretaria: abriu porta Planejamento dos professores
+PERCURSO chave_secretaria: abriu porta Secretaria
+PERCURSO chave_secretaria: chegou em (32.24846, 0.00084, 14.85039) após 25.1 s
+PASS coleta chave_secretaria por percurso contínuo
+PERCURSO chave_coordenacao: Miguel morreu em (23.97187, -0.001495, 3.956267)
+ERROR: FAIL coleta chave_coordenacao por percurso contínuo
+ERROR: FAIL coleta chave_professores por percurso contínuo
+ERROR: FAIL três chaves obrigatórias no inventário
+PASS grade da escada permanece fechada antes da senha
+ERROR: FAIL chave da cozinha abre os fundos da cantina
+ERROR: FAIL escalada lateral alcança o telhado pela animação
+ERROR: FAIL chuta a cobertura e cai fisicamente no corredor de cima
+ERROR: FAIL chega ao núcleo superior pelo corredor contínuo
+ERROR: FAIL pega a bolsa após percurso contínuo
+PERCURSO alerta=true fase=investigate
+ERROR: FAIL lê o código rabiscado na lousa da sala vizinha (com a lanterna)
+ERROR: FAIL senha digitada abre o atalho da escada
+ERROR: FAIL desce ao térreo andando
+ERROR: FAIL checkpoint antes do ritual alcançado andando
+ERROR: FAIL grava o ritual em sequência contínua
+PERCURSO alerta=true fase=investigate perseguidor=false
+ERROR: FAIL pula o portão e chega ao encerramento
+PASS capítulo vencido sem item opcional, notas ou pistas
+PERCURSO tempo de jogo total 143.7 s, mortes 1
+PERCURSO distância do checkpoint 2 ao cultista mais próximo (posição inicial): 16.00 m
+CAPITULO1_PERCURSO[real]: 5 passed, 14 failed
+PERCURSO alerta=false ritual_notou=false sighting=false

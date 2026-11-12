@@ -82,7 +82,7 @@ func run() -> void:
  check(c.rotas["cozinha"].size()>5 and c.rotas["bolsa"].size()>5 and c.rotas["portao"].size()>20,"rotas de cada etapa calculadas no térreo")
  check(c.placas.size()>=5 and c.placas.any(func(p): return p.get_meta("texto")!="SAÍDA ↑"),"placas de SAÍDA acesas na fuga, com setas nas curvas (%d)"%c.placas.size())
  var firmes: Array=s.lampadas.filter(func(i): return i.get("rota",false))
- check(firmes.size()>=4 and firmes.all(func(i): return i["luz"].visible and not s.lampadas_falhando.has(i) and i["luz"].light_energy>float(i["energia"])),"lâmpadas da rota firmes e mais fortes (%d)"%firmes.size())
+ check(firmes.size()>=4 and firmes.all(func(i): return (i["luz"].visible or bool(i["luz"].get_meta("luz_assada_ativa",false))) and not s.lampadas_falhando.has(i) and i["luz"].light_energy>float(i["energia"])),"lâmpadas da rota firmes e mais fortes (%d)"%firmes.size())
  game.player.position=s.spawn; c._cache_ate=-1.0
  var prox: Vector3=c.proximo_ponto()
  check(prox.distance_to(s.spawn)>1.0 and prox.distance_to(s.spawn)<8.0,"marcador aponta o próximo trecho da rota")
