@@ -304,9 +304,9 @@
 		},
 		{
 			"material": "REF_Azulejo_branco_20cm|ffffffff|256x256|02",
-			"triangulos": 6660,
-			"triangulos_fonte": 3756,
-			"vertices": 10418,
+			"triangulos": 6956,
+			"triangulos_fonte": 3932,
+			"vertices": 10886,
 			"zona": "refeitorio"
 		},
 		{
@@ -325,16 +325,16 @@
 		},
 		{
 			"material": "REF_Granilite_concreto|ffffffff|256x256|02",
-			"triangulos": 14577,
-			"triangulos_fonte": 8280,
-			"vertices": 15237,
+			"triangulos": 12857,
+			"triangulos_fonte": 8216,
+			"vertices": 13841,
 			"zona": "refeitorio"
 		},
 		{
 			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
-			"triangulos": 22932,
-			"triangulos_fonte": 21892,
-			"vertices": 40192,
+			"triangulos": 2588,
+			"triangulos_fonte": 2092,
+			"vertices": 4864,
 			"zona": "refeitorio"
 		},
 		{
@@ -345,10 +345,38 @@
 			"zona": "cozinha"
 		},
 		{
+			"material": "REF_Teto_cal_envelhecida|ffffffff|256x256|02",
+			"triangulos": 7768,
+			"triangulos_fonte": 3376,
+			"vertices": 5653,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Ferro_grafite|ffffffff|256x256|02",
+			"triangulos": 21448,
+			"triangulos_fonte": 20184,
+			"vertices": 36644,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Ventilador_bege|ffffffff|256x256|02",
+			"triangulos": 848,
+			"triangulos_fonte": 848,
+			"vertices": 1680,
+			"zona": "refeitorio"
+		},
+		{
 			"material": "REF_Mesas_cadeiras_verdes|ffffffff|256x256|02",
-			"triangulos": 3616,
-			"triangulos_fonte": 3232,
-			"vertices": 6996,
+			"triangulos": 2880,
+			"triangulos_fonte": 2880,
+			"vertices": 5940,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Mesa_tampo_turquesa|ffffffff|256x256|02",
+			"triangulos": 736,
+			"triangulos_fonte": 352,
+			"vertices": 1056,
 			"zona": "refeitorio"
 		}
 	],
@@ -480,7 +508,7 @@
 			"zona": "cozinha"
 		}
 	],
-	"malhas": 50,
+	"malhas": 54,
 	"parametros": {
 		"ceu_energia": 0.55,
 		"lua_dir": [
@@ -495,9 +523,9 @@
 		"raios_por_ponto": 32,
 		"reflexo": 0.5
 	},
-	"pontos_calculados": 121617,
-	"raios": 4281171,
-	"segundos": 108.368,
-	"triangulos": 96024,
-	"vertices": 128427
+	"pontos_calculados": 129283,
+	"raios": 4554102,
+	"segundos": 130.892,
+	"triangulos": 104320,
+	"vertices": 136148
 }

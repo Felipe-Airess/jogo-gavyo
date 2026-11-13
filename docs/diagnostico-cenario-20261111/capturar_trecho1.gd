@@ -95,12 +95,16 @@ func cortar(game,y: float) -> void:
    novo.surface_set_material(novo.get_surface_count()-1,src.surface_get_material(i))
   _originais[mi]=src
   mi.mesh=novo
+  # Vista aérea fica além do alcance de visibilidade das malhas do trecho.
+  mi.set_meta("alcance",mi.visibility_range_end); mi.visibility_range_end=0.0
  for g in s.find_children("*","GeometryInstance3D",true,false):
   if g.get_parent()==s.visual_mesclado or not g.visible: continue
   if g.global_position.y>y: g.visible=false; _escondidos.append(g)
 
 func restaurar() -> void:
- for mi in _originais: mi.mesh=_originais[mi]
+ for mi in _originais:
+  mi.mesh=_originais[mi]
+  if mi.has_meta("alcance"): mi.visibility_range_end=mi.get_meta("alcance")
  _originais.clear()
  for g in _escondidos: g.visible=true
  _escondidos.clear()

@@ -43,11 +43,18 @@ def texture_material(name,base,kind,rough=.85,metal=0):
  m.node_tree.links.new(tx.outputs['Color'],mul.inputs[1]);m.node_tree.links.new(vc.outputs['Color'],mul.inputs[2]);m.node_tree.links.new(mul.outputs[0],bs.inputs['Base Color'])
  return m
 M={
- 'parede':texture_material('REF_Pintura_verde_atual',(.32,.43,.29),'paint'),
+ # 13/11/2026 (acabamento, etapa 2): "verde em tudo" virou quatro valores
+ # distintos, puxados das fotos (parede verde-limão clara, azulejo branco,
+ # mesas turquesa na foto 3info2024). Ferragem dos móveis deixa de ser verde.
+ 'parede':texture_material('REF_Pintura_verde_atual',(.42,.56,.30),'paint'),
  'tile':texture_material('REF_Azulejo_branco_20cm',(.73,.74,.68),'tile',.65),
- 'cimento':texture_material('REF_Granilite_concreto',(.43,.44,.405),'floor'),
- 'aco':texture_material('REF_Aco_verde_gasto',(.13,.22,.16),'green',.65,.35),
- 'verde':texture_material('REF_Mesas_cadeiras_verdes',(.18,.34,.22),'green',.62),
+ 'cimento':texture_material('REF_Granilite_concreto',(.50,.49,.45),'floor'),
+ 'teto':texture_material('REF_Teto_cal_envelhecida',(.74,.72,.63),'paint'),
+ 'ferro':texture_material('REF_Ferro_grafite',(.115,.12,.125),'plain',.6,.45),
+ 'pa':texture_material('REF_Ventilador_bege',(.62,.58,.47),'plain',.7),
+ 'aco':texture_material('REF_Aco_verde_gasto',(.10,.24,.15),'green',.65,.35),
+ 'verde':texture_material('REF_Mesas_cadeiras_verdes',(.13,.36,.25),'green',.62),
+ 'tampo':texture_material('REF_Mesa_tampo_turquesa',(.20,.52,.47),'green',.55),
  'luz':texture_material('REF_Tubo_luz',(.91,.92,.81),'plain',.4),
  'sofa':texture_material('REF_Sofa_preto',(.045,.047,.044),'plain',.93),
 }
@@ -131,38 +138,38 @@ o=box('Refletor_vidro',(0,-.416,.055),(.27,.012,.17),M['luz'],.003);o.rotation_e
 ACTIVE='KIT_Cadeira'
 box('Cadeira_assento',(0,0,.448),(.43,.43,.045),M['verde'],.012)
 for x in [-.177,.177]:
- rod('Cadeira_pe_frente',(x*1.12,-.185,.018),(x,-.15,.43),.018,M['aco'])
- rod('Cadeira_pe_tras',(x*1.15,.20,.018),(x,.16,.43),.018,M['aco'])
- rod('Cadeira_quadro',(x,-.17,.415),(x,.18,.415),.017,M['aco'])
- rod('Cadeira_encosto_tubo',(x,.17,.40),(x,.205,.85),.017,M['aco'])
- for yy in [-.185,.20]:cyl('Cadeira_ponteira',(x*1.12,yy,.018),.022,.036,M['aco'],8)
-rod('Cadeira_travessa',(-.177,.18,.28),(.177,.18,.28),.014,M['aco'])
+ rod('Cadeira_pe_frente',(x*1.12,-.185,.018),(x,-.15,.43),.018,M['ferro'])
+ rod('Cadeira_pe_tras',(x*1.15,.20,.018),(x,.16,.43),.018,M['ferro'])
+ rod('Cadeira_quadro',(x,-.17,.415),(x,.18,.415),.017,M['ferro'])
+ rod('Cadeira_encosto_tubo',(x,.17,.40),(x,.205,.85),.017,M['ferro'])
+ for yy in [-.185,.20]:cyl('Cadeira_ponteira',(x*1.12,yy,.018),.022,.036,M['ferro'],8)
+rod('Cadeira_travessa',(-.177,.18,.28),(.177,.18,.28),.014,M['ferro'])
 # Curva discreta e duas nervuras; não é uma caixa fazendo a cadeira inteira.
 o=profile('Cadeira_encosto',[(-.205,.635),(-.215,.81),(-.17,.865),(.17,.865),(.215,.81),(.205,.635)],.034,M['verde']);o.location.y=.20
 for xx in [-.145,.145]:cyl('Cadeira_rebite',(xx,.178,.71),.007,.012,M['cimento'],8).rotation_euler.x=math.pi/2
 
 # 4. Mesa verde comprida: medidas do grupo % 4×2 m; cadeiras cabem no grupo.
 ACTIVE='KIT_MesaCadeiras'
-box('Mesa_tampo',(0,0,.758),(3.80,1.00,.044),M['verde'],.018)
-box('Mesa_borda',(0,0,.725),(3.84,1.04,.022),M['aco'],.006)
+box('Mesa_tampo',(0,0,.758),(3.80,1.00,.044),M['tampo'],.018)
+box('Mesa_borda',(0,0,.725),(3.84,1.04,.022),M['ferro'],.006)
 for xx in [-1.48,1.48]:
- for yy in [-.36,.36]:box('Mesa_pe',(xx,yy,.36),(.045,.045,.72),M['aco'],.004)
- rod('Mesa_travessa',(xx,-.37,.19),(xx,.37,.19),.018,M['aco'])
-rod('Mesa_longarina',(-1.48,0,.63),(1.48,0,.63),.022,M['aco'])
-box('Mesa_reparo_tampo',(-1.15,.16,.782),(.21,.18,.003),M['aco'],.001)
+ for yy in [-.36,.36]:box('Mesa_pe',(xx,yy,.36),(.045,.045,.72),M['ferro'],.004)
+ rod('Mesa_travessa',(xx,-.37,.19),(xx,.37,.19),.018,M['ferro'])
+rod('Mesa_longarina',(-1.48,0,.63),(1.48,0,.63),.022,M['ferro'])
+box('Mesa_reparo_tampo',(-1.15,.16,.782),(.21,.18,.003),M['ferro'],.001)
 
 # 5. Carrinho da referência arquitetônica, medidas 0,78×0,66 m.
 ACTIVE='KIT_Carrinho'
 for zz in [.19,.74]:
- box('Carrinho_bandeja',(0,0,zz),(.73,.56,.025),M['aco'],.009)
- for yy in [-.28,.28]:box('Carrinho_borda',(0,yy,zz+.03),(.71,.02,.075),M['aco'],.003)
- for xx in [-.365,.365]:box('Carrinho_borda',(xx,0,zz+.03),(.02,.56,.075),M['aco'],.003)
+ box('Carrinho_bandeja',(0,0,zz),(.73,.56,.025),M['ferro'],.009)
+ for yy in [-.28,.28]:box('Carrinho_borda',(0,yy,zz+.03),(.71,.02,.075),M['ferro'],.003)
+ for xx in [-.365,.365]:box('Carrinho_borda',(xx,0,zz+.03),(.02,.56,.075),M['ferro'],.003)
 for xx in [-.31,.31]:
  for yy in [-.23,.23]:
-  rod('Carrinho_montante',(xx,yy,.13),(xx,yy,.75),.014,M['aco'])
+  rod('Carrinho_montante',(xx,yy,.13),(xx,yy,.75),.014,M['ferro'])
   o=cyl('Carrinho_roda',(xx,yy,.07),.068,.035,M['cimento'],12);o.rotation_euler.x=math.pi/2
-for yy in [-.23,.23]:rod('Carrinho_puxador_perna',(-.31,yy,.74),(-.31,yy,1.03),.014,M['aco'])
-rod('Carrinho_puxador',(-.31,-.23,1.03),(-.31,.23,1.03),.014,M['aco'])
+for yy in [-.23,.23]:rod('Carrinho_puxador_perna',(-.31,yy,.74),(-.31,yy,1.03),.014,M['ferro'])
+rod('Carrinho_puxador',(-.31,-.23,1.03),(-.31,.23,1.03),.014,M['ferro'])
 
 # 6. Balcão 4 m com grade de enrolar parcialmente recolhida.
 ACTIVE='KIT_PassaPrato'
@@ -212,10 +219,39 @@ for r in [16,19,22,25,28,31,34]:
  x,y=gp(77,r);instance('KIT_VigaBeiral',f'VigaBorda_{r}',(x,y,3.0),-math.pi/2)
 ACTIVE='01_ARQUITETURA';GROUP=None
 # Laje alinhada; cobertura só no salão, sem reescrever o andar superior.
-ceiling=box('Teto_laje',(12.21,-12.11,3.30),(18.32,20.98,.10),M['cimento'],.004);uv(ceiling,scale=.25)
+box('Teto_laje',(12.21,-12.11,3.33),(18.32,20.98,.04),M['cimento'],0)
+# Face de baixo em malha de 0,5 m com manchas de infiltração nas cores de
+# vértice (SUPOSIÇÃO: não há foto do teto por dentro).
+txs=np.linspace(3.05,21.37,37);tys=np.linspace(-22.60,-1.62,43);tv=[(float(x),float(y),3.25) for y in tys for x in txs];tf=[]
+for j in range(len(tys)-1):
+ for i in range(len(txs)-1):
+  k=j*len(txs)+i;tf.append((k,k+len(txs),k+1+len(txs),k+1))
+tme=bpy.data.meshes.new('Teto_malha');tme.from_pydata(tv,[],tf);tme.update();teto=adopt(bpy.data.objects.new('Teto_cal_manchado',tme),'Teto_cal_manchado',M['teto']);uv(teto,scale=2)
+rng_t=np.random.default_rng(1311);manchas=[(rng_t.uniform(4,20),rng_t.uniform(-21,-3),rng_t.uniform(.7,1.9),rng_t.uniform(.10,.24)) for _ in range(11)]+[(3.4,-9.0,2.2,.26),(3.6,-17.5,1.8,.22),(20.6,-20.5,1.6,.24)]
+tca=tme.color_attributes['Color']
+for poly in tme.polygons:
+ for li in poly.loop_indices:
+  v=tme.vertices[tme.loops[li].vertex_index].co;s=1.0
+  for mx,my,mr,mf in manchas:s-=mf*math.exp(-((v.x-mx)**2+(v.y-my)**2)/(mr*mr))
+  s=max(.58,s);tca.data[li].color=(s,s*.985,s*.93,1)
 for r in [16,22,28,34]:
  x,y=gp(86,r);box(f'Viga_transversal_{r}',(12.20,y,3.095),(18.30,.24,.31),M['parede'],.008)
-for c in [83,89,95]:uv(box('Nervura_longitudinal',(c-74,-12.0,3.20),(.12,20.7,.10),M['cimento'],.006),scale=.25)
+for c in [80,83,86,89,92]:box('Nervura_longitudinal',(c-74,-12.0,3.19),(.14,20.7,.12),M['teto'],.006)
+for r in [19,25,31]:box('Nervura_transversal',(12.20,-(r+.5-13),3.19),(18.30,.14,.12),M['teto'],.006)
+# Eletroduto aparente ligando as luminárias (coluna 86/88 e ramal leste).
+lamps=[(c,r) for r,row in enumerate(grid) for c,ch in enumerate(row) if ch=='L' and 77<=c<=94 and 15<=r<=34]
+for c,r in lamps:
+ if r in [19,25,31]:continue   # luminária presa na própria nervura
+ x,y=gp(c,r);rod('Eletroduto_descida',(x,y,3.19),(x,y,3.244),.012,M['ferro'],6)
+ rod('Eletroduto_ramal',(x+.05,y,3.232),(21.36,y,3.232),.011,M['ferro'],6)
+ box('Eletroduto_caixa',(x,y,3.222),(.10,.10,.05),M['ferro'],.004)
+rod('Eletroduto_tronco',(21.355,-21.5,3.232),(21.355,-3.0,3.232),.014,M['ferro'],6)
+# Ventiladores de teto parados (SUPOSIÇÃO: comuns em refeitório escolar do
+# Ceará; sem foto). Longe das luminárias, sobre os corredores entre mesas.
+for i,(c,r,ang) in enumerate([(84,26,.4),(91,29,1.3),(88,20,2.1),(79,20,.9)]):
+ x,y=gp(c,r);rod(f'Ventilador_{i}_haste',(x,y,2.93),(x,y,3.21),.014,M['ferro'],8);cyl(f'Ventilador_{i}_motor',(x,y,2.90),.105,.11,M['pa'],12);cyl(f'Ventilador_{i}_canopla',(x,y,3.222),.06,.05,M['pa'],10)
+ for k in range(3):
+  a2=ang+k*math.tau/3;o=box(f'Ventilador_{i}_pa',(x+math.cos(a2)*.37,y+math.sin(a2)*.37,2.885),(.62,.13,.012),M['pa'],.004);o.rotation_euler=(.10,0,a2)
 # Piso em grade de vértices, com oclusão/sujeira de contato assada em cores.
 xs=np.linspace(3.05,21.38,39);ys=np.linspace(-22.601,-1.62,44);verts=[(float(x),float(y),.003) for y in ys for x in xs];faces=[]
 for j in range(len(ys)-1):
@@ -293,12 +329,16 @@ for c,r in stage:
 me=bpy.data.meshes.new('Palco_superficie');me.from_pydata(vs,[],fs);me.update();ob=adopt(bpy.data.objects.new('Palco_base',me),'Palco_base',M['cimento']);bm=bmesh.new();bm.from_mesh(me);bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.00001);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free();uv(ob)
 box('Palco_frente_verde',(11,-5.018,.66),(10.0,.025,1.22),M['parede'],.004)
 box('Palco_borda_frontal',(11,-5.025,1.405),(10.04,.10,.04),M['tile'],.004)
+for xx,sg in [(16.012,1),(5.988,-1)]:
+ box('Palco_lateral_azulejo',(xx,-4.0,.70),(.025,2.0,1.16),M['tile'],.003)
+ box('Palco_lateral_rodape',(xx+sg*.008,-4.0,.06),(.04,2.012,.12),M['cimento'],.002)
+ box('Palco_borda_lateral',(xx+sg*.012,-4.0,1.405),(.10,2.04,.04),M['tile'],.004)
 for k in range(5):
  h=1.4*(k+1)/6;xx=80+k+.5-74
  box('Palco_degrau_traseiro',(xx,-2.5,h/2),(1,1,h),M['cimento'],.002)
  box('Palco_faixa_degrau',(xx-.49,-2.5,h+.004),(.02,.98,.008),M['tile'],.001)
 # Corpo das duas luminárias L; luzes existentes continuam no jogo.
-for c,r in [(86,23),(78,31)]:
+for c,r in lamps:
  x,y=gp(c,r);instance('KIT_Luminaria',f'Luminaria_{c}_{r}',(x,y,3.10))
 
 # Mobiliário: duas fileiras no ritmo anterior. A disposição das cadeiras é
@@ -325,7 +365,7 @@ for name in ['01_ARQUITETURA','02_MOBILIARIO','03_SOFA']:
  export(OUT/({'01_ARQUITETURA':'refeitorio_arquitetura.glb','02_MOBILIARIO':'refeitorio_mobiliario.glb','03_SOFA':'refeitorio_sofa_revisao.glb'}[name]),list(COL[name].all_objects))
 
 scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
-scene.render.engine='CYCLES';scene.cycles.samples=16;scene.cycles.use_denoising=True;scene.render.resolution_x=1120;scene.render.resolution_y=760;scene.render.resolution_percentage=100
+scene.render.engine='CYCLES';scene.cycles.samples=16;scene.cycles.use_denoising=False;scene.render.resolution_x=1120;scene.render.resolution_y=760;scene.render.resolution_percentage=100
 scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.62,.65,.68,1);scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.40
 scene.view_settings.view_transform='AgX'
 ACTIVE='04_REVISAO';GROUP=None
