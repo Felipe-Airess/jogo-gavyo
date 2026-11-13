@@ -53,7 +53,10 @@ var _originais:={}
 var _escondidos:=[]
 func cortar(game,y: float) -> void:
  var s=game.school
- for mi in s.visual_mesclado.get_children():
+ var candidatos: Array=s.visual_mesclado.get_children()
+ var assada=s.get_node_or_null("LuzAssada")
+ if assada!=null: candidatos.append_array(assada.get_children())
+ for mi in candidatos:
   if not mi is MeshInstance3D or mi.mesh==null: continue
   var src: Mesh=mi.mesh
   var novo:=ArrayMesh.new()
@@ -126,7 +129,7 @@ func run() -> void:
  await olho(game,"06-gancho-chave-fogao",Vector2(102.5,38.5),Vector2(102.5,36),1.6,1.0)
  await olho(game,"07-camara-fria-por-dentro",Vector2(104.3,42.4),Vector2(100,43),1.6,1.0)
  await jogo(game,"08-jogo-ilha",Vector2(98,42),Vector2(97,39))
- var f:=FileAccess.open(out+"/"+modo+"-desempenho.tsv",FileAccess.WRITE)
+ var f:=FileAccess.open(out+"/"+modo+"-desempenho-cozinha.tsv",FileAccess.WRITE)
  f.store_string("\n".join(info)+"\n")
  f.store_string("solidos_colisao\t%d\nportas\t%d\nmalhas_visual_mesclado\t%d\nluzes_omni\t%d\n"%[s.solidos,s.doors.size(),s.visual_mesclado.get_child_count(),s.find_children("*","OmniLight3D",true,false).size()])
  f.close()

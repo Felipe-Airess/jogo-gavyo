@@ -187,6 +187,10 @@ func _ready() -> void:
  celular=CELULAR.new(); add_child(celular); celular.setup(self)
  observacao=preload("res://capitulo1/observacao.gd").new(); observacao.setup(self)
  parkour=PARKOUR.new(); parkour.setup(self)
+ # Luz do trecho 1 (13/11): por último, com o visual completo e as lâmpadas
+ # da rota já reforçadas. `compor` vale com ou sem o arquivo assado.
+ school.LUZ_ASSADA.compor(school)
+ school.luz_assada=school.LUZ_ASSADA.aplicar(school)
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
 ## Ambiente/respiração sem equivalente permanecem. Efeitos usam o pacote importado.

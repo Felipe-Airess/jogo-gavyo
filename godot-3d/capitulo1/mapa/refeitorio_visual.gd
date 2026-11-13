@@ -21,6 +21,7 @@ static func montar(escola: Node3D) -> void:
  var grupos:={}; var materiais:={}; var links: Array=[]
  for cena in [ARQUITETURA,MOBILIARIO]:
   var modelo: Node3D=cena.instantiate(); root.add_child(modelo)
+  _luminarias(escola,modelo)
   for i in L.MESAS.size():
    var table=modelo.find_child("Mesa_%d"%i,true,false)
    if table!=null: links.append({"rect":L.MESAS[i],"aabb":_aabb(table)})
@@ -48,6 +49,20 @@ static func montar(escola: Node3D) -> void:
   var light: OmniLight3D=item["luz"]
   if L.AREA.has_point(escola.celula_de(light.global_position)): item["lampada"].visible=false
  root.set_meta("vinculos",links); root.set_meta("materiais",grupos.size())
+## Toda lâmpada (L) do mapa dentro do refeitório tem o modelo da luminária:
+## as que o GLB não traz são cópias da primeira (13/11, luz do trecho 1).
+static func _luminarias(escola: Node3D,modelo: Node3D) -> void:
+ var molde: Node3D=null; var cel_molde:=Vector2i.ZERO
+ for n in modelo.find_children("Luminaria_*","Node3D",true,false):
+  var p: PackedStringArray=n.name.split("_")
+  if p.size()==3 and p[1].is_valid_int() and p[2].is_valid_int(): molde=n; cel_molde=Vector2i(int(p[1]),int(p[2])); break
+ if molde==null: return
+ for item in escola.lampadas:
+  var c: Vector2i=escola.celula_de(item["luz"].global_position)
+  if not L.AREA.has_point(c) or modelo.find_child("Luminaria_%d_%d"%[c.x,c.y],true,false)!=null: continue
+  var copia: Node3D=molde.duplicate(); copia.name="Luminaria_%d_%d"%[c.x,c.y]
+  molde.get_parent().add_child(copia)
+  copia.position=molde.position+Vector3(c.x-cel_molde.x,0,c.y-cel_molde.y)
 static func vincular_sofa(escola: Node3D,box: AABB) -> void:
  var root=escola.get_node("RefeitorioModelado")
  var links: Array=root.get_meta("vinculos"); links.append({"rect":L.SOFA,"aabb":box})

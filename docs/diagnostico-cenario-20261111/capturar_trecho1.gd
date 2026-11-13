@@ -72,7 +72,7 @@ var _escondidos:=[]
 func cortar(game,y: float) -> void:
  var s=game.school
  var candidates: Array=s.visual_mesclado.get_children()
- for node_name in ["DepositoEsportesModelado","RefeitorioModelado"]:
+ for node_name in ["DepositoEsportesModelado","RefeitorioModelado","LuzAssada"]:
   var sector=s.get_node_or_null(node_name)
   if sector!=null: candidates.append_array(sector.get_children())
  for mi in candidates:

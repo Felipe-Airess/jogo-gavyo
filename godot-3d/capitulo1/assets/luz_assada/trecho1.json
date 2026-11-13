@@ -1,0 +1,503 @@
+{
+	"gerado_por": "tools/luz_assada/assar.gd",
+	"grupos": [
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 6012,
+			"triangulos_fonte": 408,
+			"vertices": 4919,
+			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 8,
+			"triangulos_fonte": 8,
+			"vertices": 20,
+			"zona": "deposito"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 583,
+			"triangulos_fonte": 55,
+			"vertices": 533,
+			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_bloco|ffffffff|32x32|10",
+			"triangulos": 1100,
+			"triangulos_fonte": 264,
+			"vertices": 1254,
+			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 74,
+			"triangulos_fonte": 14,
+			"vertices": 80,
+			"zona": "deposito"
+		},
+		{
+			"material": "blockout_cimento|ffffffff|32x32|10",
+			"triangulos": 284,
+			"triangulos_fonte": 162,
+			"vertices": 403,
+			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 2624,
+			"triangulos_fonte": 842,
+			"vertices": 2978,
+			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 2204,
+			"triangulos_fonte": 686,
+			"vertices": 2452,
+			"zona": "cozinha"
+		},
+		{
+			"material": "revestimento_azulejo|ffffffff|32x32|02",
+			"triangulos": 2460,
+			"triangulos_fonte": 124,
+			"vertices": 1492,
+			"zona": "cozinha"
+		},
+		{
+			"material": "revestimento_rodape|ffffffff|32x32|02",
+			"triangulos": 61,
+			"triangulos_fonte": 61,
+			"vertices": 81,
+			"zona": "cozinha"
+		},
+		{
+			"material": "revestimento_reboco|ffffffff|32x32|02",
+			"triangulos": 565,
+			"triangulos_fonte": 29,
+			"vertices": 365,
+			"zona": "cozinha"
+		},
+		{
+			"material": "revestimento_fachada|ffffffff|32x32|02",
+			"triangulos": 600,
+			"triangulos_fonte": 32,
+			"vertices": 373,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|8f9496ff||00",
+			"triangulos": 202,
+			"triangulos_fonte": 202,
+			"vertices": 336,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|755438ff||00",
+			"triangulos": 446,
+			"triangulos_fonte": 242,
+			"vertices": 546,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|4d3624ff||00",
+			"triangulos": 32,
+			"triangulos_fonte": 32,
+			"vertices": 32,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|666b6eff||00",
+			"triangulos": 102,
+			"triangulos_fonte": 102,
+			"vertices": 168,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|333638ff||00",
+			"triangulos": 692,
+			"triangulos_fonte": 674,
+			"vertices": 1113,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|b8b8b0ff||00",
+			"triangulos": 92,
+			"triangulos_fonte": 92,
+			"vertices": 92,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|8c9e9eff||00",
+			"triangulos": 4,
+			"triangulos_fonte": 4,
+			"vertices": 8,
+			"zona": "cozinha"
+		},
+		{
+			"material": "|0d0d0eff||00",
+			"triangulos": 548,
+			"triangulos_fonte": 484,
+			"vertices": 1104,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "Pintura_verde_escola_gasta|ffffffff|256x256|02",
+			"triangulos": 840,
+			"triangulos_fonte": 308,
+			"vertices": 1038,
+			"zona": "deposito"
+		},
+		{
+			"material": "Reboco_cal_quente|ffffffff|256x256|02",
+			"triangulos": 1132,
+			"triangulos_fonte": 180,
+			"vertices": 998,
+			"zona": "deposito"
+		},
+		{
+			"material": "Rodape_cimento|797e79ff||02",
+			"triangulos": 416,
+			"triangulos_fonte": 264,
+			"vertices": 684,
+			"zona": "deposito"
+		},
+		{
+			"material": "Metal_desgastado|a2a49bff||02",
+			"triangulos": 726,
+			"triangulos_fonte": 726,
+			"vertices": 1400,
+			"zona": "deposito"
+		},
+		{
+			"material": "Teto_cal_sujo|ffffffff|256x256|02",
+			"triangulos": 1018,
+			"triangulos_fonte": 228,
+			"vertices": 1118,
+			"zona": "deposito"
+		},
+		{
+			"material": "Aco_cinza_esverdeado|8b9993ff||02",
+			"triangulos": 2010,
+			"triangulos_fonte": 1774,
+			"vertices": 4017,
+			"zona": "deposito"
+		},
+		{
+			"material": "Granilite_cinza_agregado|ffffffff|256x256|02",
+			"triangulos": 422,
+			"triangulos_fonte": 12,
+			"vertices": 294,
+			"zona": "deposito"
+		},
+		{
+			"material": "Faixa_branca_envelhecida|e6e3d6ff||02",
+			"triangulos": 1372,
+			"triangulos_fonte": 1360,
+			"vertices": 2034,
+			"zona": "deposito"
+		},
+		{
+			"material": "Borracha_e_fendas|3c403dff||02",
+			"triangulos": 3458,
+			"triangulos_fonte": 3458,
+			"vertices": 3704,
+			"zona": "deposito"
+		},
+		{
+			"material": "Infiltracao_amarelada|b5aa8eff||02",
+			"triangulos": 60,
+			"triangulos_fonte": 36,
+			"vertices": 90,
+			"zona": "deposito"
+		},
+		{
+			"material": "Escorrido_de_ferrugem|95816cff||02",
+			"triangulos": 48,
+			"triangulos_fonte": 48,
+			"vertices": 96,
+			"zona": "deposito"
+		},
+		{
+			"material": "Encardido_de_uso|95958bff||02",
+			"triangulos": 58,
+			"triangulos_fonte": 46,
+			"vertices": 101,
+			"zona": "deposito"
+		},
+		{
+			"material": "Oxidacao_discreta|866142ff||02",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "deposito"
+		},
+		{
+			"material": "Banco_madeira_envernizada|ffffffff|256x256|02",
+			"triangulos": 148,
+			"triangulos_fonte": 132,
+			"vertices": 300,
+			"zona": "deposito"
+		},
+		{
+			"material": "Papelao_pardo|ffffffff|256x256|02",
+			"triangulos": 500,
+			"triangulos_fonte": 484,
+			"vertices": 1068,
+			"zona": "deposito"
+		},
+		{
+			"material": "Papel_amarelado|e1dbc7ff||02",
+			"triangulos": 72,
+			"triangulos_fonte": 72,
+			"vertices": 144,
+			"zona": "deposito"
+		},
+		{
+			"material": "Tinta_grafite|616f65ff||02",
+			"triangulos": 4452,
+			"triangulos_fonte": 4452,
+			"vertices": 4602,
+			"zona": "deposito"
+		},
+		{
+			"material": "Vinil_vermelho_desbotado|a44d42ff||02",
+			"triangulos": 128,
+			"triangulos_fonte": 128,
+			"vertices": 240,
+			"zona": "deposito"
+		},
+		{
+			"material": "Vinil_azul_desbotado|4d7993ff||02",
+			"triangulos": 436,
+			"triangulos_fonte": 436,
+			"vertices": 445,
+			"zona": "deposito"
+		},
+		{
+			"material": "Couro_bola_ocre|bd8948ff||02",
+			"triangulos": 448,
+			"triangulos_fonte": 448,
+			"vertices": 768,
+			"zona": "deposito"
+		},
+		{
+			"material": "Fita_adesiva_velha|bdac8bff||02",
+			"triangulos": 60,
+			"triangulos_fonte": 60,
+			"vertices": 120,
+			"zona": "deposito"
+		},
+		{
+			"material": "Cone_laranja_fosco|d47942ff||02",
+			"triangulos": 716,
+			"triangulos_fonte": 716,
+			"vertices": 949,
+			"zona": "deposito"
+		},
+		{
+			"material": "Corda_algodao|c8c5afff||02",
+			"triangulos": 44,
+			"triangulos_fonte": 44,
+			"vertices": 96,
+			"zona": "deposito"
+		},
+		{
+			"material": "REF_Azulejo_branco_20cm|ffffffff|256x256|02",
+			"triangulos": 6660,
+			"triangulos_fonte": 3756,
+			"vertices": 10418,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Azulejo_branco_20cm|ffffffff|256x256|02",
+			"triangulos": 14,
+			"triangulos_fonte": 14,
+			"vertices": 32,
+			"zona": "cozinha"
+		},
+		{
+			"material": "REF_Pintura_verde_atual|ffffffff|256x256|02",
+			"triangulos": 10928,
+			"triangulos_fonte": 3288,
+			"vertices": 12809,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Granilite_concreto|ffffffff|256x256|02",
+			"triangulos": 14577,
+			"triangulos_fonte": 8280,
+			"vertices": 15237,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
+			"triangulos": 22932,
+			"triangulos_fonte": 21892,
+			"vertices": 40192,
+			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
+			"triangulos": 28,
+			"triangulos_fonte": 28,
+			"vertices": 64,
+			"zona": "cozinha"
+		},
+		{
+			"material": "REF_Mesas_cadeiras_verdes|ffffffff|256x256|02",
+			"triangulos": 3616,
+			"triangulos_fonte": 3232,
+			"vertices": 6996,
+			"zona": "refeitorio"
+		}
+	],
+	"lampadas": [
+		{
+			"alcance": 5.19999980926514,
+			"celula": [
+				98,
+				16
+			],
+			"cor": [
+				0.930000007152557,
+				0.949999988079071,
+				0.850000023841858
+			],
+			"energia": 1.39999997615814,
+			"zona": "deposito"
+		},
+		{
+			"alcance": 6.5,
+			"celula": [
+				93,
+				40
+			],
+			"cor": [
+				0.980000019073486,
+				0.800000011920929,
+				0.490000009536743
+			],
+			"energia": 1.39999997615814,
+			"zona": "cozinha"
+		},
+		{
+			"alcance": 6.5,
+			"celula": [
+				83,
+				42
+			],
+			"cor": [
+				0.980000019073486,
+				0.800000011920929,
+				0.490000009536743
+			],
+			"energia": 1.39999997615814,
+			"zona": "cozinha"
+		},
+		{
+			"alcance": 6.0,
+			"celula": [
+				103,
+				43
+			],
+			"cor": [
+				0.980000019073486,
+				0.800000011920929,
+				0.490000009536743
+			],
+			"energia": 1.20000004768372,
+			"zona": "cozinha"
+		},
+		{
+			"alcance": 8.5,
+			"celula": [
+				93,
+				20
+			],
+			"cor": [
+				0.949999988079071,
+				0.779999971389771,
+				0.5
+			],
+			"energia": 2.40000009536743,
+			"zona": "refeitorio"
+		},
+		{
+			"alcance": 9.5,
+			"celula": [
+				86,
+				23
+			],
+			"cor": [
+				0.949999988079071,
+				0.779999971389771,
+				0.5
+			],
+			"energia": 2.59999990463257,
+			"zona": "refeitorio"
+		},
+		{
+			"alcance": 8.0,
+			"celula": [
+				78,
+				31
+			],
+			"cor": [
+				0.949999988079071,
+				0.779999971389771,
+				0.5
+			],
+			"energia": 2.0,
+			"zona": "refeitorio"
+		},
+		{
+			"alcance": 8.5,
+			"celula": [
+				88,
+				32
+			],
+			"cor": [
+				0.949999988079071,
+				0.779999971389771,
+				0.5
+			],
+			"energia": 2.79999995231628,
+			"zona": "refeitorio"
+		},
+		{
+			"alcance": 5.5,
+			"celula": [
+				95,
+				43
+			],
+			"cor": [
+				0.720000028610229,
+				0.769999980926514,
+				0.779999971389771
+			],
+			"energia": 0.899999976158142,
+			"zona": "cozinha"
+		}
+	],
+	"malhas": 50,
+	"parametros": {
+		"ceu_energia": 0.55,
+		"lua_dir": [
+			1.0,
+			-0.550000011920929,
+			0.25
+		],
+		"lua_energia": 1.7,
+		"passo_parede": 0.5,
+		"passo_piso": 0.5,
+		"passo_teto": 1.0,
+		"raios_por_ponto": 32,
+		"reflexo": 0.5
+	},
+	"pontos_calculados": 121617,
+	"raios": 4281171,
+	"segundos": 108.368,
+	"triangulos": 96024,
+	"vertices": 128427
+}

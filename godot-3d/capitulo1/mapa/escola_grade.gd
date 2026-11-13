@@ -143,6 +143,8 @@ func build(owner_game: Node3D) -> void:
 ## Chrome). Aqui as peças viram poucas malhas grandes por região de 16 m e
 ## material. Os GridMaps continuam com os dados (testes/editor), só invisíveis.
 const BLOCO_VISUAL:=16.0
+const LUZ_ASSADA=preload("res://capitulo1/mapa/luz_assada.gd")
+var luz_assada: RefCounted
 var visual_mesclado: Node3D
 func _mesclar_visual() -> void:
  visual_mesclado=Node3D.new();visual_mesclado.name="VisualMesclado";add_child(visual_mesclado)
@@ -198,6 +200,8 @@ var ambiente_base:=AMBIENTE_NOITE
 var lampadas_falhando: Array=[]
 var lua: DirectionalLight3D
 
+## (13/11/2026: medido que o Compatibility 4.5.1 RESPEITA light_cull_mask; ver
+## luz_assada.gd. O luar por emissão abaixo foi mantido; revisar é outra etapa.)
 ## O renderizador de compatibilidade ignora light_cull_mask: uma lua
 ## direcional iluminaria também o interior. O luar vira um brilho azulado só
 ## nos materiais a céu aberto (pisos externos e telhados).
