@@ -181,15 +181,15 @@ const _TRI_VERT:=""" vec3 nm=MODEL_NORMAL_MATRIX*NORMAL;
  tri_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz*uv1_scale+uv1_offset;
  tri_pos*=vec3(1.0,-1.0,1.0);
 """
-static var _shaders:={}
-static var _branco: ImageTexture
-static func material(mat: BaseMaterial3D) -> ShaderMaterial:
+## `cache` pertence ao controlador (nada de recurso em variável estática:
+## ficaria preso até o fim do processo e o Godot acusa erro ao sair).
+static func material(mat: BaseMaterial3D,cache: Dictionary) -> ShaderMaterial:
  var tri: bool=mat.uv1_triplanar
  var perto: bool=mat.texture_filter in [BaseMaterial3D.TEXTURE_FILTER_NEAREST,BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS,BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC]
  var vcor: bool=mat.vertex_color_use_as_albedo
  var sem_cull: bool=mat.cull_mode==BaseMaterial3D.CULL_DISABLED
  var k:=[tri,perto,vcor,sem_cull]
- if not _shaders.has(k):
+ if not cache.has(k):
   var sh:=Shader.new()
   sh.code=_SHADER%[",cull_disabled" if sem_cull else "",
    "filter_nearest_mipmap" if perto else "filter_linear_mipmap",
@@ -197,12 +197,12 @@ static func material(mat: BaseMaterial3D) -> ShaderMaterial:
    "COLOR.rgb" if vcor else "vec3(1.0)",
    _TRI_VERT if tri else "",
    "tri(texture_albedo,tri_peso,tri_pos)" if tri else "texture(texture_albedo,UV*uv1_scale.xy+uv1_offset.xy)"]
-  _shaders[k]=sh
- if _branco==null:
-  var img:=Image.create(2,2,false,Image.FORMAT_RGB8); img.fill(Color.WHITE); _branco=ImageTexture.create_from_image(img)
- var m:=ShaderMaterial.new(); m.shader=_shaders[k]
+  cache[k]=sh
+ if not cache.has("branco"):
+  var img:=Image.create(2,2,false,Image.FORMAT_RGB8); img.fill(Color.WHITE); cache["branco"]=ImageTexture.create_from_image(img)
+ var m:=ShaderMaterial.new(); m.shader=cache[k]
  m.set_shader_parameter("albedo",mat.albedo_color)
- m.set_shader_parameter("texture_albedo",mat.albedo_texture if mat.albedo_texture!=null else _branco)
+ m.set_shader_parameter("texture_albedo",mat.albedo_texture if mat.albedo_texture!=null else cache["branco"])
  m.set_shader_parameter("roughness",mat.roughness)
  m.set_shader_parameter("metallic",mat.metallic)
  m.set_shader_parameter("uv1_scale",mat.uv1_scale)
@@ -223,6 +223,7 @@ var env: Environment
 var raiz: Node3D
 var por_zona: Array=[]     # [{materiais:[], lampadas:[{luz,energia}], fator}]
 var avisos: PackedStringArray=[]
+var cache:={}
 var _ambiente:=Vector3(-1,-1,-1)
 var _noite:=-1.0
 
@@ -267,7 +268,7 @@ static func aplicar(p_escola: Node3D) -> RefCounted:
  for mi in eu.raiz.get_children():
   var z: int=mi.get_meta("zona"); var id:="%d|%s"%[z,mi.get_meta("chave")]
   if not feitos.has(id):
-   feitos[id]=material(mats[mi.get_meta("chave")]); eu.por_zona[z]["materiais"].append(feitos[id])
+   feitos[id]=material(mats[mi.get_meta("chave")],eu.cache); eu.por_zona[z]["materiais"].append(feitos[id])
   mi.material_override=feitos[id]
   mi.layers=CAMADA
  # 3) As lâmpadas assadas deixam de iluminar a camada assada (continuam
@@ -278,15 +279,19 @@ static func aplicar(p_escola: Node3D) -> RefCounted:
   eu.por_zona[l["zona"]]["lampadas"].append({"luz":luz,"energia":luz.light_energy})
  eu.env=p_escola.find_children("*","WorldEnvironment",true,false)[0].environment
  RenderingServer.frame_pre_draw.connect(eu.atualizar)
+ p_escola.tree_exiting.connect(eu.soltar)
  eu.atualizar()
  return eu
+
+func soltar() -> void:
+ if RenderingServer.frame_pre_draw.is_connected(atualizar): RenderingServer.frame_pre_draw.disconnect(atualizar)
+ por_zona.clear(); cache.clear(); env=null
 
 ## Antes de cada quadro: ambiente (brilho do menu, abertura de dia), noite e
 ## quanto das lâmpadas de cada zona está aceso (apagões e sustos).
 func atualizar() -> void:
- if not is_instance_valid(escola) or not is_instance_valid(raiz):
-  if RenderingServer.frame_pre_draw.is_connected(atualizar): RenderingServer.frame_pre_draw.disconnect(atualizar)
-  return
+ if not is_instance_valid(escola) or not is_instance_valid(raiz) or env==null:
+  soltar(); return
  var c:=env.ambient_light_color*env.ambient_light_energy
  var amb:=Vector3(c.r,c.g,c.b)
  if amb!=_ambiente:

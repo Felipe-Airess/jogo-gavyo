@@ -238,14 +238,9 @@ for r in [16,22,28,34]:
  x,y=gp(86,r);box(f'Viga_transversal_{r}',(12.20,y,3.095),(18.30,.24,.31),M['parede'],.008)
 for c in [80,83,86,89,92]:box('Nervura_longitudinal',(c-74,-12.0,3.19),(.14,20.7,.12),M['teto'],.006)
 for r in [19,25,31]:box('Nervura_transversal',(12.20,-(r+.5-13),3.19),(18.30,.14,.12),M['teto'],.006)
-# Eletroduto aparente ligando as luminárias (coluna 86/88 e ramal leste).
 lamps=[(c,r) for r,row in enumerate(grid) for c,ch in enumerate(row) if ch=='L' and 77<=c<=94 and 15<=r<=34]
-for c,r in lamps:
- if r in [19,25,31]:continue   # luminária presa na própria nervura
- x,y=gp(c,r);rod('Eletroduto_descida',(x,y,3.19),(x,y,3.244),.012,M['ferro'],6)
- rod('Eletroduto_ramal',(x+.05,y,3.232),(21.36,y,3.232),.011,M['ferro'],6)
- box('Eletroduto_caixa',(x,y,3.222),(.10,.10,.05),M['ferro'],.004)
-rod('Eletroduto_tronco',(21.355,-21.5,3.232),(21.355,-3.0,3.232),.014,M['ferro'],6)
+# (Eletrodutos aparentes foram testados e retirados: com 2 cm de diâmetro
+# viram serrilhado tracejado na resolução do jogo.)
 # Ventiladores de teto parados (SUPOSIÇÃO: comuns em refeitório escolar do
 # Ceará; sem foto). Longe das luminárias, sobre os corredores entre mesas.
 for i,(c,r,ang) in enumerate([(84,26,.4),(91,29,1.3),(88,20,2.1),(79,20,.9)]):

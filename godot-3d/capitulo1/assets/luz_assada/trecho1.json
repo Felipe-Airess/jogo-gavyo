@@ -353,9 +353,9 @@
 		},
 		{
 			"material": "REF_Ferro_grafite|ffffffff|256x256|02",
-			"triangulos": 21448,
-			"triangulos_fonte": 20184,
-			"vertices": 36644,
+			"triangulos": 20456,
+			"triangulos_fonte": 19912,
+			"vertices": 35576,
 			"zona": "refeitorio"
 		},
 		{
@@ -523,9 +523,9 @@
 		"raios_por_ponto": 32,
 		"reflexo": 0.5
 	},
-	"pontos_calculados": 129283,
-	"raios": 4554102,
-	"segundos": 130.892,
-	"triangulos": 104320,
-	"vertices": 136148
+	"pontos_calculados": 128224,
+	"raios": 4516904,
+	"segundos": 125.74,
+	"triangulos": 103328,
+	"vertices": 135080
 }

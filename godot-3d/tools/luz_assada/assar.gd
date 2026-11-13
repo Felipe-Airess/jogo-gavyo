@@ -38,6 +38,7 @@ var consulta: PhysicsRayQueryParameters3D
 var lampadas: Array=[]     # [{pos,cor,energia,alcance,decaimento}]
 var lua: Vector3
 var raios_total:=0
+var enterrados: Array=[]
 
 func _initialize() -> void: call_deferred("run")
 
@@ -104,7 +105,7 @@ func run() -> void:
   var p: Array=pontos[i]
   var n: Vector3=p[1]; var de: Vector3=p[0]+n*.03
   var t:=n.cross(Vector3.UP if absf(n.y)<.9 else Vector3.RIGHT).normalized(); var b:=n.cross(t)
-  var quente:=Vector3.ZERO; var fria:=Vector3.ZERO; var tapado:=0.0
+  var quente:=Vector3.ZERO; var fria:=Vector3.ZERO; var tapado:=0.0; var por_dentro:=0
   for dl in dirs:
    var dir: Vector3=t*dl.x+b*dl.y+n*dl.z
    var h:=raio(de,de+dir*30.0)
@@ -114,7 +115,9 @@ func run() -> void:
    var dist: float=de.distance_to(h["position"])
    if dist<OCLUSAO_RAIO: tapado+=1.0-dist/OCLUSAO_RAIO
    var hn: Vector3=h["normal"]
-   if hn.dot(dir)>0: hn=-hn
+   if hn.dot(dir)>0:
+    hn=-hn
+    if dist<.6: por_dentro+=1   # bateu por trás de uma face próxima: ponto enterrado
    var kc:=_celula(h["position"],hn)
    if not celulas.has(kc):
     # Fora das zonas (pátio, salas vizinhas): só luar e céu, calculados na hora.
@@ -124,7 +127,9 @@ func run() -> void:
    quente+=c[0]*REFLEXO; fria+=c[1]*REFLEXO
   p[2]+=quente/float(RAIOS); p[3]+=fria/float(RAIOS)
   p[4]=clampf(1.0-OCLUSAO_FORCA*tapado/float(RAIOS),OCLUSAO_MIN,1.0)
+  if por_dentro>RAIOS/3: enterrados.append(i)
   if i%20000==0: print("  rebatida ",i,"/",pontos.size())
+ _consertar_enterrados(pontos,enterrados)
  print("rebatida pronta (",Time.get_ticks_msec()-t0," ms, ",raios_total," raios)")
  # 5) Malhas.
  var raiz:=Node3D.new(); raiz.name="LuzAssada"
@@ -166,6 +171,36 @@ func run() -> void:
  print("SALVO ",LA.ARQUIVO," erro=",erro," malhas=",resumo.size()," vértices=",vertices_total," em ",(Time.get_ticks_msec()-t0)/1000.0," s")
  raiz.free()
  quit(0 if erro==OK else 1)
+
+## Vértice dentro de outra peça (nervura que cruza viga, móvel encostado) sai
+## preto e mancha o trecho visível do mesmo triângulo. Recebe a média dos
+## vizinhos bons de mesma orientação, até 0,75 m.
+func _consertar_enterrados(pontos: Array,ruins: Array) -> void:
+ var ruim:={}
+ for i in ruins: ruim[i]=true
+ var bons:={}
+ for i in pontos.size():
+  if ruim.has(i): continue
+  var k:=_celula(pontos[i][0],pontos[i][1])
+  if not bons.has(k): bons[k]=[]
+  bons[k].append(i)
+ var feitos:=0
+ for i in ruins:
+  var p: Array=pontos[i]; var k:=_celula(p[0],p[1])
+  var q:=Vector3.ZERO; var f:=Vector3.ZERO; var o:=0.0; var peso:=0.0
+  for dx in [-1,0,1]:
+   for dy in [-1,0,1]:
+    for dz in [-1,0,1]:
+     var kk:=[k[0]+Vector3i(dx,dy,dz),k[1]]
+     if not bons.has(kk): continue
+     for j in bons[kk]:
+      var d: float=p[0].distance_to(pontos[j][0])
+      if d>.75: continue
+      var w:=1.0/(d+.05)
+      q+=pontos[j][2]*w; f+=pontos[j][3]*w; o+=pontos[j][4]*w; peso+=w
+  if peso>0.0:
+   p[2]=q/peso; p[3]=f/peso; p[4]=o/peso; feitos+=1
+ print("pontos enterrados: ",ruins.size()," consertados: ",feitos)
 
 # ------------------------------------------------------------------- colisão
 func _colisores() -> void:
