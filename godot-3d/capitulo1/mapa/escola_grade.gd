@@ -14,6 +14,7 @@ const REVESTIMENTO=preload("res://capitulo1/mapa/revestimento.gd")
 const DEPOSITO=preload("res://capitulo1/mapa/deposito_esportes.gd")
 const REFEITORIO=preload("res://capitulo1/mapa/refeitorio_visual.gd")
 const REFEITORIO_LAYOUT=preload("res://capitulo1/mapa/refeitorio_layout.gd")
+const COZINHA_VISUAL=preload("res://capitulo1/mapa/cozinha_visual.gd")
 const ARQUIVOS:=["res://capitulo1/mapa/terreo.txt","res://capitulo1/mapa/superior.txt"]
 const LEVEL:=KIT.ALTURA
 ## Compatibilidade com p() (pixels do desenho de Felipe, 0,12 m/px).
@@ -136,6 +137,7 @@ func build(owner_game: Node3D) -> void:
  _iluminacao_noite()
  if DEPOSITO.ativo(): DEPOSITO.montar(self)
  if REFEITORIO.ativo(): REFEITORIO.montar(self)
+ if COZINHA_VISUAL.ativo(): COZINHA_VISUAL.montar(self)
  for a in avisos: push_warning("MAPA: "+a)
 
 ## Desempenho (web): o GridMap desenha cada tipo de peça em cada octante
@@ -152,6 +154,7 @@ func _mesclar_visual() -> void:
  for gm in [mapa,pisos,telhados]:
   for cell in gm.get_used_cells():
    if REFEITORIO.ativo() and gm==mapa and cell.y==0 and REFEITORIO_LAYOUT.AREA.has_point(Vector2i(cell.x,cell.z)) and andares[0].ch(cell.x,cell.z) in ["%","C","_"]: continue
+   if COZINHA_VISUAL.ativo() and gm==mapa and cell.y==0 and andares[0].ch(cell.x,cell.z)=="%" and COZINHA_VISUAL.bloco_coberto(Vector2i(cell.x,cell.z)): continue
    var item=gm.get_cell_item(cell)
    var mesh: Mesh=gm.mesh_library.get_item_mesh(item)
    if mesh==null: continue

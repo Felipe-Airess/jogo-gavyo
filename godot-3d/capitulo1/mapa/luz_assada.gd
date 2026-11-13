@@ -48,7 +48,7 @@ static func chave(mat: Material) -> String:
 static func fontes(escola: Node3D) -> Array:
  var r: Array=[]
  var nos: Array=escola.visual_mesclado.get_children()
- for nome in ["DepositoEsportesModelado","RefeitorioModelado"]:
+ for nome in ["DepositoEsportesModelado","RefeitorioModelado","CozinhaModelada"]:
   var n=escola.get_node_or_null(nome)
   if n!=null: nos.append_array(n.get_children())
  for mi in nos:

@@ -23,13 +23,6 @@
 			"zona": "cozinha"
 		},
 		{
-			"material": "blockout_bloco|ffffffff|32x32|10",
-			"triangulos": 1100,
-			"triangulos_fonte": 264,
-			"vertices": 1254,
-			"zona": "cozinha"
-		},
-		{
 			"material": "blockout_teto|ffffffff|32x32|10",
 			"triangulos": 74,
 			"triangulos_fonte": 14,
@@ -378,6 +371,83 @@
 			"triangulos_fonte": 352,
 			"vertices": 1056,
 			"zona": "refeitorio"
+		},
+		{
+			"material": "COZ_Aluminio_panela|dddbd7ff||02",
+			"triangulos": 2728,
+			"triangulos_fonte": 2728,
+			"vertices": 4456,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Inox_sombra|9ea2a6ff||02",
+			"triangulos": 2768,
+			"triangulos_fonte": 2152,
+			"vertices": 3910,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Bandeja_laranja|e7ad6fff||02",
+			"triangulos": 528,
+			"triangulos_fonte": 528,
+			"vertices": 1152,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Ferro_fundido|424245ff||02",
+			"triangulos": 3756,
+			"triangulos_fonte": 3756,
+			"vertices": 6552,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Inox_escovado|cbced0ff||02",
+			"triangulos": 4994,
+			"triangulos_fonte": 3766,
+			"vertices": 8662,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Borracha_preta|3f3f42ff||02",
+			"triangulos": 1024,
+			"triangulos_fonte": 1024,
+			"vertices": 1584,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Plastico_azul|6195c8ff||02",
+			"triangulos": 88,
+			"triangulos_fonte": 88,
+			"vertices": 146,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Polietileno_branco|efede7ff||02",
+			"triangulos": 88,
+			"triangulos_fonte": 88,
+			"vertices": 192,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Esmalte_grafite|737679ff||02",
+			"triangulos": 268,
+			"triangulos_fonte": 132,
+			"vertices": 400,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Fita_amarela|edd761ff||02",
+			"triangulos": 44,
+			"triangulos_fonte": 44,
+			"vertices": 96,
+			"zona": "cozinha"
+		},
+		{
+			"material": "COZ_Painel_camara_branco|e7ebecff||02",
+			"triangulos": 749,
+			"triangulos_fonte": 164,
+			"vertices": 736,
+			"zona": "cozinha"
 		}
 	],
 	"lampadas": [
@@ -508,7 +578,7 @@
 			"zona": "cozinha"
 		}
 	],
-	"malhas": 54,
+	"malhas": 64,
 	"parametros": {
 		"ceu_energia": 0.55,
 		"lua_dir": [
@@ -523,9 +593,9 @@
 		"raios_por_ponto": 32,
 		"reflexo": 0.5
 	},
-	"pontos_calculados": 128224,
-	"raios": 4516904,
-	"segundos": 125.74,
-	"triangulos": 103328,
-	"vertices": 135080
+	"pontos_calculados": 154658,
+	"raios": 5416772,
+	"segundos": 159.822,
+	"triangulos": 119263,
+	"vertices": 161712
 }

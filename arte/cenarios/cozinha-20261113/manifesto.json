@@ -1,0 +1,21 @@
+{
+  "blender": "4.0.2",
+  "origin_godot": [
+    21,
+    0,
+    -23
+  ],
+  "grupos": [
+    "Bancada_0",
+    "Bancada_1",
+    "Ilha",
+    "Fogao",
+    "Coifa",
+    "Panelas",
+    "PanelasParede",
+    "Pia",
+    "CamaraFria"
+  ],
+  "triangulos": 15460,
+  "referencia": "SUPOSICAO: sem foto da cozinha real"
+}

@@ -54,8 +54,9 @@ var _escondidos:=[]
 func cortar(game,y: float) -> void:
  var s=game.school
  var candidatos: Array=s.visual_mesclado.get_children()
- var assada=s.get_node_or_null("LuzAssada")
- if assada!=null: candidatos.append_array(assada.get_children())
+ for nome_no in ["LuzAssada","CozinhaModelada"]:
+  var extra=s.get_node_or_null(nome_no)
+  if extra!=null: candidatos.append_array(extra.get_children())
  for mi in candidatos:
   if not mi is MeshInstance3D or mi.mesh==null: continue
   var src: Mesh=mi.mesh
