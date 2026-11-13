@@ -24,6 +24,15 @@ func check(ok: bool,text: String) -> void:
  if ok: passed+=1; print("PASS ",text)
  else: failed+=1; push_error("FAIL "+text)
 
+## Ponto de aproximação no primeiro lado livre da grade (a chave da cozinha
+## fica sobre o fogão, encostado na parede norte, desde 12/11/2026).
+func lado_livre(at: Vector3,dist: float) -> Vector3:
+ var s=game.school; var g=s.andares[0]
+ for d in [Vector3(0,0,-dist),Vector3(0,0,dist),Vector3(dist,0,0),Vector3(-dist,0,0)]:
+  var c: Vector2i=s.celula_de(at+d)
+  if g.ch(c.x,c.y) in ".,;:_": return (at+d)*Vector3(1,0,1)
+ return at*Vector3(1,0,1)+Vector3(0,0,-dist)
+
 func note(text: String) -> void:
  print("PERCURSO ",text)
 
@@ -214,7 +223,7 @@ func run() -> void:
  var ok:=true
  # A cozinha é obrigatória; o próprio jogo entrega sua chave no fim do timing.
  var key_at: Vector3=game.objectives.position_of("chave")
- ok=await walk(key_at*Vector3(1,0,1)+Vector3(0,0,-.65),"cozinha: chave dos fundos",.2)
+ ok=await walk(lado_livre(key_at,.95),"cozinha: chave dos fundos",.2)
  check(game.objectives.has_key(),"cozinha vencida por timing entrega a chave dos fundos")
  # Três salas calmas, todos os itens obtidos por alcance/olhar e interact reais.
  for id in ["chave_secretaria","chave_coordenacao","chave_professores"]:

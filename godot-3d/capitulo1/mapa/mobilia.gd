@@ -334,12 +334,8 @@ func _cozinha(nome: String,r: Dictionary) -> void:
  var fundo:=1 if 0 in com_porta else 0
  var z: float=(a.end.y-.35) if fundo==1 else (a.position.y+.35)
  var yaw:=PI if fundo==1 else 0.0
- var seq:=["geladeira","armario_cozinha","fogao","fogao","armario_cozinha","pia","armario_cozinha","armario_cozinha","fogao","armario_cozinha"]
- var x:=a.position.x+.6; var i:=0
- while x<a.end.x-.5 and i<seq.size():
-  var p:=Vector3(x,y,z)
-  if livre(p,.4): por(seq[i],p,yaw,true)
-  x+=.92; i+=1
+ # Cozinha refeita em 12/11/2026 (espaço em cinza): fogão, pia, ilha e
+ # prateleiras vêm da grade (%); sem a fileira automática de eletrodomésticos.
  # Móveis de cobertura do minijogo (Miguel se esconde atrás deles).
  if game.cozinha!=null and game.cozinha.has_method("moveis_cobertura"):
   for m in game.cozinha.moveis_cobertura(): por(m[0],Vector3(m[1].x,y,m[1].z),m[2],true)

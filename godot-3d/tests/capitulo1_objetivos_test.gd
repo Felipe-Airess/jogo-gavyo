@@ -11,7 +11,14 @@ func look_at(at: Vector3) -> void:
  game.view.yaw=atan2(-delta.x,-delta.z); game.view.pitch=asin(delta.normalized().y)
 func reach(id: String) -> void:
  var at: Vector3=game.objectives.position_of(id)
- game.player.position=Vector3(at.x,floorf(at.y/game.school.LEVEL)*game.school.LEVEL,at.z+.7)
+ var chao: float=floorf(at.y/game.school.LEVEL)*game.school.LEVEL
+ # Aproxima pelo primeiro lado livre (a chave da cozinha fica sobre o fogão).
+ var s=game.school; var g=s.andares[int(chao/s.LEVEL)]
+ var lado:=Vector3(0,0,.7)
+ for d in [Vector3(0,0,.7),Vector3(0,0,-.7),Vector3(.7,0,0),Vector3(-.7,0,0)]:
+  var c: Vector2i=s.celula_de(at+d)
+  if g.ch(c.x,c.y) in ".,;:_": lado=d; break
+ game.player.position=Vector3(at.x+lado.x,chao,at.z+lado.z)
  look_at(game.objectives.position_of(id))
 func press(code: Key) -> void:
  var key=InputEventKey.new(); key.keycode=code; key.pressed=true
@@ -106,7 +113,13 @@ func run() -> void:
  var floors=true
  for spec in objectives.PLACES.values():
   var grid=game.school.andares[spec[1]]
-  floors=floors and not grid.e_vazio(int(spec[0].x),int(spec[0].y)) and grid.ch(int(spec[0].x),int(spec[0].y)) not in "#DWG%"
+  var ch: String=grid.ch(int(spec[0].x),int(spec[0].y))
+  floors=floors and not grid.e_vazio(int(spec[0].x),int(spec[0].y)) and ch not in "#DWG"
+ # Sobre bloco baixo (%) só se o item estiver no topo dele (chave no fogão).
+ for id in objectives.PLACES:
+  var sp=objectives.PLACES[id]
+  if game.school.andares[sp[1]].ch(int(sp[0].x),int(sp[0].y))=="%":
+   floors=floors and absf(objectives.position_of(id).y-(sp[1]*game.school.LEVEL+game.school.KIT.BLOCO))<.06
  check(floors,"todos os pickups têm suporte em piso livre de salas existentes")
  print("CAPITULO1_OBJETIVOS: %d passed, %d failed"%[passed,failed])
  quit(1 if failed else 0)

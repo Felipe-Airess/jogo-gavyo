@@ -54,11 +54,11 @@ func run() -> void:
   for i in range(1,cells.size()): spaced=spaced and cells[i]-cells[i-1]==3
   check(spaced and cells.size()>=6,"linha de pilares %d mantém passo de 3 m"%column)
  check(g.ch(88,35)=="D" and g.ch(89,35)=="D" and g.ch(95,31)=="D" and g.ch(95,32)=="D","portas da cozinha e do estoque preservadas")
- check(g.ch(88,32)!="6" and g.celulas("6")==[Vector2i(70,41)] and g.ch(84,34)=="&","posto 6 fora do refeitório (corredor da Coordenação, Felipe 11/11); armário preservado")
+ check(g.ch(88,32)!="6" and g.celulas("6")==[Vector2i(70,41)] and g.ch(84,34)!="&","posto 6 fora do refeitório; armário da frente do balcão retirado (Felipe 12/11)")
  check(g.ch(86,23)=="L" and g.ch(78,31)=="L","duas marcas L preservadas")
  check(NIVEL.PONTOS["refeitorio"][0]==Vector2(90,23) and NIVEL.PONTOS["batida_metal"][0]==Vector2(84,25),"pontos de roteiro preservados no nivel.gd")
  check(NIVEL.ITENS[0][1]==Vector2(80,21) and Vector2(86,31) in NIVEL.OBJETOS,"empanado e objeto arremessável preservados")
- check(g.ch(91,37)=="%" and game.cozinha.mesa.is_equal_approx(s.cel(91,37)),"mesa do cultista e interior da cozinha preservados")
+ check(g.ch(97,39)=="%" and game.cozinha.mesa.is_equal_approx(s.cel(97,39)),"mesa do cultista na ilha da cozinha refeita (12/11)")
  check(preload("res://capitulo1/fluxo.gd").PAINEL==Rect2i(87,36,3,3),"painel removível da cantina preservado")
  check(s.palco_topo.is_equal_approx(s.cel(NIVEL.PALCO_SOFA.x,NIVEL.PALCO_SOFA.y,s.KIT.PALCO)) and game.mobilia.sofa_at.is_equal_approx(s.palco_topo),"sofá acompanha o novo palco, com âncora documentada em nivel.gd")
  var rampa=s.get_node_or_null("RampaPalco")
@@ -88,10 +88,12 @@ func run() -> void:
   var outside_same:=true
   # Exceções aprovadas por Felipe (11/11): posto 6 levado do refeitório para o
   # corredor da Coordenação, com um armário-esconderijo junto.
-  var excecoes:=[Vector2i(70,41),Vector2i(72,43)]
+  var excecoes:=[Vector2i(70,41),Vector2i(72,43),Vector2i(84,34)]
+  # Cozinha refeita em cinza (12/11, autorizada por Felipe) e armário da frente do balcão retirado.
+  var COZINHA:=Rect2i(82,35,24,11)
   for r in old.altura:
    for c in old.largura:
-    if not L.AREA.has_point(Vector2i(c,r)) and not Vector2i(c,r) in excecoes and old.ch(c,r)!=g.ch(c,r): outside_same=false
+    if not L.AREA.has_point(Vector2i(c,r)) and not Vector2i(c,r) in excecoes and not COZINHA.has_point(Vector2i(c,r)) and old.ch(c,r)!=g.ch(c,r): outside_same=false
   check(outside_same,"nenhuma célula fora do retângulo autorizado mudou")
  var sector=s.get_node_or_null("RefeitorioModelado")
  if sector!=null:

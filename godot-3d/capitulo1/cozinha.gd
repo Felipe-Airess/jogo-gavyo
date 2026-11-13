@@ -66,8 +66,14 @@ func setup(owner_game: Node3D) -> void:
   if d.title=="Cozinha": porta=d.position
  var rect: Rect2=sala["rect"]
  mesa=s.cel(rect.get_center().x,rect.get_center().y)
+ # Mesa do cultista: o bloco baixo da cozinha mais perto da etiqueta da sala
+ # (a ilha central, desde a cozinha refeita de 12/11/2026).
+ var rotulo: Vector3=sala.get("rotulo",mesa)
+ var melhor:=INF
  for v in s.andares[0].celulas("%"):
-  if rect.has_point(Vector2(v)): mesa=s.cel(v.x,v.y); break
+  if not rect.has_point(Vector2(v)) or s.ambiente_de(s.cel(v.x,v.y))!="Cozinha": continue
+  var d: float=s.cel(v.x,v.y).distance_to(rotulo)
+  if d<melhor: melhor=d; mesa=s.cel(v.x,v.y)
  _montar_lampada()
  # Coberturas ao longo da parede da porta, do batente até o canto.
  var dentro: Vector3=Vector3(porta.x,0,porta.z+.95)

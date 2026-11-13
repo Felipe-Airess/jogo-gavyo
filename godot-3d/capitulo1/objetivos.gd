@@ -3,10 +3,11 @@ extends Node
 const TEXT_PATH="res://capitulo1/textos/objetivos.json"
 ## Chaves do molho: cada origem abre uma das três fechaduras da sala da bolsa.
 const BAG_KEYS: Array[String]=["chave_secretaria","chave_coordenacao","chave_professores"]
+## "chave" (cozinha): gancho sobre o fogão industrial (roteiro, decisão de 11/11).
 const PLACES={
  "chave_secretaria":[Vector2(85,51),0], "chave_coordenacao":[Vector2(66,37),0],
  "chave_professores":[Vector2(9,53),0],
- "chave":[Vector2(83,38),0], "finalizador":[Vector2(10,7),0],
+ "chave":[Vector2(102,36),0], "finalizador":[Vector2(10,7),0],
  "nota_1":[Vector2(98,31),0], "nota_2":[Vector2(49,36),0],
  "nota_3":[Vector2(86,11),0], "nota_4":[Vector2(73,51),0],
  "pista_1":[Vector2(72,9),0], "pista_2":[Vector2(68,10),0]}
@@ -55,7 +56,7 @@ func setup(owner_game: Node3D) -> void:
    if id=="finalizador":
     material.emission_enabled=true; material.emission=Color(.2,.2,.17); material.emission_energy_multiplier=.15
    visual.material_override=material; node=visual
-  node.position=game.school.cel(spec[0].x,spec[0].y,spec[1]*game.school.LEVEL+(.90 if id in BAG_KEYS else .035))
+  node.position=game.school.cel(spec[0].x,spec[0].y,spec[1]*game.school.LEVEL+(.90 if id in BAG_KEYS else (.935 if id=="chave" else .035)))
   node.name=id; game.school.add_child(node); props[id]=node
  layer=CanvasLayer.new(); layer.layer=60; add_child(layer)
  panel=Panel.new(); panel.visible=false; layer.add_child(panel)
