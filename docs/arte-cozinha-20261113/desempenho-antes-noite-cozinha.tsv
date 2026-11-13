@@ -1,0 +1,14 @@
+00a-aerea-cozinha	desenhos=144	primitivas=115133	objetos=144
+00b-aerea-cozinha-sudoeste	desenhos=268	primitivas=126330	objetos=268
+01-passa-prato-para-mesa	desenhos=219	primitivas=138830	objetos=219
+02-porta-para-dentro	desenhos=115	primitivas=97469	objetos=115
+03-faixa-da-frente-leste	desenhos=203	primitivas=130387	objetos=203
+04-bloco-entrada-para-ilha	desenhos=82	primitivas=48746	objetos=82
+05-fundo-para-entrada	desenhos=780	primitivas=334664	objetos=780
+06-gancho-chave-fogao	desenhos=248	primitivas=142156	objetos=248
+07-camara-fria-por-dentro	desenhos=703	primitivas=319417	objetos=703
+08-jogo-ilha	desenhos=469	primitivas=231256	objetos=469
+solidos_colisao	412
+portas	31
+malhas_visual_mesclado	492
+luzes_omni	66
