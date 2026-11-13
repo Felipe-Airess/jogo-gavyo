@@ -5,9 +5,6 @@ Felipe.** Nada daqui está aprovado. Tudo é reversível (ver "Como desligar").
 
 ## Capturas
 
-> Nota: se o commit seguinte não tiver atualizado `pares/`, as imagens são do
-> penúltimo assado (antes da correção da salinha e da mancha da cozinha).
-
 `pares/` tem 58 imagens **antes | depois**, do próprio Godot, nos mesmos
 ângulos dos dois scripts de captura (`capturar_trecho1.gd`, 19 ângulos, e
 `capturar_cozinha.gd`, 10 ângulos), em `noite-*` (como no jogo, com filtro) e
@@ -123,19 +120,22 @@ o visual e baixar só o peso dessas lâmpadas na percepção.
 
 ## Autocrítica (o que ainda está fraco)
 
-- **Salinha:** numa versão intermediária ela ficou mais escura que o "antes"
-  (a carcaça da luminária fazia sombra na própria luz). Corrigi no último
-  assado; confira `noite-01` e `noite-03` contra o antes, porque essa sala já
-  estava boa e eu não quero ter piorado.
+- **Salinha ficou mais escura que o "antes"** (`noite-01`, `noite-03`). Ganhou
+  sombra e volume, mas perdeu a claridade quente que tinha, e essa sala já
+  estava boa. Corrigi uma causa (a carcaça da luminária sombreava a própria
+  luz) e ainda assim não voltou ao nível anterior. Se preferir a de antes, é
+  subir a energia dela em `AJUSTES` e reassar, ou tirar a salinha das zonas.
 - **Poças no piso ainda discretas.** O teto perto das luminárias acende mais
   que o chão. Piso e mesas do refeitório são escuros (verde e granilite): parte
   disso só se resolve na etapa 2 (cores com contraste).
 - **Luar tímido.** Entra pelos ~5 m do lado do pátio, mas não vira o elemento
   forte de composição que poderia ser. A direção da lua foi escolha minha.
 - **Sombra das mesas é borrada** (malha de 0,5 m). Não há sombra nítida.
-- **Cozinha:** ganhou sombra e teto morno, mas continua dominada pelo azul do
-  ambiente; a parede perto da lâmpada da porta dos fundos tinha uma mancha
-  estourada, reduzida no último assado (conferir `noite-12`).
+- **Cozinha: mancha clara estourada na parede atrás do cultista** (`noite-12`).
+  NÃO consegui resolver nesta etapa. É a luz fria dinâmica da ilha somada ao
+  assado; antes ela provavelmente nem era desenhada naquela parede (limite de 8
+  luzes). Fora isso a cozinha ganhou sombra e teto morno, mas segue dominada
+  pelo azul do ambiente.
 - **Personagens não recebem o luar nem a rebatida** assados: fora das poças
   ficam só com a luz ambiente. Miguel lê bem pela camiseta branca; cultista de
   manto preto em área escura some mais.
