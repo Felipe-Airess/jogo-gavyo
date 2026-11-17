@@ -77,3 +77,36 @@ percepção); celular, navegador e Mac (não testei).
   manto esconde, mas a mesma linha resolveria. Não mexi: você pediu o Miguel.
 - A mesa da bolsa mudou de tamanho por causa do alcance. É uma consequência,
   não uma escolha de cenário.
+
+## Andar e correr: "parece que ele fica encolhido" (Felipe, 17/11)
+
+**Medido:** isso vem dos clipes `Walk` e `Sprint`, não do esqueleto. Parado, o
+clipe gira a clavícula 8° a partir do repouso; andando e correndo, 40–41°. A
+junta de cada braço vai 4,5 cm para dentro e 6 cm para trás: ombros fechados e
+juntos. O Felipe tem o mesmo nos mesmos clipes.
+
+**Variante (rascunho, o jogo ainda não usa):** `Walk_ombro` e `Sprint_ombro`
+na biblioteca. Só as trilhas das duas clavículas mudam: ficam perto da média do
+`Idle`, guardando 25% do movimento original. Pernas, tronco, braços e cabeça
+são idênticos. Edição offline: `godot-3d/tools/clavicula_clipes.gd`.
+
+| Junta do braço vs. pescoço (média do ciclo) | para fora | para trás |
+|---|---:|---:|
+| Parado (`Idle`) | 16,6 cm | 2,9 cm |
+| Andar atual / novo | 12,1 / **15,7** cm | 7,4 / **4,2** cm |
+| Correr atual / novo | 12,3 / **15,8** cm | 7,3 / **4,2** cm |
+
+Capturas: `andar-atual-x-novo.jpg` e `correr-atual-x-novo.jpg` (costas,
+frente, lado; 4 momentos do ciclo; o rótulo indica qual é qual, de costas a
+ordem se inverte).
+
+**Limites:**
+- correndo, de lado quase não muda: lá o encolhido é sobretudo o **tronco
+  inclinado 40° com a cabeça baixa**, que é o próprio clipe. Isso só se
+  resolve com outra corrida;
+- é uma atenuação de trilha, não animação nova; ombros sem atraso nem peso;
+- olhei quadros parados, não em movimento no jogo.
+
+**Para usar no jogo** (depois da sua aprovação): trocar `Walk`/`Sprint` por
+`Walk_ombro`/`Sprint_ombro` onde o Miguel os toca. Os cultistas usam os
+mesmos clipes; a troca deve valer só para o Miguel.
