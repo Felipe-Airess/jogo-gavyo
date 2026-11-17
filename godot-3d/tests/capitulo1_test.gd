@@ -29,7 +29,7 @@ func run() -> void:
  # No título Miguel está deitado (ação): a transição para a corrida leva alguns quadros.
  game.player.play("correr")
  for i in 12: game.player.animate(.05)
- check(game.player.motion.active_clip=="novo/Sprint" and game.player.motion.playback.get_current_node()=="Correr","corrida seleciona estado próprio com crossfade")
+ check(game.player.motion.active_clip=="novo/Sprint_ombro" and game.player.motion.playback.get_current_node()=="Correr","corrida seleciona estado próprio com crossfade")
  for i in 240:
   game.player.play("correr"); game.player.animate(1.0/60)
  check(game.player.motion.playback.get_current_node()=="Correr","corrida contínua não reinicia arrancada")

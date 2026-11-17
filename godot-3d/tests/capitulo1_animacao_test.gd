@@ -78,9 +78,9 @@ func run() -> void:
  game.view.yaw=0
  for i in 3: await physics_frame
  key(KEY_W,true)
- await sample("Miguel andando",game.player,"novo/Walk",1.45)
+ await sample("Miguel andando",game.player,"novo/Walk_ombro",1.45)
  key(KEY_SHIFT,true)
- await sample("Miguel correndo",game.player,"novo/Sprint",3.8)
+ await sample("Miguel correndo",game.player,"novo/Sprint_ombro",3.8)
  key(KEY_SHIFT,false); key(KEY_CTRL,true)
  await sample("Miguel agachado",game.player,"novo/Crouch_Fwd",1.05)
  key(KEY_W,false); key(KEY_CTRL,false)
@@ -123,7 +123,7 @@ func single_action(clip: String) -> void:
  check(actor.motion.playback.get_current_node()=="Locomocao" and actor.motion.travelling and graph_clip(actor)=="novo/Idle",clip+": volta sozinho para parado")
  actor.velocity=Vector3.BACK*1.45; actor.face(actor.position+Vector3.BACK)
  for i in 12: actor.animate(DT)
- check(graph_clip(actor)=="novo/Walk",clip+": andar retoma sem novo play")
+ check(graph_clip(actor)=="novo/Walk_ombro",clip+": andar retoma sem novo play")
 
 func interaction_case(kind: String,object: Node3D,contact: Vector3,forward: Vector3,clip: String,index:=-1) -> void:
  var actor=game.player

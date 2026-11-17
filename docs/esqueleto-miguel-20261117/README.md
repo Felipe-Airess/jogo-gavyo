@@ -107,6 +107,14 @@ ordem se inverte).
 - é uma atenuação de trilha, não animação nova; ombros sem atraso nem peso;
 - olhei quadros parados, não em movimento no jogo.
 
-**Para usar no jogo** (depois da sua aprovação): trocar `Walk`/`Sprint` por
-`Walk_ombro`/`Sprint_ombro` onde o Miguel os toca. Os cultistas usam os
-mesmos clipes; a troca deve valer só para o Miguel.
+**No jogo (Felipe aprovou, 17/11):** o Miguel anda e corre com
+`Walk_ombro`/`Sprint_ombro`, inclusive a cópia dele em primeira pessoa. Os
+cultistas continuam com `Walk`/`Sprint`. A troca está em
+`capitulo1/animacoes/controlador.gd` (`MIGUEL`); o ritmo dos passos segue
+medido no clipe original, porque as pernas são idênticas. Para voltar, basta
+esvaziar esse dicionário.
+
+Testes depois da troca: suíte **36/36 sem falha** (o script acusou só o erro
+antigo e intermitente do som ao sair, que também ocorre na base); percurso
+**22/22, 0 mortes**. Os testes que esperavam `Walk`/`Sprint` no Miguel foram
+ajustados para os nomes novos.

@@ -75,7 +75,7 @@ func native_cycle(actor,speed: float,crouched: bool,label: String) -> void:
  var anchors: Dictionary={}; var worst:=0.0; var support_frames:=0
  var exact:=true; var changed:=0; var correct:=0
  var time: float=actor.motion.position()
- var expected="novo/Crouch_Fwd" if crouched else "novo/Sprint" if speed>2 else "novo/Walk"
+ var expected="novo/Crouch_Fwd" if crouched else "novo/"+actor.motion.clipe("Correr" if speed>2 else "Andar")
  var error:=Vector2.ZERO
  for i in 180:
   move(actor,speed,crouched)

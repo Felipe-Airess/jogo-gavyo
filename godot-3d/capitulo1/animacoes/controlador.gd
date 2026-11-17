@@ -10,6 +10,14 @@ const LOCOMOTION={"Locomocao":"Idle","Andar":"Walk","Correr":"Sprint",
  "Subir":"Ascending_Stairs","SubirCorrendo":"Running_Up_Stairs",
  "Descer":"Descending_Stairs","DescerB":"Descending_Stairs",
  "ParadoMedo":"U_Armario","AndarMedo":"U_AndarMedo"}
+## Felipe aprovou (17/11): Miguel anda e corre com a clavícula menos fechada
+## (mesmos clipes, só as trilhas das clavículas atenuadas offline em
+## tools/clavicula_clipes.gd). Cultistas continuam com os originais. O ritmo
+## segue medido no clipe original: as pernas são idênticas.
+const MIGUEL:={"Andar":"Walk_ombro","Correr":"Sprint_ombro"}
+func clipe(state: String) -> String:
+ if MIGUEL.has(state) and actor.has_method("_role") and actor._role()=="miguel": return MIGUEL[state]
+ return LOCOMOTION[state]
 const FLAT=["Locomocao","Andar","Correr","AgachadoParado","Agachado","Recuar","ParadoMedo","AndarMedo"]
 var actor: CharacterBody3D
 var tree: AnimationTree
@@ -30,12 +38,13 @@ func setup(owner_actor: CharacterBody3D) -> void:
  foot_clearance=actor.rig.get_bone_global_rest(actor.rig.find_bone("LeftFoot")).origin.y
  actor.anim.add_animation_library("novo",LIBRARY)
  strides=MEASURE.measure(actor.rig,LIBRARY)
+ for state in MIGUEL: strides[MIGUEL[state]]=strides[LOCOMOTION[state]]   # pernas idênticas
  tree=AnimationTree.new(); tree.name="Movimento"; actor.add_child(tree)
  tree.anim_player=tree.get_path_to(actor.anim)
  tree.root_node=tree.get_path_to(actor.model)
  tree.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
  tree.callback_mode_method=AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
- for state in LOCOMOTION: machine.add_node(state,_branch("novo/"+LOCOMOTION[state],false))
+ for state in LOCOMOTION: machine.add_node(state,_branch("novo/"+clipe(state),false))
  for from in LOCOMOTION:
   for to in LOCOMOTION:
    if from!=to: _transition(from,to,.15 if from in FLAT and to in FLAT else .22)
