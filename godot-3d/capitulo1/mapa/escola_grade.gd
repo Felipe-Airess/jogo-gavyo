@@ -665,7 +665,12 @@ func _marcas() -> void:
   for v in g.celulas("8"): pursuer_post=cel(v.x,v.y,y)
   for v in g.celulas("$"):
    var mesa:=cel(v.x,v.y,y)
-   box(Vector3(1.2,.85,.65),mesa+Vector3.UP*.425,"wood")
+   # 17/11: ombros do Miguel corrigidos (clavícula fora do fix_silhouette)
+   # encurtaram ~6 cm o alcance do PickUp_Table. A mesa passou de 65 para
+   # 50 cm de fundo (carteira escolar): a bolsa continua no centro e Miguel
+   # chega 7,5 cm mais perto pelos dois lados (o percurso vem do sul, os
+   # testes de animação do norte).
+   box(Vector3(1.2,.85,.50),mesa+Vector3.UP*.425,"wood")
    bag_at=mesa+Vector3.UP*1.01
    bag=box(Vector3(.42,.32,.30),bag_at,"dark",false)
    var alca=box(Vector3(.15,.05,.12),bag_at+Vector3(0,.19,0),"metal",false)
