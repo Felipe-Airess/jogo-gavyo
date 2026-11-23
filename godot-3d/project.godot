@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="GAVIÃO — Depois do almoço"
-run/main_scene="res://capitulo1/main.tscn"
+run/main_scene="res://edson/main.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.5", "GL Compatibility")
 

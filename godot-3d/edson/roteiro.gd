@@ -16,6 +16,17 @@ var blusa: Node3D
 var mictorio: StaticBody3D
 var feito:={}               # eventos de uma vez só
 var vulto: Node3D
+var bolsa: StaticBody3D
+var portao: StaticBody3D
+var ladroes: Array=[]
+var colegas: Array=[]
+const SOM_PULO=preload("res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_001.ogg")
+const SOM_PULO2=preload("res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactSoft_heavy_002.ogg")
+const SOM_GRADE=preload("res://capitulo1/assets/sons/04_OBJETOS_IMPACTOS/impact-sounds/impactMetal_light_000.ogg")
+## Onde o Edson para: logo depois da esquina da faixa do pátio, de costas,
+## olhando a quadra (onde os outros pulam o muro).
+const EDSON_POSTO:=Vector2(37.2,41.2)
+const RETOMADA:=Vector2(39.5,13.5)   # volta aqui no game over
 var edson: Node3D
 var env: Environment
 var sol: DirectionalLight3D
@@ -35,6 +46,7 @@ func setup(owner_main: Node3D) -> void:
  _abertura()
  _cozinha()
  _banheiro()
+ _bolsa()
 
 # ------------------------------------------------------------- 1. acordar
 ## Sala de materiais esportivos: porta trancada por dentro, luz apagada,
@@ -68,7 +80,11 @@ func _interagivel(texto: String,tam: Vector3,at: Vector3,cor: Color,brilha:=fals
  return b
 
 func _interagiu(alvo: Object) -> void:
- if alvo==mictorio:
+ if alvo==bolsa:
+  _pegar_bolsa()
+ elif alvo==portao:
+  _fugir()
+ elif alvo==mictorio:
   mictorio.remove_meta("interagir"); feito["mijou"]=true
   hud.pensar("[Miguel mija, olha para os cantos.]",3.5)
  elif alvo==cuscuz:
@@ -110,6 +126,11 @@ func _ceu(fase: String) -> void:
   env.ambient_light_color=Color(.30,.38,.70); env.ambient_light_energy=.42
   env.fog_light_color=Color(.06,.09,.20); env.fog_density=.02
   sol.visible=true; sol.light_color=Color(.55,.68,1.0); sol.light_energy=.25; sol.rotation_degrees=Vector3(-50,-30,0); sol.shadow_enabled=true
+ if fase=="dia":
+  m.sky_top_color=Color(.35,.55,.85); m.sky_horizon_color=Color(.78,.85,.92); m.ground_horizon_color=Color(.6,.6,.58); m.ground_bottom_color=Color(.2,.2,.2)
+  env.ambient_light_color=Color(.85,.86,.9); env.ambient_light_energy=.9
+  env.fog_light_color=Color(.8,.84,.9); env.fog_density=.004
+  sol.light_color=Color(1,.96,.88); sol.light_energy=1.3; sol.rotation_degrees=Vector3(-55,-35,0)
 
 # ---------------------------------------------------------------- 2. cozinha
 ## Cuscuz que sobrou da merenda, na ilha. Depois de comer, pelo passa-prato
@@ -193,7 +214,10 @@ func _banheiro() -> void:
  lamp.material_override=lmat; main.add_child(lamp); lamp.global_position=arandela.global_position+Vector3.UP*.1
 
 func _physics_process(_dt: float) -> void:
- if j==null or etapa!="noite": return
+ if j==null: return
+ if etapa=="descer": _descida(); return
+ if etapa=="dia": _dia(); return
+ if etapa!="noite": return
  var olho: Vector3=j.camera.global_position
  # Blusa: de longe parece gente; de perto é só pano.
  if blusa!=null:
@@ -229,3 +253,123 @@ func _vendo(p: Vector3) -> bool:
  if tela.x<0 or tela.y<0 or tela.x>vp.x or tela.y>vp.y: return false
  var q:=PhysicsRayQueryParameters3D.create(cam.global_position,p,1); q.exclude=[j.get_rid()]
  return j.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+
+# ------------------------------------------------------------ 5. a bolsa
+## Bolsa na mesa da sala lá em cima. [Cena em terceira pessoa entra depois.]
+func _bolsa() -> void:
+ bolsa=_interagivel("Pegar a bolsa",Vector3(.42,.32,.30),s.bag_at,Color(.12,.12,.14))
+
+func _pegar_bolsa() -> void:
+ bolsa.queue_free(); bolsa=null; s.bag.visible=false
+ hud.pensar("[Pegou a bolsa. Liga o celular.]",3.0)
+ hud.mostrar_celular(["[Sorriso: cobra por que ele não foi ao estágio.]","[Pessoal do estágio: mensagens perdidas da tarde.]","[Miguel começa a responder...]"],8.0)
+ get_tree().create_timer(6.0).timeout.connect(_barulho)
+
+## Lá embaixo, do lado da quadra: gente pulando o muro.
+func _barulho() -> void:
+ var muro: Vector3=s.cel(16,40,1.5)
+ for k in 3:
+  get_tree().create_timer(k*1.3).timeout.connect(func(): _som3d([SOM_PULO,SOM_PULO2,SOM_GRADE][k],muro+Vector3(0,0,k*1.5)))
+ hud.pensar("[Barulho lá embaixo, do lado da quadra. Alguém pulando o muro?]",4.0)
+ for k in 3:
+  var l:=_silhueta(["felipe","bola","sorriso"][k]); l.global_position=s.cel(17.5+k*1.2,38.5+k*1.6)
+  l.look_at(s.cel(30,40),Vector3.UP,true); ladroes.append(l)
+ etapa="descer"; feito.erase("edson_saiu")
+
+func _som3d(som: AudioStream,at: Vector3,db:=4.0) -> void:
+ var p:=AudioStreamPlayer3D.new(); p.stream=som; p.volume_db=db; p.max_distance=60; p.unit_size=6
+ main.add_child(p); p.global_position=at; p.play(); p.finished.connect(p.queue_free)
+
+## Modelo de colega pintado de escuro: ladrão em silhueta (provisório).
+func _silhueta(id: String) -> Node3D:
+ var m: Node3D=DEF.instantiate(id); main.add_child(m)
+ var esc:=StandardMaterial3D.new(); esc.albedo_color=Color(.03,.03,.035); esc.roughness=1
+ for mi in m.find_children("*","MeshInstance3D",true,false): mi.material_override=esc
+ var ap: AnimationPlayer=m.find_children("*","AnimationPlayer",true,false)[0]
+ ap.add_animation_library("novo",BIBLIOTECA); ap.play("novo/Idle")
+ return m
+
+# ------------------------------------------------------- 6-8. descida e fuga
+## Voltando pelo corredor da escada, ele vê de longe o Edson sair do banheiro,
+## vir pela passagem e sumir na esquina. Ali ele fica, de costas, olhando a
+## quadra. Passar perto em pé, correr ou encostar nele = game over.
+func _descida() -> void:
+ if not feito.has("edson_saiu") and j.global_position.y<1.0 and j.global_position.distance_to(s.cel(RETOMADA.x,RETOMADA.y))<4.0:
+  feito["edson_saiu"]=true; _edson_volta()
+ if edson==null or not edson.visible: return
+ var d:=j.global_position.distance_to(edson.global_position)
+ if not feito.has("reconheceu") and d<4.5 and _vendo(edson.global_position+Vector3.UP*1.5):
+  feito["reconheceu"]=true
+  hud.pensar("[Ele está bem do lado, de costas. A silhueta, a voz: é o Edson. Ele nunca saiu.]",5.0)
+  portao=_interagivel("Pular o portão",Vector3(1.6,2.2,.3),s.gate_at+Vector3.UP*1.1,Color(.2,.22,.2))
+ if not feito.has("pego") and feito.has("parado"):
+  var correndo: bool=Input.is_physical_key_pressed(KEY_SHIFT) and Vector2(j.velocity.x,j.velocity.z).length()>2.5
+  if d<1.1 or (not j.agachado and d<3.0) or (correndo and d<9.0): _pego()
+
+func _edson_volta() -> void:
+ if edson==null:
+  edson=DEF.instantiate(MODELO_EDSON); main.add_child(edson)
+  edson.find_children("*","AnimationPlayer",true,false)[0].add_animation_library("novo",BIBLIOTECA)
+ var ap: AnimationPlayer=edson.find_children("*","AnimationPlayer",true,false)[0]
+ edson.visible=true; ap.play("novo/Walk"); feito.erase("parado")
+ var r: Rect2i=s.rooms["Banheiro masculino"]["rect"]
+ var rota:=[s.cel(r.end.x+.9,r.position.y+.8),s.cel(39.3,42.3),s.cel(EDSON_POSTO.x,EDSON_POSTO.y)]
+ edson.global_position=rota[0]
+ var t:=create_tween(); t.tween_interval(2.5)
+ for k in range(1,rota.size()):
+  var para: Vector3=rota[k]; var de: Vector3=rota[k-1]
+  t.tween_callback(func(): edson.look_at(Vector3(para.x,edson.global_position.y,para.z),Vector3.UP,true))
+  t.tween_property(edson,"global_position",para,de.distance_to(para)/1.1)
+ t.tween_callback(func():
+  edson.look_at(s.cel(25,40),Vector3.UP,true); ap.play("novo/Idle"); feito["parado"]=true)
+
+func _pego() -> void:
+ feito["pego"]=true; j.travado=true
+ edson.look_at(Vector3(j.global_position.x,edson.global_position.y,j.global_position.z),Vector3.UP,true)
+ hud.pensar("[O Edson vira. Perseguição curta.]",2.0)
+ get_tree().create_timer(1.6).timeout.connect(func():
+  hud.cartela("[GAME OVER: o Edson te viu.]",2.0,func():
+   j.global_position=s.cel(RETOMADA.x,RETOMADA.y); j.rotation.y=PI; j.agachado=false
+   feito.erase("pego"); feito.erase("reconheceu"); feito.erase("edson_saiu")
+   if portao!=null: portao.queue_free(); portao=null
+   edson.visible=false; j.travado=false))
+
+# ---------------------------------------------------- 9-10. casa e dia seguinte
+func _fugir() -> void:
+ etapa="casa"; j.travado=true
+ hud.cartela("[Miguel pula o portão e corre para casa.]",2.5,func():
+  if portao!=null: portao.queue_free(); portao=null
+  for l in ladroes: l.queue_free()
+  ladroes.clear(); if edson!=null: edson.visible=false)
+ get_tree().create_timer(5.0).timeout.connect(func():
+  hud.cartela("[Em casa. Ele manda mensagem para todo mundo. Ninguém acredita.\nE não pode chamar a polícia: estava lá dentro sem autorização.]",5.0,_preparar_dia))
+
+func _preparar_dia() -> void:
+ _ceu("dia")
+ for item in s.lampadas: item["luz"].visible=false
+ var dentro: Vector3=s.gate_at+Vector3(0,0,-2.6)
+ j.global_position=dentro; j.rotation.y=0.0; j.agachado=false
+ edson.visible=true; edson.global_position=s.gate_at+Vector3(1.3,0,-1.0)
+ edson.look_at(dentro+Vector3(0,0,-3),Vector3.UP,true)
+ edson.find_children("*","AnimationPlayer",true,false)[0].play("novo/Idle")
+ for k in 4:
+  var c: Node3D=DEF.instantiate(["alessandro","bola","sorriso","felipe"][k]); main.add_child(c)
+  c.find_children("*","AnimationPlayer",true,false)[0].add_animation_library("novo",BIBLIOTECA)
+  c.find_children("*","AnimationPlayer",true,false)[0].play("novo/Idle")
+  c.global_position=dentro+Vector3(-2.0+k*1.1,0,-6.0-(k%2)*.8); c.look_at(dentro+Vector3(0,0,-6.4),Vector3.UP,true)
+  colegas.append(c)
+ get_tree().create_timer(2.0).timeout.connect(_comecar_dia)
+
+func _comecar_dia() -> void:
+ etapa="dia"; j.travado=false
+ hud.pensar("[No dia seguinte.]",2.5)
+
+func _dia() -> void:
+ if not feito.has("conversa") and j.global_position.distance_to(colegas[0].global_position)<3.5:
+  feito["conversa"]=true
+  hud.pensar("[A turma comenta o roubo da noite: pularam o muro da quadra.]",4.5)
+  hud.pensar("[Miguel sabe quem abriu por dentro. Não pode falar.]",4.0)
+ if feito.has("conversa") and not feito.has("fim") and j.global_position.distance_to(edson.global_position)<2.4:
+  feito["fim"]=true; j.travado=true
+  hud.pensar("[O Edson cumprimenta o Miguel, normal.]",3.0)
+  get_tree().create_timer(3.2).timeout.connect(func(): hud.cartela("EDSON\n\n[fim do capítulo]",30.0))
