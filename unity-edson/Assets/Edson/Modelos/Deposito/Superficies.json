@@ -1,0 +1,912 @@
+{
+  "surfaces": [
+    {
+      "name": "Superficie_000",
+      "texture": "",
+      "rgba": [
+        0.25999999046325684,
+        0.3199999928474426,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "Superficie_001",
+      "texture": "",
+      "rgba": [
+        0.25999999046325684,
+        0.3199999928474426,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "Superficie_002",
+      "texture": "",
+      "rgba": [
+        0.25999999046325684,
+        0.3199999928474426,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "Superficie_003",
+      "texture": "",
+      "rgba": [
+        0.25999999046325684,
+        0.3199999928474426,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.2800000011920929,
+      "roughness": 0.6200000047683716
+    },
+    {
+      "name": "Superficie_004",
+      "texture": "Texturas/Textura_000.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_005",
+      "texture": "",
+      "rgba": [
+        0.47999998927116394,
+        0.4300000071525574,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Superficie_006",
+      "texture": "",
+      "rgba": [
+        0.04500000178813934,
+        0.052000001072883606,
+        0.04600000008940697,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_007",
+      "texture": "",
+      "rgba": [
+        0.04500000178813934,
+        0.052000001072883606,
+        0.04600000008940697,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_008",
+      "texture": "",
+      "rgba": [
+        0.04500000178813934,
+        0.052000001072883606,
+        0.04600000008940697,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_009",
+      "texture": "",
+      "rgba": [
+        0.04500000178813934,
+        0.052000001072883606,
+        0.04600000008940697,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_010",
+      "texture": "",
+      "rgba": [
+        0.23000000417232513,
+        0.23000000417232513,
+        0.20999999344348907,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Superficie_011",
+      "texture": "",
+      "rgba": [
+        0.6600000262260437,
+        0.1899999976158142,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_012",
+      "texture": "",
+      "rgba": [
+        0.6600000262260437,
+        0.1899999976158142,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_013",
+      "texture": "",
+      "rgba": [
+        0.5799999833106995,
+        0.5600000023841858,
+        0.4300000071525574,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_014",
+      "texture": "",
+      "rgba": [
+        0.5099999904632568,
+        0.25,
+        0.06499999761581421,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_015",
+      "texture": "",
+      "rgba": [
+        0.9100000262260437,
+        0.9100000262260437,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_016",
+      "texture": "",
+      "rgba": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.25999999046325684,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_017",
+      "texture": "",
+      "rgba": [
+        0.30000001192092896,
+        0.2199999988079071,
+        0.15000000596046448,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_018",
+      "texture": "",
+      "rgba": [
+        0.05400000140070915,
+        0.07699999958276749,
+        0.08799999952316284,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5699999928474426
+    },
+    {
+      "name": "Superficie_019",
+      "texture": "",
+      "rgba": [
+        0.7900000214576721,
+        0.7699999809265137,
+        0.6700000166893005,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_020",
+      "texture": "",
+      "rgba": [
+        0.7900000214576721,
+        0.7699999809265137,
+        0.6700000166893005,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_021",
+      "texture": "",
+      "rgba": [
+        0.5099999904632568,
+        0.4099999964237213,
+        0.25999999046325684,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_022",
+      "texture": "Texturas/Textura_001.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_023",
+      "texture": "",
+      "rgba": [
+        0.46000000834465027,
+        0.4000000059604645,
+        0.27000001072883606,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_024",
+      "texture": "",
+      "rgba": [
+        0.47999998927116394,
+        0.28999999165534973,
+        0.07999999821186066,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.30000001192092896
+    },
+    {
+      "name": "Superficie_025",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_026",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_027",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_028",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_029",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_030",
+      "texture": "",
+      "rgba": [
+        0.36000001430511475,
+        0.3700000047683716,
+        0.33000001311302185,
+        1.0
+      ],
+      "metallic": 0.3499999940395355,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Superficie_031",
+      "texture": "",
+      "rgba": [
+        0.23999999463558197,
+        0.11999999731779099,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_032",
+      "texture": "",
+      "rgba": [
+        0.75,
+        0.7099999785423279,
+        0.5699999928474426,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_033",
+      "texture": "Texturas/Textura_002.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_034",
+      "texture": "",
+      "rgba": [
+        0.07500000298023224,
+        0.12999999523162842,
+        0.0949999988079071,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Superficie_035",
+      "texture": "Texturas/Textura_003.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_036",
+      "texture": "Texturas/Textura_004.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_037",
+      "texture": "",
+      "rgba": [
+        0.14000000059604645,
+        0.15000000596046448,
+        0.15399999916553497,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6899999976158142
+    },
+    {
+      "name": "Superficie_038",
+      "texture": "",
+      "rgba": [
+        0.5099999904632568,
+        0.47999998927116394,
+        0.4000000059604645,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Superficie_039",
+      "texture": "Texturas/Textura_005.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_040",
+      "texture": "",
+      "rgba": [
+        0.1899999976158142,
+        0.20999999344348907,
+        0.1899999976158142,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_041",
+      "texture": "",
+      "rgba": [
+        0.1899999976158142,
+        0.20999999344348907,
+        0.1899999976158142,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_042",
+      "texture": "",
+      "rgba": [
+        0.3199999928474426,
+        0.28999999165534973,
+        0.23999999463558197,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579
+    },
+    {
+      "name": "Superficie_043",
+      "texture": "Texturas/Textura_006.png",
+      "rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_044",
+      "texture": "",
+      "rgba": [
+        0.11999999731779099,
+        0.1599999964237213,
+        0.12999999523162842,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_045",
+      "texture": "",
+      "rgba": [
+        0.07500000298023224,
+        0.1899999976158142,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_046",
+      "texture": "",
+      "rgba": [
+        0.07500000298023224,
+        0.1899999976158142,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_047",
+      "texture": "",
+      "rgba": [
+        0.3700000047683716,
+        0.07500000298023224,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    },
+    {
+      "name": "Superficie_048",
+      "texture": "",
+      "rgba": [
+        0.3700000047683716,
+        0.07500000298023224,
+        0.054999999701976776,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929
+    }
+  ],
+  "objects": [
+    {
+      "name": "Argola da chave",
+      "materials": [
+        "Superficie_024"
+      ]
+    },
+    {
+      "name": "Bambole",
+      "materials": [
+        "Superficie_046"
+      ]
+    },
+    {
+      "name": "Corredor teto",
+      "materials": [
+        "Superficie_010"
+      ]
+    },
+    {
+      "name": "Dente curto",
+      "materials": [
+        "Superficie_024"
+      ]
+    },
+    {
+      "name": "Dente longo",
+      "materials": [
+        "Superficie_024"
+      ]
+    },
+    {
+      "name": "GAV_Interruptor",
+      "materials": [
+        "Superficie_005"
+      ]
+    },
+    {
+      "name": "Geometria_000",
+      "materials": [
+        "Superficie_035"
+      ]
+    },
+    {
+      "name": "Geometria_001",
+      "materials": [
+        "Superficie_039"
+      ]
+    },
+    {
+      "name": "Geometria_002",
+      "materials": [
+        "Superficie_040"
+      ]
+    },
+    {
+      "name": "Geometria_003",
+      "materials": [
+        "Superficie_025"
+      ]
+    },
+    {
+      "name": "Geometria_004",
+      "materials": [
+        "Superficie_043"
+      ]
+    },
+    {
+      "name": "Geometria_005",
+      "materials": [
+        "Superficie_000"
+      ]
+    },
+    {
+      "name": "Geometria_007",
+      "materials": [
+        "Superficie_026"
+      ]
+    },
+    {
+      "name": "Geometria_008",
+      "materials": [
+        "Superficie_019"
+      ]
+    },
+    {
+      "name": "Geometria_010",
+      "materials": [
+        "Superficie_041"
+      ]
+    },
+    {
+      "name": "Geometria_011",
+      "materials": [
+        "Superficie_023"
+      ]
+    },
+    {
+      "name": "Geometria_012",
+      "materials": [
+        "Superficie_017"
+      ]
+    },
+    {
+      "name": "Geometria_013",
+      "materials": [
+        "Superficie_016"
+      ]
+    },
+    {
+      "name": "Geometria_015",
+      "materials": [
+        "Superficie_001"
+      ]
+    },
+    {
+      "name": "Geometria_016",
+      "materials": [
+        "Superficie_007"
+      ]
+    },
+    {
+      "name": "Geometria_017",
+      "materials": [
+        "Superficie_008"
+      ]
+    },
+    {
+      "name": "Geometria_018",
+      "materials": [
+        "Superficie_027"
+      ]
+    },
+    {
+      "name": "Geometria_019",
+      "materials": [
+        "Superficie_004"
+      ]
+    },
+    {
+      "name": "Geometria_020",
+      "materials": [
+        "Superficie_002"
+      ]
+    },
+    {
+      "name": "Geometria_021",
+      "materials": [
+        "Superficie_033"
+      ]
+    },
+    {
+      "name": "Geometria_022",
+      "materials": [
+        "Superficie_032"
+      ]
+    },
+    {
+      "name": "Geometria_023",
+      "materials": [
+        "Superficie_044"
+      ]
+    },
+    {
+      "name": "Geometria_024",
+      "materials": [
+        "Superficie_047"
+      ]
+    },
+    {
+      "name": "Geometria_025",
+      "materials": [
+        "Superficie_048"
+      ]
+    },
+    {
+      "name": "Geometria_026",
+      "materials": [
+        "Superficie_020"
+      ]
+    },
+    {
+      "name": "Geometria_027",
+      "materials": [
+        "Superficie_045"
+      ]
+    },
+    {
+      "name": "Geometria_028",
+      "materials": [
+        "Superficie_014"
+      ]
+    },
+    {
+      "name": "Geometria_029",
+      "materials": [
+        "Superficie_021"
+      ]
+    },
+    {
+      "name": "Geometria_030",
+      "materials": [
+        "Superficie_011"
+      ]
+    },
+    {
+      "name": "Geometria_031",
+      "materials": [
+        "Superficie_012"
+      ]
+    },
+    {
+      "name": "Geometria_032",
+      "materials": [
+        "Superficie_028"
+      ]
+    },
+    {
+      "name": "Geometria_036",
+      "materials": [
+        "Superficie_003"
+      ]
+    },
+    {
+      "name": "Geometria_037",
+      "materials": [
+        "Superficie_029"
+      ]
+    },
+    {
+      "name": "Geometria_038",
+      "materials": [
+        "Superficie_030"
+      ]
+    },
+    {
+      "name": "Geometria_039",
+      "materials": [
+        "Superficie_009"
+      ]
+    },
+    {
+      "name": "Geometria_040",
+      "materials": [
+        "Superficie_037"
+      ]
+    },
+    {
+      "name": "Geometria_042",
+      "materials": [
+        "Superficie_034"
+      ]
+    },
+    {
+      "name": "Geometria_043",
+      "materials": [
+        "Superficie_038"
+      ]
+    },
+    {
+      "name": "Geometria_044",
+      "materials": [
+        "Superficie_018"
+      ]
+    },
+    {
+      "name": "Grelha_fundo",
+      "materials": [
+        "Superficie_006"
+      ]
+    },
+    {
+      "name": "Haste",
+      "materials": [
+        "Superficie_024"
+      ]
+    },
+    {
+      "name": "Piso_espessura",
+      "materials": [
+        "Superficie_022"
+      ]
+    },
+    {
+      "name": "Porta_folha",
+      "materials": [
+        "Superficie_036"
+      ]
+    },
+    {
+      "name": "Rede_dobrada_volume",
+      "materials": [
+        "Superficie_013"
+      ]
+    },
+    {
+      "name": "Rodape_lascado",
+      "materials": [
+        "Superficie_031"
+      ]
+    },
+    {
+      "name": "Tecla do interruptor",
+      "materials": [
+        "Superficie_042"
+      ]
+    },
+    {
+      "name": "Tubo_fluorescente",
+      "materials": [
+        "Superficie_015"
+      ]
+    },
+    {
+      "name": "Tubo_fluorescente.001",
+      "materials": [
+        "Superficie_015"
+      ]
+    }
+  ]
+}

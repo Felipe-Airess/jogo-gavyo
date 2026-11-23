@@ -1,0 +1,240 @@
+{
+  "luzes": [
+    "LUZ_000",
+    "LUZ_001",
+    "LUZ_002",
+    "LUZ_003",
+    "LUZ_004",
+    "LUZ_005",
+    "LUZ_006",
+    "LUZ_007",
+    "LUZ_008",
+    "LUZ_009",
+    "LUZ_010",
+    "LUZ_011",
+    "LUZ_012",
+    "LUZ_013",
+    "LUZ_DEPOSITO",
+    "LUZ_015",
+    "LUZ_016",
+    "LUZ_017",
+    "LUZ_COZINHA_018",
+    "LUZ_019",
+    "LUZ_020",
+    "LUZ_021",
+    "LUZ_022",
+    "LUZ_COZINHA_023",
+    "LUZ_024",
+    "LUZ_025",
+    "LUZ_026",
+    "LUZ_COZINHA_027",
+    "LUZ_028",
+    "LUZ_029",
+    "LUZ_030",
+    "LUZ_031",
+    "LUZ_032",
+    "LUZ_033",
+    "LUZ_034",
+    "LUZ_035",
+    "LUZ_036",
+    "LUZ_037",
+    "LUZ_038",
+    "LUZ_039",
+    "LUZ_040",
+    "LUZ_041",
+    "LUZ_042",
+    "LUZ_043",
+    "LUZ_044",
+    "LUZ_045",
+    "LUZ_046",
+    "LUZ_047"
+  ],
+  "portas": [
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_000",
+      "titulo": "2 Inform\u00e1tica"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_001",
+      "titulo": "3 Contabilidade"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_002",
+      "titulo": "Laborat\u00f3rio de qu\u00edmica"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_003",
+      "titulo": "Inform\u00e1tica 1"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_004",
+      "titulo": "Laborat\u00f3rio de matem\u00e1tica"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_005",
+      "titulo": "Biblioteca"
+    },
+    {
+      "aberta": false,
+      "inicio": true,
+      "nome": "PORTA_006",
+      "titulo": "Materiais de esportes"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_007",
+      "titulo": "2 Contabilidade \u00b7 oeste"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_008",
+      "titulo": "Laborat\u00f3rio Inform\u00e1tica 1"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_009",
+      "titulo": "Laborat\u00f3rio de contabilidade"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_010",
+      "titulo": "Laborat\u00f3rio Inform\u00e1tica 2"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_011",
+      "titulo": "Sala de m\u00fasica"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_012",
+      "titulo": "2 Enfermagem"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_013",
+      "titulo": "Laborat\u00f3rio de hardware"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_014",
+      "titulo": "Estoque da cozinha"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_015",
+      "titulo": "Cozinha"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_016",
+      "titulo": "Laborat\u00f3rio de enfermagem"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_017",
+      "titulo": "Coordena\u00e7\u00e3o"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_018",
+      "titulo": "Cozinha"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_019",
+      "titulo": "Banheiro dos professores"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_020",
+      "titulo": "C\u00e2mara fria"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_021",
+      "titulo": "2 Contabilidade \u00b7 sul"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_022",
+      "titulo": "1 Contabilidade"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_023",
+      "titulo": "Planejamento dos professores"
+    },
+    {
+      "aberta": true,
+      "inicio": false,
+      "nome": "PORTA_024",
+      "titulo": "Banheiro masculino"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_025",
+      "titulo": "Sala dos professores"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_026",
+      "titulo": "Vesti\u00e1rio da quadra"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_027",
+      "titulo": "Secretaria"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_028",
+      "titulo": "Banheiro feminino"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_029",
+      "titulo": "3 Enfermagem"
+    },
+    {
+      "aberta": false,
+      "inicio": false,
+      "nome": "PORTA_030",
+      "titulo": "3 Inform\u00e1tica"
+    }
+  ]
+}
