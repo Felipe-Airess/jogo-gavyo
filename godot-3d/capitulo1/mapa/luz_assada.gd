@@ -28,6 +28,16 @@ const ZONAS_FONTE:=[
  {"nome":"deposito","caixa":AABB(Vector3(42.599,-.2,-21.401),Vector3(4.802,3.54,4.802)),"trecho":1},
  {"nome":"refeitorio","caixa":AABB(Vector3(24.049,-.2,-21.401),Vector3(18.352,3.54,21.002)),"trecho":1},
  {"nome":"cozinha","caixa":AABB(Vector3(28.5,-.2,-.399),Vector3(24.0,3.54,9.899)),"trecho":1},
+ # Trecho 2 (25/11): fundos da cantina e subida até a bolsa. O corredor longo é
+ # dividido em 3 para que o apagão de uma lâmpada não escureça os 70 m.
+ {"nome":"fundos_cantina","c0":Vector2i(86,41),"c1":Vector2i(94,45),"andar":0,"trecho":2},
+ {"nome":"corredor_cantina_cima","c0":Vector2i(87,15),"c1":Vector2i(89,38),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_leste","c0":Vector2i(68,12),"c1":Vector2i(89,14),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_meio","c0":Vector2i(44,12),"c1":Vector2i(67,14),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_oeste","c0":Vector2i(20,12),"c1":Vector2i(43,14),"andar":1,"trecho":2},
+ {"nome":"corredor_oeste","c0":Vector2i(5,12),"c1":Vector2i(18,13),"andar":1,"trecho":2},
+ {"nome":"informatica3","c0":Vector2i(13,5),"c1":Vector2i(19,10),"andar":1,"trecho":2},
+ {"nome":"enfermagem3","c0":Vector2i(5,5),"c1":Vector2i(11,10),"andar":1,"trecho":2},
 ]
 static func _montar_zonas() -> Array:
  var r: Array=[]
@@ -117,13 +127,15 @@ static func lampadas_assadas(escola: Node3D) -> Array:
  for item in escola.lampadas:
   var l: OmniLight3D=item["luz"]
   if not l.visible or l.light_energy<=0.0 or escola.lampadas_falhando.has(item): continue
+  if AJUSTES.get(chave_ajuste(escola,l),{}).get("dinamica",false): continue
   var z:=zona_de(l.global_position)
   if z>=0: r.append({"item":item,"luz":l,"zona":z})
  return r
 
 ## Composição das lâmpadas do trecho (célula da grade -> ajuste). As lâmpadas
 ## nascem das letras L do mapa com valores iguais; chave = (coluna, linha, andar); aqui cada uma ganha o papel
-## que tem na cena. "fixa": nunca falha (está assada).
+## que tem na cena. "fixa": nunca falha (está assada). "dinamica": fica fora do
+## assado (continua luz de verdade, pode ser mexida pelo pisca/sustos).
 const AJUSTES:={
  Vector3i(98,16,0):{"energia":1.4,"alcance":5.2,"fixa":true},   # salinha (sala pequena, paredes claras)
  # Refeitório: 4 poças quentes no caminho salinha -> porta da cozinha.
@@ -135,6 +147,17 @@ const AJUSTES:={
  Vector3i(93,40,0):{"energia":1.4,"alcance":6.5,"fixa":true},
  Vector3i(83,42,0):{"energia":1.4,"alcance":6.5,"fixa":true},
  Vector3i(103,43,0):{"energia":1.2,"alcance":6.0,"fixa":true},
+ # Trecho 2, andar de cima (valores iniciais para a captura; o Felipe aprova ou não).
+ Vector3i(88,25,1):{"energia":1.3,"alcance":7.5,"fixa":true},   # corredor da cantina
+ Vector3i(88,14,1):{"energia":1.3,"alcance":7.5,"fixa":true},
+ Vector3i(76,13,1):{"energia":1.5,"alcance":8.0,"fixa":true},   # corredor longo: uma sim, uma não
+ Vector3i(52,13,1):{"energia":1.5,"alcance":8.0,"fixa":true},
+ Vector3i(28,13,1):{"energia":1.5,"alcance":8.0,"fixa":true},
+ Vector3i(64,13,1):{"dinamica":true},                           # entre as poças: fica de luz de verdade
+ Vector3i(40,13,1):{"dinamica":true},
+ Vector3i(17,12,1):{"energia":1.6,"alcance":7.0,"fixa":true},   # corredor oeste, frente da 3 Informática
+ Vector3i(16,8,1):{"energia":1.2,"alcance":5.5,"fixa":true},    # 3 Informática (bolsa)
+ # (8,8,1) 3 Enfermagem: SEM ajuste e apagada de propósito (a senha exige a lanterna).
 }
 ## Chave de AJUSTES de uma lâmpada: (coluna, linha, andar).
 static func chave_ajuste(escola: Node3D,luz: OmniLight3D) -> Vector3i:
@@ -146,6 +169,7 @@ static func compor(escola: Node3D) -> void:
   var c:=chave_ajuste(escola,l)
   if not AJUSTES.has(c): continue
   var a: Dictionary=AJUSTES[c]
+  if not a.has("energia"): continue
   # item["energia"] (base do mapa) fica como está: é a referência das rotas e do pisca.
   l.light_energy=a["energia"]; l.omni_range=a["alcance"]
   if a.has("cor"): l.light_color=a["cor"]

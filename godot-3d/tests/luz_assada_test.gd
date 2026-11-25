@@ -15,10 +15,37 @@ func run() -> void:
  check(LA.caixa(Vector2i(96,15),Vector2i(100,19),0).is_equal_approx(AABB(Vector3(42.599,-.2,-21.401),Vector3(4.802,3.54,4.802))),"caixa por célula reproduz a zona do depósito de 13/11")
  check(LA.ZONAS[1]["caixa"].is_equal_approx(AABB(Vector3(24.049,-.2,-21.401),Vector3(18.352,3.54,21.002))),"refeitório igual ao de 13/11")
  check(LA.caixa(Vector2i(13,5),Vector2i(19,10),1).position.y>3.0,"andar de cima fica acima do térreo")
+ var inf:=-1
+ for i in LA.ZONAS.size():
+  if LA.ZONAS[i]["nome"]=="informatica3": inf=i
+ check(inf>=0 and LA.ZONAS[inf]["caixa"].is_equal_approx(LA.caixa(Vector2i(13,5),Vector2i(19,10),1)) and LA.ZONAS[inf]["trecho"]==2,"zona por c0/c1 (informatica3) passa pelo montador de ZONAS com a caixa certa")
  var game=load("res://capitulo1/main.tscn").instantiate(); root.add_child(game)
  game.begin(); game.end_intro(); game.set_physics_process(false)
  for i in 3: await process_frame
  var s=game.school
+ # Cobertura da rota do trecho 2 (célula, andar) -> zona de trecho 1 ou 2.
+ # (90,43,0) cai na cozinha (trecho 1): os fundos da cantina estão dentro dela.
+ for r in [[90,43,0],[88,30,1],[55,13,1],[10,12,1],[15,7,1],[8,7,1]]:
+  var z:=LA.zona_de(s.cel(r[0],r[1],r[2]*s.LEVEL+1.0))
+  check(z>=0 and LA.ZONAS[z]["trecho"]<=2,"rota (%d,%d,andar %d) cai numa zona assada (%s)"%[r[0],r[1],r[2],LA.ZONAS[z]["nome"] if z>=0 else "nenhuma"])
+ # Apagão de corredor: a lâmpada de (76,13,1) e a de (28,13,1) não podem cair na mesma zona.
+ var z76:=LA.zona_de(s.cel(76,13,s.LEVEL+2.7)); var z28:=LA.zona_de(s.cel(28,13,s.LEVEL+2.7))
+ check(z76>=0 and z28>=0 and z76!=z28,"corredor longo dividido: (76,13,1) e (28,13,1) em zonas diferentes")
+ # Lousa escura: sem lanterna, a senha não é lida mesmo olhando 2 s.
+ var f=game.fluxo
+ game.player.position=f.lousa.position+Vector3(0,-1.65,.95); game.player.velocity=Vector3.ZERO
+ game.phone_light=false; f.atualizar_lousa()
+ for i in 120: await process_frame
+ f.interact()
+ check(not f.senha_lida and not f.revelada,"lousa da 3 Enfermagem continua escura: sem lanterna a senha não é lida")
+ # compor() aplica ajuste de lâmpada do andar de cima.
+ var l16: OmniLight3D=null; var l8: OmniLight3D=null
+ for item in s.lampadas:
+  var k:=LA.chave_ajuste(s,item["luz"])
+  if k==Vector3i(16,8,1): l16=item["luz"]
+  if k==Vector3i(8,8,1): l8=item["luz"]
+ check(l16!=null and is_equal_approx(l16.light_energy,1.2) and is_equal_approx(l16.omni_range,5.5),"compor() aplicou AJUSTES de cima: (16,8,1) energia 1.2 alcance 5.5")
+ check(l8!=null and not l8.visible and l8.light_energy<=0.0 and not LA.lampadas_assadas(s).any(func(a):return a["luz"]==l8),"lâmpada da 3 Enfermagem (8,8,1) continua apagada e fora do assado")
  check(s.luz_assada!=null,"arquivo assado casa com o mapa e os modelos atuais (senão: rodar tools/luz_assada/assar.gd)")
  if s.luz_assada==null:
   print("LUZ_ASSADA: %d passed, %d failed"%[passed,failed]); quit(1); return
@@ -64,5 +91,14 @@ func run() -> void:
  for l in z["lampadas"]: l["luz"].light_energy=l["energia"]
  s.luz_assada.atualizar()
  check(absf(z["fator"]-1.0)<.01,"reacender devolve a luz assada")
+ # Apagão no corredor: apagar (76,13,1) não mexe na luz assada de (28,13,1).
+ var l76: OmniLight3D=null
+ for item in s.lampadas:
+  if LA.chave_ajuste(s,item["luz"])==Vector3i(76,13,1): l76=item["luz"]
+ var zona76: Dictionary=s.luz_assada.por_zona[z76]; var zona28: Dictionary=s.luz_assada.por_zona[z28]
+ var e76:=l76.light_energy; l76.light_energy=0.0
+ s.luz_assada.atualizar()
+ check(zona76["fator"]<.01 and absf(zona28["fator"]-1.0)<.01,"apagar (76,13,1) apaga a poça dela e deixa (28,13,1) como estava")
+ l76.light_energy=e76; s.luz_assada.atualizar()
  print("LUZ_ASSADA: %d passed, %d failed"%[passed,failed])
  quit(1 if failed>0 else 0)

@@ -3,10 +3,80 @@
 	"grupos": [
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 581,
+			"triangulos_fonte": 17,
+			"vertices": 402,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 589,
+			"triangulos_fonte": 21,
+			"vertices": 421,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 576,
+			"triangulos_fonte": 16,
+			"vertices": 400,
+			"zona": "informatica3"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 1304,
+			"triangulos_fonte": 58,
+			"vertices": 940,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 1037,
+			"triangulos_fonte": 41,
+			"vertices": 702,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 957,
+			"triangulos_fonte": 29,
+			"vertices": 640,
+			"zona": "corredor_longo_leste"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
+			"triangulos": 1400,
+			"triangulos_fonte": 52,
+			"vertices": 1014,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "blockout_parede|ffffffff|32x32|10",
 			"triangulos": 6012,
 			"triangulos_fonte": 408,
 			"vertices": 4919,
 			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_meia|ffffffff|32x32|10",
+			"triangulos": 56,
+			"triangulos_fonte": 4,
+			"vertices": 48,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 120,
+			"triangulos_fonte": 8,
+			"vertices": 100,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 8,
+			"triangulos_fonte": 8,
+			"vertices": 16,
+			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "blockout_porta|ffffffff|32x32|10",
@@ -17,10 +87,108 @@
 		},
 		{
 			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 14,
+			"triangulos_fonte": 14,
+			"vertices": 24,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
 			"triangulos": 583,
 			"triangulos_fonte": 55,
 			"vertices": 533,
 			"zona": "cozinha"
+		},
+		{
+			"material": "blockout_bloco|ffffffff|32x32|10",
+			"triangulos": 70,
+			"triangulos_fonte": 12,
+			"vertices": 73,
+			"zona": "informatica3"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 564,
+			"triangulos_fonte": 132,
+			"vertices": 564,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 564,
+			"triangulos_fonte": 132,
+			"vertices": 564,
+			"zona": "informatica3"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 336,
+			"triangulos_fonte": 84,
+			"vertices": 350,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 1084,
+			"triangulos_fonte": 247,
+			"vertices": 1088,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 564,
+			"triangulos_fonte": 132,
+			"vertices": 564,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 564,
+			"triangulos_fonte": 132,
+			"vertices": 564,
+			"zona": "informatica3"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 336,
+			"triangulos_fonte": 84,
+			"vertices": 350,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 1084,
+			"triangulos_fonte": 247,
+			"vertices": 1088,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 1104,
+			"triangulos_fonte": 240,
+			"vertices": 1082,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 1104,
+			"triangulos_fonte": 240,
+			"vertices": 1082,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 692,
+			"triangulos_fonte": 152,
+			"vertices": 686,
+			"zona": "corredor_longo_leste"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 692,
+			"triangulos_fonte": 152,
+			"vertices": 686,
+			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
@@ -51,6 +219,104 @@
 			"zona": "cozinha"
 		},
 		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 88,
+			"triangulos_fonte": 16,
+			"vertices": 84,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 20,
+			"triangulos_fonte": 8,
+			"vertices": 30,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
+			"triangulos": 156,
+			"triangulos_fonte": 22,
+			"vertices": 136,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
+			"triangulos": 350,
+			"triangulos_fonte": 50,
+			"vertices": 289,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "revestimento_verde|ffffffff|32x32|02",
+			"triangulos": 386,
+			"triangulos_fonte": 22,
+			"vertices": 245,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "revestimento_verde|ffffffff|32x32|02",
+			"triangulos": 778,
+			"triangulos_fonte": 50,
+			"vertices": 460,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
+			"triangulos": 336,
+			"triangulos_fonte": 48,
+			"vertices": 267,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "revestimento_verde|ffffffff|32x32|02",
+			"triangulos": 864,
+			"triangulos_fonte": 48,
+			"vertices": 488,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "revestimento_azulejo|ffffffff|32x32|02",
+			"triangulos": 264,
+			"triangulos_fonte": 24,
+			"vertices": 172,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "revestimento_reboco|ffffffff|32x32|02",
+			"triangulos": 268,
+			"triangulos_fonte": 24,
+			"vertices": 174,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "revestimento_azulejo|ffffffff|32x32|02",
+			"triangulos": 264,
+			"triangulos_fonte": 24,
+			"vertices": 172,
+			"zona": "informatica3"
+		},
+		{
+			"material": "revestimento_reboco|ffffffff|32x32|02",
+			"triangulos": 268,
+			"triangulos_fonte": 24,
+			"vertices": 174,
+			"zona": "informatica3"
+		},
+		{
+			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
+			"triangulos": 308,
+			"triangulos_fonte": 44,
+			"vertices": 245,
+			"zona": "corredor_longo_leste"
+		},
+		{
+			"material": "revestimento_verde|ffffffff|32x32|02",
+			"triangulos": 792,
+			"triangulos_fonte": 44,
+			"vertices": 448,
+			"zona": "corredor_longo_leste"
+		},
+		{
 			"material": "revestimento_azulejo|ffffffff|32x32|02",
 			"triangulos": 2460,
 			"triangulos_fonte": 124,
@@ -77,6 +343,132 @@
 			"triangulos_fonte": 32,
 			"vertices": 373,
 			"zona": "cozinha"
+		},
+		{
+			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
+			"triangulos": 436,
+			"triangulos_fonte": 56,
+			"vertices": 326,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "revestimento_verde|ffffffff|32x32|02",
+			"triangulos": 880,
+			"triangulos_fonte": 56,
+			"vertices": 555,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "|ccccc4ff||00",
+			"triangulos": 128,
+			"triangulos_fonte": 12,
+			"vertices": 108,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "|ccccc4ff||00",
+			"triangulos": 128,
+			"triangulos_fonte": 12,
+			"vertices": 108,
+			"zona": "informatica3"
+		},
+		{
+			"material": "|8c8f94ff||00",
+			"triangulos": 104,
+			"triangulos_fonte": 60,
+			"vertices": 129,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "|8c8f94ff||00",
+			"triangulos": 104,
+			"triangulos_fonte": 60,
+			"vertices": 129,
+			"zona": "informatica3"
+		},
+		{
+			"material": "|1a2e73ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "|1a2e73ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "informatica3"
+		},
+		{
+			"material": "|0f0f12ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "|0f0f12ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "informatica3"
+		},
+		{
+			"material": "|4d4d52ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "|4d4d52ff||00",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "informatica3"
+		},
+		{
+			"material": "madeira_clara|cebc9eff||02",
+			"triangulos": 792,
+			"triangulos_fonte": 792,
+			"vertices": 1728,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "madeira_clara|cebc9eff||02",
+			"triangulos": 132,
+			"triangulos_fonte": 132,
+			"vertices": 288,
+			"zona": "informatica3"
+		},
+		{
+			"material": "metal_cinza|a2a6aaff||02",
+			"triangulos": 2256,
+			"triangulos_fonte": 2256,
+			"vertices": 4032,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "metal_cinza|a2a6aaff||02",
+			"triangulos": 376,
+			"triangulos_fonte": 376,
+			"vertices": 672,
+			"zona": "informatica3"
+		},
+		{
+			"material": "borda_escura|766c61ff||02",
+			"triangulos": 72,
+			"triangulos_fonte": 72,
+			"vertices": 144,
+			"zona": "enfermagem3"
+		},
+		{
+			"material": "borda_escura|766c61ff||02",
+			"triangulos": 12,
+			"triangulos_fonte": 12,
+			"vertices": 24,
+			"zona": "informatica3"
 		},
 		{
 			"material": "|8f9496ff||00",
@@ -133,6 +525,27 @@
 			"triangulos_fonte": 484,
 			"vertices": 1104,
 			"zona": "refeitorio"
+		},
+		{
+			"material": "madeira_clara|cebc9eff||02",
+			"triangulos": 1099,
+			"triangulos_fonte": 1099,
+			"vertices": 2415,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "metal_cinza|a2a6aaff||02",
+			"triangulos": 3090,
+			"triangulos_fonte": 3090,
+			"vertices": 5537,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "borda_escura|766c61ff||02",
+			"triangulos": 95,
+			"triangulos_fonte": 95,
+			"vertices": 195,
+			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "Pintura_verde_escola_gasta|ffffffff|256x256|02",
@@ -303,13 +716,6 @@
 			"zona": "refeitorio"
 		},
 		{
-			"material": "REF_Azulejo_branco_20cm|ffffffff|256x256|02",
-			"triangulos": 14,
-			"triangulos_fonte": 14,
-			"vertices": 32,
-			"zona": "cozinha"
-		},
-		{
 			"material": "REF_Pintura_verde_atual|ffffffff|256x256|02",
 			"triangulos": 10928,
 			"triangulos_fonte": 3288,
@@ -331,11 +737,11 @@
 			"zona": "refeitorio"
 		},
 		{
-			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
-			"triangulos": 28,
-			"triangulos_fonte": 28,
-			"vertices": 64,
-			"zona": "cozinha"
+			"material": "REF_Granilite_concreto|ffffffff|256x256|02",
+			"triangulos": 461,
+			"triangulos_fonte": 1,
+			"vertices": 272,
+			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "REF_Teto_cal_envelhecida|ffffffff|256x256|02",
@@ -357,6 +763,20 @@
 			"triangulos_fonte": 848,
 			"vertices": 1680,
 			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
+			"triangulos": 28,
+			"triangulos_fonte": 28,
+			"vertices": 64,
+			"zona": "cozinha"
+		},
+		{
+			"material": "REF_Azulejo_branco_20cm|ffffffff|256x256|02",
+			"triangulos": 14,
+			"triangulos_fonte": 14,
+			"vertices": 32,
+			"zona": "cozinha"
 		},
 		{
 			"material": "REF_Mesas_cadeiras_verdes|ffffffff|256x256|02",
@@ -508,15 +928,29 @@
 			"zona": "cozinha"
 		},
 		{
+			"alcance": 5.5,
+			"celula": [
+				16,
+				8
+			],
+			"cor": [
+				0.980000019073486,
+				0.800000011920929,
+				0.490000009536743
+			],
+			"energia": 1.20000004768372,
+			"zona": "informatica3"
+		},
+		{
 			"alcance": 8.5,
 			"celula": [
 				93,
 				20
 			],
 			"cor": [
-				0.949999988079071,
-				0.779999971389771,
-				0.5
+				0.860000014305115,
+				0.899999976158142,
+				0.779999971389771
 			],
 			"energia": 2.40000009536743,
 			"zona": "refeitorio"
@@ -528,9 +962,9 @@
 				23
 			],
 			"cor": [
-				0.949999988079071,
-				0.779999971389771,
-				0.5
+				0.860000014305115,
+				0.899999976158142,
+				0.779999971389771
 			],
 			"energia": 2.59999990463257,
 			"zona": "refeitorio"
@@ -542,9 +976,9 @@
 				31
 			],
 			"cor": [
-				0.949999988079071,
-				0.779999971389771,
-				0.5
+				0.860000014305115,
+				0.899999976158142,
+				0.779999971389771
 			],
 			"energia": 2.0,
 			"zona": "refeitorio"
@@ -556,12 +990,110 @@
 				32
 			],
 			"cor": [
+				0.860000014305115,
+				0.899999976158142,
+				0.779999971389771
+			],
+			"energia": 2.79999995231628,
+			"zona": "refeitorio"
+		},
+		{
+			"alcance": 6.0,
+			"celula": [
+				12,
+				12
+			],
+			"cor": [
 				0.949999988079071,
 				0.779999971389771,
 				0.5
 			],
-			"energia": 2.79999995231628,
-			"zona": "refeitorio"
+			"energia": 0.699999988079071,
+			"zona": "corredor_oeste"
+		},
+		{
+			"alcance": 7.0,
+			"celula": [
+				88,
+				36
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 0.899999976158142,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"alcance": 7.5,
+			"celula": [
+				88,
+				25
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.29999995231628,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"alcance": 8.0,
+			"celula": [
+				76,
+				13
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.5,
+			"zona": "corredor_longo_leste"
+		},
+		{
+			"alcance": 8.0,
+			"celula": [
+				52,
+				13
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.5,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"alcance": 8.0,
+			"celula": [
+				28,
+				13
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.5,
+			"zona": "corredor_longo_oeste"
+		},
+		{
+			"alcance": 7.0,
+			"celula": [
+				17,
+				12
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.60000002384186,
+			"zona": "corredor_oeste"
 		},
 		{
 			"alcance": 5.5,
@@ -578,7 +1110,7 @@
 			"zona": "cozinha"
 		}
 	],
-	"malhas": 64,
+	"malhas": 124,
 	"parametros": {
 		"ceu_energia": 0.55,
 		"lua_dir": [
@@ -593,9 +1125,9 @@
 		"raios_por_ponto": 32,
 		"reflexo": 0.5
 	},
-	"pontos_calculados": 154658,
-	"raios": 5416772,
-	"segundos": 159.822,
-	"triangulos": 119263,
-	"vertices": 161712
+	"pontos_calculados": 184256,
+	"raios": 6535232,
+	"segundos": 259.644,
+	"triangulos": 150042,
+	"vertices": 195350
 }

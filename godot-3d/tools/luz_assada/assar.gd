@@ -153,7 +153,8 @@ func run() -> void:
   var m:=ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
   var mi:=MeshInstance3D.new(); mi.mesh=m
   mi.name="%s_%03d"%[LA.ZONAS[id[0]]["nome"],raiz.get_child_count()]
-  if id[0]!=2: mi.visibility_range_end=45.0; mi.visibility_range_end_margin=2.0   # como os setores modelados
+  # Trecho 2 sem alcance de visibilidade: as malhas são pequenas e o corredor é longo.
+  if id[0]!=2 and LA.ZONAS[id[0]]["trecho"]==1: mi.visibility_range_end=45.0; mi.visibility_range_end_margin=2.0   # como os setores modelados
   mi.set_meta("zona",id[0]); mi.set_meta("chave",id[1]); mi.set_meta("triangulos_fonte",grupos[id]["fonte"])
   raiz.add_child(mi); mi.owner=raiz
   vertices_total+=vs.size()
