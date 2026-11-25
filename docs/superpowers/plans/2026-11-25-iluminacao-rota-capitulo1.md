@@ -56,7 +56,7 @@ O trecho da fuga entre o pátio e a passagem atravessa a circulação aberta da 
 
 ---
 
-### Tarefa 1: Zonas por célula e andar, lâmpadas de cima ajustáveis
+### Task 1 (Tarefa 1): Zonas por célula e andar, lâmpadas de cima ajustáveis
 
 **Arquivos:**
 - Modificar: `godot-3d/capitulo1/mapa/luz_assada.gd`
@@ -84,7 +84,7 @@ O trecho da fuga entre o pátio e a passagem atravessa a circulação aberta da 
 - [ ] **Passo 4:** `git mv` dos arquivos `trecho1.*` para `capitulo1.*`. Rodar `luz_assada_test` e `cozinha_visual_test`. Esperado: tudo PASS, e o arquivo assado **casa sem reassar**, porque as zonas são as mesmas.
 - [ ] **Passo 5:** commit `Luz assada: zonas por célula e andar; lâmpadas de cima ajustáveis`.
 
-### Tarefa 2: Ferramenta de captura da rota (antes de mudar a luz)
+### Task 2 (Tarefa 2): Ferramenta de captura da rota (antes de mudar a luz)
 
 **Arquivos:**
 - Criar: `docs/iluminacao-rota-20261125/capturar_rota.gd`. Copie o modelo de `docs/diagnostico-cenario-20261111/capturar_trecho1.gd`, com as funções `olho()`, `jogo()` e os modos `clara` e `noite`.
@@ -119,7 +119,7 @@ O trecho da fuga entre o pátio e a passagem atravessa a circulação aberta da 
 - [ ] **Passo 2:** rodar os modos `antes noite` e `antes clara`. Esperado: 32 JPGs e um `.tsv` com 16 linhas. Abra 4 delas (04, 08, 10, 13) e confirme que o ângulo mostra o que a tabela diz.
 - [ ] **Passo 3:** commit `Capturas "antes" da rota do capítulo 1 (iluminação)`.
 
-### Tarefa 3: Trecho 2 — subida até a bolsa
+### Task 3 (Tarefa 3): Trecho 2 — subida até a bolsa
 
 **Arquivos:**
 - Modificar: `godot-3d/capitulo1/mapa/luz_assada.gd` (`ZONAS_CELULAS` e `AJUSTES`)
@@ -160,7 +160,7 @@ As de (64,13,1) e (40,13,1) ficam dinâmicas e podem piscar. Assim o corredor al
   - onde Miguel ficou mais exposto.
 - [ ] **Passo 6:** commit `Luz assada no trecho 2 (fundos da cantina, andar de cima, bolsa)`. **Parar para o Felipe avaliar as capturas.**
 
-### Tarefa 4: Trecho 3 — pátio do ritual, fuga e portão
+### Task 4 (Tarefa 4): Trecho 3 — pátio do ritual, fuga e portão
 
 **Arquivos:** os mesmos da Tarefa 3. Se precisar, também `godot-3d/tools/luz_assada/assar.gd` (`LUA_DIR`), mas só com aprovação.
 
@@ -184,7 +184,7 @@ As de (64,13,1) e (40,13,1) ficam dinâmicas e podem piscar. Assim o corredor al
 - [ ] **Passo 5:** capturas `depois`, ângulos 12–16. O ângulo 13 tem de mostrar um cultista (Review Focus 4). Acrescente ao README do trecho.
 - [ ] **Passo 6:** commit `Luz assada no trecho 3 (pátio do ritual, passagem do portão)`. **Parar para o Felipe avaliar.**
 
-### Tarefa 5: Desempenho no Mac (Iris 5100) e partida gravada
+### Task 5 (Tarefa 5): Desempenho no Mac (Iris 5100) e partida gravada
 
 **Arquivos:** `docs/iluminacao-rota-20261125/README.md` (seção Desempenho).
 
@@ -193,7 +193,7 @@ As de (64,13,1) e (40,13,1) ficam dinâmicas e podem piscar. Assim o corredor al
 - [ ] **Passo 3:** se algum trecho ficar abaixo de 30 FPS, a primeira medida é subir `PASSO_PAREDE` e `PASSO_TETO` do assador **só daquele trecho** e reassar. Não mexa nas lâmpadas antes disso.
 - [ ] **Passo 4:** commit `Iluminação da rota: desempenho medido no Mac`.
 
-### Tarefa 6 (opcional, só se o Felipe pedir): pendências do trecho 1
+### Task 6 (Tarefa 6) (opcional, só se o Felipe pedir): pendências do trecho 1
 
 São as duas da autocrítica de 13/11:
 - a salinha ficou mais escura do que antes (subir a energia em `AJUSTES[(98,16,0)]`);
