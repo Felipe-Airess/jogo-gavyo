@@ -191,6 +191,7 @@ func _ready() -> void:
  # da rota já reforçadas. `compor` vale com ou sem o arquivo assado.
  school.LUZ_ASSADA.compor(school)
  school.luz_assada=school.LUZ_ASSADA.aplicar(school)
+ if not qa_mode: add_child(preload("res://capitulo1/registro_partida.gd").new()) ## diagnóstico: CSV em work/godot/registros
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
 ## Ambiente/respiração sem equivalente permanecem. Efeitos usam o pacote importado.
