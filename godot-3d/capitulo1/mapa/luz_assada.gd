@@ -13,16 +13,30 @@ extends RefCounted
 ## O arquivo assado guarda só a geometria + luz. Os materiais continuam vindo
 ## do jogo (kit, revestimento, GLBs). Quem gera: tools/luz_assada/assar.gd.
 ## Sem o arquivo, ou com `-- --sem-luz-assada`, o jogo roda como antes.
-const ARQUIVO:="res://capitulo1/assets/luz_assada/trecho1.scn"
+const ARQUIVO:="res://capitulo1/assets/luz_assada/capitulo1.scn"
 const CAMADA:=4          # camada visual 3: superfícies assadas
 const ESCALA:=4.0        # luz guardada como sqrt(l/ESCALA) em 8 bits
-## Zonas em coordenadas do mundo (ORIGEM da grade = (-53,0,-36)).
+const ORIGEM:=Vector3(-53,0,-36)   # origem da grade (igual a escola_grade.gd)
+const LEVEL:=3.4                   # altura de um andar
+## Caixa de uma zona a partir de células da grade (c0..c1 inclusive) e do andar.
 ## A borda fica no meio da parede: a face de dentro é assada, a de fora não.
-const ZONAS:=[
- {"nome":"deposito","caixa":AABB(Vector3(42.599,-.2,-21.401),Vector3(4.802,3.54,4.802))},
- {"nome":"refeitorio","caixa":AABB(Vector3(24.049,-.2,-21.401),Vector3(18.352,3.54,21.002))},
- {"nome":"cozinha","caixa":AABB(Vector3(28.5,-.2,-.399),Vector3(24.0,3.54,9.899))},
+static func caixa(c0: Vector2i,c1: Vector2i,andar: int) -> AABB:
+ return AABB(ORIGEM+Vector3(c0.x-.401,andar*LEVEL-.2,c0.y-.401),Vector3(c1.x-c0.x+.802,3.54,c1.y-c0.y+.802))
+## Zonas: ou {"nome","caixa","trecho"} (caixa explícita em coordenadas do mundo)
+## ou {"nome","c0","c1","andar","trecho"} (por células). ZONAS sempre tem "caixa".
+const ZONAS_FONTE:=[
+ {"nome":"deposito","caixa":AABB(Vector3(42.599,-.2,-21.401),Vector3(4.802,3.54,4.802)),"trecho":1},
+ {"nome":"refeitorio","caixa":AABB(Vector3(24.049,-.2,-21.401),Vector3(18.352,3.54,21.002)),"trecho":1},
+ {"nome":"cozinha","caixa":AABB(Vector3(28.5,-.2,-.399),Vector3(24.0,3.54,9.899)),"trecho":1},
 ]
+static func _montar_zonas() -> Array:
+ var r: Array=[]
+ for z in ZONAS_FONTE:
+  var d: Dictionary=z.duplicate()
+  if not d.has("caixa"): d["caixa"]=caixa(d["c0"],d["c1"],d["andar"])
+  r.append(d)
+ return r
+static var ZONAS: Array=_montar_zonas()
 
 static func desligada() -> bool:
  var a:=OS.get_cmdline_user_args()
@@ -108,25 +122,28 @@ static func lampadas_assadas(escola: Node3D) -> Array:
  return r
 
 ## Composição das lâmpadas do trecho (célula da grade -> ajuste). As lâmpadas
-## nascem das letras L do mapa com valores iguais; aqui cada uma ganha o papel
+## nascem das letras L do mapa com valores iguais; chave = (coluna, linha, andar); aqui cada uma ganha o papel
 ## que tem na cena. "fixa": nunca falha (está assada).
 const AJUSTES:={
- Vector2i(98,16):{"energia":1.4,"alcance":5.2,"fixa":true},   # salinha (sala pequena, paredes claras)
+ Vector3i(98,16,0):{"energia":1.4,"alcance":5.2,"fixa":true},   # salinha (sala pequena, paredes claras)
  # Refeitório: 4 poças quentes no caminho salinha -> porta da cozinha.
- Vector2i(93,20):{"energia":2.4,"alcance":8.5,"fixa":true},   # saída da salinha
- Vector2i(86,23):{"energia":2.6,"alcance":9.5,"fixa":true},   # centro, entre as mesas
- Vector2i(88,32):{"energia":2.8,"alcance":8.5,"fixa":true},   # porta da cozinha e passa-prato
- Vector2i(78,31):{"energia":2.0,"alcance":8.0,"fixa":true},   # boca do corredor oeste
+ Vector3i(93,20,0):{"energia":2.4,"alcance":8.5,"fixa":true},   # saída da salinha
+ Vector3i(86,23,0):{"energia":2.6,"alcance":9.5,"fixa":true},   # centro, entre as mesas
+ Vector3i(88,32,0):{"energia":2.8,"alcance":8.5,"fixa":true},   # porta da cozinha e passa-prato
+ Vector3i(78,31,0):{"energia":2.0,"alcance":8.0,"fixa":true},   # boca do corredor oeste
  # Cozinha: fundo morno e fraco; o pendente sobre a ilha continua sendo a luz forte.
- Vector2i(93,40):{"energia":1.4,"alcance":6.5,"fixa":true},
- Vector2i(83,42):{"energia":1.4,"alcance":6.5,"fixa":true},
- Vector2i(103,43):{"energia":1.2,"alcance":6.0,"fixa":true},
+ Vector3i(93,40,0):{"energia":1.4,"alcance":6.5,"fixa":true},
+ Vector3i(83,42,0):{"energia":1.4,"alcance":6.5,"fixa":true},
+ Vector3i(103,43,0):{"energia":1.2,"alcance":6.0,"fixa":true},
 }
+## Chave de AJUSTES de uma lâmpada: (coluna, linha, andar).
+static func chave_ajuste(escola: Node3D,luz: OmniLight3D) -> Vector3i:
+ var c: Vector2i=escola.celula_de(luz.global_position)
+ return Vector3i(c.x,c.y,1 if luz.global_position.y>escola.LEVEL else 0)
 static func compor(escola: Node3D) -> void:
  for item in escola.lampadas:
   var l: OmniLight3D=item["luz"]
-  if l.global_position.y>escola.LEVEL: continue
-  var c: Vector2i=escola.celula_de(l.global_position)
+  var c:=chave_ajuste(escola,l)
   if not AJUSTES.has(c): continue
   var a: Dictionary=AJUSTES[c]
   # item["energia"] (base do mapa) fica como está: é a referência das rotas e do pisca.

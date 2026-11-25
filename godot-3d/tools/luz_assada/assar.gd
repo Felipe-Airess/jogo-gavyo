@@ -163,7 +163,7 @@ func run() -> void:
  var erro:=ResourceSaver.save(cena,LA.ARQUIVO,ResourceSaver.FLAG_COMPRESS)
  var luzes: Array=[]
  for l in lampadas: luzes.append({"celula":[s.celula_de(l["pos"]).x,s.celula_de(l["pos"]).y],"zona":LA.ZONAS[l["zona"]]["nome"],"energia":l["energia"],"alcance":l["alcance"],"cor":[l["cor"].x,l["cor"].y,l["cor"].z]})
- var f:=FileAccess.open(LA.ARQUIVO.get_base_dir()+"/trecho1.json",FileAccess.WRITE)
+ var f:=FileAccess.open(LA.ARQUIVO.get_base_dir()+"/capitulo1.json",FileAccess.WRITE)
  f.store_string(JSON.stringify({"gerado_por":"tools/luz_assada/assar.gd","malhas":resumo.size(),"vertices":vertices_total,"triangulos":total_tris,"pontos_calculados":pontos.size(),"raios":raios_total,"segundos":(Time.get_ticks_msec()-t0)/1000.0,
   "parametros":{"lua_dir":[LUA_DIR.x,LUA_DIR.y,LUA_DIR.z],"lua_energia":LUA_ENERGIA,"ceu_energia":CEU_ENERGIA,"reflexo":REFLEXO,"raios_por_ponto":RAIOS,"passo_piso":PASSO_PISO,"passo_parede":PASSO_PAREDE,"passo_teto":PASSO_TETO},
   "lampadas":luzes,"grupos":resumo},"\t"))

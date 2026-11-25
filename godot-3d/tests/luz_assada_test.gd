@@ -12,6 +12,9 @@ func check(ok: bool,message: String) -> void:
  else: failed+=1; push_error("FAIL "+message)
 func run() -> void:
  check(ResourceLoader.exists(LA.ARQUIVO),"arquivo assado existe (%s)"%LA.ARQUIVO)
+ check(LA.caixa(Vector2i(96,15),Vector2i(100,19),0).is_equal_approx(AABB(Vector3(42.599,-.2,-21.401),Vector3(4.802,3.54,4.802))),"caixa por célula reproduz a zona do depósito de 13/11")
+ check(LA.ZONAS[1]["caixa"].is_equal_approx(AABB(Vector3(24.049,-.2,-21.401),Vector3(18.352,3.54,21.002))),"refeitório igual ao de 13/11")
+ check(LA.caixa(Vector2i(13,5),Vector2i(19,10),1).position.y>3.0,"andar de cima fica acima do térreo")
  var game=load("res://capitulo1/main.tscn").instantiate(); root.add_child(game)
  game.begin(); game.end_intro(); game.set_physics_process(false)
  for i in 3: await process_frame
@@ -19,6 +22,11 @@ func run() -> void:
  check(s.luz_assada!=null,"arquivo assado casa com o mapa e os modelos atuais (senão: rodar tools/luz_assada/assar.gd)")
  if s.luz_assada==null:
   print("LUZ_ASSADA: %d passed, %d failed"%[passed,failed]); quit(1); return
+ var cima:=OmniLight3D.new(); cima.position=s.cel(17,12,s.LEVEL+2.0); s.add_child(cima)
+ var baixo:=OmniLight3D.new(); baixo.position=s.cel(98,16,2.0); s.add_child(baixo)
+ check(LA.chave_ajuste(s,cima)==Vector3i(17,12,1),"lâmpada de cima em (17,12) tem chave (17,12,1)")
+ check(LA.chave_ajuste(s,baixo)==Vector3i(98,16,0),"lâmpada do térreo em (98,16) tem chave (98,16,0)")
+ cima.free(); baixo.free()
  var raiz: Node3D=s.get_node("LuzAssada")
  var fora_camada:=0; var sem_material:=0; var sem_luz:=0
  for mi in raiz.get_children():
