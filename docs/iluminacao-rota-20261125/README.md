@@ -1,7 +1,8 @@
 # Iluminação da rota do capítulo 1 — trecho 2 (25/11/2026)
 
 Trecho 2: fundos da cantina, corredor de cima da cantina, corredor longo,
-corredor oeste, 3 Informática (a bolsa) e 3 Enfermagem (a lousa).
+corredor oeste e 3 Informática (a bolsa). A 3 Enfermagem (a lousa) ficou de
+fora do assado de propósito (ver abaixo).
 **Aguardando avaliação do Felipe.** Nada daqui está aprovado, e eu não estou
 dizendo que ficou bom: quem julga é você, pelas capturas e jogando.
 
@@ -46,13 +47,29 @@ tire conclusão deles. Comece por `03`, `04`, `06`, `08` e `10`.
 
 ## O que mudou
 
-- **Luz assada** em 8 zonas novas (`ZONAS_FONTE` em `capitulo1/mapa/luz_assada.gd`,
-  agora descritas por célula e andar): fundos da cantina (andar 0, por dentro da
-  zona da cozinha, ver "Autocrítica"), corredor de cima da cantina, **corredor
-  longo dividido em 3** (leste, meio, oeste), corredor oeste, 3 Informática e
-  3 Enfermagem. O arquivo `capitulo1.scn` foi reassado: **259,6 s** neste Mac
-  (i5 de 2014, 8 GB), 124 malhas, 195.350 vértices; o `.scn` foi de 2,28 MB para
-  **2,77 MB**.
+- **Luz assada** em 7 zonas novas (`ZONAS_FONTE` em `capitulo1/mapa/luz_assada.gd`,
+  agora descritas por célula e andar): fundos da cantina (andar 0, **inteira
+  dentro da zona da cozinha, não guarda geometria**: ver "Autocrítica"), corredor
+  de cima da cantina, **corredor longo dividido em 3** (leste, meio, oeste),
+  corredor oeste e 3 Informática. O arquivo `capitulo1.scn` foi reassado:
+  **236,2 s** neste Mac (i5 de 2014, 8 GB), 116 malhas, 201.395 vértices; o `.scn`
+  foi de 2,28 MB para **2,87 MB**.
+- **3 Enfermagem (a sala da lousa) NÃO foi assada, de propósito.** Na primeira
+  versão ela estava na lista e a sala ficou claramente iluminada de azul-lunar
+  (paredes, azulejo, piso e carteiras legíveis, faixa de luar forte). Isso
+  contraria a regra "a sala da lousa continua escura; a senha exige a lanterna".
+  Tirei a zona e a sala voltou ao visual de antes (ângulo 10). **Alternativa, se
+  você quiser:** assar a sala com luar e céu limitados a um valor baixo, para ela
+  ficar um pouco legível sem lâmpada. Decisão sua; não fiz.
+- **Correção de zonas (rodada de revisão):** as caixas de `caixa(c0,c1,andar)`
+  cobrem de c0-0,4 a c1+0,4 em coordenadas de célula, mas a célula c1 vai até
+  c1+1; a zona ficava meia célula curta no lado sul/leste (faixa de piso e a face
+  interna da parede de fundo sem assar). Nas zonas novas, `c1` agora é a última
+  célula + 1, e as vizinhas se sobrepõem. Isso também fechou o vão de 0,2 m que
+  deixava a lâmpada (88,14,1) fora de qualquer zona (ela estava só ajustada,
+  não assada) e a coluna x=19 entre o corredor oeste e o longo. **As zonas do
+  trecho 1 (depósito, refeitório, cozinha) têm o mesmo desvio de meia célula e
+  não foram mexidas**: mexer mudaria o visual que você já avaliou.
 - **Lâmpadas de cima** (valores iniciais, você aprova ou não; tabela `AJUSTES`):
 
 | Lâmpada (x, z, andar) | Lugar | Antes (energia / alcance) | Agora |
@@ -62,7 +79,7 @@ tire conclusão deles. Comece por `03`, `04`, `06`, `08` e `10`.
 | (64,13,1), (40,13,1) | corredor longo, entre as poças | 0,9 / 7,0 | **iguais; ficam dinâmicas, fora do assado** |
 | (17,12,1) | corredor oeste, frente da 3 Informática | 0,9 / 7,0 | 1,6 / 7,0 |
 | (16,8,1) | 3 Informática | 0,75 / 4,5 | 1,2 / 5,5 |
-| (8,8,1) | 3 Enfermagem | apagada | **continua apagada, fora do assado** |
+| (8,8,1) | 3 Enfermagem | apagada | **continua apagada; a sala não é zona** |
 
 - As lâmpadas (64,13,1) e (40,13,1) ganharam a marca `"dinamica"` em `AJUSTES`
   (nova): ficam fora do assado e seguem como luz de verdade. **Eu não fiz
@@ -76,11 +93,15 @@ tire conclusão deles. Comece por `03`, `04`, `06`, `08` e `10`.
   corredores compridos eu não quis arriscar sumir parede que está perto da
   câmera. Se o alcance for medido do centro da malha, valeria para o corredor.
   Não testei essa hipótese; só tirei o risco.
-- Testes novos em `tests/luz_assada_test.gd` (27 verificações, eram 15): zona por
-  `c0/c1` passa pelo montador; cobertura da rota; corredor longo em zonas
+- Testes novos em `tests/luz_assada_test.gd` (46 verificações, eram 15): zona por
+  `c0/c1` passa pelo montador; cobertura da rota (inclui (19,12,1) e (19,13,1));
+  (8,7,1) **deliberadamente fora** de qualquer zona; corredor longo em zonas
   diferentes; lousa continua sem leitura sem lanterna; `compor()` aplica um
   ajuste de cima ((16,8,1) → 1,2 / 5,5); (8,8,1) continua apagada e fora do
-  assado; apagar (76,13,1) não mexe no assado de (28,13,1).
+  assado; todo `AJUSTES` "fixa" com energia **está** no assado (isso teria pego
+  o (88,14,1) esquecido); as "dinamica" (64,13,1) e (40,13,1) estão fora do assado
+  e ainda iluminam a camada assada; apagar (76,13,1) não mexe no assado de
+  (28,13,1).
 
 ## Achado importante: andar de cima não recebia luz dinâmica
 
@@ -93,31 +114,26 @@ luz assada que faz paredes e piso aparecerem lá; não é comparável com um
 
 ## O que vi nos quadros (noite, antes | depois)
 
-- **03 (corredor da cantina, em cima):** piso e parede da direita ganharam luz e
-  cor; a luminária ao fundo ilumina um trecho verde-azulado na parede. A parede da
-  esquerda ficou como estava (escura). Há uma borda diagonal dura no piso, entre
-  luz e sombra. *Melhor para ler o corredor; a borda dura pode incomodar.*
-- **04 (corredor longo, olhando oeste a partir do x 88):** a parede da direita e
-  o piso ficaram legíveis, e aparece uma poça de luz ao fundo. O lado esquerdo
-  continua preto, e há na borda esquerda do quadro faces com recortes retos
-  (planos claros e escuros sem transição) que **não existiam antes**. *Mais
-  legível, e com um defeito visual que preciso que você veja.*
-- **06 (corredor longo, x 25, olhando oeste):** o maior salto: o piso do
-  corredor passou de quase preto a azul-cinza visível, a parede do fundo ganhou
-  luz. Aparecem cunhas de sombra com dentes (serrilhado) no piso e um triângulo
-  verde grande na parede da esquerda. *Mais legível; mais "sujo" nas bordas de
-  sombra.*
+- **03 (corredor da cantina, em cima):** piso e as duas paredes ganharam luz e
+  cor (a da esquerda, que antes era quase preta, ficou verde-menta clara). Há uma
+  borda diagonal dura no piso, entre luz e sombra. *Bem mais legível; a parede
+  da esquerda pode estar clara demais e a borda dura pode incomodar.*
+- **04 (corredor longo, olhando oeste a partir do x 88):** as duas paredes e o
+  piso ficaram legíveis, com uma poça de luz ao fundo. Os recortes retos e o lado
+  preto da primeira versão sumiram depois de fechar o vão em (88,14,1). *Mais
+  legível. Bem mais claro que antes; verde forte nas paredes.*
+- **06 (corredor longo, x 25, olhando oeste):** o piso do corredor passou de
+  quase preto a azul-cinza visível, a parede do fundo ganhou luz e a parede
+  da esquerda em primeiro plano ficou teal. Ainda há dentes de sombra no
+  parapeito e no chão. *Mais legível; sombras ainda serrilhadas.*
 - **08 (3 Informática, porta da bolsa):** sala que era silhueta preta agora tem
   parede, piso, teto e quadro-negro claros (bem mais claro do que a lâmpada
-  quente de 1,2 sugere), com uma faixa de luar duro no canto superior direito.
-  *Muito diferente: de breu para uma sala quase iluminada. Pode ter ficado
-  clara demais para "noite"; não sei.*
-- **10 (3 Enfermagem, lousa sem lanterna):** paredes e piso agora aparecem em
-  azul-lunar, carteiras legíveis, com um recorte de luar duro na parede da
-  direita. A lousa mostra o mesmo texto parcial de antes (sem lanterna) e a
-  senha completa continua exigindo a lanterna. *Sala menos escura do que antes,
-  ainda azulada e sem lâmpada. Se o "escuro" da sala era parte do clima, ele
-  diminuiu.*
+  quente de 1,2 sugere). *Muito diferente: de breu para uma sala quase
+  iluminada. Pode ter ficado clara demais para "noite"; não sei.*
+- **10 (3 Enfermagem, lousa sem lanterna):** com a zona removida, voltou ao
+  aspecto de antes: parede da esquerda preta, sala escura azulada, texto parcial
+  da lousa igual. Na borda direita a parede parece um pouco mais clara do que no
+  "antes"; não investiguei (a sala não tem zona).
 
 ## Desempenho (medidor do Godot, janela do Mac, vsync desligado, ângulos 01–11)
 
@@ -125,47 +141,52 @@ Noite:
 
 | Ângulo | Desenhos antes\|depois | Primitivas antes\|depois | ms/quadro antes\|depois | FPS antes\|depois |
 |---|---|---|---|---|
-| 01-porta-fundos-cantina | 191 \| 191 | 68.056 \| 68.029 | 8.4 \| 6.5 | 120 \| 154 |
-| 02-fundos-parede-escalada | 161 \| 161 | 66.064 \| 66.037 | 7.7 \| 6.1 | 130 \| 163 |
-| 03-corredor-cantina-em-cima | 447 \| 457 | 201.539 \| 204.466 | 12.8 \| 11.4 | 78 \| 88 |
-| 04-corredor-longo-x88-oeste | 559 \| 612 | 205.199 \| 225.075 | 15.4 \| 13.2 | 65 \| 76 |
-| 05-corredor-longo-x55-oeste | 482 \| 525 | 103.461 \| 117.113 | 11.5 \| 11.3 | 87 \| 88 |
-| 06-corredor-longo-x25-oeste | 156 \| 194 | 33.024 \| 43.048 | 8.6 \| 6.8 | 116 \| 148 |
-| 07-corredor-oeste-porta-informatica | 124 \| 161 | 25.770 \| 35.740 | 8.2 \| 6.1 | 122 \| 164 |
-| 08-informatica-porta-bolsa | 77 \| 104 | 18.610 \| 23.098 | 6.7 \| 5.2 | 148 \| 192 |
-| 09-informatica-fundo-porta | 404 \| 429 | 106.843 \| 113.181 | 13.2 \| 10.0 | 76 \| 100 |
-| 10-enfermagem-lousa-sem-lanterna | 52 \| 70 | 17.422 \| 20.475 | 7.6 \| 4.8 | 131 \| 208 |
-| 11-enfermagem-lousa-com-lanterna | 52 \| 70 | 17.434 \| 20.487 | 6.0 \| 4.8 | 168 \| 208 |
-| **Média 01–11** | 246 \| 270 | 78.493 \| 85.159 | 9.6 \| 7.8 | 113 \| 144 |
+| 01-porta-fundos-cantina | 191 \| 191 | 68.056 \| 67.949 | 8.4 \| 6.2 | 120 \| 161 |
+| 02-fundos-parede-escalada | 161 \| 161 | 66.064 \| 65.957 | 7.7 \| 5.7 | 130 \| 176 |
+| 03-corredor-cantina-em-cima | 447 \| 448 | 201.539 \| 206.730 | 12.8 \| 10.4 | 78 \| 96 |
+| 04-corredor-longo-x88-oeste | 559 \| 604 | 205.199 \| 234.292 | 15.4 \| 12.3 | 65 \| 82 |
+| 05-corredor-longo-x55-oeste | 482 \| 514 | 103.461 \| 121.510 | 11.5 \| 10.4 | 87 \| 96 |
+| 06-corredor-longo-x25-oeste | 156 \| 183 | 33.024 \| 45.344 | 8.6 \| 6.1 | 116 \| 164 |
+| 07-corredor-oeste-porta-informatica | 124 \| 150 | 25.770 \| 37.920 | 8.2 \| 5.5 | 122 \| 182 |
+| 08-informatica-porta-bolsa | 77 \| 93 | 18.610 \| 23.148 | 6.7 \| 4.7 | 148 \| 213 |
+| 09-informatica-fundo-porta | 404 \| 426 | 106.843 \| 118.845 | 13.2 \| 9.4 | 76 \| 106 |
+| 10-enfermagem-lousa-sem-lanterna | 52 \| 57 | 17.422 \| 19.533 | 7.6 \| 4.8 | 131 \| 206 |
+| 11-enfermagem-lousa-com-lanterna | 52 \| 57 | 17.434 \| 19.545 | 6.0 \| 4.7 | 168 \| 211 |
+| **Média 01–11** | 246 \| 262 | 78.493 \| 87.343 | 9.6 \| 7.3 | 113 \| 154 |
 
 Clara:
 
 | Ângulo | Desenhos antes\|depois | Primitivas antes\|depois | ms/quadro antes\|depois | FPS antes\|depois |
 |---|---|---|---|---|
-| 01-porta-fundos-cantina | 191 \| 191 | 68.056 \| 68.029 | 14.3 \| 10.7 | 70 \| 94 |
-| 02-fundos-parede-escalada | 161 \| 161 | 66.064 \| 66.037 | 15.2 \| 11.0 | 66 \| 91 |
-| 03-corredor-cantina-em-cima | 447 \| 457 | 205.077 \| 208.004 | 18.6 \| 14.6 | 54 \| 69 |
-| 04-corredor-longo-x88-oeste | 559 \| 612 | 205.199 \| 225.075 | 20.8 \| 19.7 | 48 \| 51 |
-| 05-corredor-longo-x55-oeste | 482 \| 525 | 103.461 \| 117.113 | 19.2 \| 17.1 | 52 \| 58 |
-| 06-corredor-longo-x25-oeste | 156 \| 194 | 33.024 \| 43.048 | 13.9 \| 9.7 | 72 \| 103 |
-| 07-corredor-oeste-porta-informatica | 124 \| 161 | 25.770 \| 35.740 | 13.1 \| 10.6 | 76 \| 94 |
-| 08-informatica-porta-bolsa | 77 \| 104 | 18.610 \| 23.098 | 13.3 \| 9.1 | 75 \| 110 |
-| 09-informatica-fundo-porta | 404 \| 429 | 106.843 \| 113.181 | 23.4 \| 14.2 | 43 \| 70 |
-| 10-enfermagem-lousa-sem-lanterna | 52 \| 70 | 17.422 \| 20.475 | 15.1 \| 8.2 | 66 \| 122 |
-| 11-enfermagem-lousa-com-lanterna | 52 \| 70 | 17.434 \| 20.487 | 11.9 \| 7.8 | 84 \| 128 |
-| **Média 01–11** | 246 \| 270 | 78.815 \| 85.481 | 16.3 \| 12.1 | 64 \| 90 |
+| 01-porta-fundos-cantina | 191 \| 191 | 68.056 \| 67.949 | 14.3 \| 10.4 | 70 \| 96 |
+| 02-fundos-parede-escalada | 161 \| 161 | 66.064 \| 65.957 | 15.2 \| 9.8 | 66 \| 103 |
+| 03-corredor-cantina-em-cima | 447 \| 448 | 205.077 \| 210.268 | 18.6 \| 15.0 | 54 \| 67 |
+| 04-corredor-longo-x88-oeste | 559 \| 604 | 205.199 \| 234.292 | 20.8 \| 18.8 | 48 \| 53 |
+| 05-corredor-longo-x55-oeste | 482 \| 514 | 103.461 \| 121.510 | 19.2 \| 17.6 | 52 \| 57 |
+| 06-corredor-longo-x25-oeste | 156 \| 183 | 33.024 \| 45.344 | 13.9 \| 10.6 | 72 \| 94 |
+| 07-corredor-oeste-porta-informatica | 124 \| 150 | 25.770 \| 37.920 | 13.1 \| 10.8 | 76 \| 92 |
+| 08-informatica-porta-bolsa | 77 \| 93 | 18.610 \| 23.148 | 13.3 \| 10.2 | 75 \| 98 |
+| 09-informatica-fundo-porta | 404 \| 426 | 106.843 \| 118.845 | 23.4 \| 14.9 | 43 \| 67 |
+| 10-enfermagem-lousa-sem-lanterna | 52 \| 57 | 17.422 \| 19.533 | 15.1 \| 11.9 | 66 \| 84 |
+| 11-enfermagem-lousa-com-lanterna | 52 \| 57 | 17.434 \| 19.545 | 11.9 \| 10.2 | 84 \| 98 |
+| **Média 01–11** | 246 \| 262 | 78.815 \| 87.665 | 16.3 \| 12.7 | 64 \| 83 |
 
 Leitura honesta:
 
 - **Desenhos e primitivas subiram** em quase todos os ângulos (a luz por vértice
   precisa de malha mais subdividida e as malhas viram objetos próprios): média de
-  246 → 270 desenhos, 78 mil → 85 mil primitivas (noite).
+  246 → 262 desenhos, 78 mil → 87 mil primitivas (noite).
 - Os **ms por quadro e FPS "depois" saíram melhores em todos os ângulos**, mas eu
   **não atribuo isso à luz assada**: a contagem de desenhos subiu, e as duas
   rodadas foram feitas em momentos diferentes no mesmo Mac (calor, carga,
   outros processos). Os números mostram que **o jogo não ficou mais pesado nesta
-  medição** e passam de 30 FPS com folga (menor valor: 51 FPS, clara, ângulo 04);
+  medição** e passam de 30 FPS com folga (menor valor: 53 FPS, clara; 82 FPS, noite);
   não mostram que ficou mais leve.
+- **Ângulos 12–16 (trecho 3, fora do escopo, mas mudaram):** os desenhos subiram em
+  12 (494 → 514), 13 (777 → 797), 14 (215 → 229) e 16 (692 → 734 desenhos; 211 mil →
+  240 mil primitivas, noite). Causa provável: as malhas do andar de cima (zonas do
+  trecho 2) perderam o `visibility_range_end` de 45 m e agora aparecem de longe.
+  Não medi o custo disso no Iris 5100.
 - Isto é medição do Mac de desenvolvimento, **não do MacBook Pro 2014/Iris 5100**
   (alvo). A medição que vale é a feita nele.
 
@@ -174,7 +195,7 @@ Leitura honesta:
 - Não medem se a luz está bonita, legível ou assustadora: só captura e jogo.
 - O teste da lousa confere a lógica (`senha_lida` continua falso sem lanterna), e
   isso não depende da luz. Se o luar assado deixa a lousa fácil demais é um
-  julgamento visual (ângulo 10): o texto parcial já aparecia antes.
+  julgamento visual (ângulo 10): com a sala fora do assado, o visual é o de antes.
 - O teste de apagão confere que apagar (76,13,1) não altera o fator do assado de
   (28,13,1). Não verifica o que o jogador vê na sequência (poça → escuro → pisca).
 - O percurso em modo `rota` desliga a percepção dos cultistas: não prova
@@ -184,9 +205,12 @@ Leitura honesta:
 ## Autocrítica
 
 - **A zona "fundos da cantina" está inteira dentro da zona "cozinha" (trecho 1).**
-  Entra no arquivo e passa pela cobertura, mas não assou nada a mais; (90,43,0)
-  já era coberto pela cozinha. As lâmpadas dos fundos (95,43,0) já estavam
-  assadas pelo trecho 1. Se for só isso, a zona é redundante.
+  Fica registrada no código, mas `zona_de` nunca a devolve e ela não guarda
+  geometria; (90,43,0) já era coberto pela cozinha. É redundante.
+- **A primeira versão tinha erros que a revisão achou:** a lâmpada (88,14,1) não
+  estava assada (vão entre zonas), a 3 Enfermagem estava iluminada contra a regra
+  da lousa, e as zonas ficavam meia célula curtas. Corrigi os três e dois testes
+  novos pegam os dois primeiros.
 - O corredor longo teve de ser dividido em 3 zonas porque o assado apaga **por
   zona**: com uma zona só, apagar uma lâmpada escureceria 70 m. Dividi pelo plano;
   uma zona de 24 m ainda perde um terço da luz quando uma das suas lâmpadas apaga.
@@ -214,8 +238,7 @@ com linha de visão. Subir energia e alcance **aumenta onde Miguel é visto**:
 - **3 Informática** (16,8): 0,75 → 1,2 e alcance 4,5 → 5,5: a sala inteira
   passa a contar como iluminada para quem pega a bolsa.
 - **Corredor da cantina** (88,25) e (88,14): 0,9 → 1,3 (+44%), alcance 7,5.
-- **3 Enfermagem**: não mudou para a percepção (lâmpada apagada). O luar assado
-  é só visual.
+- **3 Enfermagem**: não mudou (lâmpada apagada, sala fora do assado).
 
 Não joguei esse trecho com cultistas ativos. Se você preferir o visual sem o peso
 na furtividade, dá para manter o assado e baixar só a energia que a percepção lê.

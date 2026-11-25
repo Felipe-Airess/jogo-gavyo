@@ -18,16 +18,18 @@ func run() -> void:
  var inf:=-1
  for i in LA.ZONAS.size():
   if LA.ZONAS[i]["nome"]=="informatica3": inf=i
- check(inf>=0 and LA.ZONAS[inf]["caixa"].is_equal_approx(LA.caixa(Vector2i(13,5),Vector2i(19,10),1)) and LA.ZONAS[inf]["trecho"]==2,"zona por c0/c1 (informatica3) passa pelo montador de ZONAS com a caixa certa")
+ check(inf>=0 and LA.ZONAS[inf]["caixa"].is_equal_approx(LA.caixa(Vector2i(13,5),Vector2i(20,11),1)) and LA.ZONAS[inf]["trecho"]==2,"zona por c0/c1 (informatica3) passa pelo montador de ZONAS com a caixa certa")
  var game=load("res://capitulo1/main.tscn").instantiate(); root.add_child(game)
  game.begin(); game.end_intro(); game.set_physics_process(false)
  for i in 3: await process_frame
  var s=game.school
  # Cobertura da rota do trecho 2 (célula, andar) -> zona de trecho 1 ou 2.
  # (90,43,0) cai na cozinha (trecho 1): os fundos da cantina estão dentro dela.
- for r in [[90,43,0],[88,30,1],[55,13,1],[10,12,1],[15,7,1],[8,7,1]]:
+ for r in [[90,43,0],[88,30,1],[55,13,1],[10,12,1],[15,7,1],[19,12,1],[19,13,1]]:
   var z:=LA.zona_de(s.cel(r[0],r[1],r[2]*s.LEVEL+1.0))
   check(z>=0 and LA.ZONAS[z]["trecho"]<=2,"rota (%d,%d,andar %d) cai numa zona assada (%s)"%[r[0],r[1],r[2],LA.ZONAS[z]["nome"] if z>=0 else "nenhuma"])
+ # 3 Enfermagem (8,7,1) NÃO está em zona de propósito: a sala da lousa fica escura (senha exige lanterna).
+ check(LA.zona_de(s.cel(8,7,s.LEVEL+1.0))<0,"3 Enfermagem (8,7,1) fica fora de qualquer zona assada")
  # Apagão de corredor: a lâmpada de (76,13,1) e a de (28,13,1) não podem cair na mesma zona.
  var z76:=LA.zona_de(s.cel(76,13,s.LEVEL+2.7)); var z28:=LA.zona_de(s.cel(28,13,s.LEVEL+2.7))
  check(z76>=0 and z28>=0 and z76!=z28,"corredor longo dividido: (76,13,1) e (28,13,1) em zonas diferentes")
@@ -46,6 +48,16 @@ func run() -> void:
   if k==Vector3i(8,8,1): l8=item["luz"]
  check(l16!=null and is_equal_approx(l16.light_energy,1.2) and is_equal_approx(l16.omni_range,5.5),"compor() aplicou AJUSTES de cima: (16,8,1) energia 1.2 alcance 5.5")
  check(l8!=null and not l8.visible and l8.light_energy<=0.0 and not LA.lampadas_assadas(s).any(func(a):return a["luz"]==l8),"lâmpada da 3 Enfermagem (8,8,1) continua apagada e fora do assado")
+ # Todo AJUSTES "fixa" com energia tem de estar de fato no assado; "dinamica" não.
+ var assadas0: Array=LA.lampadas_assadas(s)
+ for item in s.lampadas:
+  var luz0: OmniLight3D=item["luz"]
+  var k0:=LA.chave_ajuste(s,luz0)
+  if not LA.AJUSTES.has(k0): continue
+  var aj: Dictionary=LA.AJUSTES[k0]
+  var esta:=assadas0.any(func(a):return a["luz"]==luz0)
+  if aj.get("fixa",false) and aj.has("energia"): check(esta,"AJUSTES fixa %s está no assado"%k0)
+  if aj.get("dinamica",false): check(not esta and (luz0.light_cull_mask & LA.CAMADA)!=0,"AJUSTES dinamica %s fora do assado e ainda ilumina a camada assada"%k0)
  check(s.luz_assada!=null,"arquivo assado casa com o mapa e os modelos atuais (senão: rodar tools/luz_assada/assar.gd)")
  if s.luz_assada==null:
   print("LUZ_ASSADA: %d passed, %d failed"%[passed,failed]); quit(1); return

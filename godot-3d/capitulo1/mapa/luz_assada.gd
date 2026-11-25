@@ -30,14 +30,20 @@ const ZONAS_FONTE:=[
  {"nome":"cozinha","caixa":AABB(Vector3(28.5,-.2,-.399),Vector3(24.0,3.54,9.899)),"trecho":1},
  # Trecho 2 (25/11): fundos da cantina e subida até a bolsa. O corredor longo é
  # dividido em 3 para que o apagão de uma lâmpada não escureça os 70 m.
+ # ATENÇÃO c1: caixa() cobre de c0-.4 até c1+.4 em coordenadas de célula, mas a
+ # célula c1 vai até c1+1. Para a zona alcançar a parede do fundo (meio da parede),
+ # c1 abaixo é a ÚLTIMA CÉLULA + 1. Vizinhas se sobrepõem (sem vão de 0,2 m onde
+ # lâmpada ou parede ficaria sem zona); zona_de vale a primeira da lista.
+ # fundos_cantina fica inteira dentro da cozinha (índice 2, vem antes): zona_de nunca
+ # a devolve e ela não guarda geometria. Fica só como registro do trecho.
  {"nome":"fundos_cantina","c0":Vector2i(86,41),"c1":Vector2i(94,45),"andar":0,"trecho":2},
- {"nome":"corredor_cantina_cima","c0":Vector2i(87,15),"c1":Vector2i(89,38),"andar":1,"trecho":2},
- {"nome":"corredor_longo_leste","c0":Vector2i(68,12),"c1":Vector2i(89,14),"andar":1,"trecho":2},
- {"nome":"corredor_longo_meio","c0":Vector2i(44,12),"c1":Vector2i(67,14),"andar":1,"trecho":2},
- {"nome":"corredor_longo_oeste","c0":Vector2i(20,12),"c1":Vector2i(43,14),"andar":1,"trecho":2},
- {"nome":"corredor_oeste","c0":Vector2i(5,12),"c1":Vector2i(18,13),"andar":1,"trecho":2},
- {"nome":"informatica3","c0":Vector2i(13,5),"c1":Vector2i(19,10),"andar":1,"trecho":2},
- {"nome":"enfermagem3","c0":Vector2i(5,5),"c1":Vector2i(11,10),"andar":1,"trecho":2},
+ {"nome":"corredor_cantina_cima","c0":Vector2i(87,14),"c1":Vector2i(90,39),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_leste","c0":Vector2i(68,12),"c1":Vector2i(90,15),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_meio","c0":Vector2i(44,12),"c1":Vector2i(68,15),"andar":1,"trecho":2},
+ {"nome":"corredor_longo_oeste","c0":Vector2i(20,12),"c1":Vector2i(44,15),"andar":1,"trecho":2},
+ {"nome":"corredor_oeste","c0":Vector2i(5,12),"c1":Vector2i(20,14),"andar":1,"trecho":2},
+ {"nome":"informatica3","c0":Vector2i(13,5),"c1":Vector2i(20,11),"andar":1,"trecho":2},
+ # 3 Enfermagem (5,5)-(11,10) NÃO é zona: a sala da lousa continua escura (a senha exige a lanterna).
 ]
 static func _montar_zonas() -> Array:
  var r: Array=[]

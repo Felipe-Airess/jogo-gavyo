@@ -3,51 +3,44 @@
 	"grupos": [
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 581,
-			"triangulos_fonte": 17,
-			"vertices": 402,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 589,
-			"triangulos_fonte": 21,
-			"vertices": 421,
+			"triangulos": 733,
+			"triangulos_fonte": 27,
+			"vertices": 526,
 			"zona": "corredor_oeste"
 		},
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 576,
-			"triangulos_fonte": 16,
-			"vertices": 400,
+			"triangulos": 1263,
+			"triangulos_fonte": 43,
+			"vertices": 895,
 			"zona": "informatica3"
 		},
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 1304,
-			"triangulos_fonte": 58,
-			"vertices": 940,
+			"triangulos": 2210,
+			"triangulos_fonte": 102,
+			"vertices": 1567,
 			"zona": "corredor_longo_oeste"
 		},
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 1037,
-			"triangulos_fonte": 41,
-			"vertices": 702,
+			"triangulos": 2106,
+			"triangulos_fonte": 98,
+			"vertices": 1449,
 			"zona": "corredor_longo_meio"
 		},
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 957,
-			"triangulos_fonte": 29,
-			"vertices": 640,
+			"triangulos": 2011,
+			"triangulos_fonte": 71,
+			"vertices": 1343,
 			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "blockout_parede|ffffffff|32x32|10",
-			"triangulos": 1400,
-			"triangulos_fonte": 52,
-			"vertices": 1014,
+			"triangulos": 2810,
+			"triangulos_fonte": 110,
+			"vertices": 2007,
 			"zona": "corredor_cantina_cima"
 		},
 		{
@@ -59,9 +52,16 @@
 		},
 		{
 			"material": "blockout_meia|ffffffff|32x32|10",
-			"triangulos": 56,
-			"triangulos_fonte": 4,
-			"vertices": 48,
+			"triangulos": 196,
+			"triangulos_fonte": 14,
+			"vertices": 168,
+			"zona": "corredor_oeste"
+		},
+		{
+			"material": "blockout_meia|ffffffff|32x32|10",
+			"triangulos": 182,
+			"triangulos_fonte": 22,
+			"vertices": 166,
 			"zona": "corredor_longo_oeste"
 		},
 		{
@@ -73,9 +73,23 @@
 		},
 		{
 			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 60,
+			"triangulos_fonte": 4,
+			"vertices": 50,
+			"zona": "informatica3"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
 			"triangulos": 8,
 			"triangulos_fonte": 8,
 			"vertices": 16,
+			"zona": "corredor_longo_meio"
+		},
+		{
+			"material": "blockout_porta|ffffffff|32x32|10",
+			"triangulos": 28,
+			"triangulos_fonte": 28,
+			"vertices": 48,
 			"zona": "corredor_longo_leste"
 		},
 		{
@@ -87,9 +101,9 @@
 		},
 		{
 			"material": "blockout_porta|ffffffff|32x32|10",
-			"triangulos": 14,
-			"triangulos_fonte": 14,
-			"vertices": 24,
+			"triangulos": 28,
+			"triangulos_fonte": 28,
+			"vertices": 48,
 			"zona": "corredor_cantina_cima"
 		},
 		{
@@ -108,87 +122,87 @@
 		},
 		{
 			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 564,
-			"triangulos_fonte": 132,
-			"vertices": 564,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 564,
-			"triangulos_fonte": 132,
-			"vertices": 564,
+			"triangulos": 781,
+			"triangulos_fonte": 193,
+			"vertices": 811,
 			"zona": "informatica3"
 		},
 		{
 			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 336,
-			"triangulos_fonte": 84,
-			"vertices": 350,
+			"triangulos": 531,
+			"triangulos_fonte": 198,
+			"vertices": 711,
 			"zona": "corredor_oeste"
 		},
 		{
 			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 1084,
-			"triangulos_fonte": 247,
-			"vertices": 1088,
+			"triangulos": 1301,
+			"triangulos_fonte": 401,
+			"vertices": 1526,
 			"zona": "corredor_longo_oeste"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 564,
-			"triangulos_fonte": 132,
-			"vertices": 564,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 564,
-			"triangulos_fonte": 132,
-			"vertices": 564,
+			"triangulos": 781,
+			"triangulos_fonte": 193,
+			"vertices": 811,
 			"zona": "informatica3"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 336,
-			"triangulos_fonte": 84,
-			"vertices": 350,
+			"triangulos": 531,
+			"triangulos_fonte": 198,
+			"vertices": 711,
 			"zona": "corredor_oeste"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 1084,
-			"triangulos_fonte": 247,
-			"vertices": 1088,
+			"triangulos": 1301,
+			"triangulos_fonte": 401,
+			"vertices": 1526,
 			"zona": "corredor_longo_oeste"
 		},
 		{
 			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 1104,
-			"triangulos_fonte": 240,
-			"vertices": 1082,
+			"triangulos": 1344,
+			"triangulos_fonte": 408,
+			"vertices": 1588,
 			"zona": "corredor_longo_meio"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 1104,
-			"triangulos_fonte": 240,
-			"vertices": 1082,
+			"triangulos": 1344,
+			"triangulos_fonte": 408,
+			"vertices": 1588,
 			"zona": "corredor_longo_meio"
 		},
 		{
 			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 692,
-			"triangulos_fonte": 152,
-			"vertices": 686,
+			"triangulos": 807,
+			"triangulos_fonte": 231,
+			"vertices": 929,
 			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 692,
-			"triangulos_fonte": 152,
-			"vertices": 686,
+			"triangulos": 807,
+			"triangulos_fonte": 231,
+			"vertices": 929,
 			"zona": "corredor_longo_leste"
+		},
+		{
+			"material": "blockout_azulejo|ffffffff|32x32|10",
+			"triangulos": 154,
+			"triangulos_fonte": 61,
+			"vertices": 222,
+			"zona": "corredor_cantina_cima"
+		},
+		{
+			"material": "blockout_teto|ffffffff|32x32|10",
+			"triangulos": 47,
+			"triangulos_fonte": 32,
+			"vertices": 104,
+			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "blockout_teto|ffffffff|32x32|10",
@@ -219,101 +233,73 @@
 			"zona": "cozinha"
 		},
 		{
-			"material": "blockout_azulejo|ffffffff|32x32|10",
-			"triangulos": 88,
-			"triangulos_fonte": 16,
-			"vertices": 84,
-			"zona": "corredor_cantina_cima"
-		},
-		{
-			"material": "blockout_teto|ffffffff|32x32|10",
-			"triangulos": 20,
-			"triangulos_fonte": 8,
-			"vertices": 30,
-			"zona": "corredor_cantina_cima"
-		},
-		{
 			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
-			"triangulos": 156,
-			"triangulos_fonte": 22,
-			"vertices": 136,
+			"triangulos": 382,
+			"triangulos_fonte": 54,
+			"vertices": 316,
 			"zona": "corredor_oeste"
 		},
 		{
 			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
-			"triangulos": 350,
-			"triangulos_fonte": 50,
-			"vertices": 289,
+			"triangulos": 632,
+			"triangulos_fonte": 90,
+			"vertices": 513,
 			"zona": "corredor_longo_oeste"
 		},
 		{
 			"material": "revestimento_verde|ffffffff|32x32|02",
-			"triangulos": 386,
-			"triangulos_fonte": 22,
-			"vertices": 245,
+			"triangulos": 466,
+			"triangulos_fonte": 54,
+			"vertices": 305,
 			"zona": "corredor_oeste"
 		},
 		{
 			"material": "revestimento_verde|ffffffff|32x32|02",
-			"triangulos": 778,
-			"triangulos_fonte": 50,
-			"vertices": 460,
+			"triangulos": 1494,
+			"triangulos_fonte": 90,
+			"vertices": 866,
 			"zona": "corredor_longo_oeste"
 		},
 		{
 			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
-			"triangulos": 336,
-			"triangulos_fonte": 48,
-			"vertices": 267,
+			"triangulos": 672,
+			"triangulos_fonte": 96,
+			"vertices": 534,
 			"zona": "corredor_longo_meio"
 		},
 		{
 			"material": "revestimento_verde|ffffffff|32x32|02",
-			"triangulos": 864,
-			"triangulos_fonte": 48,
-			"vertices": 488,
+			"triangulos": 1728,
+			"triangulos_fonte": 96,
+			"vertices": 976,
 			"zona": "corredor_longo_meio"
 		},
 		{
 			"material": "revestimento_azulejo|ffffffff|32x32|02",
-			"triangulos": 264,
-			"triangulos_fonte": 24,
-			"vertices": 172,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "revestimento_reboco|ffffffff|32x32|02",
-			"triangulos": 268,
-			"triangulos_fonte": 24,
-			"vertices": 174,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "revestimento_azulejo|ffffffff|32x32|02",
-			"triangulos": 264,
-			"triangulos_fonte": 24,
-			"vertices": 172,
+			"triangulos": 528,
+			"triangulos_fonte": 48,
+			"vertices": 349,
 			"zona": "informatica3"
 		},
 		{
 			"material": "revestimento_reboco|ffffffff|32x32|02",
-			"triangulos": 268,
-			"triangulos_fonte": 24,
-			"vertices": 174,
+			"triangulos": 528,
+			"triangulos_fonte": 48,
+			"vertices": 349,
 			"zona": "informatica3"
 		},
 		{
 			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
-			"triangulos": 308,
-			"triangulos_fonte": 44,
-			"vertices": 245,
+			"triangulos": 604,
+			"triangulos_fonte": 86,
+			"vertices": 483,
 			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "revestimento_verde|ffffffff|32x32|02",
-			"triangulos": 792,
-			"triangulos_fonte": 44,
-			"vertices": 448,
+			"triangulos": 1540,
+			"triangulos_fonte": 86,
+			"vertices": 880,
 			"zona": "corredor_longo_leste"
 		},
 		{
@@ -346,16 +332,16 @@
 		},
 		{
 			"material": "revestimento_verde_escuro|ffffffff|32x32|02",
-			"triangulos": 436,
-			"triangulos_fonte": 56,
-			"vertices": 326,
+			"triangulos": 830,
+			"triangulos_fonte": 106,
+			"vertices": 623,
 			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "revestimento_verde|ffffffff|32x32|02",
-			"triangulos": 880,
-			"triangulos_fonte": 56,
-			"vertices": 555,
+			"triangulos": 1658,
+			"triangulos_fonte": 106,
+			"vertices": 1049,
 			"zona": "corredor_cantina_cima"
 		},
 		{
@@ -363,21 +349,7 @@
 			"triangulos": 128,
 			"triangulos_fonte": 12,
 			"vertices": 108,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "|ccccc4ff||00",
-			"triangulos": 128,
-			"triangulos_fonte": 12,
-			"vertices": 108,
 			"zona": "informatica3"
-		},
-		{
-			"material": "|8c8f94ff||00",
-			"triangulos": 104,
-			"triangulos_fonte": 60,
-			"vertices": 129,
-			"zona": "enfermagem3"
 		},
 		{
 			"material": "|8c8f94ff||00",
@@ -391,21 +363,7 @@
 			"triangulos": 12,
 			"triangulos_fonte": 12,
 			"vertices": 24,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "|1a2e73ff||00",
-			"triangulos": 12,
-			"triangulos_fonte": 12,
-			"vertices": 24,
 			"zona": "informatica3"
-		},
-		{
-			"material": "|0f0f12ff||00",
-			"triangulos": 12,
-			"triangulos_fonte": 12,
-			"vertices": 24,
-			"zona": "enfermagem3"
 		},
 		{
 			"material": "|0f0f12ff||00",
@@ -419,21 +377,7 @@
 			"triangulos": 12,
 			"triangulos_fonte": 12,
 			"vertices": 24,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "|4d4d52ff||00",
-			"triangulos": 12,
-			"triangulos_fonte": 12,
-			"vertices": 24,
 			"zona": "informatica3"
-		},
-		{
-			"material": "madeira_clara|cebc9eff||02",
-			"triangulos": 792,
-			"triangulos_fonte": 792,
-			"vertices": 1728,
-			"zona": "enfermagem3"
 		},
 		{
 			"material": "madeira_clara|cebc9eff||02",
@@ -444,24 +388,10 @@
 		},
 		{
 			"material": "metal_cinza|a2a6aaff||02",
-			"triangulos": 2256,
-			"triangulos_fonte": 2256,
-			"vertices": 4032,
-			"zona": "enfermagem3"
-		},
-		{
-			"material": "metal_cinza|a2a6aaff||02",
 			"triangulos": 376,
 			"triangulos_fonte": 376,
 			"vertices": 672,
 			"zona": "informatica3"
-		},
-		{
-			"material": "borda_escura|766c61ff||02",
-			"triangulos": 72,
-			"triangulos_fonte": 72,
-			"vertices": 144,
-			"zona": "enfermagem3"
 		},
 		{
 			"material": "borda_escura|766c61ff||02",
@@ -528,23 +458,23 @@
 		},
 		{
 			"material": "madeira_clara|cebc9eff||02",
-			"triangulos": 1099,
-			"triangulos_fonte": 1099,
-			"vertices": 2415,
+			"triangulos": 1452,
+			"triangulos_fonte": 1452,
+			"vertices": 3168,
 			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "metal_cinza|a2a6aaff||02",
-			"triangulos": 3090,
-			"triangulos_fonte": 3090,
-			"vertices": 5537,
+			"triangulos": 4136,
+			"triangulos_fonte": 4136,
+			"vertices": 7392,
 			"zona": "corredor_cantina_cima"
 		},
 		{
 			"material": "borda_escura|766c61ff||02",
-			"triangulos": 95,
-			"triangulos_fonte": 95,
-			"vertices": 195,
+			"triangulos": 132,
+			"triangulos_fonte": 132,
+			"vertices": 264,
 			"zona": "corredor_cantina_cima"
 		},
 		{
@@ -723,11 +653,25 @@
 			"zona": "refeitorio"
 		},
 		{
+			"material": "REF_Pintura_verde_atual|ffffffff|256x256|02",
+			"triangulos": 4,
+			"triangulos_fonte": 4,
+			"vertices": 10,
+			"zona": "corredor_longo_leste"
+		},
+		{
 			"material": "REF_Granilite_concreto|ffffffff|256x256|02",
 			"triangulos": 12857,
 			"triangulos_fonte": 8216,
 			"vertices": 13841,
 			"zona": "refeitorio"
+		},
+		{
+			"material": "REF_Granilite_concreto|ffffffff|256x256|02",
+			"triangulos": 75,
+			"triangulos_fonte": 75,
+			"vertices": 129,
+			"zona": "corredor_longo_leste"
 		},
 		{
 			"material": "REF_Aco_verde_gasto|ffffffff|256x256|02",
@@ -1040,6 +984,20 @@
 			"zona": "corredor_cantina_cima"
 		},
 		{
+			"alcance": 7.5,
+			"celula": [
+				88,
+				14
+			],
+			"cor": [
+				0.740000009536743,
+				0.790000021457672,
+				0.800000011920929
+			],
+			"energia": 1.29999995231628,
+			"zona": "corredor_cantina_cima"
+		},
+		{
 			"alcance": 8.0,
 			"celula": [
 				76,
@@ -1110,7 +1068,7 @@
 			"zona": "cozinha"
 		}
 	],
-	"malhas": 124,
+	"malhas": 116,
 	"parametros": {
 		"ceu_energia": 0.55,
 		"lua_dir": [
@@ -1125,9 +1083,9 @@
 		"raios_por_ponto": 32,
 		"reflexo": 0.5
 	},
-	"pontos_calculados": 184256,
-	"raios": 6535232,
-	"segundos": 259.644,
-	"triangulos": 150042,
-	"vertices": 195350
+	"pontos_calculados": 187790,
+	"raios": 6702487,
+	"segundos": 236.176,
+	"triangulos": 158927,
+	"vertices": 201395
 }
