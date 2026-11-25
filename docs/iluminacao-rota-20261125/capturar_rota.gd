@@ -17,6 +17,9 @@ func _initialize() -> void:
  # Janela em primeiro plano e sempre por cima: oculta, o macOS estrangula os quadros e a captura trava.
  if DisplayServer.get_name()!="headless":
   DisplayServer.window_set_position(Vector2i(40,60))
+  # Sem vsync nem teto de FPS: com 60 Hz fixos, 200 -> 70 FPS apareceria como 60 -> 60.
+  DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+  Engine.max_fps=0
   DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP,true)
   DisplayServer.window_move_to_foreground()
  call_deferred("run")
@@ -33,6 +36,7 @@ func shot(game,nome: String) -> void:
  t0=Time.get_ticks_msec()
  while Time.get_ticks_msec()-t0<1000:
   await process_frame
+  if game.celular.aberto: game.celular.fechar()
   quadros+=1
  var ms:=Time.get_ticks_msec()-t0
  await RenderingServer.frame_post_draw
@@ -42,8 +46,8 @@ func shot(game,nome: String) -> void:
  var dc:=int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
  var pr:=int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
  var fps:=float(quadros)*1000.0/float(ms)
- info.append("%s\tdesenhos=%d\tprimitivas=%d\tfps=%.1f"%[nome,dc,pr,fps])
- print("CAPTURA ",arq," desenhos=",dc," primitivas=",pr," fps=",fps)
+ info.append("%s\tdesenhos=%d\tprimitivas=%d\tfps=%.1f\tms_quadro=%.2f"%[nome,dc,pr,fps,float(ms)/float(quadros)])
+ print("CAPTURA ",arq," desenhos=",dc," primitivas=",pr," fps=",fps," ms_quadro=",float(ms)/float(quadros))
 
 ## Câmera livre; andar 0 = térreo, 1 = andar de cima. Miguel escondido.
 func olho(game,nome: String,andar: int,de: Vector2,para: Vector2,altura:=1.6,alvo_y:=1.3) -> void:
@@ -61,6 +65,9 @@ func olho(game,nome: String,andar: int,de: Vector2,para: Vector2,altura:=1.6,alv
  game.player.visible=true
 
 ## Igual a olho(), com o celular aceso como no jogo (L): a lanterna sai da câmera.
+## Atenção: no Compatibility as paredes/lousa (malhas mescladas, 8 luzes por objeto) não
+## recebem a lanterna nem no jogo; ela só aparece nas carteiras, no chão e nos objetos soltos.
+## Por isso o quadro 10/11 inclui as carteiras na parte de baixo.
 func olho_lanterna(game,nome: String,andar: int,de: Vector2,para: Vector2,altura:=1.6,alvo_y:=1.3) -> void:
  var s=game.school
  var y0: float=float(andar)*s.LEVEL
@@ -73,11 +80,14 @@ func olho_lanterna(game,nome: String,andar: int,de: Vector2,para: Vector2,altura
  cam.global_position=s.cel(de.x,de.y,y0+altura)
  cam.look_at(s.cel(para.x,para.y,y0+alvo_y),Vector3.UP)
  game.bag_found=true; game.phone_light=true
- game.player.position=s.cel(de.x,de.y,y0)
+ # Miguel (escondido) fica a <5 m da lousa para a senha aparecer, como no jogo.
+ var perto:=de.lerp(para,.4)
+ game.player.position=s.cel(perto.x,perto.y,y0)
  game.flashlight.light_energy=game.flashlight.get_meta("energia",game.flashlight.light_energy)
  game.flashlight.visible=true
- game.flashlight.global_position=cam.global_position
- game.flashlight.look_at(s.cel(para.x,para.y,y0+alvo_y))
+ # Sai do celular na mão (um pouco abaixo e à direita do olho), como na terceira pessoa do jogo.
+ game.flashlight.global_position=cam.global_transform*Vector3(.25,-.55,-.25)
+ game.flashlight.look_at(s.cel(para.x,para.y,y0+alvo_y-.3))
  game.fluxo.atualizar_lousa()
  await shot(game,nome)
  game.bag_found=false; game.phone_light=false
@@ -118,8 +128,8 @@ func run() -> void:
  await olho(game,"07-corredor-oeste-porta-informatica",1,Vector2(20.0,12.9),Vector2(16.5,11.0))
  await olho(game,"08-informatica-porta-bolsa",1,Vector2(16.5,10.3),Vector2(15.0,7.0),1.6,1.0)
  await olho(game,"09-informatica-fundo-porta",1,Vector2(16.5,5.3),Vector2(16.5,11.0))
- await olho(game,"10-enfermagem-lousa-sem-lanterna",1,Vector2(7.5,8.4),Vector2(7.0,4.7),1.6,1.65)
- await olho_lanterna(game,"11-enfermagem-lousa-com-lanterna",1,Vector2(7.5,8.4),Vector2(7.0,4.7),1.6,1.65)
+ await olho(game,"10-enfermagem-lousa-sem-lanterna",1,Vector2(7.5,9.6),Vector2(7.0,4.7),1.6,1.0)
+ await olho_lanterna(game,"11-enfermagem-lousa-com-lanterna",1,Vector2(7.5,9.6),Vector2(7.0,4.7),1.6,1.0)
  # Pátio de química e ritual.
  await olho(game,"12-pe-da-escada-patio",0,Vector2(29.5,9.5),Vector2(36.5,6.5))
  await olho(game,"13-patio-ritual-cultistas",0,Vector2(30.5,3.6),Vector2(36.5,6.5),1.6,1.2)

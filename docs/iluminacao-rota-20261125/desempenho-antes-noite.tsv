@@ -1,16 +1,16 @@
-01-porta-fundos-cantina	desenhos=191	primitivas=68056	fps=57.5
-02-fundos-parede-escalada	desenhos=161	primitivas=66064	fps=57.5
-03-corredor-cantina-em-cima	desenhos=447	primitivas=201539	fps=60.9
-04-corredor-longo-x88-oeste	desenhos=559	primitivas=205199	fps=57.0
-05-corredor-longo-x55-oeste	desenhos=482	primitivas=103461	fps=60.6
-06-corredor-longo-x25-oeste	desenhos=156	primitivas=33024	fps=57.4
-07-corredor-oeste-porta-informatica	desenhos=124	primitivas=25770	fps=60.0
-08-informatica-porta-bolsa	desenhos=77	primitivas=18610	fps=57.6
-09-informatica-fundo-porta	desenhos=404	primitivas=106843	fps=60.0
-10-enfermagem-lousa-sem-lanterna	desenhos=50	primitivas=17398	fps=57.4
-11-enfermagem-lousa-com-lanterna	desenhos=50	primitivas=17410	fps=57.4
-12-pe-da-escada-patio	desenhos=494	primitivas=139853	fps=60.1
-13-patio-ritual-cultistas	desenhos=777	primitivas=202808	fps=53.1
-14-patio-agachado-atras-do-bloco	desenhos=215	primitivas=43065	fps=59.9
-15-passagem-v-para-portao	desenhos=97	primitivas=20100	fps=56.9
-16-portao-olhando-de-volta	desenhos=692	primitivas=211204	fps=60.6
+01-porta-fundos-cantina	desenhos=191	primitivas=68056	fps=119.6	ms_quadro=8.36
+02-fundos-parede-escalada	desenhos=161	primitivas=66064	fps=130.5	ms_quadro=7.66
+03-corredor-cantina-em-cima	desenhos=447	primitivas=201539	fps=78.5	ms_quadro=12.75
+04-corredor-longo-x88-oeste	desenhos=559	primitivas=205199	fps=65.0	ms_quadro=15.38
+05-corredor-longo-x55-oeste	desenhos=482	primitivas=103461	fps=87.0	ms_quadro=11.50
+06-corredor-longo-x25-oeste	desenhos=156	primitivas=33024	fps=116.5	ms_quadro=8.58
+07-corredor-oeste-porta-informatica	desenhos=124	primitivas=25770	fps=122.3	ms_quadro=8.18
+08-informatica-porta-bolsa	desenhos=77	primitivas=18610	fps=148.3	ms_quadro=6.74
+09-informatica-fundo-porta	desenhos=404	primitivas=106843	fps=75.8	ms_quadro=13.20
+10-enfermagem-lousa-sem-lanterna	desenhos=52	primitivas=17422	fps=130.8	ms_quadro=7.64
+11-enfermagem-lousa-com-lanterna	desenhos=52	primitivas=17434	fps=168.0	ms_quadro=5.95
+12-pe-da-escada-patio	desenhos=494	primitivas=139853	fps=69.9	ms_quadro=14.31
+13-patio-ritual-cultistas	desenhos=777	primitivas=202808	fps=50.7	ms_quadro=19.73
+14-patio-agachado-atras-do-bloco	desenhos=215	primitivas=43065	fps=127.9	ms_quadro=7.82
+15-passagem-v-para-portao	desenhos=97	primitivas=20100	fps=156.1	ms_quadro=6.41
+16-portao-olhando-de-volta	desenhos=692	primitivas=211204	fps=45.9	ms_quadro=21.78
