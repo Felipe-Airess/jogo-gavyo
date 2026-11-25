@@ -676,7 +676,10 @@ func _marcas() -> void:
    var alca=box(Vector3(.15,.05,.12),bag_at+Vector3(0,.19,0),"metal",false)
    alca.reparent(bag)
   for v in g.celulas("&"): _armario(g,v,y)
-  for v in g.celulas("L"): _lamp(cel(v.x,v.y,y+2.9),Color(.95,.78,.5),6,.7)
+  for v in g.celulas("L"):
+   if n==0 and REFEITORIO_LAYOUT.AREA.has_point(v):
+    _lamp(cel(v.x,v.y,y+2.9),Color(.86,.90,.78),7.0,1.5)
+   else: _lamp(cel(v.x,v.y,y+2.9),Color(.95,.78,.5),6,.7)
   for seq in g.sequencias("G"):
    var a: Vector2i=seq["inicio"]
    var largura: float=seq["n"]

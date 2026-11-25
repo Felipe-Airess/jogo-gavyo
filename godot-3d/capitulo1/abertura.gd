@@ -28,6 +28,11 @@ var vultos: Array=[]
 var sol: SpotLight3D
 var noite:=false
 var luz_salva: Dictionary={}
+const INICIO_SERVICO:=18.5
+const FIM_SERVICO:=21.55
+const CUBA=preload("res://capitulo1/assets/modelos/refeitorio/cuba.glb")
+var cuba: Node3D
+var louca_dia: AudioStreamPlayer3D
 var legenda:=""
 var falante:=""
 var rotas: Dictionary={}
@@ -71,10 +76,21 @@ func start(owner_game: Node3D) -> void:
   var a: Vector3=sala+Vector3(-4.5-i*2.4,0,5.0+float(i%2))   # faixa de cimento ao sul do palco, ao fundo
   var b: Vector3=a+Vector3(-6.0 if i%2==0 else 6.0,0,0)
   game.add_child(v); v.setup(game,a,true); _figurante(v)
-  for mesh in v.model.find_children("*","MeshInstance3D",true,false):
+  # Os dois figurantes próximos conservam a roupa e o rosto no balcão.
+  for mesh in ([] if i<2 and s.has_node("UltimoTurno") else v.model.find_children("*","MeshInstance3D",true,false)):
    var m=StandardMaterial3D.new(); m.albedo_color=Color(.03,.03,.035); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
    mesh.material_override=m
   vultos.append({"ator":v,"a":a,"b":b,"vel":1.1+i*.12,"ida":true})
+ if s.has_node("UltimoTurno"):
+  for lamp in s.get_node("UltimoTurno").find_children("*","Light3D",true,false): lamp.hide()
+  cuba=CUBA.instantiate()
+  s.add_child(cuba)
+  cuba.position=s.cel(84.72,35,1.013)+Vector3(0,0,-.05)
+  louca_dia=AudioStreamPlayer3D.new()
+  louca_dia.stream=preload("res://capitulo1/assets/sons/gerados/louca_no_balcao.wav")
+  louca_dia.bus="CapituloEfeitos"; louca_dia.unit_size=4
+  cuba.add_child(louca_dia)
+  game.cozinha.cultista.visible=false
  # Feixe de sol no rosto (manhã) para o plano do cochilo.
  sol=SpotLight3D.new(); sol.light_color=Color(1,.86,.55); sol.light_energy=6.0
  sol.spot_range=4.0; sol.spot_angle=11.0; sol.visible=false
@@ -186,6 +202,7 @@ func tick(dt: float) -> bool:
    noite=true; sol.visible=false
    _trancar_sala_da_bolsa()
    _dia(false)
+   _encerrar_servico()
    for v in vultos: v["ator"].visible=false
  elif clock<ACORDA_FIM:
   if p.motion.requested!="novo/LayToIdle": p.start_action("levantar")
@@ -194,6 +211,22 @@ func tick(dt: float) -> bool:
  for v in vultos:
   var ator: CharacterBody3D=v["ator"]
   if not ator.visible: continue
+  if is_instance_valid(cuba) and v==vultos[0]:
+   ator.position=cuba.position+Vector3(0,-1.013,.43)
+   ator.face(cuba.position,1.0)
+   if clock-dt<INICIO_SERVICO and clock>=INICIO_SERVICO:
+    ator.start_action("novo/Interact",.85)
+    var ap: AnimationPlayer=cuba.find_children("*","AnimationPlayer",true,false)[0]
+    ap.play("Servir")
+   if clock-dt<INICIO_SERVICO+2.66 and clock>=INICIO_SERVICO+2.66: louca_dia.play()
+   ator.animate(dt)
+   continue
+  if is_instance_valid(cuba) and v==vultos[1] and clock>=INICIO_SERVICO and clock<FIM_SERVICO:
+   var passada:=clock-INICIO_SERVICO
+   ator.position=cuba.position+Vector3(2.9-passada*.99,-1.013,-1.16)
+   ator.face(ator.position+Vector3.LEFT,1.0)
+   ator.velocity=Vector3.LEFT*.99; ator.play("andaFrente"); ator.animate(dt)
+   continue
   var destino: Vector3=v["b"] if v["ida"] else v["a"]
   var dir: Vector3=destino-ator.position; dir.y=0
   if dir.length()<.3: v["ida"]=not v["ida"]; continue
@@ -241,6 +274,9 @@ func shot() -> Array:
  var p=game.player
  var head: Vector3=p.bone_point("Head")
  var peito: Vector3=p.position+Vector3.UP*1.15
+ if game.school.has_node("UltimoTurno") and ((clock>=INICIO_SERVICO and clock<FIM_SERVICO) or (clock>=DEITADO_FIM+CORTE_PRETO and clock<DEITADO_FIM+CORTE_PRETO+1.95)):
+  var escola=game.school
+  return [escola.cel(86.85,32.25,1.52),escola.cel(85.20,35,1.57),51.0]
  if clock<SAIDA_FIM:
   var porta=_porta("3 Informática")
   return _plano("saida",[porta+Vector3(2.6,1.55,2.0),porta+Vector3(-2.6,1.55,2.0),porta+Vector3(0,1.6,3.0)],p.position+Vector3.UP*1.2,52.0)
@@ -300,9 +336,18 @@ func _grade(aberta: bool) -> void:
  f.grade_pivo.rotation.y=PI*.5 if aberta else 0.0
  f.grade_corpo.collision_layer=0 if aberta else 1
 
+func _encerrar_servico() -> void:
+ if is_instance_valid(cuba):
+  for lamp in game.school.get_node("UltimoTurno").find_children("*","Light3D",true,false): lamp.show()
+  cuba.hide()
+  cuba.queue_free()
+  cuba=null
+  game.cozinha.cultista.visible=true
+
 func finish() -> void:
  if not active: return
  active=false
+ _encerrar_servico()
  _trancar_sala_da_bolsa()
  _dia(false)
  if is_instance_valid(felipe): felipe.queue_free()

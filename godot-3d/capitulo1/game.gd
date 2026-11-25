@@ -391,7 +391,7 @@ func end_intro() -> void:
    view.yaw=atan2(-to_door.x,-to_door.z)
    break
  player.face(player.position+view.direction())
- hud.say(objectives.text("fome"),7)
+ hud.say(objectives.text("fome").trim_prefix("[PROVISÓRIO] "),7)
 
 const ANDAR_MEDO:=.65   # com medo, o andar fica curvado e mais lento (U_AndarMedo)
 func _multiplicador_velocidade() -> float:
@@ -784,6 +784,7 @@ func _story_tick(dt: float) -> void:
   _snapshot()
   phase="laboratorio"; laboratorio.iniciar()
   return
+ if phase=="investigate" and cozinha!=null: cozinha.ouvir_do_refeitorio()
  if phase=="investigate" and cozinha!=null and cozinha.entrou() and checkpoint_safe():
   checkpoint_index=maxi(checkpoint_index,1); _snapshot()
   phase="cozinha"; cozinha.iniciar()

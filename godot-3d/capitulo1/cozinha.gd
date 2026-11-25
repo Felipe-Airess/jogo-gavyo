@@ -52,6 +52,8 @@ var bipe:=0.0
 var corte:=0.0
 var olhar:="perto"          # perto · desvirando · longe · virando
 var cantarolar: AudioStreamPlayer3D
+var louca: AudioStreamPlayer3D
+var louca_ouvida:=false
 var lampada: OmniLight3D
 var luz_fria: OmniLight3D
 var quase_feito:=false
@@ -75,6 +77,12 @@ func setup(owner_game: Node3D) -> void:
   var d: float=s.cel(v.x,v.y).distance_to(rotulo)
   if d<melhor: melhor=d; mesa=s.cel(v.x,v.y)
  _montar_lampada()
+ var balcao=s.get_node_or_null("UltimoTurno")
+ if balcao!=null:
+  louca=AudioStreamPlayer3D.new()
+  louca.stream=preload("res://capitulo1/assets/sons/gerados/louca_no_balcao.wav")
+  louca.bus="CapituloEfeitos"; louca.unit_size=4.0; louca.max_distance=12.0
+  balcao.add_child(louca); louca.position=Vector3(.6,.08,.3)
  # Coberturas ao longo da parede da porta, do batente até o canto.
  var dentro: Vector3=Vector3(porta.x,0,porta.z+.95)
  # Para longe da mesa: Miguel se afasta do cultista, colado na parede da porta.
@@ -123,6 +131,15 @@ func _montar_lampada() -> void:
  # Tábua com carne, osso e sangue (Blender, 10/11) no lugar das caixas vermelhas.
  var tabua: Node3D=TABUA.instantiate(); s.add_child(tabua)
  tabua.global_position=mesa+Vector3(0,s.KIT.BLOCO+.002,0); tabua.rotation.y=.25
+
+func ouvir_do_refeitorio() -> void:
+ if louca_ouvida or estado!="espera" or louca==null: return
+ var pos: Vector3=game.player.position
+ var delta: Vector3=pos-louca.global_position
+ # Só do lado do salão. O som termina antes de disputar a cena da porta.
+ if pos.y<1.0 and delta.z<-.8 and delta.length_squared()<49.0:
+  louca_ouvida=true
+  louca.play()
 
 func entrou() -> bool:
  return estado=="espera" and game.player.position.distance_to(porta)<1.7 and game.player.position.y<1.0
