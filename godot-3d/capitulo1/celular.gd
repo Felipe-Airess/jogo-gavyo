@@ -80,7 +80,10 @@ func abrir(qual:="inicio") -> void:
 
 func fechar() -> void:
  if not game.started: return
- if pausou: game.paused=false; pausou=false
+ # Fechar o celular sempre devolve o jogo, quem quer que tenha pausado (foco perdido,
+ # por exemplo): sem isso o [Esc] só abria/fechava o celular e o jogo ficava preso na pausa.
+ if pausou or (game.paused and not game.escape.active): game.paused=false
+ pausou=false
  aberto=false; lendo=""
  if game.touch==null and not game.qa_mode: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 

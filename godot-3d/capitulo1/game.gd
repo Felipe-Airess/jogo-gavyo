@@ -194,6 +194,15 @@ func _ready() -> void:
  if not qa_mode: add_child(preload("res://capitulo1/registro_partida.gd").new()) ## diagnóstico: CSV em work/godot/registros
  if "--capturar-capitulo" in OS.get_cmdline_user_args(): call_deferred("_capture")
 
+## Perder o foco da janela pausa (protótipo). No capítulo o [Esc] abre o celular, então
+## a pausa por foco aparece no app Opções: o jogador vê que está pausado e o [Esc] volta.
+func _notification(what: int) -> void:
+ if what!=NOTIFICATION_APPLICATION_FOCUS_OUT or not started or qa_mode: return
+ if celular==null or escape.active or walk_mode or player==null or player.dead: return
+ if not celular.aberto: celular.abrir()
+ celular.ir("opcoes")
+ paused=true; celular.pausou=true
+
 ## Ambiente/respiração sem equivalente permanecem. Efeitos usam o pacote importado.
 func _audio() -> void:
  sound=load("res://capitulo1/sons.gd").new(); add_child(sound); sound.setup(self)
