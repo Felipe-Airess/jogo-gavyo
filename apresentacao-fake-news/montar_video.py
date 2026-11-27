@@ -45,6 +45,8 @@ def fonte(arq, tam):
     return ImageFont.load_default()
 
 def run(cmd, **kw):
+    if cmd[0] == "ffmpeg": cmd = [cmd[0], "-nostdin"] + cmd[1:]
+    kw.setdefault("stdin", subprocess.DEVNULL)
     return subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kw)
 
 def duracao(arq):
@@ -77,7 +79,15 @@ def limpar(origem, destino, ruido, fator):
     f += ["loudnorm=I=-17:TP=-1.5:LRA=9", "aresample=48000"]
     run(["ffmpeg", "-y", "-i", str(origem), "-ac", "1", "-af", ",".join(f), "-c:a", "pcm_s16le", str(destino)])
 
+PIPER_DIR = Path(os.environ.get("PIPER_VOZES", "/tmp/piper"))
+PIPER_VOZ = {"felipe": "faber-medium", "sorriso": "cadu-medium", "passa_marcha": "jeff-medium", "bola": "edresson-low"}
 def voz_teste(quem, texto, destino, passo=0):
+    m = PIPER_DIR / f"pt_BR-{PIPER_VOZ[quem]}.onnx"
+    if m.exists():
+        try:
+            subprocess.run([sys.executable, "-m", "piper", "-m", str(m), "-f", str(destino), "--length-scale", "0.93"],
+                           input=texto.encode("utf-8"), check=True, capture_output=True); return
+        except Exception as e: print("piper falhou, usando espeak:", e)
     v, p, s = VOZES_TESTE[quem]
     run(["espeak-ng", "-v", v, "-p", str(p + passo), "-s", str(s), "-w", str(destino), texto])
 
