@@ -113,7 +113,7 @@ def preparar_audios(fator):
     return usado_teste
 
 # duração total prevista -> ajuste de ritmo (só se estourar)
-GAP, GAP_SLIDE, LEAD, FINAL = 0.32, 0.62, 0.55, 1.5
+GAP, GAP_SLIDE, LEAD, FINAL = 0.32, 0.62, 3.4, 4.2
 def linha_do_tempo():
     t = LEAD; prev = None
     for f in FALAS:
@@ -133,7 +133,7 @@ if total > LIMITE - 1.0 and not args.sem_ajuste_de_ritmo:
     usado_teste = preparar_audios(min(fator, 1.22)); total = linha_do_tempo()
 print(f"Duração total do vídeo: {total:.1f}s ({int(total//60)}:{int(total%60):02d})  {'<- DENTRO' if total <= LIMITE else '<- ESTOUROU 2 min'}")
 for f in FALAS: print(f"  {f['id']} {f['quem']:<13} slide {f['slide']}  {f['t0']:6.2f} -> {f['t1']:6.2f}  ({f['dur']:.1f}s)")
-RASCUNHO = usado_teste
+RASCUNHO = False  # versão final: sem marca de teste
 
 # ------------------------------------------------------------------ palavras e legenda
 def palavras(texto, t0, dur):
@@ -228,6 +228,8 @@ def loop(nome, tam):
 F_NOME = fonte("RobotoCondensed-Bold.ttf", 40)
 F_PEQ = fonte("RobotoCondensed-Bold.ttf", 22)
 F_NUM = fonte("RobotoCondensed-Bold.ttf", 78)
+F_GRANDE = fonte("RobotoCondensed-Bold.ttf", 120)
+F_SUB = fonte("RobotoCondensed-Medium.ttf", 44)
 F_TICK = fonte("RobotoCondensed-Bold.ttf", 22)
 
 def fundo_painel():
@@ -352,6 +354,7 @@ ImageDraw.Draw(_tk).text((0, 3), TICKER_TXT, font=F_TICK, fill=OURO_ESC + (190,)
 TICK = Image.new("RGBA", (_tk.width * 3, 34), (0, 0, 0, 0))
 for i in range(3): TICK.paste(_tk, (i * _tk.width, 0))
 
+VIGNETA = Image.radial_gradient("L").resize((W, H)).point(lambda v: 255 - int(max(0, v - 120) * 0.9))
 # ------------------------------------------------------------------ quadro
 def falante_em(t):
     atual = FALAS[0]
@@ -427,10 +430,33 @@ def quadro(t):
     fx = TICK.crop((off, 0, off + W, 34)); out.paste(fx.convert("RGB"), (0, H - 50), fx.getchannel("A"))
     if RASCUNHO:
         d.rounded_rectangle((W - 372, 6, W - 18, 40), 8, fill=(120, 30, 40)); d.text((W - 195, 23), "RASCUNHO · VOZ DE TESTE", font=F_PEQ, fill=(255, 255, 255), anchor="mm")
-    # --- abertura e fechamento
+    # --- vinheta suave
+    out = Image.composite(out, Image.new("RGB", (W, H), (0, 0, 0)), VIGNETA)
+    # --- cartão de abertura e de encerramento
     fim = total
-    if t < 0.55: out = Image.blend(Image.new("RGB", (W, H)), out, ease(t / 0.55))
-    if t > fim - 0.8: out = Image.blend(Image.new("RGB", (W, H)), out, ease((fim - t) / 0.8))
+    if t < LEAD:
+        a = 1.0 if t < LEAD - 1.0 else 1 - ease((t - (LEAD - 1.0)) / 1.0)
+        entra = ease(t / 0.9)
+        card = Image.new("RGBA", (W, H), (7, 10, 16, int(255 * a)))
+        txt = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d2 = ImageDraw.Draw(txt); al = int(255 * entra * (1 - ease((t - (LEAD - 1.0)) / 0.35))) if t > LEAD - 1.0 else int(255 * entra); dy = int((1 - entra) * 26)
+        d2.text((W // 2, 360 + dy), "TRABALHO ESCOLAR", font=F_PEQ, fill=OURO + (al,), anchor="mm")
+        d2.text((W // 2, 470 + dy), "FAKE NEWS NO BRASIL", font=F_GRANDE, fill=(255, 255, 255, al), anchor="mm")
+        d2.text((W // 2, 570 + dy), "quando um boato vira dano real", font=F_SUB, fill=(190, 200, 215, al), anchor="mm")
+        d2.rectangle((W // 2 - 90, 640, W // 2 + 90, 644), fill=OURO + (al,))
+        d2.text((W // 2, 720 + dy), "FELIPE  ·  SORRISO  ·  PASSA MARCHA  ·  BOLA", font=F_NOME, fill=OURO + (al,), anchor="mm")
+        card.alpha_composite(txt); out = out.convert("RGBA"); out.alpha_composite(card); out = out.convert("RGB")
+    if t > fim - FINAL:
+        u = ease((t - (fim - FINAL)) / 1.0); sai = ease((t - (fim - 0.9)) / 0.9)
+        card = Image.new("RGBA", (W, H), (7, 10, 16, int(240 * u)))
+        txt = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d2 = ImageDraw.Draw(txt); al = int(255 * u)
+        d2.text((W // 2, 400), "NA DÚVIDA,", font=F_GRANDE, fill=(255, 255, 255, al), anchor="mm")
+        d2.text((W // 2, 520), "NÃO COMPARTILHE.", font=F_GRANDE, fill=OURO + (al,), anchor="mm")
+        d2.rectangle((W // 2 - 90, 600, W // 2 + 90, 604), fill=OURO + (al,))
+        d2.text((W // 2, 670), "Verifique a fonte, a data e o contexto antes de repassar.", font=F_SUB, fill=(190, 200, 215, al), anchor="mm")
+        d2.text((W // 2, 790), "OBRIGADO!", font=F_NOME, fill=OURO + (al,), anchor="mm")
+        card.alpha_composite(txt); out = out.convert("RGBA"); out.alpha_composite(card); out = out.convert("RGB")
+        if sai > 0: out = Image.blend(out, Image.new("RGB", (W, H)), sai)
+    if t < 0.5: out = Image.blend(Image.new("RGB", (W, H)), out, ease(t / 0.5))
     return out
 
 # ------------------------------------------------------------------ áudio final
@@ -447,7 +473,16 @@ def montar_audio(destino):
         if FALAS[j]["slide"] != FALAS[j - 1]["slide"]:
             k = len(ent) // 2; ent += ["-i", str(SAIDA / "whoosh.wav")]; ms = max(0, int((FALAS[j]["t0"] - 0.55) * 1000))
             filtros.append(f"[{k}:a]adelay={ms}|{ms}[a{k}]"); mix.append(f"[a{k}]")
-    filtros.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.95,apad=whole_dur={total:.2f}[fim]")
+    filtros.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.95,apad=whole_dur={total:.2f},asplit=2[vox][chave]")
+    km = len(ent) // 2
+    # trilha: acorde sustentado (Lá menor) com leve pulsação grave, bem baixa, que abaixa quando alguém fala
+    ent += ["-f", "lavfi", "-i", f"sine=f=110:d={total:.2f}:r=48000", "-f", "lavfi", "-i", f"sine=f=220:d={total:.2f}:r=48000",
+            "-f", "lavfi", "-i", f"sine=f=261.63:d={total:.2f}:r=48000", "-f", "lavfi", "-i", f"sine=f=329.63:d={total:.2f}:r=48000",
+            "-f", "lavfi", "-i", f"sine=f=55:d={total:.2f}:r=48000"]
+    filtros.append(f"[{km}:a][{km+1}:a][{km+2}:a][{km+3}:a][{km+4}:a]amix=inputs=5:normalize=0,tremolo=f=0.18:d=0.45,"
+                   f"lowpass=f=900,volume=0.34,afade=t=in:d=2.5,afade=t=out:st={total-3.2:.2f}:d=3.2[mus]")
+    filtros.append("[mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=500[mduck]")
+    filtros.append("[vox][mduck]amix=inputs=2:normalize=0,alimiter=limit=0.95[fim]")
     run(["ffmpeg", "-y"] + ent + ["-filter_complex", ";".join(filtros), "-map", "[fim]", "-t", f"{total:.2f}", "-ar", "48000", "-c:a", "pcm_s16le", str(destino)])
 
 # ------------------------------------------------------------------ execução
