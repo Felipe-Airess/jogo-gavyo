@@ -1,0 +1,103 @@
+[
+ {
+  "modelo": "felipe",
+  "clipe": "Idle_Talking",
+  "nome": "felipe_fala",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "felipe",
+  "clipe": "Idle_No",
+  "nome": "felipe_nao",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "sorriso",
+  "clipe": "Idle_Talking",
+  "nome": "sorriso_fala",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "sorriso",
+  "clipe": "Idle_No",
+  "nome": "sorriso_nao",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "passa_marcha",
+  "clipe": "Idle_Talking",
+  "nome": "passa_marcha_fala",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "passa_marcha",
+  "clipe": "Idle_No",
+  "nome": "passa_marcha_nao",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "bola",
+  "clipe": "Idle_Talking",
+  "nome": "bola_fala",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "bola",
+  "clipe": "Idle_No",
+  "nome": "bola_nao",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "bola",
+  "clipe": "Idle_TalkingPhone",
+  "nome": "bola_celular",
+  "fps": 30,
+  "largura": 600,
+  "altura": 960,
+  "centro": 1.36,
+  "tamanho": 1.08
+ },
+ {
+  "modelo": "bola",
+  "clipe": "Idle",
+  "nome": "bola_retrato",
+  "fps": 30,
+  "largura": 480,
+  "altura": 540,
+  "centro": 1.5,
+  "tamanho": 0.62,
+  "quadro_unico": 0.4
+ }
+]

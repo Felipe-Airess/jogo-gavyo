@@ -1,0 +1,350 @@
+{
+ "titulo": "Fake news no Brasil: quando um boato vira dano real",
+ "falantes": {
+  "felipe": {
+   "nome": "FELIPE",
+   "modelo": "felipe"
+  },
+  "sorriso": {
+   "nome": "SORRISO",
+   "modelo": "sorriso"
+  },
+  "passa_marcha": {
+   "nome": "PASSA MARCHA",
+   "modelo": "passa_marcha"
+  },
+  "bola": {
+   "nome": "BOLA",
+   "modelo": "bola"
+  }
+ },
+ "falas": [
+  {
+   "id": "L01",
+   "quem": "felipe",
+   "slide": 1,
+   "texto": "Fala, pessoal! Fake news: quando um boato vira dano real."
+  },
+  {
+   "id": "L02",
+   "quem": "sorriso",
+   "slide": 2,
+   "texto": "Nem toda fake news é inventada. A fabricada é um fato criado do zero. A fora de contexto é um vídeo antigo como se fosse de hoje. E a de inteligência artificial usa voz e imagem falsas. Parecer verdadeiro não é ser verdadeiro.",
+   "cues": [
+    [
+     "Nem toda",
+     "tela"
+    ],
+    [
+     "A fabricada",
+     [
+      76,
+      220,
+      496,
+      608
+     ]
+    ],
+    [
+     "A fora de contexto",
+     [
+      515,
+      220,
+      936,
+      608
+     ]
+    ],
+    [
+     "E a de inteligência",
+     [
+      955,
+      220,
+      1376,
+      608
+     ]
+    ],
+    [
+     "Parecer verdadeiro",
+     [
+      80,
+      676,
+      1020,
+      722
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L03",
+   "quem": "passa_marcha",
+   "slide": 3,
+   "texto": "Isso não nasceu com as redes. Em 1994, acusações sem provas, amplificadas pela imprensa, fecharam a Escola Base. Em 2014, um boato de sequestro levou ao linchamento de Fabiane Maria de Jesus, uma inocente. Notícia rápida não substitui verificação.",
+   "cues": [
+    [
+     "Isso não",
+     "tela"
+    ],
+    [
+     "Em 1994",
+     [
+      78,
+      223,
+      719,
+      650
+     ]
+    ],
+    [
+     "Em 2014",
+     [
+      737,
+      223,
+      1378,
+      650
+     ]
+    ],
+    [
+     "Notícia rápida",
+     [
+      80,
+      690,
+      1378,
+      746
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L04",
+   "quem": "sorriso",
+   "slide": 4,
+   "texto": "Depois veio a escala: mensagens políticas enganosas no WhatsApp em 2018, e boatos sobre vacinas em 2020 e 2021.",
+   "cues": [
+    [
+     "Depois veio",
+     "tela"
+    ],
+    [
+     "mensagens políticas",
+     [
+      78,
+      214,
+      712,
+      740
+     ]
+    ],
+    [
+     "boatos sobre vacinas",
+     [
+      733,
+      214,
+      1376,
+      740
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L05",
+   "quem": "felipe",
+   "slide": 5,
+   "texto": "A mentira muda de forma, não de efeito: boatos nas enchentes do Rio Grande do Sul, a falsa taxação do Pix e deepfakes nas eleições de 2026. O risco cresce quando a mensagem parece urgente ou vem de uma autoridade.",
+   "cues": [
+    [
+     "A mentira",
+     "tela"
+    ],
+    [
+     "boatos nas enchentes",
+     [
+      78,
+      298,
+      485,
+      648
+     ]
+    ],
+    [
+     "a falsa taxação",
+     [
+      523,
+      298,
+      929,
+      648
+     ]
+    ],
+    [
+     "deepfakes",
+     [
+      967,
+      298,
+      1373,
+      648
+     ]
+    ],
+    [
+     "O risco cresce",
+     [
+      225,
+      700,
+      1215,
+      742
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L06",
+   "quem": "bola",
+   "slide": 6,
+   "texto": "Exemplo fictício, comigo de cobaia: vejo um boato, acredito, não confiro, mando pro grupo, o pessoal repassa e o boato cresce. Pra quebrar o ciclo, verifique antes de compartilhar.",
+   "cues": [
+    [
+     "Exemplo fictício",
+     [
+      76,
+      220,
+      458,
+      730
+     ]
+    ],
+    [
+     "vejo um boato",
+     [
+      505,
+      248,
+      765,
+      415
+     ]
+    ],
+    [
+     "acredito",
+     [
+      822,
+      248,
+      1081,
+      415
+     ]
+    ],
+    [
+     "mando pro grupo",
+     [
+      1138,
+      248,
+      1397,
+      415
+     ]
+    ],
+    [
+     "o pessoal repassa",
+     [
+      1003,
+      488,
+      1397,
+      635
+     ]
+    ],
+    [
+     "e o boato cresce",
+     [
+      590,
+      488,
+      950,
+      635
+     ]
+    ],
+    [
+     "Pra quebrar",
+     [
+      505,
+      680,
+      1397,
+      733
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L07",
+   "quem": "passa_marcha",
+   "slide": 7,
+   "texto": "Pare: se a mensagem provoca medo ou revolta, desconfie.",
+   "cues": [
+    [
+     "Pare",
+     [
+      80,
+      219,
+      466,
+      392
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L08",
+   "quem": "sorriso",
+   "slide": 7,
+   "texto": "Procure a fonte: site oficial e agências de checagem, como a Lupa.",
+   "cues": [
+    [
+     "Procure",
+     [
+      492,
+      219,
+      879,
+      392
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L09",
+   "quem": "felipe",
+   "slide": 7,
+   "texto": "Veja a data: confira a origem de fotos e vídeos antigos.",
+   "cues": [
+    [
+     "Veja",
+     [
+      80,
+      419,
+      466,
+      592
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L10",
+   "quem": "bola",
+   "slide": 7,
+   "texto": "E não repasse. Na dúvida, não ajude o boato a circular.",
+   "cues": [
+    [
+     "E não",
+     [
+      492,
+      419,
+      879,
+      592
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "L11",
+   "quem": "todos",
+   "slide": 7,
+   "texto": "Na dúvida, não compartilhe!",
+   "cues": [
+    [
+     "Na dúvida",
+     [
+      944,
+      0,
+      1456,
+      818
+     ]
+    ]
+   ]
+  }
+ ]
+}
