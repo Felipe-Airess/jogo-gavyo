@@ -37,13 +37,16 @@ static func montar(escola: Node3D) -> void:
    for i in m.mesh.get_surface_count():
     var mat: Material=m.get_active_material(i)
     if materiais.has(mat.resource_name): mat=materiais[mat.resource_name]
-    else: materiais[mat.resource_name]=mat
+    else:
+     var nome_original: String=mat.resource_name
+     mat=_da_foto(escola,mat)
+     materiais[nome_original]=mat
     # Cada lote recebe as luzes próximas no renderizador Compatibility.
     var setor:=Vector2i(floori(xf.origin.x/8.0),floori(xf.origin.z/8.0))
     var lote: Array=[mat,setor]
     if not grupos.has(lote):
      var st:=SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); st.set_material(mat); grupos[lote]=st
-     if mat is BaseMaterial3D: mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+     if mat is BaseMaterial3D: mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
     grupos[lote].append_from(m.mesh,i,xf)
   root.remove_child(modelo); modelo.free()
  for lote in grupos:
@@ -65,6 +68,20 @@ static func montar(escola: Node3D) -> void:
  arandela.light_color=Color(1,.80,.58); arandela.light_energy=.72
  arandela.omni_range=6.5; arandela.omni_attenuation=.70
  servico.add_child(arandela)
+## Round de texturas (Felipe, 30/11; foto refeitorio-colunas): o refeitório usa as mesmas texturas
+## das fotos do resto da escola, projetadas pelo mundo (a escala em metros não depende do UV do GLB).
+## Piso: cimento liso. Os outros materiais do modelo ficam, sem o filtro pixelado.
+const MATERIAL_DA_FOTO:={"REF_Azulejo_branco_20cm":"azulejo","REF_Pintura_verde_atual":"verde_patio",
+ "REF_Granilite_concreto":"concreto_liso","REF_Teto_cal_envelhecida":"forro_branco"}
+static func _da_foto(escola: Node3D,mat: Material) -> Material:
+ var foto: String=MATERIAL_DA_FOTO.get(String(mat.resource_name),"")
+ if foto=="": return mat
+ var base: StandardMaterial3D=escola.REVESTIMENTO.material(foto)
+ var m: StandardMaterial3D=base.duplicate()
+ m.uv1_triplanar=true; m.uv1_world_triplanar=true
+ m.resource_name=base.resource_name
+ return m
+
 ## Toda lâmpada (L) do mapa dentro do refeitório tem o modelo da luminária:
 ## as que o GLB não traz são cópias da primeira (13/11, luz do trecho 1).
 static func _luminarias(escola: Node3D,modelo: Node3D) -> void:

@@ -107,6 +107,8 @@ func build(owner_game: Node3D) -> void:
  telhados=mapa.duplicate()
  telhados.name="Telhados"
  add_child(telhados)
+ # A escada é analisada antes dos pisos: o andar de cima não põe laje sob as paredes da caixa.
+ _analisar_escada()
  for n in andares.size(): _pisos(n); _paredes(n); _volumes(n)
  _telhados()
  _mesclar_visual()
@@ -116,6 +118,7 @@ func build(owner_game: Node3D) -> void:
  _escadinha_palco()
  # Arte (Felipe, 09/11): revestimento das paredes por ambiente.
  REVESTIMENTO.montar(self,visual_mesclado)
+ _calcadas()
  _marcas()
  _ritual()
  _itens()
@@ -156,6 +159,11 @@ func _mesclar_visual() -> void:
    if REFEITORIO.ativo() and gm==mapa and cell.y==0 and REFEITORIO_LAYOUT.AREA.has_point(Vector2i(cell.x,cell.z)) and andares[0].ch(cell.x,cell.z) in ["%","C","_"]: continue
    if COZINHA_VISUAL.ativo() and gm==mapa and cell.y==0 and andares[0].ch(cell.x,cell.z)=="%" and COZINHA_VISUAL.bloco_coberto(Vector2i(cell.x,cell.z)): continue
    var item=gm.get_cell_item(cell)
+   # Etapa 3: o piso do térreo vem do revestimento (até a face da parede).
+   if gm==pisos and cell.y==0 and _placa_coberta(cell.x,cell.z,String(gm.mesh_library.get_item_name(item))): continue
+   # Andar de cima (30/11): o piso vem do revestimento, mas a placa do kit leva por baixo o
+   # forro do térreo ("teto"): fica só essa superfície.
+   var so_forro: bool=gm==pisos and cell.y==1 and _placa_coberta(cell.x,cell.z,String(gm.mesh_library.get_item_name(item)),1)
    var mesh: Mesh=gm.mesh_library.get_item_mesh(item)
    if mesh==null: continue
    var base=gm.get_basis_with_orthogonal_index(gm.get_cell_item_orientation(cell))
@@ -165,9 +173,16 @@ func _mesclar_visual() -> void:
    var externo: bool=gm==telhados or (gm==pisos and cell.y==0 and _cobertura(andares[0],cell.x,cell.z)=="")
    for i in mesh.get_surface_count():
     var mat=mesh.surface_get_material(i)
-    var chave=[bloco,mat,externo]
+    if so_forro and not (mat is Material and mat.resource_name=="blockout_teto"): continue
+    # Coluna solta: desenhada pelo revestimento (azulejo + verde, 30/11).
+    if gm==mapa and mat is Material and mat.resource_name=="blockout_coluna" and REVESTIMENTO.coluna_propria(self,cell.x,cell.z,cell.y): continue
+    # Batente das portas com a textura da foto (30/11).
+    if mat is Material and mat.resource_name=="blockout_porta": mat=REVESTIMENTO.material("porta_verde")
+    # O forro ("teto") é a face de baixo da placa, vista de dentro: sem luar (revisão 30/11).
+    var fora: bool=externo and not (mat is Material and mat.resource_name=="blockout_teto")
+    var chave=[bloco,mat,fora]
     if not grupos.has(chave):
-     var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(_luar(mat) if externo else mat);grupos[chave]=st
+     var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(_luar(mat) if fora else mat);grupos[chave]=st
     if REFEITORIO.ativo(): REFEITORIO.append_sem_interiores(grupos[chave],mesh,i,xf)
     elif DEPOSITO.ativo(): DEPOSITO.append_sem_interior(grupos[chave],mesh,i,xf)
     else: grupos[chave].append_from(mesh,i,xf)
@@ -176,6 +191,16 @@ func _mesclar_visual() -> void:
   mi.layers=CAMADA_EXTERNA if chave[2] else CAMADA_INTERNA
   visual_mesclado.add_child(mi)
  for gm in [mapa,pisos,telhados]: gm.visible=false
+
+## Placa de piso do kit (1×1 ou 2×2) que o piso novo substitui por inteiro.
+func _placa_coberta(c: int,r: int,nome: String,andar:=0) -> bool:
+ # Meia placa na borda do vão da escada (andar de cima) fica do kit: o piso novo não cobre a parede.
+ if andar==1 and nome.ends_with("_meia"): return false
+ var n:=1 if nome.ends_with("_1m") or nome.ends_with("_meia") else 2
+ for dz in n:
+  for dx in n:
+   if not REVESTIMENTO.piso_proprio(self,c+dx,r+dz,andar): return false
+ return true
 
 ## Objetos soltos (móveis, placas, portas) somem além de 30 m: a neblina já
 ## esconde, mas o navegador os desenhava todos a cada quadro.
@@ -203,19 +228,45 @@ var ambiente_base:=AMBIENTE_NOITE
 var lampadas_falhando: Array=[]
 var lua: DirectionalLight3D
 
-## (13/11/2026: medido que o Compatibility 4.5.1 RESPEITA light_cull_mask; ver
-## luz_assada.gd. O luar por emissão abaixo foi mantido; revisar é outra etapa.)
-## O renderizador de compatibilidade ignora light_cull_mask: uma lua
-## direcional iluminaria também o interior. O luar vira um brilho azulado só
-## nos materiais a céu aberto (pisos externos e telhados).
+## Manhã da abertura (o sol é a mesma luz direcional). abertura.gd liga e desliga.
+var dia:=false
+var ceu_material: ShaderMaterial
+
+## Céu e luar (Felipe, 30/11): lua cheia do tamanho real, meio nublado mas
+## estrelado, luar frio que clareia o que está a céu aberto.
+## A lua direcional de verdade foi tentada e medida (30/11, docs/round-ceu-lua-20261130.md):
+## no Compatibility 4.5.1 ela não iluminou de forma confiável (chão do pátio igual com
+## energia 1 e 8; dependia da direção). Fica apagada à noite; o luar é o brilho frio nos
+## materiais a céu aberto (pisos, telhados e, desde 30/11, paredes de fora).
+const LUAR_COR:=Color(.62,.74,1.0)
+const LUAR_BRILHO:=Color(.20,.25,.38)   # era (.16,.20,.32): "clareia" (Felipe, 30/11)
 var _materiais_luar: Dictionary={}
 func _luar(mat: Material) -> Material:
  if not mat is StandardMaterial3D: return mat
  if _materiais_luar.has(mat): return _materiais_luar[mat]
  var m: StandardMaterial3D=mat.duplicate()
- m.emission_enabled=true; m.emission=Color(.16,.20,.32); m.emission_energy_multiplier=1.0
+ m.emission_enabled=true; m.emission=LUAR_BRILHO; m.emission_energy_multiplier=1.0
  _materiais_luar[mat]=m
  return m
+
+func _ceu(env: Environment,l: DirectionalLight3D) -> void:
+ if ceu_material==null:
+  ceu_material=ShaderMaterial.new(); ceu_material.shader=load("res://capitulo1/ceu_noite.gdshader")
+ env.background_mode=Environment.BG_SKY
+ if env.sky==null: env.sky=Sky.new()
+ env.sky.sky_material=ceu_material
+ env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+ env.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED
+ env.fog_sky_affect=.3
+ if l!=null: ceu_material.set_shader_parameter("lua_dir",l.global_transform.basis.z.normalized())
+ ceu_material.set_shader_parameter("dia",1.0 if dia else 0.0)
+
+## Abertura: manhã (true) ou volta para a noite (false).
+func ceu_dia(ligar: bool) -> void:
+ dia=ligar
+ if ceu_material!=null: ceu_material.set_shader_parameter("dia",1.0 if ligar else 0.0)
+ # De manhã não há luar: o brilho azul sai e volta no corte para a noite (revisão 30/11).
+ for m in _materiais_luar.values(): m.emission_energy_multiplier=0.0 if ligar else 1.0
 
 func ceu_aberto(pos: Vector3) -> bool:
  if andar_de(pos)!=0 or andares.is_empty(): return false
@@ -243,11 +294,12 @@ func _iluminacao_noite() -> void:
  env.fog_density=.05
  for l in find_children("*","DirectionalLight3D",true,false):
   lua=l
-  # À noite a lua direcional fica apagada (vazaria para dentro); de dia a
-  # abertura a usa como sol.
-  l.light_color=Color(.55,.68,1.0); l.light_energy=0.0
+  # À noite a lua direcional fica apagada (ver _luar); de dia a abertura a usa
+  # como sol. A direção ainda posiciona o disco da lua no céu.
+  l.light_color=LUAR_COR; l.light_energy=0.0
   l.rotation_degrees=Vector3(-38,-35,0)
   l.light_cull_mask=CAMADA_EXTERNA
+ _ceu(env,lua)
  # Lâmpadas: caminho principal firme; resto parte falha e parte queimada.
  var caminho:=_caminho_principal()
  for item in lampadas:
@@ -302,8 +354,24 @@ func _pisos(n: int) -> void:
  for r in g.altura:
   for c in g.largura:
    if g.e_vazio(c,r): continue
-   tipo[Vector2i(c,r)]=PISO_PECA.get(g.piso(c,r),"piso_cimento")
+   var peca: String=PISO_PECA.get(g.piso(c,r),"piso_cimento")
+   # Parede do andar de cima na borda do vão da escada: a placa inteira avançava
+   # 40 cm para dentro da caixa e aparecia como viga (29/11). Só meia placa, do lado do piso.
+   if n>0 and g.e_parede(c,r) and _borda_do_vao(g,c,r):
+    var lados: Array=[]
+    for d in DIRECOES:
+     if not g.e_vazio(c+d.x,r+d.y) and not g.e_parede(c+d.x,r+d.y): lados.append(d)
+    if lados.size()==1: _por(n,c,r,peca+"_meia",_giro([Vector2i(0,-1)],lados))
+    elif lados.size()>1: _por(n,c,r,peca+"_1m")
+    continue
+   tipo[Vector2i(c,r)]=peca
  _placas(n,tipo,"")
+
+func _borda_do_vao(g,c: int,r: int) -> bool:
+ for d in DIRECOES:
+  var v:=Vector2i(c,r)+Vector2i(d)
+  if escada_caixa.has_point(v) and g.e_vazio(v.x,v.y): return true
+ return false
 
 ## Preenche com peça de 2×2 quando as quatro células têm o mesmo valor.
 func _placas(n: int,tipo: Dictionary,sufixo_1m: String) -> void:
@@ -410,7 +478,7 @@ func _telhados() -> void:
    if t.ch(c,r)=="G": continue
    var v:=Vector2i(c,r)
    var cob:=_cobertura(t,c,r)
-   if t.e_escada(c,r) or cob==":": alto[v]="telhado"
+   if t.e_escada(c,r) or escada_caixa.grow(1).has_point(v) or cob==":": alto[v]="telhado"
    elif cob!="" and u.e_vazio(c,r): baixo[v]="telhado"
  for r in u.altura:
   for c in u.largura:
@@ -424,8 +492,16 @@ func _telhados() -> void:
 
 var telhado_celulas: Array=[{},{}]
 
+## Telhado sobre piso de céu aberto (o caractere do piso não muda): a faixa dos pilares da calçada
+## coberta do corredor aberto (Felipe, 30/11: "o telhado tem que estar reto", a beirada passa por
+## cima dos pilares da coluna 40, linhas 15–39). Piso da faixa = concreto do corredor.
+const COBERTURA_EXTRA:=[Rect2i(40,15,1,25)]
+
 ## "." ou ";" = coberto a 3,4 m; ":" = quadra (alto); "" = céu aberto.
 func _cobertura(g,c: int,r: int) -> String:
+ if g==andares[0]:
+  for faixa in COBERTURA_EXTRA:
+   if faixa.has_point(Vector2i(c,r)) and not g.e_parede(c,r): return "."
  if g.e_parede(c,r) or not g.ch(c,r) in GRADE.PISOS:
   var achou:=""
   for d in DIRECOES:
@@ -444,6 +520,35 @@ func _cobertura(g,c: int,r: int) -> String:
 # --------------------------------------------------------------------------- colisão
 
 ## Caixa sólida sem visual (o visual é do GridMap). Mínimo/máximo no mundo.
+## Calçada elevada (30/11): placa sólida de 15 cm e, onde a borda dá para chão livre (corredor, pontas,
+## portas das salas), uma rampinha invisível de 35 cm — o jogo não tem lógica de subir degrau e a
+## cápsula trava em bordas acima de ~7 cm. O visual (degrau reto de azulejo) é do revestimento.
+const RAMPA_CALCADA:=.35
+func _calcadas() -> void:
+ var g=andares[0]; var h: float=REVESTIMENTO.CALCADA_ALTURA
+ for faixa in REVESTIMENTO.CALCADAS:
+  var a: Vector3=ORIGEM+Vector3(faixa.position.x,0,faixa.position.y)
+  _solido(a,a+Vector3(faixa.size.x,h,faixa.size.y),"Calcada")
+  for r in range(faixa.position.y,faixa.end.y):
+   for c in range(faixa.position.x,faixa.end.x):
+    for d in DIRECOES:
+     var n: Vector2i=Vector2i(c,r)+d
+     if faixa.has_point(n): continue
+     if g.e_parede(n.x,n.y) and not g.ch(n.x,n.y) in REVESTIMENTO.ABERTURAS: continue
+     _rampa_calcada(Vector2i(c,r),d,h)
+
+## Cunha sob a borda da célula v voltada para d: alto (h) na borda, zero a RAMPA_CALCADA para fora.
+func _rampa_calcada(v: Vector2i,d: Vector2i,h: float) -> void:
+ var centro: Vector3=cel(v.x,v.y,0.0)
+ var fora:=Vector3(d.x,0,d.y); var lado:=Vector3(absf(d.y),0,absf(d.x))*.5
+ var borda: Vector3=centro+fora*.5
+ var pts:=PackedVector3Array([borda-lado,borda+lado,borda-lado+Vector3.UP*h,borda+lado+Vector3.UP*h,
+  borda-lado+fora*RAMPA_CALCADA,borda+lado+fora*RAMPA_CALCADA])
+ var body:=StaticBody3D.new(); body.name="RampaCalcada"; body.collision_layer=1; body.collision_mask=2
+ add_child(body)
+ var cs:=CollisionShape3D.new(); var shape:=ConvexPolygonShape3D.new(); shape.points=pts; cs.shape=shape
+ body.add_child(cs)
+
 func _solido(a: Vector3,b: Vector3,nome:="Parede") -> StaticBody3D:
  var body:=StaticBody3D.new()
  body.name=nome
@@ -546,28 +651,61 @@ func _mesclar(caixas: Array) -> Array:
 
 # --------------------------------------------------------------------------- escada
 
-## Rampa física contínua sob degraus visuais (não prende a cápsula nas quinas).
-func _escada() -> void:
+var escada_caixa:=Rect2i()        # lances + patamar (células)
+var stairs_path: Array[Vector3]=[] # do pé ao topo, passando pelo patamar (para quem anda sozinho)
+var stairs_lado:=Vector3.ZERO      # eixo da largura do último lance (grade do cadeado)
+var stairs_largura_topo:=0.0
+var stairs_fora:=Vector3.ZERO      # ponto no térreo logo fora do pé da escada
+var stairs_lances: Array=[]        # [[baixo, alto], ...] de cada lance, com altura (animação de escada)
+
+## Escada reta (um retângulo de setas) ou em U (dois lances de setas opostas e um
+## patamar). No U, o patamar fica do lado em que, além dos DOIS lances, há piso.
+func _analisar_escada() -> void:
  var lista: Array=andares[0].escadas()
- if lista.size()!=1:
-  _aviso("o térreo precisa de exatamente uma escada (tem %d)"%lista.size())
-  if lista.is_empty(): return
- escada=lista[0]
- var rect: Rect2i=escada["rect"]
- var sobe: Vector2i=escada["sobe"]
+ escada={}
+ if lista.size()==1:
+  escada={"rect":lista[0]["rect"],"sobe":lista[0]["sobe"],"lances":[lista[0]],"patamar":Rect2i()}
+  escada_caixa=lista[0]["rect"]; return
+ if lista.size()!=2 or lista[0]["sobe"]!=-lista[1]["sobe"]:
+  _aviso("o térreo precisa de uma escada reta ou de dois lances opostos em U (tem %d)"%lista.size()); return
+ var g=andares[0]
+ for k in 2:
+  var a: Dictionary=lista[k]; var b: Dictionary=lista[1-k]
+  var d: Vector2i=a["sobe"]
+  var uniao: Rect2i=a["rect"].merge(b["rect"])
+  var pat:=Rect2i()
+  var linha: int=(uniao.end.y if d.y>0 else uniao.position.y-1) if d.y!=0 else (uniao.end.x if d.x>0 else uniao.position.x-1)
+  var n:=0
+  while true:
+   var livre:=true
+   var faixa: int=linha+d.y*n if d.y!=0 else linha+d.x*n
+   var ini: int=uniao.position.x if d.y!=0 else uniao.position.y
+   var fim: int=uniao.end.x if d.y!=0 else uniao.end.y
+   for t in range(ini,fim):
+    var cel:=Vector2i(t,faixa) if d.y!=0 else Vector2i(faixa,t)
+    if g.e_parede(cel.x,cel.y) or g.e_vazio(cel.x,cel.y) or g.e_escada(cel.x,cel.y): livre=false
+   if not livre or n>=4: break
+   n+=1
+  if n==0: continue
+  if d.y!=0: pat=Rect2i(uniao.position.x,mini(linha,linha+d.y*(n-1)),uniao.size.x,n)
+  else: pat=Rect2i(mini(linha,linha+d.x*(n-1)),uniao.position.y,n,uniao.size.y)
+  escada={"rect":a["rect"],"sobe":d,"lances":[a,b],"patamar":pat}
+  escada_caixa=uniao.merge(pat)
+  return
+ _aviso("escada em U sem patamar: precisa de piso além dos dois lances")
+
+func _bordas(lance: Dictionary) -> Array:
+ var rect: Rect2i=lance["rect"]; var sobe: Vector2i=lance["sobe"]
  var ao_longo:=Vector3(sobe.x,0,sobe.y)
- var lado:=Vector3(absf(sobe.y),0,absf(sobe.x))
  var comprimento:=float(rect.size.x if sobe.x!=0 else rect.size.y)
- var largura:=float(rect.size.y if sobe.x!=0 else rect.size.x)
  var centro:=Vector3(rect.position.x+rect.size.x*.5+ORIGEM.x,0,rect.position.y+rect.size.y*.5+ORIGEM.z)
- stairs_bottom=centro-ao_longo*comprimento*.5
- stairs_top=centro+ao_longo*comprimento*.5+Vector3.UP*LEVEL
- # A rampa encosta nas faces das paredes laterais (0,4 m dentro de cada célula de parede).
- var meia:=largura*.5+.4
- var a:=stairs_bottom-lado*meia; var b:=stairs_bottom+lado*meia
- var c:=stairs_top+lado*meia; var d:=stairs_top-lado*meia
+ return [centro-ao_longo*comprimento*.5,centro+ao_longo*comprimento*.5]
+
+func _rampa(nome: String,baixo: Vector3,alto: Vector3,lado: Vector3,esq: float,dir: float) -> void:
+ var a:=baixo-lado*esq; var b:=baixo+lado*dir
+ var c:=alto+lado*dir; var d:=alto-lado*esq
  var body:=StaticBody3D.new()
- body.name="Escada"
+ body.name=nome
  body.collision_layer=1; body.collision_mask=2
  add_child(body)
  var cs:=CollisionShape3D.new()
@@ -576,21 +714,121 @@ func _escada() -> void:
  rampa.backface_collision=true
  cs.shape=rampa
  body.add_child(cs)
- # Degraus do kit empilhados (20 degraus de 17 cm).
- var degraus:=int(round(LEVEL/KIT.DEGRAU_ALTURA))
- var piso:=comprimento/degraus
+
+## Bloco maciço do kit (degrau esticado): da borda "inicio" para "ao_longo", do chão até "altura".
+func _bloco(inicio: Vector3,ao_longo: Vector3,largura: float,comprimento: float,altura: float) -> void:
+ var m:=MeshInstance3D.new()
+ m.mesh=lib.get_item_mesh(KIT.item(lib,"degrau"))
+ # Degraus e patamar de azulejo branco (foto escada-2andar).
+ m.material_override=REVESTIMENTO.material("degrau_azulejo")
  var giro:=Basis(Vector3.UP,atan2(ao_longo.x,ao_longo.z))
- var malha: Mesh=lib.get_item_mesh(KIT.item(lib,"degrau"))
- for i in degraus:
-  var m:=MeshInstance3D.new()
-  m.mesh=malha
-  m.transform=Transform3D(giro*Basis.from_scale(Vector3(largura/2.0,(i+1)*LEVEL/degraus/KIT.DEGRAU_ALTURA,piso/KIT.DEGRAU_PISO)),stairs_bottom+ao_longo*piso*i)
-  add_child(m)
+ m.transform=Transform3D(giro*Basis.from_scale(Vector3(largura/2.0,altura/KIT.DEGRAU_ALTURA,comprimento/KIT.DEGRAU_PISO)),Vector3(inicio.x,0,inicio.z))
+ add_child(m)
+
+func _degraus(baixo: Vector3,alto: Vector3,largura: float,y0: float,y1: float,desvio:=Vector3.ZERO) -> void:
+ baixo+=desvio; alto+=desvio
+ var ao_longo:=(alto-baixo).normalized()
+ var comprimento:=baixo.distance_to(alto)
+ var n:=int(round((y1-y0)/KIT.DEGRAU_ALTURA))
+ for i in n: _bloco(baixo+ao_longo*comprimento/n*i,ao_longo,largura,comprimento/n,y0+(i+1)*(y1-y0)/n)
+
+## Rampa física contínua sob degraus visuais (não prende a cápsula nas quinas).
+func _escada() -> void:
+ if escada.is_empty(): return
+ var lances: Array=escada["lances"]
+ if lances.size()==1:
+  var e: Dictionary=lances[0]
+  var b:=_bordas(e)
+  var sobe: Vector2i=e["sobe"]
+  var lado:=Vector3(absf(sobe.y),0,absf(sobe.x))
+  var largura:=float(e["rect"].size.y if sobe.x!=0 else e["rect"].size.x)
+  stairs_bottom=b[0]; stairs_top=b[1]+Vector3.UP*LEVEL
+  _rampa("Escada",b[0],stairs_top,lado,largura*.5+.4,largura*.5+.4)
+  _degraus(b[0],b[1],largura,0.0,LEVEL)
+  stairs_path=[stairs_bottom,stairs_top]
+  stairs_lances=[[stairs_bottom,stairs_top]]
+  stairs_lado=lado; stairs_largura_topo=largura
+  stairs_fora=stairs_bottom-Vector3(sobe.x,0,sobe.y)*1.4
+  return
+ # Escada em U: lance 1 (do chão ao patamar), patamar, lance 2 (do patamar ao andar).
+ var meio:=LEVEL*.5
+ var l1: Dictionary=lances[0]; var l2: Dictionary=lances[1]
+ var b1:=_bordas(l1); var b2:=_bordas(l2)
+ var d: Vector2i=l1["sobe"]
+ var ao_longo:=Vector3(d.x,0,d.y)
+ var lado:=Vector3(absf(d.y),0,absf(d.x))
+ var larg1:=float(l1["rect"].size.y if d.x!=0 else l1["rect"].size.x)
+ var larg2:=float(l2["rect"].size.y if d.x!=0 else l2["rect"].size.x)
+ # De que lado de cada lance fica o outro (a divisória): só a face de fora entra na parede.
+ var para_2:=signf((b2[0]-b1[0]).dot(lado))
+ var fora1:=larg1*.5+.4; var dentro1:=larg1*.5
+ var fora2:=larg2*.5+.4; var dentro2:=larg2*.5
+ if para_2>0: _rampa("EscadaLance1",b1[0],b1[1]+Vector3.UP*meio,lado,fora1,dentro1); _rampa("EscadaLance2",b2[0]+Vector3.UP*meio,b2[1]+Vector3.UP*LEVEL,lado,dentro2,fora2)
+ else: _rampa("EscadaLance1",b1[0],b1[1]+Vector3.UP*meio,lado,dentro1,fora1); _rampa("EscadaLance2",b2[0]+Vector3.UP*meio,b2[1]+Vector3.UP*LEVEL,lado,fora2,dentro2)
+ # Degraus até a face da parede de fora (Felipe 29/11: "tem literalmente um vão aqui");
+ # do lado de dentro, até a divisória.
+ var parede:=.5-REVESTIMENTO.AFASTAR
+ _degraus(b1[0],b1[1],larg1+parede,0.0,meio,-lado*para_2*parede*.5)
+ _degraus(b2[0],b2[1],larg2+parede,meio,LEVEL,lado*para_2*parede*.5)
+ # Patamar maciço, encostado nas paredes.
+ var pat: Rect2i=escada["patamar"]
+ var pc:=Vector3(pat.position.x+pat.size.x*.5+ORIGEM.x,0,pat.position.y+pat.size.y*.5+ORIGEM.z)
+ var comp_pat:=float(pat.size.y if d.y!=0 else pat.size.x)
+ var larg_pat:=float(pat.size.x if d.y!=0 else pat.size.y)
+ var corpo:=StaticBody3D.new(); corpo.name="EscadaPatamar"; corpo.collision_layer=1; corpo.collision_mask=2
+ add_child(corpo); corpo.position=pc+Vector3.UP*meio*.5
+ var cs:=CollisionShape3D.new(); var caixa:=BoxShape3D.new()
+ caixa.size=Vector3(larg_pat+.8,meio,comp_pat) if d.y!=0 else Vector3(comp_pat,meio,larg_pat+.8)
+ cs.shape=caixa; corpo.add_child(cs)
+ # Patamar até as faces das três paredes da caixa.
+ _bloco(pc-ao_longo*comp_pat*.5,ao_longo,larg_pat+parede*2.0,comp_pat+parede,meio)
+ # Divisória entre os lances (sem vão, como na foto): do chão até a guarda do andar de cima.
+ # Ao longo: só a extensão dos lances (não entra no patamar). De lado: entre os dois lances.
+ var comp: float=b1[0].distance_to(b1[1])
+ var centro_div: Vector3=(b1[0]+b1[1])*.5+lado*((b2[0]-b1[0]).dot(lado))*.5
+ # Trapézio (Felipe, 29/11): o topo acompanha o lance 2 com a guarda de 1,1 m,
+ # alto na saída de cima e baixo no patamar, em vez de uma caixa reta.
+ var div:=StaticBody3D.new(); div.name="EscadaDivisoria"; div.collision_layer=1; div.collision_mask=2
+ add_child(div); div.position=Vector3(centro_div.x,0,centro_div.z)
+ var meia_esp:=lado*.075; var meio_comp:=ao_longo*comp*.5
+ var topo_saida:=LEVEL+1.1; var topo_patamar:=meio+1.1
+ # 0-3: lado -; 4-7: lado +. Em cada lado: base saída, base patamar, topo patamar, topo saída.
+ var vs: PackedVector3Array=[]
+ for s in [-1.0,1.0]:
+  var e: Vector3=meia_esp*float(s)
+  vs.append_array([e-meio_comp,e+meio_comp,e+meio_comp+Vector3.UP*topo_patamar,e-meio_comp+Vector3.UP*topo_saida])
+ var dcs:=CollisionShape3D.new(); var forma:=ConvexPolygonShape3D.new(); forma.points=vs
+ dcs.shape=forma; div.add_child(dcs)
+ var st:=SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for q in [[0,1,2,3],[7,6,5,4],[4,5,1,0],[3,2,6,7],[0,3,7,4],[1,5,6,2]]:
+  var a: Vector3=vs[q[0]]; var b: Vector3=vs[q[1]]; var c: Vector3=vs[q[2]]; var dd: Vector3=vs[q[3]]
+  var nrm:=(b-a).cross(c-a).normalized()
+  # Normal para fora (o centro do sólido fica perto da origem local, a meia altura).
+  var fora:=((a+b+c+dd)*.25-Vector3.UP*LEVEL*.5)
+  if nrm.dot(fora)<0:
+   nrm=-nrm
+   var troca:=b; b=dd; dd=troca
+  for v in [a,b,c,a,c,dd]:
+   st.set_normal(nrm); st.add_vertex(v)
+ var dm:=MeshInstance3D.new(); dm.mesh=st.commit()
+ # Azulejo em coordenadas de mundo (a caixa não tem UV em metros).
+ var dmat: StandardMaterial3D=REVESTIMENTO.material("azulejo").duplicate()
+ dmat.uv1_triplanar=true; dmat.uv1_world_triplanar=true
+ dm.material_override=dmat
+ div.add_child(dm)
+ stairs_bottom=b1[0]; stairs_top=b2[1]+Vector3.UP*LEVEL
+ var meio_pat:=ao_longo*comp_pat*.5+Vector3.UP*meio
+ stairs_path=[b1[0],b1[1]+Vector3.UP*meio,b1[1]+meio_pat,b2[0]+meio_pat,b2[0]+Vector3.UP*meio,stairs_top]
+ stairs_lances=[[b1[0],b1[1]+Vector3.UP*meio],[b2[0]+Vector3.UP*meio,stairs_top]]
+ stairs_lado=lado; stairs_largura_topo=larg2
+ stairs_fora=stairs_bottom-ao_longo*1.4
+ # Lâmpada da escada: no forro da caixa, sobre o patamar (fica acesa: é o caminho).
+ _lamp(pc+Vector3.UP*(LEVEL*2.0-.32),Color(.97,.86,.66),7.5,1.1)
 
 ## Sombra da caixa da escada (onde Miguel espia o ritual): dentro da caixa e no vão.
 func na_sombra_da_escada(pos: Vector3) -> bool:
  if escada.is_empty() or andar_de(pos)!=0: return false
- var rect: Rect2i=escada["rect"]
+ var rect: Rect2i=escada_caixa
  var sobe: Vector2i=escada["sobe"]
  var zona:=rect.grow(1)
  # Estende 2 células para o lado de baixo (a entrada).
@@ -598,9 +836,43 @@ func na_sombra_da_escada(pos: Vector3) -> bool:
  elif sobe.x>0: zona=zona.grow_individual(2,0,0,0)
  elif sobe.y<0: zona=zona.grow_individual(0,0,0,2)
  else: zona=zona.grow_individual(0,2,0,0)
+ # Escada em U: a faixa na frente da caixa vai até o vão para o pátio (onde se espia).
+ if escada["lances"].size()==2: zona=zona.merge(Rect2i(zona.position.x,zona.position.y,zona.size.x+3,2))
  return zona.has_point(celula_de(pos))
 
 # --------------------------------------------------------------------------- salas e portas
+
+## Divide o chão aberto entre as áreas: cada área cresce a partir da sua letra, primeiro só
+## pelo mesmo tipo de chão (azulejo, cimento coberto, céu aberto, quadra), depois pelo resto;
+## quem chega primeiro fica com a célula. Salas (com porta) não entram: são da própria sala.
+func _partilhar_areas(g) -> Dictionary:
+ var dono: Dictionary={}
+ var nas_salas: Dictionary={}
+ for letra in g.salas:
+  for onde in g.celulas(letra):
+   for v in g.regiao(onde): nas_salas[v]=true
+ var fila: Array[Vector2i]=[]
+ for letra in g.areas:
+  var onde: Array=g.celulas(letra)
+  if onde.size()!=1 or nas_salas.has(onde[0]): continue
+  dono[onde[0]]=letra; fila.append(onde[0])
+ for mesmo_piso in [true,false]:
+  var i:=0
+  var atual: Array[Vector2i]=fila.duplicate()
+  while i<atual.size():
+   var v: Vector2i=atual[i]; i+=1
+   for d in GRADE.VIZINHOS:
+    var n: Vector2i=v+d
+    if dono.has(n) or nas_salas.has(n) or g.e_vazio(n.x,n.y) or g.e_parede(n.x,n.y): continue
+    if mesmo_piso and g.piso(n.x,n.y)!=g.piso(v.x,v.y): continue
+    dono[n]=dono[v]; atual.append(n)
+  fila=[]
+  for v in dono: fila.append(v)
+ var por_letra: Dictionary={}
+ for v in dono:
+  if not por_letra.has(dono[v]): por_letra[dono[v]]=[]
+  por_letra[dono[v]].append(v)
+ return por_letra
 
 func _ambientes() -> void:
  for n in andares.size():
@@ -608,12 +880,16 @@ func _ambientes() -> void:
   var y:=n*LEVEL
   var rotulos: Dictionary=g.salas.duplicate()
   rotulos.merge(g.areas)
+  var partilha: Dictionary=_partilhar_areas(g)
   for letra in rotulos:
    var onde: Array=g.celulas(letra)
    if onde.size()!=1:
     _aviso("%s: a letra %s aparece %d vezes"%[rotulos[letra],letra,onde.size()]); continue
-   var regiao: Array=g.regiao(onde[0])
-   var lo: Vector2i=onde[0]; var hi: Vector2i=onde[0]
+   # Sala: a região inteira dentro das paredes. Área aberta: só as células dela na partilha
+   # (29/11: antes a primeira área da lista ficava com todo o chão aberto ligado a ela).
+   var regiao: Array=g.regiao(onde[0]) if g.salas.has(letra) else partilha.get(letra,[])
+   if regiao.is_empty(): continue
+   var lo: Vector2i=regiao[0]; var hi: Vector2i=regiao[0]
    for v in regiao:
     lo=Vector2i(mini(lo.x,v.x),mini(lo.y,v.y)); hi=Vector2i(maxi(hi.x,v.x),maxi(hi.y,v.y))
     if not ambiente_celula[n].has(v) or g.salas.has(letra): ambiente_celula[n][v]=rotulos[letra]
@@ -648,6 +924,10 @@ func _porta(n: int,seq: Dictionary) -> void:
  door.width=KIT.VAO_PORTA-.06
  door.setup(game,at,normal,titulo)
  door.swing=1.65
+ # Folha e travessas com a textura da foto (verde-escura, lisa; round de texturas 30/11).
+ var porta_mat: Material=REVESTIMENTO.material("porta_verde")
+ for m in door.body.get_children():
+  if m is MeshInstance3D and m.mesh is BoxMesh: m.material_override=porta_mat
  doors.append(door)
  sign_at(titulo,at+Vector3.UP*2.6+normal*.13,rad_to_deg(atan2(normal.x,normal.z)))
 
@@ -675,7 +955,7 @@ func _marcas() -> void:
    bag=box(Vector3(.42,.32,.30),bag_at,"dark",false)
    var alca=box(Vector3(.15,.05,.12),bag_at+Vector3(0,.19,0),"metal",false)
    alca.reparent(bag)
-  for v in g.celulas("&"): _armario(g,v,y)
+  for v in g.celulas("&"): _armario(g,v,y+(REVESTIMENTO.CALCADA_ALTURA if n==0 and REVESTIMENTO.na_calcada(v) else 0.0))
   for v in g.celulas("L"):
    if n==0 and REFEITORIO_LAYOUT.AREA.has_point(v):
     _lamp(cel(v.x,v.y,y+2.9),Color(.86,.90,.78),7.0,1.5)
@@ -751,6 +1031,16 @@ func _armario(g,v: Vector2i,y: float) -> void:
 
 func _lamp(at: Vector3,color: Color,reach: float,energy: float) -> void:
  var bulb=box(Vector3(.6,.06,.16),at,"paper",false)
+ # Luminária de verdade (29/11, como as do pátio): calha branca de chapa e tubo aceso.
+ # A caixa "bulb" continua sendo o objeto da lâmpada (meta "queimada", pisca).
+ var calha:=MeshInstance3D.new(); var cm:=BoxMesh.new(); cm.size=Vector3(1.24,.05,.14); calha.mesh=cm
+ var mc:=StandardMaterial3D.new(); mc.albedo_color=Color(.86,.86,.84); mc.metallic=.3; mc.roughness=.45; calha.material_override=mc
+ bulb.add_child(calha); calha.position=Vector3(0,.04,0)
+ var tubo:=MeshInstance3D.new(); var tm:=CylinderMesh.new(); tm.top_radius=.016; tm.bottom_radius=.016; tm.height=1.18; tubo.mesh=tm
+ var mt:=StandardMaterial3D.new(); mt.albedo_color=Color(1,.97,.9); mt.emission_enabled=true; mt.emission=color; mt.emission_energy_multiplier=2.2
+ tubo.material_override=mt; tubo.rotation.z=PI*.5; bulb.add_child(tubo); tubo.position=Vector3(0,-.01,0)
+ if bulb is MeshInstance3D: bulb.visible=true
+ for m in bulb.get_children(): if m is MeshInstance3D and m!=calha and m!=tubo: m.visible=false
  var light=OmniLight3D.new()
  light.position=at-Vector3.UP*.15
  light.light_color=color
@@ -772,6 +1062,7 @@ func topo(celula: Vector2,andar:=0) -> Vector3:
  var g=andares[andar]
  var s: String=g.ch(int(celula.x),int(celula.y))
  var y:=andar*LEVEL+(KIT.BLOCO if s=="%" else (.85 if s=="$" else (KIT.PALCO if s=="_" else 0.0)))
+ if andar==0 and REVESTIMENTO.na_calcada(Vector2i(celula)): y+=REVESTIMENTO.CALCADA_ALTURA
  if andar==0 and REFEITORIO.ativo() and REFEITORIO_LAYOUT.mesa(Vector2i(celula)):
   y=REFEITORIO_LAYOUT.ALTURA_MESA
  return cel(celula.x,celula.y,y)

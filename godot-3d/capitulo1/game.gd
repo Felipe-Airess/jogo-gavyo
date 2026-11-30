@@ -288,11 +288,12 @@ func _resize_low() -> void:
 var _camadas_relogio:=0
 var luar_local: OmniLight3D
 func _camadas_luar() -> void:
- # Luz azul fraca acima de Miguel quando ele está a céu aberto: ilumina ele e
- # quem estiver perto como o luar (a lua direcional vazaria para dentro).
+ # Luz azul acima de Miguel quando ele está a céu aberto: ilumina ele e quem
+ # estiver perto como o luar. (30/11: a lua direcional de verdade foi testada e
+ # não iluminou de forma confiável no Compatibility; ver docs/round-ceu-lua-20261130.md.)
  if luar_local==null:
-  luar_local=OmniLight3D.new(); luar_local.light_color=Color(.55,.68,1.0)
-  luar_local.omni_range=9.0; luar_local.light_energy=.85; luar_local.shadow_enabled=false
+  luar_local=OmniLight3D.new(); luar_local.light_color=Color(.62,.74,1.0)
+  luar_local.omni_range=9.0; luar_local.light_energy=1.0; luar_local.shadow_enabled=false
   add_child(luar_local)
  var miguel_fora: bool=school.ceu_aberto(player.position) and phase!="intro"
  luar_local.visible=miguel_fora
@@ -346,7 +347,7 @@ func set_walk_mode(on: bool) -> void:
  if not OS.is_debug_build() or on==walk_mode: return
  if on:
   restore_checkpoint(); begin(); walk_mode=true
-  if fluxo!=null: fluxo.grade_pivo.rotation.y=PI*.5; fluxo.grade_corpo.collision_layer=0
+  if fluxo!=null: fluxo.grade_pivo.rotation.y=fluxo.grade_giro+PI*.5; fluxo.grade_corpo.collision_layer=0
   for actor in find_children("*","CharacterBody3D",true,false):
    if actor==player or not "hurt_areas" in actor: continue
    var areas: Array=[]
@@ -382,13 +383,13 @@ func begin() -> void:
   phase="intro"
   intro_clock=0
   player.state="intro"
-  if fluxo!=null: fluxo.grade_pivo.rotation.y=PI*.5; fluxo.grade_corpo.collision_layer=0
+  if fluxo!=null: fluxo.grade_pivo.rotation.y=fluxo.grade_giro+PI*.5; fluxo.grade_corpo.collision_layer=0
   abertura=ABERTURA.new(); abertura.start(self)
 
 func end_intro() -> void:
  if abertura!=null: abertura.finish(); abertura=null
  intro_seen=true
- if fluxo!=null and not fluxo.grade_aberta: fluxo.grade_pivo.rotation.y=0; fluxo.grade_corpo.collision_layer=1
+ if fluxo!=null and not fluxo.grade_aberta: fluxo.grade_pivo.rotation.y=fluxo.grade_giro; fluxo.grade_corpo.collision_layer=1
  phase="investigate"
  player.state="idle"
  player.position=school.spawn
@@ -1489,19 +1490,28 @@ func _pursuer_tick(dt: float) -> void:
   return
  super._pursuer_tick(dt)
 
+func _seguir_escada(actor: CharacterBody3D,trilha: Array,passo: int,speed: float,dt: float) -> void:
+ var i: int=clampi(actor.get_meta("degrau",1),0,trilha.size()-1)
+ var alvo: Vector3=trilha[i]
+ if Vector2(actor.position.x-alvo.x,actor.position.z-alvo.z).length()<.35 and i+passo>=0 and i+passo<trilha.size():
+  i+=passo; actor.set_meta("degrau",i); alvo=trilha[i]
+ actor.move_toward(alvo,speed,dt)
+ actor.play("correr" if speed>2.5 else "andaFrente")
+
 func _navigate(actor: CharacterBody3D,target: Vector3,speed: float,dt: float) -> void:
+ # Escada (reta ou em U): segue os pontos de school.stairs_path, um de cada vez.
+ var trilha: Array=school.stairs_path
  if target.y>2.5 and actor.position.y<3.2:
-  if actor.position.distance_to(school.stairs_bottom)<1.4: actor.set_meta("subindo",true)
+  if actor.position.distance_to(school.stairs_bottom)<1.4 and not actor.get_meta("subindo",false):
+   actor.set_meta("subindo",true); actor.set_meta("degrau",1)
   if actor.get_meta("subindo",false):
-   actor.move_toward(school.stairs_top,speed,dt)
-   actor.play("correr" if speed>2.5 else "andaFrente"); return
+   _seguir_escada(actor,trilha,1,speed,dt); return
   super._navigate(actor,school.stairs_bottom,speed,dt); return
  if actor.position.y>2.5 and target.y<1:
-  if Vector2(actor.position.x-school.stairs_top.x,actor.position.z-school.stairs_top.z).length()<1.2:
-   actor.set_meta("descendo",true)
+  if Vector2(actor.position.x-school.stairs_top.x,actor.position.z-school.stairs_top.z).length()<1.2 and not actor.get_meta("descendo",false):
+   actor.set_meta("descendo",true); actor.set_meta("degrau",trilha.size()-2)
   if actor.get_meta("descendo",false):
-   actor.move_toward(school.stairs_bottom,speed,dt)
-   actor.play("correr" if speed>2.5 else "andaFrente"); return
+   _seguir_escada(actor,trilha,-1,speed,dt); return
   actor.move_toward(school.stairs_top,speed,dt); actor.play("correr" if speed>2.5 else "andaFrente"); return
  if actor.position.y<.5: actor.set_meta("descendo",false)
  if actor.position.y>3.2: actor.set_meta("subindo",false)

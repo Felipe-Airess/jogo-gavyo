@@ -51,10 +51,10 @@ const CHOKE_SOUTH:=Rect2i(53,35,3,5)
 
 ## Pontos de roteiro e de teste (célula, andar).
 const PONTOS:={
- "entrada_escada":[Vector2(32,10),0],     # pátio de química, diante do vão da caixa
- "espiar":[Vector2(29,10),0],             # dentro da caixa, no vão: espia o ritual
- "patamar":[Vector2(21,10),1],
- "corredor_superior":[Vector2(21,12),1],
+ "entrada_escada":[Vector2(21.5,12.5),0],   # pátio de química, diante do vão para o corredor da escada (29/11)
+ "espiar":[Vector2(19.5,12.5),0],           # no corredor, junto ao vão: espia o ritual
+ "patamar":[Vector2(16.5,13.5),1],          # topo da escada em U, de frente para a 3 Informática
+ "corredor_superior":[Vector2(19,12.5),1],
  "frente_3_informatica":[Vector2(16.5,12),1],   # eixo da porta DD (16–17)
  "dentro_3_informatica":[Vector2(16.5,9),1],
  "mesa_da_bolsa":[Vector2(15,8),1],

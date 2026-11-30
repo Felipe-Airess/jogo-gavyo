@@ -189,13 +189,16 @@ func stair_case(up: bool) -> void:
  var flow_state: Dictionary=game.fluxo.save_state(); flow_state["grade"]=true
  game.fluxo.restore_state(flow_state)
  var actor=game.player
- var bottom: Vector3=game.school.stairs_bottom
- var top: Vector3=game.school.stairs_top
+ # Primeiro lance (na escada em U, a reta pé→topo atravessa a divisória).
+ var lance: Array=game.school.stairs_lances[0]
+ var bottom: Vector3=lance[0]
+ var top: Vector3=lance[1]
+ var rise: float=top.y-bottom.y
  var along: Vector3=(top-bottom)*Vector3(1,0,1)
  var length:=along.length(); along/=length
  var direction:=along if up else -along
  actor.position=(bottom if up else top)+direction*.5+Vector3.UP*.04
- actor.position.y=game.school.LEVEL*.5/length if up else game.school.LEVEL*(1-.5/length)
+ actor.position.y=bottom.y+(rise*.5/length if up else rise*(1-.5/length))
  actor.state="idle"; actor.crouched=false; actor.hidden=false; actor.velocity=Vector3.ZERO
  actor.face(actor.position+direction)
  game.view.yaw=atan2(-direction.x,-direction.z)
@@ -222,8 +225,8 @@ func stair_case(up: bool) -> void:
    var phase=fposmod(actor.motion.position(),1)
    for side in ["Left","Right"]:
     var foot_now: Vector3=actor.bone_point(side+"Foot")
-    var tread:=length/roundf(game.school.LEVEL/.17)
-    var floor_height=clampf((floorf((foot_now-bottom).dot(along)/tread)+1)*.17,0,game.school.LEVEL)
+    var tread:=length/roundf(rise/.17)
+    var floor_height=bottom.y+clampf((floorf((foot_now-bottom).dot(along)/tread)+1)*.17,0,rise)
     var stance=absf(foot_now.y-actor.motion.foot_clearance-floor_height)<.015
     if stance and previous_stance.get(side,false):
      var slip=foot_now.distance_to(previous_feet[side])
@@ -233,8 +236,8 @@ func stair_case(up: bool) -> void:
    for side in ["Left","Right"]:
     var foot: Vector3=actor.bone_point(side+"Foot")
     var foot_distance: float=(foot-bottom).dot(along)
-    var tread:=length/roundf(game.school.LEVEL/.17)
-    var height:=clampf((floorf(foot_distance/tread)+1)*.17,0,game.school.LEVEL)
+    var tread:=length/roundf(rise/.17)
+    var height:=bottom.y+clampf((floorf(foot_distance/tread)+1)*.17,0,rise)
     if absf(foot.y-actor.motion.foot_clearance-height)<.09: grounded+=1; break
   last=actor.motion.position()
   await physics_frame

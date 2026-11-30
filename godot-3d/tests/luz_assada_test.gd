@@ -91,7 +91,10 @@ func run() -> void:
   if (l.light_cull_mask & LA.CAMADA)==0: dinamicas_ok=false
  check(dinamicas_ok,"lanterna continua iluminando as superfícies assadas")
  # Percepção: a luz sobre Miguel continua vindo das mesmas lâmpadas.
+ # Uma lâmpada de teto do térreo (a da escada em U fica a 6,3 m, sobre o patamar).
  var alvo: OmniLight3D=assadas[0]["luz"]
+ for l in assadas:
+  if l["luz"].global_position.y<s.LEVEL-.2: alvo=l["luz"]; break
  game.player.position=Vector3(alvo.global_position.x,0,alvo.global_position.z)
  game.percepcao._luz_relogio=0; game.percepcao.atualizar_luz(game,.3)
  check(game.percepcao.luz>.3,"Miguel sob lâmpada assada continua contando como iluminado (%.2f)"%game.percepcao.luz)

@@ -124,12 +124,16 @@ func _parameter(path: String,value) -> void:
 func stair_direction() -> int:
  var school=actor.world.school
  if not "stairs_top" in school: return 0
- var a: Vector3=school.stairs_bottom; var b: Vector3=school.stairs_top
- var along=(b-a)*Vector3(1,0,1); var length=along.length(); along/=length
- var delta=(actor.position-a)*Vector3(1,0,1); var projection=delta.dot(along)
- if projection<-.15 or projection>length+.15 or (delta-along*projection).length()>1.05: return 0
- if absf(actor.position.y-lerpf(a.y,b.y,clampf(projection/length,0,1)))>.5: return 0
- return 1 if actor.velocity.dot(along)>0 else -1
+ # Cada lance em separado (escada em U: a reta pé→topo atravessa a divisória).
+ var lances: Array=school.stairs_lances if "stairs_lances" in school and not school.stairs_lances.is_empty() else [[school.stairs_bottom,school.stairs_top]]
+ for lance in lances:
+  var a: Vector3=lance[0]; var b: Vector3=lance[1]
+  var along=(b-a)*Vector3(1,0,1); var length=along.length(); along/=length
+  var delta=(actor.position-a)*Vector3(1,0,1); var projection=delta.dot(along)
+  if projection<-.15 or projection>length+.15 or (delta-along*projection).length()>1.05: continue
+  if absf(actor.position.y-lerpf(a.y,b.y,clampf(projection/length,0,1)))>.5: continue
+  return 1 if actor.velocity.dot(along)>0 else -1
+ return 0
 func _desired_state() -> String:
  var flat=Vector2(actor.velocity.x,actor.velocity.z).length()
  if actor.crouched: return "Agachado" if flat>.03 else "AgachadoParado"

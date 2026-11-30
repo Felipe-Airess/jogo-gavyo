@@ -41,9 +41,15 @@ const ZONAS_FONTE:=[
  {"nome":"corredor_longo_leste","c0":Vector2i(68,12),"c1":Vector2i(90,15),"andar":1,"trecho":2},
  {"nome":"corredor_longo_meio","c0":Vector2i(44,12),"c1":Vector2i(68,15),"andar":1,"trecho":2},
  {"nome":"corredor_longo_oeste","c0":Vector2i(20,12),"c1":Vector2i(44,15),"andar":1,"trecho":2},
- {"nome":"corredor_oeste","c0":Vector2i(5,12),"c1":Vector2i(20,14),"andar":1,"trecho":2},
+ {"nome":"corredor_oeste","c0":Vector2i(5,12),"c1":Vector2i(20,15),"andar":1,"trecho":2},   # inclui a chegada da escada (16–17,14)
  {"nome":"informatica3","c0":Vector2i(13,5),"c1":Vector2i(20,11),"andar":1,"trecho":2},
  # 3 Enfermagem (5,5)-(11,10) NÃO é zona: a sala da lousa continua escura (a senha exige a lanterna).
+ # Trecho 3 (29/11, área refeita): pátio de química, corredor da escada e a caixa da escada em U
+ # (dois andares de altura). O piso/parede desses blocos mesclados passava de 8 luzes por objeto.
+ {"nome":"patio_quimica","c0":Vector2i(21,2),"c1":Vector2i(41,14),"andar":0,"trecho":3},
+ {"nome":"corredor_escada","c0":Vector2i(5,12),"c1":Vector2i(20,14),"andar":0,"trecho":3},
+ {"nome":"escada_caixa","c0":Vector2i(14,14),"c1":Vector2i(18,20),"andar":0,"trecho":3},
+ {"nome":"escada_caixa_cima","c0":Vector2i(14,15),"c1":Vector2i(18,20),"andar":1,"trecho":3},
 ]
 static func _montar_zonas() -> Array:
  var r: Array=[]
@@ -164,6 +170,13 @@ const AJUSTES:={
  Vector3i(17,12,1):{"energia":1.6,"alcance":7.0,"fixa":true},   # corredor oeste, frente da 3 Informática
  Vector3i(16,8,1):{"energia":1.2,"alcance":5.5,"fixa":true},    # 3 Informática (bolsa)
  # (8,8,1) 3 Enfermagem: SEM ajuste e apagada de propósito (a senha exige a lanterna).
+ # Área refeita em 29/11 (escada em U, corredor da escada, pátio de química): pontos fixos.
+ Vector3i(8,12,0):{"energia":1.0,"alcance":6.5,"fixa":true},    # corredor da escada, frente da 3 Contabilidade
+ Vector3i(17,12,0):{"energia":1.1,"alcance":6.5,"fixa":true},   # corredor da escada, entrada da escada
+ Vector3i(26,3,0):{"energia":1.9,"alcance":9.5,"fixa":true},    # pátio de química, lado oeste (longe da passagem sul)
+ Vector3i(33,3,0):{"energia":1.4,"alcance":8.5,"fixa":true},    # pátio de química, perto do ritual
+ Vector3i(16,19,1):{"energia":1.1,"alcance":7.5,"fixa":true},   # forro da caixa da escada, sobre o patamar
+ Vector3i(17,13,1):{"energia":1.0,"alcance":6.5,"fixa":true},   # chegada da escada, frente da 3 Informática
 }
 ## Chave de AJUSTES de uma lâmpada: (coluna, linha, andar).
 static func chave_ajuste(escola: Node3D,luz: OmniLight3D) -> Vector3i:
@@ -345,7 +358,8 @@ func atualizar() -> void:
   _ambiente=amb; RenderingServer.global_shader_parameter_set(&"luz_assada_ambiente",amb)
  # De dia (abertura) o sol direcional está aceso: sem luar assado.
  var noite:=1.0
- if escola.lua!=null and escola.lua.light_energy>.01 and escola.lua.visible: noite=0.0
+ # 30/11: a lua agora fica acesa à noite (só na camada de fora); o que vale é ser dia.
+ if escola.get("dia")==true: noite=0.0
  if noite!=_noite:
   _noite=noite; RenderingServer.global_shader_parameter_set(&"luz_assada_noite",noite)
  for z in por_zona:

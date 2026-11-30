@@ -150,21 +150,27 @@ func run() -> void:
  # Isola locomoção em uma escada cujo atalho já foi liberado; o cadeado fechado,
  # a leitura da senha e sua combinação são cobertos pela suíte do novo fluxo.
  game.fluxo.restore_state({"grade":true})
- var climb: Vector3=(game.school.stairs_top-game.school.stairs_bottom)*Vector3(1,0,1)
+ var trilha: Array=game.school.stairs_path
+ var climb: Vector3=((trilha[1] as Vector3)-(trilha[0] as Vector3))*Vector3(1,0,1)
  climb=climb.normalized()
- var saida_escada: Vector3=game.school.stairs_bottom-climb*2.5
+ var saida_escada: Vector3=game.school.stairs_fora
  print("ESCADA_DESEMBOCA ",game.school.ambiente_de(saida_escada))
- check(game.school.ambiente_de(saida_escada)=="Pátio de química","escada sai do pátio de química")
+ # 29/11: a escada nova sai no corredor das salas do norte, que abre para o pátio de química.
+ check(game.school.ambiente_de(saida_escada)=="Corredor da escada","escada sai no corredor da escada (ligado ao pátio de química)")
  check(game.school.ambiente_de(saida_escada)!="Quadra coberta","escada não sai da quadra")
  game.player.position=game.school.stairs_bottom-climb*.8+Vector3.UP*.1
  game.player.velocity=Vector3.ZERO
  # O passo é o da captura original; a espera depende da velocidade permitida.
- var flight: Vector3=game.school.stairs_top-game.school.stairs_bottom
+ var percurso:=0.0
+ for k in range(1,trilha.size()): percurso+=Vector2(trilha[k].x-trilha[k-1].x,trilha[k].z-trilha[k-1].z).length()
  var speed_limit: float=game.player.motion.strides["Ascending_Stairs"]["native_speed"]*1.8
- var stair_frames=ceili((Vector2(flight.x,flight.z).length()+3)/speed_limit*60)+120
+ var stair_frames=ceili((percurso+3)/speed_limit*60)+120
+ var alvo_i:=1
  for i in stair_frames:
-  var to_target: Vector3=climb if game.player.position.y<game.school.LEVEL-.05 else (NIVEL.ponto(game.school,"corredor_superior")-game.player.position)*Vector3(1,0,1)
-  if to_target.length()<.3: break
+  # Segue os pontos da escada (reta ou em U) e depois o corredor de cima.
+  if alvo_i<trilha.size() and Vector2(game.player.position.x-trilha[alvo_i].x,game.player.position.z-trilha[alvo_i].z).length()<.3: alvo_i+=1
+  var to_target: Vector3=((trilha[alvo_i] as Vector3)-game.player.position)*Vector3(1,0,1) if alvo_i<trilha.size() else (NIVEL.ponto(game.school,"corredor_superior")-game.player.position)*Vector3(1,0,1)
+  if alvo_i>=trilha.size() and to_target.length()<.3: break
   var v: Vector3=to_target.normalized()*2.0
   game.player.velocity.x=v.x; game.player.velocity.z=v.z
   game.player._slide(1.0/60)

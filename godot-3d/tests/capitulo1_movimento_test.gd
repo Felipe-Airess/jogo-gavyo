@@ -102,10 +102,12 @@ func stairs(up: bool,running: bool) -> void:
  var flow_state: Dictionary=game.fluxo.save_state(); flow_state["grade"]=true
  game.fluxo.restore_state(flow_state)
  var actor=game.player
- var a: Vector3=game.school.stairs_bottom; var b: Vector3=game.school.stairs_top
+ # Primeiro lance (na escada em U, a reta pé→topo atravessa a divisória).
+ var lance: Array=game.school.stairs_lances[0]
+ var a: Vector3=lance[0]; var b: Vector3=lance[1]
  var direction=((b-a)*Vector3(1,0,1)).normalized()*(1 if up else -1)
  actor.position=(a if up else b)+direction*.7
- actor.position.y=game.school.LEVEL*(.7/Vector2(b.x-a.x,b.z-a.z).length() if up else 1-.7/Vector2(b.x-a.x,b.z-a.z).length())
+ actor.position.y=lerpf(a.y,b.y,.7/Vector2(b.x-a.x,b.z-a.z).length() if up else 1-.7/Vector2(b.x-a.x,b.z-a.z).length())
  actor.state="idle"; actor.crouched=false; actor.face(actor.position+direction)
  var expected="novo/Running_Up_Stairs" if up and running else "novo/Ascending_Stairs" if up else "novo/Descending_Stairs"
  var correct:=0; var changed:=0; var native:=true; var time:=-1.0; var samples:=0

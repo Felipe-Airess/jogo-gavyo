@@ -45,17 +45,22 @@ func start(owner_game: Node3D) -> void:
  var porta=_porta("3 Informática")
  var dentro: Vector3=porta+Vector3(0,0,-.5)
  var corredor: Vector3=porta+Vector3(0,0,1.15)
- var patamar: Vector3=Vector3(s.stairs_top.x-1.5,s.stairs_top.y,s.stairs_top.z)
+ # Ponto no corredor de cima, antes do topo (vindo da porta, na direção de quem desce).
+ var subida: Vector3=s.stairs_top-s.stairs_path[s.stairs_path.size()-2]; subida.y=0
+ var patamar: Vector3=s.stairs_top+subida.normalized()*1.2
  rotas["miguel_saida"]=[dentro,porta,corredor+Vector3(.9,0,0)]
  rotas["felipe_saida"]=[dentro+Vector3(.5,0,-.6),porta+Vector3(.4,0,-.2),corredor+Vector3(.2,0,.2)]
- rotas["escada"]=[patamar,s.stairs_top,s.stairs_bottom,s.stairs_bottom+Vector3(1.4,0,0)]
+ var descida: Array=[patamar]
+ for i in range(s.stairs_path.size()-1,-1,-1): descida.append(s.stairs_path[i])
+ descida.append(s.stairs_fora)
+ rotas["escada"]=descida
  var sala=_porta("Materiais de esportes")
  # Refeitório e entrada pela rota livre do mapa novo (o palco ocupa o caminho
  # antigo em linha reta): os últimos ~8 m antes da porta, depois porta → colchonete.
  rotas["refeitorio"]=[sala+Vector3(-4.6,0,.35),sala+Vector3(-.9,0,0)]
  rotas["entrada"]=[sala+Vector3(-.9,0,0),sala+Vector3(.6,0,0),s.spawn]
  if game.caminho!=null:
-  var r: PackedVector3Array=game.caminho.rota(s.stairs_bottom+Vector3(1.4,0,0),s.spawn)
+  var r: PackedVector3Array=game.caminho.rota(s.stairs_fora,s.spawn)
   var na_porta:=0
   for i in r.size():
    if r[i].distance_to(sala)<r[na_porta].distance_to(sala): na_porta=i
@@ -133,6 +138,7 @@ func _porta(titulo: String) -> Vector3:
 func _dia(ligar: bool) -> void:
  var env: Environment=game.school.find_children("*","WorldEnvironment",true,false)[0].environment
  var sol_dir: Array=game.school.find_children("*","DirectionalLight3D",true,false)
+ if game.school.has_method("ceu_dia"): game.school.ceu_dia(ligar)
  if ligar:
   luz_salva={"amb":env.ambient_light_energy,"amb_cor":env.ambient_light_color,"fog":env.fog_density,
    "fog_cor":env.fog_light_color,"fundo":env.background_color,"dir":sol_dir.map(func(l): return [l.light_energy,l.light_color])}
@@ -182,7 +188,7 @@ func tick(dt: float) -> bool:
   var r: Array=rotas["escada"]
   _rota(p,r,SAIDA_FIM,ESCADA_FIM-.3,dt)
   # Felipe desce meio passo atrás e para no pé da escada.
-  _rota(felipe,r.slice(0,3),SAIDA_FIM+.4,ESCADA_FIM-1.2,dt)
+  _rota(felipe,r.slice(0,r.size()-1),SAIDA_FIM+.4,ESCADA_FIM-1.2,dt)
   if clock>ESCADA_FIM-1.2: felipe.face(p.position,dt)
  elif clock<REFEITORIO_FIM:
   if is_instance_valid(felipe): felipe.visible=false
@@ -333,7 +339,7 @@ func _trancar_sala_da_bolsa() -> void:
 func _grade(aberta: bool) -> void:
  var f=game.fluxo
  if f==null or f.grade_aberta: return
- f.grade_pivo.rotation.y=PI*.5 if aberta else 0.0
+ f.grade_pivo.rotation.y=f.grade_giro+(PI*.5 if aberta else 0.0)
  f.grade_corpo.collision_layer=0 if aberta else 1
 
 func _encerrar_servico() -> void:

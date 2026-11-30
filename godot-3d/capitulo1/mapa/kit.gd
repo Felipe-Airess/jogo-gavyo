@@ -27,7 +27,7 @@ const DEGRAU_PISO:=.3
 const CORES:={
  "parede":Color(.82,.80,.75),"meia":Color(.78,.76,.71),"porta":Color(.20,.29,.23),
  "janela":Color(.22,.24,.24),"grade":Color(.22,.23,.24),"coluna":Color(.80,.78,.73),
- "azulejo":Color(.56,.56,.54),"cimento":Color(.36,.36,.35),"quadra":Color(.44,.46,.45),
+ "azulejo":Color(.56,.56,.54),"cimento":Color(.50,.50,.48),"quadra":Color(.44,.46,.45),
  "telhado":Color(.46,.46,.46),"teto":Color(.58,.58,.57),"degrau":Color(.58,.58,.56),"palco":Color(.47,.47,.47),
  "bloco":Color(.46,.44,.41),"relevo":Color(.48,.48,.46),"tronco":Color(.30,.29,.28),"copa":Color(.38,.41,.38),
 }
@@ -119,6 +119,8 @@ static func pecas() -> Dictionary:
  for piso in ["azulejo","cimento","quadra"]:
   p["piso_"+piso]=[[piso,Vector3(-.5,-.03,-.5),Vector3(1.5,0,1.5)],["teto",Vector3(-.5,-.1,-.5),Vector3(1.5,-.03,1.5)]]
   p["piso_"+piso+"_1m"]=[[piso,Vector3(-.5,-.03,-.5),Vector3(.5,0,.5)],["teto",Vector3(-.5,-.1,-.5),Vector3(.5,-.03,.5)]]
+  # Meia placa (metade de -z até o eixo da parede), na borda do vão da escada.
+  p["piso_"+piso+"_meia"]=[[piso,Vector3(-.5,-.03,-.5),Vector3(.5,0,0)],["teto",Vector3(-.5,-.1,-.5),Vector3(.5,-.03,0)]]
  p["telhado"]=[["telhado",Vector3(-.5,-.05,-.5),Vector3(1.5,0,1.5)],["teto",Vector3(-.5,-.15,-.5),Vector3(1.5,-.05,1.5)]]
  p["telhado_1m"]=[["telhado",Vector3(-.5,-.05,-.5),Vector3(.5,0,.5)],["teto",Vector3(-.5,-.15,-.5),Vector3(.5,-.05,.5)]]
  # Degrau de 2 m de largura (a escada empilha degraus).

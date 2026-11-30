@@ -32,8 +32,9 @@ func touch_value(value: String) -> void:
  check(false,"botão de toque existe: "+value)
 func grade_hit() -> bool:
  var f=game.fluxo
- var a: Vector3=f.grade_pivo.global_position+Vector3(-.7,4.2,1.4)
- var b: Vector3=a+Vector3(1.4,0,0)
+ # Atravessa a grade pelo meio, de um lado para o outro (eixo local x = espessura).
+ var a: Vector3=f.grade_pivo.to_global(Vector3(-.7,1.0,f.grade_largura*.5))
+ var b: Vector3=f.grade_pivo.to_global(Vector3(.7,1.0,f.grade_largura*.5))
  var hit=root.world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,1))
  return not hit.is_empty() and hit.collider==f.grade_corpo
 func run() -> void:
@@ -45,8 +46,8 @@ func run() -> void:
  check(f!=null and f.game==game,"fluxo está integrado ao jogo real")
  check(not f.grade_aberta and f.grade_corpo.collision_layer==1 and grade_hit(),"grade fechada bloqueia fisicamente a escada")
  var motion=KinematicCollision3D.new()
- var origin=p.global_transform;origin.origin=f.grade_pivo.global_position+Vector3(-.85,3.4,1.4)
- check(p.test_move(origin,Vector3(1.7,0,0),motion) and motion.get_collider()==f.grade_corpo,"cápsula real de Miguel não atravessa a grade")
+ var origin=p.global_transform;origin.origin=f.grade_pivo.to_global(Vector3(-.85,.3,f.grade_largura*.5))
+ check(p.test_move(origin,f.grade_pivo.global_basis*Vector3(1.7,0,0),motion) and motion.get_collider()==f.grade_corpo,"cápsula real de Miguel não atravessa a grade")
  check(f.trancas.size()==3 and f.trancas.all(func(n):return n.visible and n.get_parent()==game.objectives.bag_door.body),"porta da bolsa mostra três fechaduras presas à folha")
  check(f.fundos.locked and not f.fundos_abertos,"fundos da cantina começam trancados")
  await fixture(f.fundos.position+f.fundos.normal*.9,f.fundos.center())
@@ -83,7 +84,7 @@ func run() -> void:
  await key(KEY_LEFT);await key(KEY_LEFT)
  for digit in f.CODIGO:await key(KEY_0+int(digit))
  await key(KEY_ENTER);await physics_frame
- check(f.grade_aberta and not f.modal and f.grade_corpo.collision_layer==0 and is_equal_approx(f.grade_pivo.rotation.y,PI*.5),"teclado PC abre a grade articulada com a senha correta")
+ check(f.grade_aberta and not f.modal and f.grade_corpo.collision_layer==0 and is_equal_approx(f.grade_pivo.rotation.y,f.grade_giro+PI*.5),"teclado PC abre a grade articulada com a senha correta")
  check(not grade_hit(),"grade aberta libera também a colisão física")
  # Toque: mesma UI/entrada de produção, sem emulação de mouse.
  f.restore_state(layout)

@@ -48,15 +48,24 @@ func _peca(size: Vector3,at: Vector3,color: Color,solid:=false,parent: Node3D=nu
  var mat=StandardMaterial3D.new();mat.albedo_color=color;mat.roughness=.9;mi.material_override=mat;node.add_child(mi)
  return node
 
+var grade_giro:=0.0
+var grade_largura:=2.8
+## Grade com cadeado na chegada lá em cima, atravessando o último lance.
 func _grade() -> void:
  var s=game.school
  grade_pivo=Node3D.new();grade_pivo.name="GradeEscada";estrutura.add_child(grade_pivo)
- grade_pivo.position=Vector3(s.stairs_top.x+.5,0,s.stairs_top.z-1.4)
- grade_corpo=_peca(Vector3(.10,6.65,2.8),Vector3(0,3.325,1.4),Color(.12,.14,.13),true,grade_pivo)
+ var w: float=s.stairs_largura_topo+.8
+ grade_largura=w
+ var lado: Vector3=s.stairs_lado
+ grade_pivo.position=s.stairs_top-lado*w*.5+Vector3.DOWN*.25
+ grade_giro=atan2(lado.x,lado.z)
+ grade_pivo.rotation.y=grade_giro
+ var h:=2.75
+ grade_corpo=_peca(Vector3(.10,h,w),Vector3(0,h*.5,w*.5),Color(.12,.14,.13),true,grade_pivo)
  grade_corpo.get_child(1).visible=false # colisão contínua, barras visuais abertas.
- for i in 15: _peca(Vector3(.07,6.65,.045),Vector3(0,3.325,i*.2),Color(.16,.19,.17),false,grade_pivo)
- for y in [.2,1.4,3.6,4.8,6.5]: _peca(Vector3(.08,.08,2.8),Vector3(0,y,1.4),Color(.18,.21,.19),false,grade_pivo)
- _peca(Vector3(.14,.23,.14),Vector3(.12,4.4,2.45),Color(.55,.46,.22),false,grade_pivo).name="Cadeado"
+ for i in int(w/.2)+1: _peca(Vector3(.07,h,.045),Vector3(0,h*.5,i*.2),Color(.16,.19,.17),false,grade_pivo)
+ for y in [.12,1.2,h-.1]: _peca(Vector3(.08,.08,w),Vector3(0,y,w*.5),Color(.18,.21,.19),false,grade_pivo)
+ _peca(Vector3(.14,.23,.14),Vector3(.12,1.15,w-.35),Color(.55,.46,.22),false,grade_pivo).name="Cadeado"
 
 func _acesso() -> void:
  var s=game.school
@@ -108,7 +117,7 @@ func _fechaduras() -> void:
   lock.name="Fechadura%d"%(i+1);trancas.append(lock)
 
 func ponto_grade() -> Vector3:
- return grade_pivo.position+Vector3(.15,4.35,1.5)
+ return grade_pivo.position+Basis(Vector3.UP,grade_giro)*Vector3(.15,1.1,grade_largura*.55)
 func ponto_queda() -> Vector3: return game.school.cel(88,37,game.school.LEVEL)
 func ponto_chute() -> Vector3: return game.school.cel(88,39.2,6.8)
 func perto(at: Vector3,distance:=1.9) -> bool:
@@ -245,7 +254,7 @@ func digitar(value: String) -> void:
  if value=="OK":
   if painel.codigo()==CODIGO:
    painel.acertou()
-   grade_aberta=true;grade_pivo.rotation.y=PI*.5;grade_corpo.collision_layer=0
+   grade_aberta=true;grade_pivo.rotation.y=grade_giro+PI*.5;grade_corpo.collision_layer=0
    game.sound.emit_at("portao",ponto_grade(),-8);fechar_teclado();game._build_paths()
    if game.caminho!=null:game.caminho._montar_grade()
   else:
@@ -284,7 +293,7 @@ func restore_state(data: Dictionary) -> void:
  fundos.locked=not fundos_abertos;fundos.set_open(fundos_abertos,true)
  telhado.visible=not telhado_quebrado
  for b in telhado.find_children("*","StaticBody3D",true,false):b.collision_layer=0 if telhado_quebrado else 1
- grade_pivo.rotation.y=PI*.5 if grade_aberta else 0.0;grade_corpo.collision_layer=0 if grade_aberta else 1
+ grade_pivo.rotation.y=grade_giro+(PI*.5 if grade_aberta else 0.0);grade_corpo.collision_layer=0 if grade_aberta else 1
  if legado_concluido:game.objectives.bag_door.locked=false
  atualizar_trancas()
 

@@ -74,16 +74,19 @@ func run() -> void:
  check(livre.has(t.celulas("+")[0]) and livre.has(t.celulas("*")[0]),"pé da escada e ritual no mesmo térreo andável")
  # Escada: uma, sobe para o patamar do andar de cima.
  var escadas: Array=t.escadas()
- check(escadas.size()==1,"uma escada no térreo")
- if escadas.size()==1:
-  var e: Dictionary=escadas[0]
-  var r: Rect2i=e["rect"]; var sobe: Vector2i=e["sobe"]
-  var topo: Vector2i=(r.position if (sobe.x<0 or sobe.y<0) else r.end-Vector2i.ONE)+sobe
-  check(u.ch(topo.x,topo.y)=="." and t.ch(topo.x,topo.y)==" ","topo da escada chega ao patamar (piso em cima, vão embaixo)")
+ # Reta (um lance) ou em U (dois lances opostos com patamar, 29/11).
+ check(escadas.size()==1 or (escadas.size()==2 and escadas[0]["sobe"]==-escadas[1]["sobe"]),"uma escada no térreo (reta ou em U)")
+ if escadas.size() in [1,2]:
+  var chega:=0
   var vao: bool=true
-  for rr in range(r.position.y,r.end.y):
-   for cc in range(r.position.x,r.end.x):
-    if u.ch(cc,rr)!=" ": vao=false
+  for e in escadas:
+   var r: Rect2i=e["rect"]; var sobe: Vector2i=e["sobe"]
+   var topo: Vector2i=(r.position if (sobe.x<0 or sobe.y<0) else r.end-Vector2i.ONE)+sobe
+   if u.ch(topo.x,topo.y)=="." and (t.ch(topo.x,topo.y)==" " or t.e_parede(topo.x,topo.y)): chega+=1
+   for rr in range(r.position.y,r.end.y):
+    for cc in range(r.position.x,r.end.x):
+     if u.ch(cc,rr)!=" ": vao=false
+  check(chega==1,"exatamente um lance chega ao piso de cima (sem piso andável embaixo da chegada)")
   check(vao,"sobre a escada o andar de cima é vão (sem laje na cabeça)")
  # Kit: peças pedidas existem, 2 m de comprimento, pivô na base.
  var lib: MeshLibrary=KIT.construir()
@@ -125,6 +128,8 @@ func run() -> void:
     if ch=="." and cheio:
      # Armário/mesa da bolsa encostados podem ocupar a célula.
      var objeto:=false
+     # Patamar da escada em U é maciço até 1,7 m.
+     if n==0 and s.escada_caixa.has_point(Vector2i(c,r)): objeto=true
      for h in s.hides:
       if Vector2(h["inside"].x,h["inside"].z).distance_to(Vector2(q.position.x,q.position.z))<1.2: objeto=true
      # Estantes da biblioteca ("O leitor") ocupam piso de propósito.
