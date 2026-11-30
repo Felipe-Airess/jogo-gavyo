@@ -272,8 +272,9 @@ def assar(arm, act):
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode='POSE')
     bpy.ops.pose.select_all(action='DESELECT')
-    for b in arm.data.bones:
-        b.select = b.use_deform
+    for pb in arm.pose.bones:
+        # Blender 5 moveu a seleção para o PoseBone; até o 4.x fica no Bone.
+        (pb if hasattr(pb, "select") else pb.bone).select = pb.bone.use_deform
     bpy.ops.nla.bake(frame_start=f0, frame_end=f1, only_selected=True, visual_keying=True,
                      clear_constraints=False, use_current_action=False, bake_types={'POSE'})
     novo = arm.animation_data.action

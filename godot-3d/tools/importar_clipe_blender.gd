@@ -4,6 +4,8 @@ extends SceneTree
 ## rotações dos ossos + posição do quadril, caminho MiguelRig/Skeleton3D:<osso>.
 ## Uso: godot --headless --path . -s tools/importar_clipe_blender.gd -- <entrada.glb> <nome> [--comparar <clipe_original>] [--salvar]
 ## Sem --salvar só mede (não altera a biblioteca).
+## --quadril-do-modelo <id>: o glb traz o quadril em unidades reais do esqueleto
+## (autorado do zero); divide pelo motion_scale do modelo, como a biblioteca guarda.
 const DESTINO:="res://capitulo1/animacoes/biblioteca.res"
 const DEF:=preload("res://capitulo1/modelos_definitivos.gd")
 func _initialize() -> void: call_deferred("run")
@@ -21,6 +23,12 @@ func run() -> void:
  var clip:=Animation.new(); clip.length=origem.length; clip.step=1.0/30
  var lib: AnimationLibrary=load(DESTINO)
  var ref: Animation=lib.get_animation(comparar) if comparar!="" else null
+ var escala_quadril:=1.0
+ if a.has("--quadril-do-modelo"):
+  var corpo: Node3D=DEF.instantiate(a[a.find("--quadril-do-modelo")+1])
+  escala_quadril=(corpo.find_children("*","Skeleton3D",true,false)[0] as Skeleton3D).motion_scale
+  corpo.free()
+  print("QUADRIL dividido por motion_scale=",escala_quadril)
  # Mesmo conjunto de trilhas do clipe de referência (ou rotações + quadril).
  var quer:={}
  if ref:
@@ -34,7 +42,9 @@ func run() -> void:
   if not ref and not (tipo==Animation.TYPE_ROTATION_3D or (tipo==Animation.TYPE_POSITION_3D and osso=="Hips")): continue
   var n:=clip.add_track(tipo); clip.track_set_path(n,NodePath(caminho))
   for k in origem.track_get_key_count(t):
-   clip.track_insert_key(n,origem.track_get_key_time(t,k),origem.track_get_key_value(t,k))
+   var valor=origem.track_get_key_value(t,k)
+   if tipo==Animation.TYPE_POSITION_3D and osso=="Hips": valor/=escala_quadril
+   clip.track_insert_key(n,origem.track_get_key_time(t,k),valor)
  print("CLIPE ",nome," trilhas=",clip.get_track_count()," dur=%.2f"%clip.length)
  if ref: _comparar(ref,clip)
  if salvar:

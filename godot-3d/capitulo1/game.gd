@@ -150,7 +150,9 @@ func _ready() -> void:
  add_child(objectives); objectives.setup(self)
  fluxo=preload("res://capitulo1/fluxo.gd").new(); fluxo.setup(self)
  empanados=preload("res://capitulo1/empanados.gd").new(); empanados.setup(self)
- morte=preload("res://capitulo1/morte.gd").new(); morte.setup(self)
+ punhalada=preload("res://capitulo1/morte.gd").new(); punhalada.setup(self)
+ finalizacao=preload("res://capitulo1/finalizacao.gd").new(); finalizacao.setup(self)
+ morte=punhalada
  conquistas=preload("res://capitulo1/conquistas.gd").new(); conquistas.setup(self)
  if touch!=null: touch._layout()
  if qa_mode:
@@ -465,8 +467,10 @@ func _bilhete_professores() -> void:
 func _cena_morte(quem: CharacterBody3D=null) -> void:
  if conquistas!=null: conquistas.contar("morte")
  player.hidden=false
+ # Pego pelo perseguidor, havendo espaço: puxado pela perna (finalizacao.gd).
+ morte=finalizacao if finalizacao.cabe(quem) else punhalada
  morte.iniciar(quem)
- escape_blackout=MORTE_CENA+PRETO
+ escape_blackout=(finalizacao.DURACAO if morte==finalizacao else MORTE_CENA)+PRETO
  hud.show_escape_blackout(false)
  if view!=null: view.trauma=maxf(view.trauma,.5)
 
@@ -496,7 +500,9 @@ func carregar_brilho() -> void:
 var opcoes:={"volume":1.0,"musica":1.0,"efeitos":1.0,"vozes":1.0,"sensibilidade":1.0,"inverter_y":false,"reduzir":false,"legendas":1,"cabeca_grande":false,"cabeca_grande_liberada":false}
 var empanados: RefCounted
 var sofa: RefCounted
-var morte: RefCounted
+var morte: RefCounted        # a cena de morte em uso: punhalada ou finalizacao
+var punhalada: RefCounted
+var finalizacao: RefCounted
 var conquistas: RefCounted
 var cabeca_grande:=false
 var cabeca_grande_liberada:=false:
