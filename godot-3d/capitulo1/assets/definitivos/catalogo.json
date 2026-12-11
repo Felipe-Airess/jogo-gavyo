@@ -61,12 +61,12 @@
  {
   "id": "miguel",
   "nome": "miguel",
-  "arquivo": "res://capitulo1/assets/definitivos/miguel/miguel_leve.fbx",
+  "arquivo": "res://capitulo1/assets/definitivos/miguel_novo/miguel_mixamo.fbx",
   "altura": 1.76,
   "altura_fonte": 0.9999998009378572,
   "mapa": "mixamo",
   "ossos_fonte": 65,
-  "arquivo_detalhado": "res://capitulo1/assets/definitivos/miguel/tripo_convert_7013f2e5-c3e7-474e-a164-50e686b7a383.fbx",
+  "arquivo_detalhado": "res://capitulo1/assets/definitivos/miguel_novo/miguel_mixamo.fbx",
   "leve": "Decimate ~7 mil triângulos para desempenho (3D desenhado em 300x200); detalhado em arquivo_detalhado"
  },
  {
@@ -103,7 +103,7 @@
   "altura_fonte": 0.9999998009378572,
   "mapa": "mixamo",
   "ossos_fonte": 65,
-  "arquivo_detalhado": "res://capitulo1/assets/definitivos/miguel/tripo_convert_7013f2e5-c3e7-474e-a164-50e686b7a383.fbx",
+  "arquivo_detalhado": "res://capitulo1/assets/definitivos/miguel_novo/miguel_mixamo.fbx",
   "leve": "Pesos refeitos no Blender (10/11): calor numa cópia fechada, transferidos; mãos originais; máx. 4 ossos/vértice"
  }
 ]

@@ -66,7 +66,12 @@ static func instantiate(id: String) -> Node3D:
   cena=load(info.arquivo_detalhado)
  var model: Node3D=cena.instantiate()
  model.set_meta("modelo_definitivo",id)
- var arm=model.get_node("Armature")
+ var arm=model.get_node_or_null("Armature")
+ if arm==null:                          # modelo vindo direto do Mixamo: o esqueleto está solto na raiz
+  arm=Node3D.new(); var sk_raiz: Node=model.get_node("Skeleton3D")
+  model.add_child(arm); model.remove_child(sk_raiz); arm.add_child(sk_raiz)
+  var anim_do_arquivo: Node=model.get_node_or_null("AnimationPlayer")
+  if anim_do_arquivo: model.remove_child(anim_do_arquivo); anim_do_arquivo.free()
  arm.name="MiguelRig" # Somente caminho de ligação das bibliotecas existentes.
  var box=bounds(model)
  var factor: float=info.altura/box.size.y
