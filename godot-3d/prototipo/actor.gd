@@ -207,7 +207,13 @@ func _animation_event(event: String) -> void:
  motion.event(event)
 
 func bone_point(bone: String) -> Vector3:
- return rig.to_global(rig.get_bone_global_pose(rig.find_bone(bone)).origin)
+ var i: int = rig.find_bone(bone)
+ # modelo sem ossos de dedo (Felipe e Bola novos): o punho é um pouco além do pulso, na linha do antebraço
+ if i < 0 and bone.ends_with("MiddleProximal"):
+  var lado := bone.trim_suffix("MiddleProximal")
+  var pulso := bone_point(lado + "Hand")
+  return pulso + (pulso - bone_point(lado + "LowerArm")).normalized() * 0.09
+ return rig.to_global(rig.get_bone_global_pose(i).origin)
 
 func face(point: Vector3, dt := 1.0) -> void:
  var toward = point - global_position

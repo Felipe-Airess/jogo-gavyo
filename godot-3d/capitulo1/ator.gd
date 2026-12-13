@@ -15,9 +15,10 @@ var evidence: Dictionary={}
 
 const DEFINITIVE=preload("res://capitulo1/modelos_definitivos.gd")
 var model_role:=""
+static var papel_jogador:="miguel"     # quem o jogador controla (a tela de escolha do multiplayer troca)
 func _role() -> String:
  if not model_role.is_empty(): return model_role
- return "cultista_perseguidor" if pursuer else "cultista" if enemy else "miguel"
+ return "cultista_perseguidor" if pursuer else "cultista" if enemy else papel_jogador
 func _instantiate_model() -> Node3D:
  return DEFINITIVE.instantiate(_role())
 func _physical_height() -> float:

@@ -11,6 +11,7 @@ const MAX_GOTAS:=320
 const MAX_MANCHAS:=140            # de cada um dos 3 desenhos; cheio, a mais antiga é reaproveitada
 const G:=9.8
 var camera: Camera3D
+var espelho: Callable            # multiplayer: avisa o outro jogador de cada jorro, poça e marca na parede
 var chao:=0.0
 var gotas: Array=[]               # [posição, velocidade, tamanho, cor]
 var jatos: Array=[]               # esguichos que continuam soltando gotas por um instante
@@ -34,6 +35,7 @@ func _ready() -> void:
 
 ## ponto = onde bateu · rumo = para onde o golpe foi (no chão) · forca 0,4 (leve) a 1,5 (brutal)
 func jorrar(ponto: Vector3,rumo: Vector3,forca: float) -> void:
+	if espelho.is_valid(): espelho.call("jorrar",[ponto,rumo,forca])
 	rumo.y=0.0; rumo=rumo.normalized()
 	# o ponto do golpe fica na pele: puxado um pouco para a câmera, senão o respingo nasce escondido no corpo
 	var frente:=ponto+((camera.global_position-ponto).normalized()*.28 if camera else Vector3.ZERO)
@@ -50,11 +52,13 @@ func jorrar(ponto: Vector3,rumo: Vector3,forca: float) -> void:
 
 ## Poça embaixo de alguém caído: começa pequena e vai abrindo.
 func poca(onde: Vector3,tam:=1.0) -> void:
+	if espelho.is_valid(): espelho.call("poca",[onde,tam])
 	var i: int=proxima[0]%MAX_MANCHAS; proxima[0]+=1
 	pocas.append([manchas[0],i,Vector3(onde.x,chao+.016,onde.z),rng.randf()*TAU,tam,0.0])
 
 ## Marca na parede (a mesma mancha do chão, em pé) com um escorrido embaixo.
 func parede(ponto: Vector3,normal: Vector3,tam:=1.0) -> void:
+	if espelho.is_valid(): espelho.call("parede",[ponto,normal,tam])
 	var n:=Vector3(normal.x,0,normal.z).normalized()
 	if n==Vector3.ZERO: return
 	var de_frente:=Basis.looking_at(-n,Vector3.UP)

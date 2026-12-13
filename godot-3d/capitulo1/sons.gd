@@ -92,7 +92,9 @@ func prepare(player,event: String,offset:=0.0,pitch:=1.0,key: String="") -> Stri
  last_file=file
  return file
 func note(event: String) -> void: played[event]=int(played.get(event,0))+1
+var espelho: Callable       # multiplayer: avisa o outro jogador deste som
 func emit_at(event: String,at: Vector3,offset:=-3.0) -> void:
+ if espelho.is_valid(): espelho.call(event,at,offset)
  var player=effects[effect_index]; effect_index=(effect_index+1)%effects.size()
  prepare(player,event,offset); player.global_position=at+Vector3.UP*.7; player.play(); note(event)
 func ui(event: String) -> void:

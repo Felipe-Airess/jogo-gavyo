@@ -105,5 +105,7 @@
   "ossos_fonte": 65,
   "arquivo_detalhado": "res://capitulo1/assets/definitivos/miguel_novo/miguel_mixamo.fbx",
   "leve": "Pesos refeitos no Blender (10/11): calor numa cópia fechada, transferidos; mãos originais; máx. 4 ossos/vértice"
- }
+ },
+ {"id": "felipe_novo", "nome": "felipe", "arquivo": "res://capitulo1/assets/definitivos/felipe_novo/felipe_novo_mixamo.fbx", "altura": 1.73, "mapa": "mixamo", "ossos_fonte": 65, "arquivo_detalhado": "res://capitulo1/assets/definitivos/felipe_novo/felipe_novo_mixamo.fbx", "leve": "modelo novo completo (sem versão reduzida)"},
+ {"id": "bola_novo", "nome": "bola", "arquivo": "res://capitulo1/assets/definitivos/bola_novo/bola_novo_mixamo.fbx", "altura": 1.75, "mapa": "mixamo", "ossos_fonte": 65, "arquivo_detalhado": "res://capitulo1/assets/definitivos/bola_novo/bola_novo_mixamo.fbx", "leve": "modelo novo completo (sem versão reduzida)"}
 ]
