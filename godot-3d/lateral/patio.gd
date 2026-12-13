@@ -25,7 +25,7 @@ const PARES:=Dados.PARES
 var PAR:=PARES["longa"]
 const SOCOS:=Dados.SOCOS
 const CHUTES:=Dados.CHUTES
-const COMBO:=Dados.COMBO
+const COMBO:=Dados.COMBO; const COMBO_PAREDE:=Dados.COMBO_PAREDE; const CHUTES_PAREDE:=Dados.CHUTES_PAREDE
 const DELE:=Dados.DELE
 const TONTO_APOS:=4; const JANELA_TONTO:=4.5; const TONTO_S:=2.0   # golpes seguidos que deixam o cultista tonto
 const NO_CHAO:=Dados.NO_CHAO
@@ -46,7 +46,7 @@ const VEL_PASSO:=3.0              # m/s dos passos de aproximação
 const JUSTO:=.12                  # erro de distância aceito para começar o golpe
 const CORRIGE:=2.6                # m/s: acerto fino durante o golpe (sem deslizar de longe)
 const PASSO_RITMO:=2.6; const PASSO_TRAS_RITMO:=3.0   # velocidade dos passos de boxe (1.0 era o clipe cru, lento)
-const BUFFER:=.6                  # s que um botão apertado cedo fica guardado; depois disso é esquecido
+const BUFFER:=.32                  # s que um botão apertado cedo fica guardado; depois disso é esquecido
 const SOBRA:=.08                  # o golpe acaba um pouco antes do clipe: parado no fim, a passagem dá um salto
 const MISTURA:=.16                # s de passagem entre clipes de luta (o padrão .22 amolecia o golpe)
 const LUTA:=preload("res://lateral/luta.res")
@@ -60,20 +60,40 @@ var reac_i:=0; var vel_x:=0.0; var ultimo:={}; var tonto:=0.0; var caido:=0.0; v
 var acertos: Array[String]=[]
 ## Máquina de estados do Miguel: ele está em UM estado por vez, e só _mudar() troca.
 ## Sair de um estado apaga os dados dele, então não sobra golpe pela metade, guarda ligada ou timer correndo.
-enum Estado {LIVRE,CHEGANDO,GOLPE,DEFESA,ESQUIVA,ATORDOADO,TROPECO,AGARRAO,MORTO}
+enum Estado {LIVRE,CHEGANDO,GOLPE,DEFESA,ESQUIVA,ATORDOADO,TROPECO,AGARRAO,MORTO,CARREGANDO,GOLA,ESPECIAL,CENA}
+const Finaliza=preload("res://lateral/finaliza.gd")   # finalizações e arremessos
+const FINALIZA_COM:=.65           # cabeça 65% cheia: já dá para finalizar de frente
+const CENA_ALCANCE:=2.3
+var fim: RefCounted; var nocaute_parado:=false; var vez_costas:=0
+const Movimentos=preload("res://lateral/movimentos.gd")     # rolar, deslizar, pular... num arquivo à parte
+const CAPITULO:=preload("res://capitulo1/animacoes/biblioteca.res")   # movimentos do capítulo 1 (mesmos ossos)
+var mov: RefCounted; var arrasto_empurrao:=0.0
+const Gola=preload("res://lateral/gola.gd")          # agarrão pela gola, num arquivo à parte
+const GOLA_ALCANCE:=1.9
+var gola: RefCounted
+const CARGA_MAX:=1.0              # s segurando U até a força máxima
+const CONTRA_S:=1.1               # s depois da esquiva perfeita em que o próximo botão vira contra-ataque
+var carga:=0.0; var carga_solta:=0.0; var contra_t:=0.0; var e_contra:=false
 var estado:=Estado.LIVRE
 var guarda: bool:
  get: return estado==Estado.DEFESA
 var desde_k:=9.0; var esquiva:=0.0; var ferido:=0.0; var morto:=0.0
 ## Máquina de estados do cultista, no mesmo molde da do Miguel: um por vez, só _mudar_cultista() troca.
-enum Inimigo {LIVRE,ATACANDO,ATORDOADO,CAIDO,AGARRADO,BLOQUEANDO,RECUANDO,NOCAUTEADO}
+enum Inimigo {LIVRE,ATACANDO,ATORDOADO,CAIDO,AGARRADO,BLOQUEANDO,RECUANDO,NOCAUTEADO,FUGINDO}
+const FECHA_DE:=4; const FECHA_ESPERA:=6.0     # golpe pesado com este combo ou mais fecha em câmera lenta (no máximo 1 a cada X s)
+const FUGA_COM:=.7; const FUGA_S:=2.8; const VEL_FUGA:=2.7; const FUGA_ESPERA:=9.0   # cabeça 70% cheia: ele tenta fugir
+var ult_fecho:=-99.0; var fuga_t:=0.0; var fugiu_em:=-99.0
 const Boneco=preload("res://lateral/boneco.gd")     # queda com física, só no nocaute definitivo
-const CABECA_MAX:=90.0            # dano na cabeça que apaga o cultista de vez
+var CABECA_MAX:=90.0              # dano na cabeça que apaga de vez (muda com o tipo de inimigo)
+var inimigo:=0                    # qual de Dados.INIMIGOS está lutando
+const AGONIA_COM:=.65             # cabeça 65% cheia: ele mal se aguenta em pé
 ## Inimigos têm alturas diferentes: o Miguel mira cada golpe na parte equivalente do corpo de quem está na frente.
 ## razao = altura da cabeça dele / altura da cabeça do Miguel (cultista: 1,33).
 const QUEIXO:=.205                 # golpe é na cabeça se chega até isto (x razao) abaixo do osso da cabeça dele
 const PONTA_DE_PE:=.16            # m: o máximo que o Miguel estica o corpo para alcançar alguém mais alto
 const Impacto=preload("res://lateral/impacto.gd")
+const SangueMiguel=preload("res://lateral/sangue_miguel.gd")
+var corpo_miguel: RefCounted; var batida:=0.0; var em_furia:=false
 const ComboUI=preload("res://lateral/combo_ui.gd")
 const NIVEIS:=Dados.NIVEIS
 const COMBO_SOME:=Dados.COMBO_SOME
@@ -82,6 +102,7 @@ var escalar:=true                 # violência sobe com o combo (o teste automá
 var sequencia:=0; var seq_t:=0.0; var contador: Control
 var efeitos: Node
 var razao:=1.0; var alcance_montado:=0.0; var falta_montada:=0.0; var base_modelo:=0.0
+const RECUPERA_APOS:=4.0; const RECUPERA_POR_S:=3.0     # sem levar na cabeça por 4 s, ela vai passando (antes o dano ficava para sempre)
 const NOCAUTE_S:=6.0              # s no chão antes de o treino recomeçar
 var cabeca:=0.0; var boneco: RefCounted; var nocaute_t:=0.0; var emendando:=false
 var dele:=Inimigo.LIVRE
@@ -93,7 +114,8 @@ var chance_recuo:=.3              # de dar um passo atrás quando se recupera
 var bloqueio_t:=0.0; var recuo_t:=0.0; var emendou:=false
 var ataque:=-1.0; var soco_dele:=0.0; var t_contato:=-1.0; var tocou:=false; var abertura:=0.0; var espera:=1.5; var parado:=false
 var par:={}; var par_dist:=float(PAR.dist); var tropeco:=0.0
-var sangue_leve: CPUParticles3D; var sangue_forte: CPUParticles3D; var nevoa: CPUParticles3D; var pocas: Array[MeshInstance3D]=[]; var poca_i:=0; var trancos:={}
+const Sangue=preload("res://lateral/sangue.gd")
+var sangue: Node3D; var poca_feita:=false; var trancos:={}
 var chegando:={}; var zoom:=0.0
 var medidas:={}; var golpe_dele:={}; var sincronia: Array=[]; var ocioso:=0.0; var levantando:=false
 var arrasto:=0.0; var levante:="luta/levantar"; var forcar_dele:=""; var tocadores:={}; var chute_i:=0; var recebidos: Array[float]=[]; var relogio:=0.0
@@ -143,12 +165,26 @@ func _ready() -> void:
  game.add_child(luz)
  _criar_fagulha()
  _barras()
+ corpo_miguel=SangueMiguel.new(miguel.model)
+ gola=Gola.new(self)
+ _criar_faca()
+ tocadores[miguel].add_animation_library("cap",CAPITULO)
+ for n in ["Crouch_Idle","Crouch_Fwd","Slide"]: CAPITULO.get_animation(n).loop_mode=Animation.LOOP_LINEAR
+ for n in ["male_locomotion__walking","andando_tras"]: LUTA.get_animation(n).loop_mode=Animation.LOOP_LINEAR
+ LUTA.get_animation("gola_resiste").loop_mode=Animation.LOOP_PINGPONG      # vai e volta: sem salto no laço
+ for n in ["mixamo3__long_right_boxing_side_step"]: LUTA.get_animation(n).loop_mode=Animation.LOOP_LINEAR
+ for n in ["left_strafe","right_strafe"]: LUTA.get_animation("male_locomotion__"+n).loop_mode=Animation.LOOP_LINEAR
+ for n in ["injured_walk","injured_walk_backwards","injured_idle","injured_turn_left","injured_turn_right"]: LUTA.get_animation("male_injured__"+n).loop_mode=Animation.LOOP_LINEAR
+ for n in ["left_strafe_walking","right_strafe_walking"]: LUTA.get_animation("male_locomotion__"+n).loop_mode=Animation.LOOP_LINEAR
+ mov=Movimentos.new(self)
+ fim=Finaliza.new(self)
  efeitos=Impacto.new(); efeitos.ligado_lento=pasta==""; add_child(efeitos)     # no teste, sem câmera lenta
  contador=ComboUI.new(); barras[0].get_parent().get_parent().add_child(contador)
  contador.get_parent().move_child(contador,0)               # o sangue da tela fica por baixo da barra de vida
+ for n in ["zumbi__zombie_agonizing","zumbi__zombie_idle","zumbi__walking","criatura__mutant_breathing_idle","criatura__mutant_walking","mixamo3__being_terrified_while_standing","mixamo3__rocking_back_and_forth_as_if_dizzy"]: LUTA.get_animation(n).loop_mode=Animation.LOOP_LINEAR
+ LUTA.get_animation("male_injured__injured_run").loop_mode=Animation.LOOP_LINEAR      # veio sem repetir; a fuga precisa
  _medir_montada()
- for e in [sangue_leve,sangue_forte,nevoa]:
-  if e: e.restart(); e.emitting=false
+ sangue.limpar()                    # o ensaio invisível não deixa sangue no chão
  var ajuda:=Label.new(); ajuda.text="J soco   I chute   L agarrar   K defesa   A/D andar   Shift correr"
  ajuda.position=Vector2(24,get_viewport().get_visible_rect().size.y-58); ajuda.modulate=Color(1,1,1,.6)
  barras[0].get_parent().get_parent().add_child(ajuda)
@@ -201,26 +237,41 @@ func tocar(quem: CharacterBody3D,clipe: String,ritmo:=1.0,mistura:=MISTURA) -> v
 func mover(quem: CharacterBody3D,clipe: String,ritmo:=1.0) -> void:
  var ap: AnimationPlayer=tocadores[quem]
  # play() repetido a cada quadro engolia a passagem desde o clipe anterior (salto de até 40°)
- if ap.current_animation!=clipe: ap.play(clipe,.18)
+ if ap.current_animation!=clipe: ap.play(clipe,.38 if quem==miguel and suave>0.0 else .18)
  ap.speed_scale=ritmo
 
-func parar(quem: CharacterBody3D) -> void: mover(quem,PARADO)
+## Parado. Cada tipo de inimigo tem o seu jeito: sem isto, a criatura virava "gente" por um instante antes de atacar.
+func parar(quem: CharacterBody3D) -> void: mover(quem,String(Dados.INIMIGOS[inimigo].parado) if quem==cultista else PARADO)
 
 const RETOS:=Dados.RETOS
 const UPPERS:=Dados.UPPERS
 func _reacao(zona: String,dano: float,nome: String,osso: String,vitima: CharacterBody3D,atacante: CharacterBody3D) -> String:
  var forca:=0 if dano<10.0 else (1 if dano<16.0 else 2)        # leve, média, pesada
  var mao:="left" if osso.begins_with("Left") else "right"
+ var mao_do_golpe:=mao
+ # Para que lado a cabeça vai: o gancho de uma mão varre para o lado oposto dela; no lado de quem apanha isso depende de
+ # como ele está virado (não só de quem bateu). "left" = a cabeça vai para a esquerda DELE.
+ var esq_bate: Vector3=Vector3.UP.cross(atacante.model.global_transform.basis.z); var esq_apanha: Vector3=Vector3.UP.cross(vitima.model.global_transform.basis.z)
+ var varre: Vector3=-esq_bate if mao=="left" else esq_bate
+ if absf(varre.dot(esq_apanha))>.15: mao="left" if varre.dot(esq_apanha)>0.0 else "right"
  var chute: bool=osso.ends_with("Toes") or osso.ends_with("Foot")
+ var joelho: bool=osso.ends_with("LowerLeg")
  var reto: bool=nome in RETOS; var upper: bool=nome in UPPERS
  var tipo: String="straight" if reto else mao                    # "from a left/right/straight punch"
  var r:=""
  reac_i+=1
- if _de_costas(vitima,atacante):
+ if _de_costas(vitima,atacante) and vitima==cultista:
+  if zona=="Head": return "luta/costas_nuca" if forca>=1 else "luta/r_small_hit_reaction_from_the_back"
+  if forca==2: return "luta/costas_pesado" if reac_i%2==0 else "luta/r_large_hit_reaction_from_the_back"
+  return "luta/r_large_hit_reaction_from_the_back" if forca==1 else "luta/r_small_hit_reaction_from_the_back"
+ elif _de_costas(vitima,atacante):
   r="large_hit_reaction_from_the_back" if forca==2 else "small_hit_reaction_from_the_back"
+ elif joelho:                                                       # joelhada: sobe por baixo
+  r="receive_an_uppercut_punch_to_the_face" if zona=="Head" else ["receiving_a_hit_in_the_stomach","receiving_a_hit_in_the_stomach","receiving_a_big_hit_in_the_ribs"][forca]
  elif zona=="Head":
   if upper: r="receive_an_uppercut_punch_to_the_face"
   elif chute: r="large_hit_reaction_from_the_front" if forca==2 else "receiving_a_medium_hit_to_the_head_from_a_straight_punch"
+  elif forca==0 and reto: r="small_hit_reaction_from_the_front" if reac_i%2==0 else "receiving_a_light_hit_to_the_head_from_a_right_punch"      # jab: a cabeça vai para trás, não de lado
   elif forca==0: r="receiving_a_light_hit_to_the_head_from_a_right_punch" if tipo!="left" else "receiving_a_light_hit_from_a_left_punch"
   elif forca==1: r="receiving_a_medium_hit_to_the_head_from_a_%s_punch"%tipo
   else: r="receiving_a_big_hit_to_the_head_from_a_%s_punch"%tipo
@@ -228,7 +279,7 @@ func _reacao(zona: String,dano: float,nome: String,osso: String,vitima: Characte
   r=["receiving_a_hit_in_the_ribs","receiving_a_hit_in_the_ribs","receiving_a_big_hit_in_the_kidneys"][forca]
  elif zona in ["LeftUpperLeg","LeftLowerLeg","LeftFoot"]:         # chute baixo na perna
   r="male_reaction_hit_on_the_%s_side"%mao
- elif upper: r="receiving_a_body_hit_by_a_right_uppercut"
+ elif upper: r="receiving_a_body_hit_by_a_right_uppercut" if mao_do_golpe=="right" else "receive_punch_to_the_body"       # só existe o upper de direita no corpo
  elif chute: r=["receiving_a_hit_in_the_stomach","receiving_a_hit_in_the_ribs","receiving_a_big_hit_in_the_ribs"][forca]
  elif reto:
   if forca==0: r="small_hit_reaction_from_the_front" if reac_i%2==0 else "receive_punch_to_the_body"
@@ -236,6 +287,13 @@ func _reacao(zona: String,dano: float,nome: String,osso: String,vitima: Characte
   else: r="receiving_a_big_hit_from_a_%s_punch"%mao
  else:
   r=["receiving_a_light_hit_from_a_%s_punch","receiving_a_medium_hit_from_a_%s_punch","receiving_a_big_hit_from_a_%s_punch"][forca]%mao
+ # Variedade (lote 1 do Mixamo, 11/12): o cultista também leva golpes de lado, na barriga e leves. A cabeça vai para o lado
+ # que o golpe empurra ("right" = para a direita dele, que é o clipe "vindo da esquerda").
+ if vitima==cultista:
+  var volta: int=reac_i%3
+  if volta==0 and forca>=1 and not reto and not upper and not chute and not joelho: return "luta/r4_grande_esq" if mao=="right" else "luta/r4_grande_dir"
+  if volta==1 and forca==2 and zona!="Head": return "luta/r4_barriga"
+  if forca==0 and volta!=2: return "luta/r4_pequena_cabeca" if zona=="Head" else "luta/r4_pequena_frente"
  # No Miguel, de costas para a câmera, as reações grandes o dobravam ao meio (cabeça a 77 cm do chão).
  if vitima==miguel: r=r.replace("receiving_a_big_hit_from_a_","receiving_a_medium_hit_from_a_").replace("receiving_a_big_hit_to_the_head_","receiving_a_medium_hit_to_the_head_")
  return "luta/r_"+r
@@ -261,6 +319,11 @@ func _avanco(clipe: String,s: float) -> float:
 func _andar_junto(quem: CharacterBody3D) -> void:
  var clipe: String=tocadores[quem].current_animation
  var fator: float=0.0
+ if quem==cultista and (clipe=="luta/costas_pesado" or clipe=="luta/costas_nuca") and dele==Inimigo.ATORDOADO:    # cambaleia para longe de quem bateu pelas costas
+  var s0: float=tocadores[quem].current_animation_position; var a0: float=ultimo.get(quem,s0); ultimo[quem]=s0
+  var passo: float=(_avanco(clipe,s0)-_avanco(clipe,a0))*.7
+  quem.position.x=clampf(quem.position.x+signf(quem.position.x-miguel.position.x)*maxf(0.0,passo),x_min,x_max)
+  return
  if quem==miguel and not golpe.is_empty() and clipe==golpe.clipe: fator=0.0 if golpe.has("voo") else golpe.fator     # em voo quem move é _voar
  elif quem==cultista and ataque>=0.0 and soco_dele>0.0 and clipe==golpe_dele.clipe: fator=golpe_dele.fator
  elif quem==miguel and esquiva>0.0 and clipe.begins_with("luta/esquiva"): fator=1.0
@@ -306,50 +369,24 @@ func _tick_trancos(dt: float) -> void:
 func _sem_tranco(quem: CharacterBody3D) -> void:
  trancos.erase(quem)
 
-## Lasca de impacto no ponto do contato.
-## Sangue no lugar da faísca: esguicho de gotas que seguem a direção do golpe, névoa curta e, nos golpes
-## fortes e nos socos no chão, poças que ficam no piso e somem devagar. Tudo é criado e usado uma vez no
-## começo (compilar material no meio da luta travava o jogo) e depois só reaproveitado.
+## Sangue no ponto do contato. Os desenhos e as gotas ficam em sangue.gd.
 func faisca(ponto: Vector3,forte: bool,lado:=1.0) -> void:
- if sangue_leve==null: return
- var e: CPUParticles3D=sangue_forte if forte else sangue_leve
- e.global_position=ponto+Vector3(0,0,.12); e.direction=Vector3(lado,.45,.15); e.restart(); e.emitting=true
- nevoa.global_position=ponto+Vector3(lado*.08,0,.15); nevoa.direction=Vector3(lado,.2,0); nevoa.restart(); nevoa.emitting=true
- if forte or cultista.down: _poca(Vector3(ponto.x+lado*randf_range(.15,.7),0.0,randf_range(-.2,.2)),1.0 if forte else .6)
+ if sangue==null: return
+ var forca: float=1.0 if forte else .5
+ if escalar: forca*=[.85,1.0,1.15,1.4][_nivel()]              # quanto mais violento o combo, mais sangue
+ sangue.chao=miguel.position.y
+ sangue.jorrar(ponto,_rumo_do_golpe(lado),forca)
 
-func _poca(onde: Vector3,tam: float) -> void:
- var m: MeshInstance3D=pocas[poca_i%pocas.size()]; poca_i+=1
- m.global_position=Vector3(onde.x,.013,onde.z); m.rotation=Vector3(-PI/2,0,randf()*TAU); m.scale=Vector3.ONE*tam*randf_range(.7,1.3)
- var mat: StandardMaterial3D=m.material_override; mat.albedo_color=Color(.6,.04,.05,.85)
- m.visible=true
- var tw:=create_tween(); tw.tween_interval(5.0); tw.tween_property(mat,"albedo_color:a",0.0,3.0); tw.tween_callback(func(): m.visible=false)
-
-func _emissor(qtd: int,vida: float,tam: float,vmin: float,vmax: float,grav: float,abre: float,cor: Color) -> CPUParticles3D:
- var c:=CPUParticles3D.new(); c.one_shot=true; c.explosiveness=.9; c.amount=qtd; c.lifetime=vida; c.local_coords=false
- var q:=QuadMesh.new(); q.size=Vector2(tam,tam)
- var m:=StandardMaterial3D.new(); m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; m.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES
- m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; m.vertex_color_use_as_albedo=true; q.material=m; c.mesh=q
- var g:=Gradient.new(); g.set_color(0,cor); g.set_color(1,Color(cor.r*.45,cor.g,cor.b,0.0)); c.color_ramp=g
- c.spread=abre; c.initial_velocity_min=vmin; c.initial_velocity_max=vmax; c.gravity=Vector3(0,-grav,0)
- c.scale_amount_min=.5; c.scale_amount_max=1.5
- var curva:=Curve.new(); curva.add_point(Vector2(0,1)); curva.add_point(Vector2(1,.35)); c.scale_amount_curve=curva
- game.add_child(c); c.global_position=miguel.global_position+Vector3(0,1,0); c.emitting=true
- return c
+## Para onde o golpe joga o sangue (o 3D troca: lá a linha da luta gira).
+func _rumo_do_golpe(lado: float) -> Vector3: return Vector3(lado,0,0)
+func _ponto_no_patio(p: Vector3) -> Vector3: return p
 
 func _criar_fagulha() -> void:
- sangue_leve=_emissor(12,.5,.045,1.5,3.2,9.0,38.0,Color(.55,.02,.03,1.0))
- sangue_forte=_emissor(30,.65,.05,2.2,5.2,9.0,52.0,Color(.5,.01,.02,1.0))
- nevoa=_emissor(5,.22,.14,.3,1.0,0.0,60.0,Color(.5,.03,.04,.35))
- for i in 12:
-  var m:=MeshInstance3D.new(); var q:=QuadMesh.new(); q.size=Vector2(.35,.35); m.mesh=q
-  var mat:=StandardMaterial3D.new(); mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED; mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; mat.albedo_color=Color(.6,.04,.05,.85)
-  m.material_override=mat; m.visible=true; m.scale=Vector3.ONE*.001; game.add_child(m); m.global_position=miguel.global_position+Vector3(0,.05,0); pocas.append(m)
- get_tree().create_timer(.3).timeout.connect(func(): for m in pocas: m.visible=false)
+ sangue=Sangue.new(); game.add_child(sangue); sangue.camera=game.low_camera
 
-## Parado: postura de luta perto do cultista, normal longe.
 func guardar() -> void:
- if miguel.health<FERIDO_ABAIXO: mover(miguel,"luta/male_injured__injured_idle")
- else: mover(miguel,"luta/guarda" if absf(cultista.position.x-miguel.position.x)<PERTO else PARADO)
+ var clipe: String="luta/male_injured__injured_idle" if miguel.health<FERIDO_ABAIXO else ("luta/guarda" if absf(cultista.position.x-miguel.position.x)<PERTO else PARADO)
+ mover(miguel,clipe)
 
 ## Mede, no próprio boneco, onde o membro está no instante do contato: alcance horizontal a partir
 ## do eixo do corpo, ângulo em relação à frente e altura. Assim o giro e a distância saem certos.
@@ -387,7 +424,9 @@ func _adaptar(m: Dictionary) -> Dictionary:
 func _mirar_altura(dt: float) -> void:
  var m: Dictionary=golpe.m
  var tc: float=float(golpe.lista[mini(golpe.i,golpe.lista.size()-1)][0])/golpe.ritmo
- var peso: float=smoothstep(tc-.24,tc-.03,t_golpe)*(1.0-smoothstep(tc+.08,tc+.32,t_golpe))
+ # o ajuste tem de SUMIR antes de o golpe acabar: desligado no meio, o braço pulava num quadro
+ var some: float=minf(tc+.32,duracao)
+ var peso: float=smoothstep(tc-.24,tc-.03,t_golpe)*(1.0-smoothstep(minf(tc+.08,some-.14),some,t_golpe))
  miguel.model.position.y=base_modelo+float(m.get("estica",0.0))*peso
  if peso<=.001 or not m.has("sobe"): return
  var sk: Skeleton3D=miguel.model.find_children("*","Skeleton3D",true,false)[0]
@@ -465,13 +504,18 @@ func _tick_chegando(dt: float) -> void:
 
 ## Pede um soco: começa já, ou fica guardado para emendar no fim do atual.
 func socar(nome: String) -> void:
+ if estado==Estado.CENA: return
+ if estado==Estado.ESPECIAL and mov.golpe_pedido(nome): return
+ if estado==Estado.GOLA: gola.bater_com("joelho" if nome=="rapido" else "cabeca"); return
  if not par.is_empty():
   if nome in ["rapido","forte"]: _soco_montado()
   return
- if morto>0.0: return
+ if morto>0.0 or estado==Estado.CARREGANDO: return
+ if contra_t>0.0 and nome in ["rapido","forte"]:                  # logo depois da esquiva perfeita: revide
+  contra_t=0.0; e_contra=true; _mudar(Estado.LIVRE); nome="upper_d"
  # Buffer de comando (padrão de jogo de luta): apertou durante um golpe ou apanhando, sai assim que puder.
  if ferido>0.0 or tropeco>0.0 or not golpe.is_empty() or not chegando.is_empty():
-  proximo=nome; proximo_t=BUFFER
+  proximo=nome; proximo_t=maxf(BUFFER,float(golpe.get("cancela",0.0))+.2)      # golpe pesado demora mais para liberar o próximo: o botão espera por ele
   return
  # contexto: cultista no chão → socos nele; correndo → pula em cima
  if absf(vel_x)>2.6 and nome=="forte": nome="voadora"
@@ -485,7 +529,7 @@ func socar(nome: String) -> void:
  var passada: float=maxf(0.0,_avanco(SOCOS[nome].clipe,_hits(SOCOS[nome])[0][0]))
  # dentro da faixa "parado no lugar certo … a uma passada dele", o próprio golpe resolve
  var d: float=absf(cultista.position.x-miguel.position.x)
- var na_faixa: bool=d>=ideal-.25 and d<=ideal+passada+.45
+ var na_faixa: bool=d>=ideal-.25 and d<=ideal+passada+(.95 if emendando else .45)      # emendando não sai andando atrás dele: o golpe guardado só dá o passo que já tem
  if SOCOS[nome].has("longe") or na_faixa or not _chegar(nome,ideal+passada*.5): _iniciar(nome)
 
 ## Nível de violência agora (0 a 3), pelo tamanho do combo.
@@ -497,11 +541,13 @@ func _nivel() -> int:
 
 func _soco_da_vez() -> String:
  if ocioso>1.2: combo=0
+ if preso>0.0: combo+=1; return COMBO_PAREDE[(combo-1)%COMBO_PAREDE.size()]
  var lista: Array=NIVEIS[_nivel()].socos if escalar else COMBO
  var nome: String=lista[combo%lista.size()]; combo+=1
  return nome
 
 func _chute_da_vez() -> String:
+ if preso>0.0: chute_i+=1; return CHUTES_PAREDE[(chute_i-1)%CHUTES_PAREDE.size()]
  var lista: Array=NIVEIS[_nivel()].chutes if escalar else CHUTES
  var nome: String=lista[chute_i%lista.size()]; chute_i+=1
  return nome
@@ -517,6 +563,21 @@ func _apanhou_no_combo() -> void:
  if sequencia==0: _zerar_combo()
  elif contador: contador.golpes=sequencia; contador.nivel=_nivel(); contador.nome=String(NIVEIS[_nivel()].nome)
 
+## Combo no máximo: o coração dispara, a tela pulsa junto e o Miguel ganha um contorno vermelho.
+const BATIDA_S:=.52
+func _tick_furia(dt: float) -> void:
+ var agora: bool=escalar and sequencia>0 and _nivel()==NIVEIS.size()-1 and estado!=Estado.MORTO
+ if agora and not em_furia:
+  eventos.append("furia"); batida=0.0
+  _rugir()
+ em_furia=agora
+ if not em_furia: corpo_miguel.furia(0.0); return
+ batida-=dt
+ if batida<=0.0: batida+=BATIDA_S; efeitos.coracao(); zoom=maxf(zoom,.45)
+ corpo_miguel.furia(.35+.65*clampf(batida/BATIDA_S,0.0,1.0))
+
+func _rugir() -> void: pass          # o 3D faz o Miguel rugir
+
 func _zerar_combo() -> void:
  sequencia=0; seq_t=0.0
  if contador: contador.zerar()
@@ -527,6 +588,13 @@ func _iniciar(nome: String) -> void:
  golpe=SOCOS[nome].duplicate(); golpe.merge(Dados.tempo(golpe.dano))
  if escalar:                                                 # combo baixo: mais lento e fraco; alto: rápido e brutal
   golpe.dano*=float(NIVEIS[_nivel()].dano); golpe.ritmo*=float(NIVEIS[_nivel()].ritmo)
+ if e_contra and nome=="upper_d": golpe.dano*=1.7; golpe.empurra*=1.6; eventos.append("contra_ataque")
+ if carga_solta>0.0 and nome=="cruzado":                        # carregado: mais cheio, mais forte; acima de 60% fura a guarda
+  golpe.dano*=1.0+1.6*carga_solta; golpe.empurra*=1.0+carga_solta
+  if carga_solta>=.6: golpe.dano=maxf(golpe.dano,24.0); eventos.append("carregado_forte")
+  if carga_solta>=.99: golpe.derruba="luta/tombo"
+  golpe.merge(Dados.tempo(golpe.dano),true); eventos.append("carregado"); golpe.pula=.3     # o braço já está puxado
+ e_contra=false; carga_solta=0.0
  golpe.nome=nome; t_golpe=0.0; ocioso=0.0
  golpe.lista=_hits(golpe); golpe.i=0; golpe.m=_adaptar(medidas[nome][0])
  golpe.zona=golpe.get("zona",_zona(cultista,golpe.m.altura))
@@ -538,8 +606,9 @@ func _iniciar(nome: String) -> void:
  golpe.miras=[]
  for i in golpe.lista.size(): golpe.miras.append([golpe.lista[i][0]/golpe.ritmo,-medidas[nome][i].angulo])
  golpe.fator=_fator(miguel,cultista,golpe.clipe,golpe.lista[0][0],_ideal(miguel,cultista,golpe.m,golpe.zona))
- tocar(miguel,golpe.clipe,golpe.ritmo)
+ tocar(miguel,golpe.clipe,golpe.ritmo,.07 if emendando else MISTURA)       # emenda: troca de golpe sem passar pela guarda
  duracao=LUTA.get_animation(corte(golpe.clipe)).length/golpe.ritmo-SOBRA
+ if golpe.has("pula"): tocadores[miguel].seek(golpe.pula,false); t_golpe=float(golpe.pula)/golpe.ritmo; ultimo[miguel]=golpe.pula
  # Golpe emendado entra já armando: o clipe começa parado em guarda, e esperar isso quebrava a sequência.
  if emendando:
   var pula: float=maxf(0.0,float(golpe.lista[0][0])-(.38 if String(golpe.osso).ends_with("Toes") else .26))
@@ -591,7 +660,9 @@ func _tick_golpe(dt: float) -> void:
    if f<=TOQUE:                                          # encostou: vale na hora
     var ponto:=_encostar(miguel,cultista,golpe.m,golpe.zona,golpe.nome,ENCOSTA)
     if ponto!=Vector3.INF: _acertar(ponto); feito=true
-  if not feito and t_golpe>=tc+golpe.ativo:
+  # Passou perto sem encostar na pele: vale NO INSTANTE DO CONTATO. Esperando o fim da janela, a reação e a
+  # parada de impacto saíam com o braço já voltando (dobrado).
+  if not feito and t_golpe>=tc:
    if alcanca and golpe.get("melhor",9.0)<=ENCOSTA+_folga_guarda():      # passou perto: vale o ponto mais perto da janela
     sincronia.append({"nome":golpe.nome,"zona":golpe.melhor_zona,"folga":golpe.melhor,"altura":absf(golpe.melhor_ponto.y-cultista.bone_point(golpe.melhor_zona).y)})
     _acertar(golpe.melhor_ponto); feito=true
@@ -607,6 +678,7 @@ func _tick_golpe(dt: float) -> void:
   else: guardar()
 
 func _acertar(ponto: Vector3) -> void:
+ var foi_fugindo: bool=dele==Inimigo.FUGINDO
  acertos.append(golpe.nome); golpe.pegou=true
  if dele==Inimigo.BLOQUEANDO:
   if golpe.dano<16.0:                                       # golpe leve ou médio: a guarda segura
@@ -618,6 +690,8 @@ func _acertar(ponto: Vector3) -> void:
  if abertura>0.0: golpe.dano*=CONTRA; abertura=0.0; eventos.append("contra")
  var pesado: bool=golpe.dano>=16.0
  _somar_combo()
+ if not String(golpe.m.osso).ends_with("Toes"): corpo_miguel.sujar("mao_e" if String(golpe.m.osso).begins_with("Left") else "mao_d",5 if pesado else 3,4.0)
+ corpo_miguel.sujar("camisa",5 if pesado else 2,5.0+_nivel()*1.5)
  # Na cabeça = o ponto onde o punho ou o pé encostou está mesmo na altura da cabeça dele agora.
  if ponto.y>=cultista.bone_point("Head").y-QUEIXO*razao:
   golpe.zona="Head"; cabeca+=golpe.dano; eventos.append("na_cabeca")
@@ -630,15 +704,24 @@ func _acertar(ponto: Vector3) -> void:
   efeitos.congelar(); tremor=1.9; zoom=1.4; golpe.empurra*=1.8
   faisca(ponto+Vector3(0,.07,0),true,signf(cultista.position.x-miguel.position.x)); faisca(ponto-Vector3(0,.09,0),true,signf(cultista.position.x-miguel.position.x))
  faisca(ponto,pesado,signf(cultista.position.x-miguel.position.x)); zoom=1.0 if pesado else .45
+ if pesado and peso<=2.0: efeitos.congelar(efeitos.PARADA_CURTA_S); tremor=1.35
  cultista.health-=golpe.dano
  var para:=signf(cultista.position.x-miguel.position.x)
+ if preso<=0.0 and golpe.dano>=9.0 and not dele in [Inimigo.CAIDO,Inimigo.NOCAUTEADO]: _prender()
+ if preso>0.0: golpe.empurra=0.0; golpe.erase("derruba")        # prensado: a parede segura, ele não voa
  tranco(cultista,clampf(golpe.dano/26.0,.35,1.0),golpe.empurra,para)
  recebidos.append(relogio); recebidos=recebidos.filter(func(t): return relogio-t<JANELA_TONTO)
+ if escalar and pesado and sequencia>=FECHA_DE and cabeca<CABECA_MAX and relogio-ult_fecho>FECHA_ESPERA:   # o golpe que fecha o combo
+  ult_fecho=relogio; efeitos.camera_lenta(.3,.7); zoom=1.7; tremor=1.4; eventos.append("fecha_combo")
  if cabeca>=CABECA_MAX: _nocautear()
+ elif preso>0.0: _golpe_na_parede(pesado)
+ elif dele==Inimigo.CAIDO: caido=maxf(caido,subida+.5)           # golpe que pega quem já está no chão: não o levanta de pé nem muda a pose, só o mantém deitado
+ elif pesado and _de_costas(cultista,miguel) and String(golpe.m.osso).ends_with("Toes"): _derrubar("luta/mixamo3__tripping_forward_while_walking",3.0)      # chute forte nas costas derruba de cara
+ elif foi_fugindo and _de_costas(cultista,miguel): _derrubar("luta/mixamo3__tripping_forward_while_walking",4.0)       # levou pelas costas correndo: cai de cara
  elif golpe.has("derruba"): _derrubar(golpe.derruba,4.4)     # tempo para pular em cima antes de levantar
  elif recebidos.size()>=TONTO_APOS:
   recebidos.clear(); _mudar_cultista(Inimigo.ATORDOADO); eventos.append("tonto")
-  tocar(cultista,"luta/tonto",1.0); tonto=TONTO_S; abertura=TONTO_S; espera=TONTO_S+.5
+  tocar(cultista,"luta/tonto" if randf()<.5 else "luta/mixamo3__rocking_back_and_forth_as_if_dizzy",1.0); tonto=TONTO_S; abertura=TONTO_S; espera=TONTO_S+.5
  elif ataque<0.0 or soco_dele==0.0 or pesado:   # no aviso qualquer golpe corta; com o soco saindo, só pesado
   _mudar_cultista(Inimigo.ATORDOADO)
   var rc:=_reacao(golpe.zona,golpe.dano,golpe.nome,String(SOCOS[golpe.nome].osso),cultista,miguel); tocar(cultista,rc,1.0)
@@ -646,20 +729,27 @@ func _acertar(ponto: Vector3) -> void:
 
 ## Aviso ("!") e depois o soco, com o mesmo cuidado de encostar de verdade.
 func atacar() -> void:
- var nome: String=forcar_dele if forcar_dele!="" else ("dele_a" if pasta!="" else DELE.keys()[randi()%DELE.size()])
+ var lista: Array=Dados.INIMIGOS[inimigo].ataques
+ var nome: String=forcar_dele if forcar_dele!="" else ("dele_a" if pasta!="" else lista[randi()%lista.size()])
  golpe_dele=DELE[nome]; golpe_dele=golpe_dele.duplicate(); golpe_dele.nome=nome; golpe_dele.m=medidas[nome]
  _mudar_cultista(Inimigo.ATACANDO); ataque=0.0; tocou=false
  cultista.state="windup"; cultista.strike_yaw_bias=0.0; cultista.face(miguel.position,1.0); parar(cultista)
 
 ## L: derrubada. Se ele está no meio do soco, o Miguel erra e fica exposto.
 func agarrar(_lado:=0.0) -> void:
+ if estado==Estado.CENA: return
+ if contra_t>0.0 and _pode_cena(): fim.comecar("torce"); return          # logo depois da esquiva: torce o braço
+ if estado==Estado.ESPECIAL:
+  if not mov.pode(): return
+  mov.acabar()
+ if estado==Estado.GOLA: gola.empurrar(); return
  if not par.is_empty():
   if par.fase==1: _sair_montado()          # L de novo: levanta
   return
  if dele==Inimigo.NOCAUTEADO or ferido>0.0 or morto>0.0 or tropeco>0.0 or caido>0.0 or not golpe.is_empty() or not chegando.is_empty(): return
- PAR=PARES["curta" if absf(vel_x)>2.6 else "longa"]     # correndo: derruba e já levanta; parado: derruba e monta
+ PAR=PARES["longa"]                                     # parado ou correndo, derruba e fica por cima
  var d: float=absf(cultista.position.x-miguel.position.x)
- if d>float(PAR.alcance): return
+ if d>float(PAR.alcance)+(.4 if absf(vel_x)>2.6 else 0.0): return      # correndo, pega de um pouco mais longe
  vel_x=0.0; proximo=""; _mudar(Estado.LIVRE)
  if ataque>=0.0 and soco_dele>0.0:
   _mudar(Estado.TROPECO); tropeco=.55; eventos.append("agarrao_errou"); return
@@ -671,7 +761,7 @@ func agarrar(_lado:=0.0) -> void:
  var temp: Array=PAR.pausas
  _mudar(Estado.AGARRAO)
  par={"t":0.0,"dur":minf(LUTA.get_animation(corte(PAR.a)).length-SOBRA,float(PAR.fim)),"fa":clampf(1.0+(d-par_dist)/ta,.35,1.9),"bateu":false,"hy":{},"ultimo":{},
-  "fase":0 if not temp.is_empty() else 2,"sentido":signf(cultista.position.x-miguel.position.x),"ate":ate_quando,"k":0,"toca":true,"ocioso":0.0}
+  "guardado":false,"fase":0 if not temp.is_empty() else 2,"sentido":signf(cultista.position.x-miguel.position.x),"ate":ate_quando,"k":0,"toca":true,"ocioso":0.0}
  tocar(miguel,PAR.a,1.0); tocar(cultista,PAR.v,1.0); eventos.append("derrubada")
 
 ## Soco no chão: acontece no instante medido do clipe, com a mão que bate naquele instante (sem adivinhar).
@@ -683,28 +773,32 @@ func _soco_no_chao_em(mao: String) -> void:
  if escalar and _nivel()==3: efeitos.congelar(); tremor=1.6; faisca(ponto,true,signf(cultista.position.x-miguel.position.x))
  eventos.append("soco_no_chao")
  _somar_combo()
+ corpo_miguel.sujar("mao_e" if mao.begins_with("Left") else "mao_d",7,5.0); corpo_miguel.sujar("camisa",3,5.0)
  cabeca+=float(PAR.soco)*1.5                       # montado, todo soco é na cara
  if cabeca>=CABECA_MAX: _sair_montado(); _nocautear()
 
 func _tick_par(dt: float) -> void:
  var sem_pausas: bool=PAR.pausas.is_empty()
  if par.fase==1:                                       # montado: parado na pose, ou dando UM soco (animação própria)
-  anim(miguel,dt); anim(cultista,dt); _bracos_ao_lado()
+  var vezes: float=dt*(SOCO_MONTADO if par.toca else 1.0)
+  anim(miguel,vezes); anim(cultista,vezes); _bracos_ao_lado()
   if par.toca:
-   par.cl+=dt
+   par.cl+=vezes
    if not par.bateu_seg and par.cl>=float(par.golpe.bate):
     par.bateu_seg=true; _soco_no_chao_em(String(par.golpe.mao))
     if par.is_empty(): return                      # esse soco nocauteou
    if par.cl>=LUTA.get_animation(corte(String(par.golpe.a))).length-.02:
     par.toca=false; par.ocioso=0.0
-    tocar(miguel,"luta/montado_a",1.0,.18); tocar(cultista,"luta/montado_v",1.0,.18)    # volta à pose parada
+    tocar(miguel,"luta/montado_a",1.0,.14); tocar(cultista,"luta/montado_v",1.0,.14)    # volta à pose parada
+    if par.guardado: par.guardado=false; _soco_montado()                              # J apertado durante o soco anterior
   else:
    par.ocioso+=dt
    if par.ocioso>float(PAR.espera): _sair_montado()
   return
  var antes_t: float=par.t
- par.t+=dt
- anim(miguel,dt); anim(cultista,dt)
+ var rapido: float=dt*float(PAR.get("ritmo",1.0))          # a queda gravada é lenta: toca acelerada até montar
+ par.t+=rapido
+ anim(miguel,rapido); anim(cultista,rapido)
  _bracos_ao_lado()
  # Inimigo maior: o mergulho vai mais longe, espalhado pelo tempo em que os dois já estão se movendo.
  if not sem_pausas:
@@ -731,25 +825,45 @@ func _bracos_ao_lado() -> void:
  for lado in ["Left","Right"]:
   for osso in ["Shoulder","UpperArm","LowerArm","Hand"]:
    var i:=sk.find_bone(lado+osso)
-   if i>=0: sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i).slerp(sk.get_bone_rest(i).basis.get_rotation_quaternion(),w))
+   if i>=0: sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i).slerp(_braco_relaxado(lado+osso,sk.get_bone_rest(i).basis.get_rotation_quaternion()),w))
+
+## Braço caído ao lado do corpo (o do idle em pé), em vez da pose de repouso do modelo, que é a de braços abertos (T).
+var _bracos_idle:={}
+func _braco_relaxado(osso: String,padrao: Quaternion) -> Quaternion:
+ if _bracos_idle.is_empty():
+  var a: Animation=tocadores[cultista].get_animation(String(Dados.INIMIGOS[0].parado))
+  if a:
+   for t in a.get_track_count():
+    if a.track_get_type(t)==Animation.TYPE_ROTATION_3D:
+     _bracos_idle[String(a.track_get_path(t).get_concatenated_subnames())]=a.rotation_track_interpolate(t,0.0)
+  _bracos_idle["_"]=true
+ return _bracos_idle.get(osso,padrao)
 
 func _soco_montado() -> void:
- if par.fase!=1 or par.toca: return
+ if par.fase!=1: return
+ if par.toca: par.guardado=true; return
  var g: Dictionary=PAR.socos[par.k%PAR.socos.size()]       # D, E, D, E...
  par.k+=1; par.toca=true; par.ocioso=0.0; par.bateu_seg=false; par.cl=0.0; par.golpe=g
  tocar(miguel,String(g.a),1.0,.12); tocar(cultista,String(g.v),1.0,.12)
 
+const SOCO_MONTADO:=1.25          # velocidade dos socos por cima
+const SUBIR_DE:=.45; const SUBIR_ATE:=1.55; const SUBIR_RITMO:=1.7   # o clipe fica parado até .45 s e já está de pé em 1.55 s
+const SUBIR_LIVRE:=.28            # s depois disto, qualquer botão corta o resto e você já age
+var subindo:=0.0                  # s desde que começou a se levantar (0 = não está)
+var suave:=0.0
 func _sair_montado() -> void:
  var saida:="luta/levanta_montado"
- _mudar(Estado.TROPECO); tocar(miguel,saida,1.0,.25); tropeco=LUTA.get_animation(corte(saida)).length-.1
+ _mudar(Estado.TROPECO); tocar(miguel,saida,SUBIR_RITMO,.22); tocadores[miguel].seek(SUBIR_DE,false); tropeco=(SUBIR_ATE-SUBIR_DE)/SUBIR_RITMO
+ subindo=.001
  _deixar_caido(); tocadores[cultista].speed_scale=0.0; eventos.append("saiu")   # ele fica parado na última pose até levantar
 
 func _terminar_par() -> void:
  _mudar(Estado.LIVRE); guardar(); _deixar_caido()
 
+const RITMO_LEVANTAR:=1.35
 func _deixar_caido() -> void:
- _mudar_cultista(Inimigo.CAIDO); cultista.make_down(); levante="luta/levantar"; subida=LUTA.get_animation(corte(levante)).length; arrasto=cultista.position.x
- caido=subida+1.4                      # tempo para bater nele no chão antes de levantar
+ _mudar_cultista(Inimigo.CAIDO); cultista.make_down(); levante="luta/levantar"; subida=LUTA.get_animation(corte(levante)).length/RITMO_LEVANTAR; arrasto=cultista.position.x
+ caido=subida+.8                      # tempo para bater nele no chão antes de levantar
 
 func _derrubar(clipe: String,quanto: float) -> void:
  # o corpo desliza para longe: quem cai de bruços (nocaute) cai na direção do Miguel e precisa de mais
@@ -758,8 +872,8 @@ func _derrubar(clipe: String,quanto: float) -> void:
  arrasto=clampf(miguel.position.x+(1.0 if d>=0.0 else -1.0)*longe,x_min,x_max)
  _mudar_cultista(Inimigo.CAIDO); _sem_tranco(cultista); cultista.make_down(); tocar(cultista,clipe,1.0)
  levante=LEVANTES.get(clipe,"luta/levantar_brucos" if clipe=="luta/nocaute" else "luta/levantar")
- subida=LUTA.get_animation(corte(levante)).length       # levanta no ritmo do clipe, sem acelerar
- caido=maxf(quanto,LUTA.get_animation(corte(clipe)).length+subida+.8)
+ subida=LUTA.get_animation(corte(levante)).length/RITMO_LEVANTAR
+ caido=maxf(quanto*.4,LUTA.get_animation(corte(clipe)).length*.8+subida+.1)     # começa a levantar assim que o corpo assenta (o fim do clipe é ele parado)
 
 ## Vendo o golpe sair, ele pode levantar a guarda. Quanto mais você acerta, mais ele se protege.
 func _talvez_bloquear(nome: String) -> void:
@@ -768,7 +882,17 @@ func _talvez_bloquear(nome: String) -> void:
  if randf()>=chance_bloqueio+.15*recentes: return
  _mudar_cultista(Inimigo.BLOQUEANDO); bloqueio_t=float(_hits(SOCOS[nome])[0][0])/float(SOCOS[nome].ritmo)+.35
  cultista.face(miguel.position,1.0)
- tocar(cultista,_defesa_para(_zona(cultista,_adaptar(medidas[nome][0]).altura)),1.0,.1)
+ var m: Dictionary=_adaptar(medidas[nome][0])
+ guarda_zona=SOCOS[nome].get("zona",_zona(cultista,m.altura))
+ tocar(cultista,_guarda_dele(guarda_zona),1.0,.1)
+
+## A guarda dele, na altura do golpe. Só defesas de mãos juntas e que não passam muito do ombro: as abertas não
+## protegiam nada na tela e, levantadas, o manto esticava em pontas. (A guarda do Miguel usa DEFESAS, à parte.)
+const GUARDA_DELE:={"alta":["def_corpo1"],"corpo":["def_corpo1","def_corpo4","def_corpo3"],"baixa":["def_baixa2"]}
+func _guarda_dele(zona: String) -> String:
+ var altura:="alta" if zona=="Head" else ("corpo" if zona in ["UpperChest","Spine"] else "baixa")
+ def_i+=1
+ return "luta/"+String(GUARDA_DELE[altura][def_i%GUARDA_DELE[altura].size()])
 
 func _mudar_cultista(novo: Inimigo) -> void:
  if novo!=Inimigo.ATACANDO: ataque=-1.0; soco_dele=0.0
@@ -779,6 +903,37 @@ func _mudar_cultista(novo: Inimigo) -> void:
  levantando=false
  cultista.state="idle"; cultista.strike_yaw_bias=0.0
  dele=novo
+
+## Nas reações em pé os braços dele se abrem muito (1,0 a 1,6 m) e o manto vira um leque. Puxa os braços de volta para
+## perto do corpo enquanto ele REAGE, entrando e saindo aos poucos. Na defesa não: o freio desmontava a guarda.
+const CONTER_BRACOS:=.55
+var contido:=0.0
+# Guarda dele: as animações levantam o ombro e o manto estica em pontas. O ombro fica relaxado, o cotovelo embaixo,
+# e só as mãos vão para a frente do rosto (ou do peito).
+var guarda_zona:="Head"; var guarda_peso:=0.0
+func _levantar_guarda(dt: float) -> void:
+ var alto: bool=guarda_zona=="Head"
+ var quer: bool=dele==Inimigo.BLOQUEANDO
+ guarda_peso=move_toward(guarda_peso,1.0 if quer else 0.0,dt*(9.0 if quer else 5.0))
+ if guarda_peso<=.01: return
+ var sk: Skeleton3D=cultista.model.find_children("*","Skeleton3D",true,false)[0]
+ var frente_: Vector3=cultista.model.global_transform.basis.z.normalized()
+ var direita_:=frente_.cross(Vector3.UP)
+ var meio: Vector3=cultista.bone_point("Head")+frente_*.26+Vector3(0,-.20,0) if alto else cultista.bone_point("UpperChest")+frente_*.30+Vector3(0,-.08,0)
+ for lado in ["Left","Right"]:
+  for osso in ["Shoulder","UpperArm"]:
+   var i:=sk.find_bone(lado+osso)
+   if i>=0: sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i).slerp(_braco_relaxado(lado+osso,sk.get_bone_pose_rotation(i)),guarda_peso))
+  gola._braco(cultista,lado,meio+direita_*(-.08 if lado=="Left" else .08),guarda_peso,.25)
+func _conter_bracos(dt: float) -> void:
+ if dele==Inimigo.BLOQUEANDO: contido=0.0                 # a guarda tem de chegar inteira até o contato
+ contido=move_toward(contido,CONTER_BRACOS if dele==Inimigo.ATORDOADO else 0.0,dt*3.5)
+ if contido<=.01: return
+ var sk: Skeleton3D=cultista.model.find_children("*","Skeleton3D",true,false)[0]
+ for lado in ["Left","Right"]:
+  for osso in ["Shoulder","UpperArm","LowerArm"]:
+   var i:=sk.find_bone(lado+osso)
+   if i>=0: sk.set_bone_pose_rotation(i,sk.get_bone_pose_rotation(i).slerp(_braco_relaxado(lado+osso,sk.get_bone_pose_rotation(i)),contido))
 
 ## IA: só DECIDE o que o cultista quer fazer quando está livre. Para mudar o jeito de lutar dele, mexa aqui.
 func _decidir_cultista(dist: float) -> String:
@@ -791,18 +946,70 @@ func _decidir_cultista(dist: float) -> String:
 func _nocautear() -> void:
  var para:=signf(cultista.position.x-miguel.position.x)
  _mudar_cultista(Inimigo.NOCAUTEADO); _sem_tranco(cultista); cultista.make_down()
- nocaute_t=NOCAUTE_S; tremor=1.0; zoom=1.0; eventos.append("nocaute")
+ nocaute_t=NOCAUTE_S; tremor=1.0; zoom=1.0; eventos.append("nocaute"); poca_feita=false
  proximo=""                          # apagou: o soco que estava guardado não sai no corpo
  efeitos.camera_lenta()
- boneco=Boneco.new(cultista,{"":Vector3(para*1.0,.2,0),"UpperChest":Vector3(para*2.2,.5,0),"Head":Vector3(para*3.6,.9,0)},1.0/60.0,x_min,x_max)
+ var empurrao: Dictionary={} if nocaute_parado else {"":Vector3(para*1.0,.2,0),"UpperChest":Vector3(para*2.2,.5,0),"Head":Vector3(para*3.6,.9,0)}
+ boneco=Boneco.new(cultista,empurrao,1.0/60.0,x_min,x_max)           # no fim de uma finalização ele só amolece
 
+# ---------------------------------------------------------------- combo na parede
+const PAREDE_ALCANCE:=1.6; const PAREDE_FOLGA:=.45; const PRESO_S:=2.4; const PRESO_MAX:=5
+var preso:=0.0; var preso_n:=0; var preso_x:=0.0; var preso_parede:={}; var preso_bateu:=true
+
+## Parede atrás dele, vista do Miguel ({} = nenhuma). O 3D responde; no 2D não há parede.
+func _parede_atras(_alcance:=PAREDE_ALCANCE) -> Dictionary: return {}
+
+func _prender() -> void:
+ var w:=_parede_atras()
+ if w.is_empty(): return
+ preso=PRESO_S; preso_n=0; preso_parede=w; preso_bateu=false
+ preso_x=cultista.position.x+signf(cultista.position.x-miguel.position.x)*maxf(0.0,float(w.dist)-PAREDE_FOLGA)
+ eventos.append("prensou")
+
+## Ele encostou na parede (ou levou na cabeça lá): baque, sacode e sangue nela.
+func _baque_na_parede(forca: float) -> void:
+ tremor=maxf(tremor,1.3*forca)
+ game.sound.emit_at("impacto_madeira",_ponto_no_patio(cultista.bone_point("Head")),2.0)
+ if preso_parede.get("real",false):
+  var cab: Vector3=_ponto_no_patio(cultista.bone_point("Head"))
+  var p: Vector3=preso_parede.ponto
+  var n: Vector3=preso_parede.normal
+  cab-=n*(cab-p).dot(n)                              # a cabeça projetada na parede
+  sangue.parede(cab,n,forca)
+
+func _golpe_na_parede(pesado: bool) -> void:
+ preso_n+=1; preso=PRESO_S
+ if golpe.zona=="Head":
+  cabeca+=4.0; _baque_na_parede(1.0 if pesado else .75); eventos.append("cabeca_na_parede")
+  if cabeca>=CABECA_MAX: preso=0.0; _nocautear(); return
+ elif pesado: _baque_na_parede(.55)
+ if preso_n>=PRESO_MAX or (pesado and preso_n>=3):          # não aguenta mais: escorrega e cai de cara
+  preso=0.0; _derrubar("luta/r_knocked_down_to_stomach",3.0); arrasto=cultista.position.x; eventos.append("caiu_na_parede")
+  return
+ _mudar_cultista(Inimigo.ATORDOADO)
+ var reacao:=_reacao(golpe.zona,golpe.dano,golpe.nome,String(SOCOS[golpe.nome].osso),cultista,miguel)
+ tocar(cultista,reacao,1.0,.06)
+ tonto=preso; espera=maxf(espera,preso+.2)
+
+var cabeca_vista:=0.0; var cabeca_quando:=0.0
 func _tick_cultista(dt: float) -> void:
  abertura=maxf(0.0,abertura-dt)
+ if preso>0.0:
+  preso-=dt
+  if not dele in [Inimigo.ATORDOADO,Inimigo.LIVRE]: preso=0.0
+  else:
+   cultista.position.x=move_toward(cultista.position.x,preso_x,5.0*dt)
+   if not preso_bateu and absf(cultista.position.x-preso_x)<.06: preso_bateu=true; _baque_na_parede(1.0); eventos.append("bateu_na_parede")
+ if cabeca>cabeca_vista: cabeca_quando=relogio             # levou na cabeça agora
+ elif cabeca>0.0 and dele!=Inimigo.NOCAUTEADO and dele!=Inimigo.AGARRADO and relogio-cabeca_quando>RECUPERA_APOS: cabeca=maxf(0.0,cabeca-RECUPERA_POR_S*dt)
+ cabeca_vista=cabeca
  var passo:=0.0
  match dele:
   Inimigo.AGARRADO: return                     # quem anima os dois é o agarrão do Miguel
   Inimigo.NOCAUTEADO:
    boneco.passo(dt); nocaute_t-=dt
+   if not poca_feita and nocaute_t<NOCAUTE_S-1.4:          # o corpo já parou: a poça abre embaixo da cabeça
+    poca_feita=true; sangue.poca(_ponto_no_patio(cultista.bone_point("Head")),1.7)
    if nocaute_t<=0.0: _recomecar()
    return
   Inimigo.CAIDO: _tick_caido(dt)
@@ -821,16 +1028,23 @@ func _tick_cultista(dt: float) -> void:
    cultista.position.x=clampf(cultista.position.x+signf(cultista.position.x-miguel.position.x)*1.0*dt,x_min,x_max)
    if recuo_t<=0.0: _mudar_cultista(Inimigo.LIVRE); parar(cultista)
   Inimigo.ATACANDO: _tick_ataque(dt)
+  Inimigo.FUGINDO: _tick_fuga(dt); return
   Inimigo.LIVRE:
+   if _quer_fugir(): _fugir(); return
    cultista.face(miguel.position,dt)
    espera-=dt
    match _decidir_cultista(absf(cultista.position.x-miguel.position.x)):
-    "chegar": passo=1.0; mover(cultista,ANDANDO,passo/VEL_CLIPE)
-    "esperar": parar(cultista)
+    "chegar":
+     passo=1.0
+     if _agonizando(): passo=.65; mover(cultista,"luta/male_injured__injured_walk",.9)
+     else: mover(cultista,Dados.INIMIGOS[inimigo].andando,passo/VEL_CLIPE)
+    "esperar": mover(cultista,"luta/zumbi__zombie_agonizing" if _agonizando() else String(Dados.INIMIGOS[inimigo].parado))
     "atacar": parar(cultista); atacar()
  var alvo: Vector3=cultista.position+Vector3(signf(miguel.position.x-cultista.position.x),0,0)*(1.0 if passo>0.0 else 0.0)
  cultista.move_toward(alvo,passo,dt)
  anim(cultista,dt)
+ _conter_bracos(dt)
+ _levantar_guarda(dt)
  if ataque<0.0 or soco_dele==0.0: return
  var desde: float=ataque-AVISO; var tc: float=golpe_dele.contato/golpe_dele.ritmo
  if desde<tc:
@@ -849,13 +1063,77 @@ func _tick_cultista(dt: float) -> void:
    emendou=true; eventos.append("emendou"); atacar(); ataque=AVISO-.22      # segundo soco quase sem aviso
   else: emendou=false; espera=randf_range(.9,1.8)
 
+## Quase apagando, ele perde a coragem: vira as costas e corre mancando. Encurralado, se encolhe.
+func _agonizando() -> bool: return esperto and cabeca>=CABECA_MAX*AGONIA_COM
+
+## F3: troca quem está na frente. Os golpes, o jeito de andar e o quanto aguenta mudam junto.
+func trocar_inimigo(qual: int) -> void:
+ inimigo=posmod(qual,Dados.INIMIGOS.size())
+ var t: Dictionary=Dados.INIMIGOS[inimigo]
+ CABECA_MAX=t.cabeca; chance_emenda=t.emenda
+ faca.visible=(inimigo==3)
+ _recomecar()
+ if t.entrada!="":                                   # ele se apresenta
+  _mudar_cultista(Inimigo.ATORDOADO); tonto=2.2; espera=2.4; tocar(cultista,t.entrada,1.1,.3)
+
+## A faca do cultista armado: uma lâmina presa na mão direita dele, só aparece quando ele é o ARMADO.
+var faca: BoneAttachment3D
+func _criar_faca() -> void:
+ var sk: Skeleton3D=cultista.model.find_children("*","Skeleton3D",true,false)[0]
+ faca=BoneAttachment3D.new(); faca.bone_name="RightHand"; sk.add_child(faca)
+ var aco:=StandardMaterial3D.new(); aco.albedo_color=Color(.78,.80,.85); aco.metallic=.9; aco.roughness=.25
+ aco.emission_enabled=true; aco.emission=Color(.55,.62,.75); aco.emission_energy_multiplier=.8                 # brilha um pouco: no escuro do pátio não se via
+ var cabo:=StandardMaterial3D.new(); cabo.albedo_color=Color(.08,.05,.04)
+ var lamina:=MeshInstance3D.new(); var b:=BoxMesh.new(); b.size=Vector3(.016,.30,.048); lamina.mesh=b; lamina.material_override=aco; lamina.position=Vector3(0,.20,.0)
+ var cb:=MeshInstance3D.new(); var c:=BoxMesh.new(); c.size=Vector3(.022,.10,.026); cb.mesh=c; cb.material_override=cabo; cb.position=Vector3(0,.03,0)
+ faca.add_child(lamina); faca.add_child(cb); faca.visible=false
+
+func _quer_fugir() -> bool:
+ if not Dados.INIMIGOS[inimigo].foge: return false
+ return esperto and morto<=0.0 and cabeca>=CABECA_MAX*FUGA_COM and relogio-fugiu_em>FUGA_ESPERA
+
+func _fugir() -> void:
+ _mudar_cultista(Inimigo.FUGINDO); fuga_t=FUGA_S; fugiu_em=relogio; eventos.append("fugiu")
+
+## Tem parede logo ali? (o 3D troca isto, porque o pátio dele tem fundo e frente)
+func _na_borda(p: Vector3) -> bool: return p.x<=x_min or p.x>=x_max
+
+func _tick_fuga(dt: float) -> void:
+ fuga_t-=dt
+ var para:=signf(cultista.position.x-miguel.position.x)
+ if _na_borda(cultista.position+Vector3(para*.35,0,0)):
+  cultista.face(miguel.position,minf(1.0,dt*6.0)); mover(cultista,"luta/mixamo3__being_terrified_while_standing")
+ else:
+  cultista.face(cultista.position+Vector3(para,0,0),minf(1.0,dt*8.0))
+  cultista.position.x=clampf(cultista.position.x+para*VEL_FUGA*dt,x_min,x_max)
+  mover(cultista,"luta/male_injured__injured_run",1.1)
+ cultista.move_toward(cultista.position,0.0,dt); anim(cultista,dt)
+ if fuga_t<=0.0: _mudar_cultista(Inimigo.LIVRE); parar(cultista); espera=.35        # acuado, ataca logo
+
+## Vítima manda na recuperação: enquanto o Miguel está pisando, ele não começa a levantar; e um pisão que começa com ele
+## mal saído do chão o devolve para a pose deitada. Já quase em pé, não é mais pisão (o golpe sai normal).
+var pose_chao: Array=[]
+func _pisando() -> bool: return estado==Estado.ESPECIAL and mov.tipo=="pisar"
+func _pisavel() -> bool: return dele==Inimigo.CAIDO and (not levantando or caido>subida*.6)
+func _deitar_de_novo() -> void:
+ if not levantando or pose_chao.is_empty(): return
+ levantando=false
+ tocar(cultista,pose_chao[0],1.0,.22)
+ tocadores[cultista].seek(pose_chao[1],false); tocadores[cultista].speed_scale=0.0
+ caido=maxf(caido,subida+.6)
+
 func _tick_caido(dt: float) -> void:
  caido-=dt
+ if _pisando() and not levantando: caido=maxf(caido,subida+.4)
  if not levantando: cultista.position.x=move_toward(cultista.position.x,arrasto,3.0*dt)
  elif absf(cultista.position.x-miguel.position.x)<LEVANTA_A:   # não se levanta por dentro do Miguel
   var lado: float=1.0 if cultista.position.x>=miguel.position.x else -1.0
   cultista.position.x=clampf(move_toward(cultista.position.x,miguel.position.x+lado*LEVANTA_A,2.2*dt),x_min,x_max)
- if caido<=subida and not levantando: levantando=true; tocar(cultista,levante,1.0,.4)
+ if caido<=subida and not levantando:
+  var ap: AnimationPlayer=tocadores[cultista]
+  var deitado: String=String(ap.assigned_animation)
+  pose_chao=[deitado,ap.current_animation_position if ap.is_playing() else ap.get_animation(deitado).length]
+  levantando=true; tocar(cultista,levante,RITMO_LEVANTAR,.3)
  if caido<=0.0: _levantar_cultista()
 
 ## Aviso "!" e depois o soco.
@@ -878,37 +1156,63 @@ func _levantar_cultista(cheio:=false) -> void:
  for a in cultista.hurt_areas: a.collision_layer=4
  parar(cultista); espera=1.5
 
+func _desviando() -> bool: return false
+
 ## O punho do cultista encostou no Miguel.
 func _contato(ponto: Vector3) -> void:
  tocou=true; t_contato=ataque
- if morto>0.0 or esquiva>0.0: return
+ if morto>0.0 or esquiva>0.0 or mov.imune(): return
+ if _desviando():                                           # esquiva de boxe: passou rente, sem tocar
+  eventos.append("esquiva_boxe"); abertura=ABERTURA; contra_t=CONTRA_S; efeitos.camera_lenta(.3,.55); zoom=1.25; tremor=.5
+  game.sound.emit_at("impacto_madeira",ponto)
+  return
  var para:=signf(miguel.position.x-cultista.position.x)
+ var fura: bool=bool(golpe_dele.get("fura",false))        # facada: a guarda não segura, só esquiva, rolar ou pular
  if guarda and desde_k<=PERFEITO:
   _mudar(Estado.ESQUIVA); esquiva=.45; abertura=ABERTURA; eventos.append("esquiva")
   tocar(miguel,ESQUIVAS[esq_i%ESQUIVAS.size()],1.5); esq_i+=1
+  if escalar: contra_t=CONTRA_S; efeitos.camera_lenta(.32,.9); zoom=1.2
   return
  proximo=""
- if not guarda: _mudar(Estado.LIVRE)
- if guarda:
-  eventos.append("bloqueio"); miguel.health-=DANO_CULTISTA*NO_BLOQUEIO; tremor=.4
+ if not guarda or fura: _mudar(Estado.LIVRE)
+ if guarda and not fura:
+  eventos.append("bloqueio"); miguel.health-=DANO_CULTISTA*NO_BLOQUEIO*float(Dados.INIMIGOS[inimigo].forca); tremor=.4
   game.sound.emit_at("impacto_madeira",ponto)
   tranco(miguel,.22,.18,para,false)
   if def_clipe=="luta/bloqueio": def_clipe=_defesa_para(String(golpe_dele.zona))
   tocar(miguel,def_clipe,1.0,.06)                     # braços fechados na altura do golpe; o recuo curto é o tranco
  else:
-  eventos.append("levou"); miguel.health-=DANO_CULTISTA; tremor=1.0
+  eventos.append("levou"); miguel.health-=DANO_CULTISTA*float(Dados.INIMIGOS[inimigo].forca); tremor=1.0
+  corpo_miguel.sujar("camisa",5,6.0)
   _apanhou_no_combo()
   game.sound.emit_at("impacto_corpo",ponto,3.0); faisca(ponto,true,signf(miguel.position.x-cultista.position.x)); zoom=.7
   efeitos.bater(1.0,-1.0 if String(golpe_dele.m.osso).begins_with("Left") else 1.0,golpe_dele.zona=="Head")
   tranco(miguel,1.0,.55,para)
+  if emendou and miguel.health>0.0 and _cair(): return           # o segundo soco seguido joga no chão
   var rm:=_reacao(golpe_dele.zona,DANO_CULTISTA,String(golpe_dele.nome),String(DELE[golpe_dele.nome].osso),miguel,cultista); tocar(miguel,rm,1.0); _mudar(Estado.ATORDOADO); ferido=(LUTA.get_animation(corte(rm)).length-SOBRA)*.6
  if miguel.health<=0.0:
-  miguel.health=0.0; _mudar(Estado.MORTO); morto=3.0; eventos.append("morreu"); _sem_tranco(miguel)
-  tocar(miguel,"luta/queda",1.0)
+  miguel.health=0.0; _mudar(Estado.MORTO); eventos.append("morreu"); _sem_tranco(miguel)
+  var morte:=_clipe_morte(); tocar(miguel,morte,1.0,.12)
+  morto=clampf(LUTA.get_animation(corte(morte)).length+.3,3.0,4.8)
+
+## Ser derrubado só existe no 3D (que troca isto).
+func _cair() -> bool: return false
+func _meia_volta_feita() -> void: pass
+
+## Cada morte é de um jeito, conforme onde levou o golpe: na cabeça cai de joelhos, pelas costas cai de lado, o resto varia.
+func _clipe_morte() -> String:
+ var zona:=String(golpe_dele.get("zona",""))
+ var lista: Array
+ if zona=="Head": lista=["luta/morte_cabeca1","luta/morte_cabeca2","luta/morte_cabeca3","luta/morte_cabeca4"]
+ elif _de_costas(miguel,cultista): lista=["luta/morte_costas","luta/morte_costas2","luta/morte_frente1"]      # de costas: cai de cara
+ elif absf(vel_x)>2.0: lista=["luta/morte_andando","luta/morte_tras1","luta/morte_voando"]                 # morreu correndo
+ else: lista=["luta/morte_tras1","luta/morte_tras2","luta/morte_voando","luta/morte_peito","luta/morte_peito2","luta/morte_tras3","luta/morte_longa","luta/morte_parado","luta/queda"]
+ return lista[randi()%lista.size()]
 
 ## Checkpoint do treino: os dois voltam ao começo, com vida cheia.
 func _recomecar() -> void:
  var s=game.school
+ corpo_miguel.limpar()
  cabeca=0.0; _zerar_combo(); _mudar(Estado.LIVRE); _sem_tranco(miguel); _sem_tranco(cultista); proximo=""; recebidos.clear(); chute_i=0; reac_i=0; forcar_dele=""; vel_x=0.0; ultimo.clear(); combo=0; levantando=false; sincronia.clear()
  miguel.health=100.0; miguel.state="idle"; miguel.position=s.cel(56,LINHA,.05); guardar()
  cultista.position=s.cel(59,LINHA,.05); abertura=0.0; _levantar_cultista(true)
@@ -926,14 +1230,91 @@ func _defesa_para(zona: String) -> String:
  def_i+=1
  return "luta/"+String(DEFESAS[altura][def_i%DEFESAS[altura].size()])
 
+## Fim de uma cena a dois (o 3D troca: lá os dois primeiro vão para o lugar exato).
+func _fechar_cena() -> void:
+ if fim.pendente: fim.acabar()
+
+## Dá para começar uma cena a dois agora?
+func _pode_cena() -> bool:
+ if morto>0.0 or not par.is_empty(): return false
+ if not (estado in [Estado.LIVRE,Estado.ESQUIVA,Estado.DEFESA] or (estado==Estado.ESPECIAL and mov.pode())): return false
+ if not dele in [Inimigo.LIVRE,Inimigo.ATORDOADO,Inimigo.BLOQUEANDO,Inimigo.RECUANDO,Inimigo.FUGINDO,Inimigo.ATACANDO]: return false
+ return absf(cultista.position.x-miguel.position.x)<=CENA_ALCANCE
+
+## Qual finalização o F faria agora ("" = nenhuma): pelas costas sempre; de frente, só com ele quase apagando.
+func _qual_final() -> String:
+ if not _pode_cena(): return ""
+ if _de_costas(cultista,miguel): return ["costas","estrangula"][vez_costas%2]
+ return "brutal" if cabeca>=CABECA_MAX*FINALIZA_COM else ""
+
+func finalizar() -> void:
+ var q:=_qual_final()
+ if q=="": return
+ if q!="brutal": vez_costas+=1
+ fim.comecar(q)
+
+## R: pega e arremessa no chão (ou, logo depois da esquiva, torce o braço).
+func arremessar() -> void:
+ if not _pode_cena(): return
+ if ataque>=0.0 and soco_dele>0.0 and contra_t<=0.0:      # no meio do soco dele: erra e fica exposto
+  _mudar(Estado.TROPECO); tropeco=.55; eventos.append("agarrao_errou"); return
+ fim.comecar("torce" if contra_t>0.0 else "arremesso")
+
+## L, o único botão de agarrar. Ele decide pela situação:
+##   montado em cima → levanta          · segurando pela gola → derruba
+##   logo depois da esquiva → torce o braço
+##   correndo → derrubada               · parado ou andando → pega pela gola
+func botao_agarrar() -> void:
+ if estado==Estado.CENA: return
+ if estado==Estado.GOLA: gola.derrubar()
+ elif not par.is_empty(): agarrar()
+ elif contra_t>0.0: arremessar()
+ elif _correndo_agora(): agarrar()
+ else: pegar_gola()
+
+func _correndo_agora() -> bool: return absf(vel_x)>2.6
+
+## O: pega pela gola. Se ele está no meio do soco, o Miguel erra e fica exposto.
+func pegar_gola() -> void:
+ if estado==Estado.ESPECIAL and mov.pode(): mov.acabar()
+ if estado!=Estado.LIVRE or morto>0.0 or not dele in [Inimigo.LIVRE,Inimigo.ATORDOADO,Inimigo.BLOQUEANDO,Inimigo.RECUANDO,Inimigo.FUGINDO,Inimigo.ATACANDO]: return
+ if absf(cultista.position.x-miguel.position.x)>GOLA_ALCANCE: return
+ if ataque>=0.0 and soco_dele>0.0:
+  _mudar(Estado.TROPECO); tropeco=.55; eventos.append("agarrao_errou"); return
+ gola.comecar()
+
 func defender(apertou: bool) -> void:
+ if estado==Estado.CENA: return
+ if estado==Estado.GOLA:
+  if apertou: gola.soltar()
+  return
  if apertou:
+  if estado==Estado.ESPECIAL:
+   if not mov.pode(): return
+   mov.acabar()
+  if subindo>SUBIR_LIVRE: _mudar(Estado.LIVRE)             # levantando: a defesa corta
   if morto>0.0 or ferido>0.0 or not par.is_empty() or tropeco>0.0: return
   proximo=""; _mudar(Estado.DEFESA); desde_k=0.0
   def_clipe=_defesa_para(String(golpe_dele.zona)) if ataque>=0.0 and golpe_dele.has("zona") else "luta/bloqueio"
   tocar(miguel,def_clipe,1.0,.1)
  elif guarda:
-  _mudar(Estado.LIVRE); guardar()
+  suave=.25; _mudar(Estado.LIVRE); guardar()          # baixa a guarda sem pressa
+
+## U: segura para armar o soco, solta para bater. Apanhar no meio perde a carga.
+func carregar(apertou: bool) -> void:
+ if apertou:
+  if estado!=Estado.LIVRE or morto>0.0: return
+  _mudar(Estado.CARREGANDO); carga=0.0; miguel.face(cultista.position,1.0); tocar(miguel,"luta/cruzado",1.0,.15); eventos.append("armou")
+ elif estado==Estado.CARREGANDO:
+  carga_solta=maxf(.01,carga/CARGA_MAX); _mudar(Estado.LIVRE); socar("cruzado")
+
+func _tick_carga(dt: float) -> void:
+ carga=minf(CARGA_MAX,carga+dt)
+ miguel.face(cultista.position,minf(1.0,dt*8.0)); miguel.move_toward(miguel.position,0.0,dt)
+ # o clipe anda até o braço estar puxado e para ali; cheio, o corpo treme
+ anim(miguel,dt*.8 if tocadores[miguel].current_animation_position<.3 else 0.0)
+ zoom=maxf(zoom,carga/CARGA_MAX*.7)
+ if carga>=CARGA_MAX: tremor=maxf(tremor,.25)
 
 func _input(ev: InputEvent) -> void:
  if ev is InputEventMouseButton:
@@ -943,12 +1324,17 @@ func _input(ev: InputEvent) -> void:
   return
  if not ev is InputEventKey or ev.echo: return
  if ev.physical_keycode==KEY_K: defender(ev.pressed); return
+ if ev.physical_keycode==KEY_U: carregar(ev.pressed); return
  if not ev.pressed: return
- if ev.physical_keycode==KEY_L: agarrar()
+ if ev.physical_keycode==KEY_L: botao_agarrar()
+ elif ev.physical_keycode==KEY_O: pegar_gola()
+ elif ev.physical_keycode==KEY_F: finalizar()
+ elif ev.physical_keycode==KEY_R: arremessar()
  elif TECLAS.has(ev.physical_keycode): socar(TECLAS[ev.physical_keycode])     # sai no aperto, sem esperar soltar
 
 ## Acabou de apanhar ou tropeçar: se tem botão no buffer, ele sai agora; senão volta à guarda.
 func _sair_do_atordoamento() -> void:
+ if subindo>0.0: suave=.25            # saindo do chão a pose é bem diferente: a passagem é mais longa
  _mudar(Estado.LIVRE)
  if proximo!="": var p:=proximo; proximo=""; socar(p)
  else: guardar()
@@ -961,7 +1347,8 @@ func _mudar(novo: Estado) -> void:
  if novo!=Estado.AGARRAO: par={}
  if novo!=Estado.ESQUIVA: esquiva=0.0
  if novo!=Estado.ATORDOADO: ferido=0.0
- if novo!=Estado.TROPECO: tropeco=0.0
+ if novo!=Estado.TROPECO: tropeco=0.0; subindo=0.0
+ if novo!=Estado.ESPECIAL and mov: mov.tipo=""
  if novo!=Estado.MORTO: morto=0.0
  miguel.state="attack" if novo in [Estado.GOLPE,Estado.AGARRAO] else "idle"
  estado=novo
@@ -971,6 +1358,8 @@ func _direcao() -> float:
  if Input.is_physical_key_pressed(KEY_A): dir=-1.0
  if Input.is_physical_key_pressed(KEY_D): dir=1.0
  return dir
+
+func _quer_andar() -> bool: return _direcao()!=0.0
 
 ## Estado LIVRE: parado ou andando.
 func _tick_livre(dt: float,dir: float,corre: bool) -> void:
@@ -1007,7 +1396,11 @@ func _tick_livre(dt: float,dir: float,corre: bool) -> void:
 
 func _physics_process(dt: float) -> void:
  var dir:=_direcao()
- if estado in [Estado.CHEGANDO,Estado.GOLPE,Estado.ATORDOADO,Estado.AGARRAO,Estado.TROPECO]: vel_x=0.0
+ if estado in [Estado.CHEGANDO,Estado.GOLPE,Estado.ATORDOADO,Estado.AGARRAO,Estado.TROPECO,Estado.CARREGANDO,Estado.GOLA,Estado.ESPECIAL,Estado.CENA]: vel_x=0.0
+ if absf(arrasto_empurrao)>.05:                      # o cultista empurrado ainda escorrega
+  cultista.position.x=clampf(cultista.position.x+arrasto_empurrao*dt,x_min,x_max); arrasto_empurrao*=exp(-5.0*dt)
+ contra_t=maxf(0.0,contra_t-dt)
+ suave=maxf(0.0,suave-dt)
  var corre:=Input.is_physical_key_pressed(KEY_SHIFT)
  if pasta!="": dir=_roteiro()
  tremor=maxf(0.0,tremor-dt*5.0); zoom=maxf(0.0,zoom-dt*3.5)
@@ -1019,6 +1412,7 @@ func _physics_process(dt: float) -> void:
   seq_t-=dt
   if seq_t<=0.0: _zerar_combo()
  if contador: contador.resta=clampf(seq_t/COMBO_SOME,0.0,1.0)
+ _tick_furia(dt)
  var antes_do_contato: bool=estado==Estado.CHEGANDO or (estado==Estado.GOLPE and golpe.i<golpe.lista.size())
  if proximo!="" and not antes_do_contato:      # o relógio do buffer não corre enquanto o golpe atual nem acertou
   proximo_t-=dt
@@ -1032,8 +1426,13 @@ func _physics_process(dt: float) -> void:
    if ferido<=0.0: _sair_do_atordoamento()
   Estado.TROPECO:
    tropeco-=dt; miguel.move_toward(miguel.position,0.0,dt); anim(miguel,dt)
-   if tropeco<=0.0: _sair_do_atordoamento()
+   if subindo>0.0: subindo+=dt
+   if tropeco<=0.0 or (subindo>SUBIR_LIVRE and (proximo!="" or _quer_andar())): _sair_do_atordoamento()
   Estado.AGARRAO: _tick_par(dt)
+  Estado.CARREGANDO: _tick_carga(dt)
+  Estado.GOLA: gola.tick(dt)
+  Estado.ESPECIAL: mov.tick(dt)
+  Estado.CENA: fim.tick(dt)
   Estado.CHEGANDO: _tick_chegando(dt)
   Estado.GOLPE: _tick_golpe(dt)
   Estado.DEFESA, Estado.ESQUIVA:
@@ -1047,6 +1446,7 @@ func _physics_process(dt: float) -> void:
  # Limite da arena num lugar só: andar, empurrar corpo e passo de golpe podiam atravessar a borda.
  miguel.position.x=clampf(miguel.position.x,x_min,x_max); cultista.position.x=clampf(cultista.position.x,x_min,x_max)
  barras[0].size.x=3.0*clampf(miguel.health,0,100); barras[1].size.x=3.0*clampf(cultista.health,0,100)
+ _fechar_cena()
  game._camadas_luar()
  _camera()
 

@@ -23,6 +23,7 @@ var quem: CharacterBody3D; var sk: Skeleton3D
 var p:={}; var antes:={}; var tam: Array=[]; var q0:={}; var g0: Array[Basis]=[]
 var plano:=true                    # só na vista de lado: o corpo fica no plano da luta
 var aberto:={}                     # quanto cada junta já começou afastada desse plano
+var barrar: Callable               # opcional: (nome, junta, raio, procurar) -> junta empurrada para fora de parede
 var joelhos:=0.0; var pes:=0.0; var chao:=0.0; var linha:=0.0; var limites:=Vector2.ZERO; var tempo:=0.0
 
 func _init(ator: CharacterBody3D,velocidades: Dictionary,dt: float,x_min: float,x_max: float) -> void:
@@ -74,7 +75,18 @@ func _dobra(topo: String,meio: String,ponta: String,para: Vector3,sinal: float) 
 ## Pancada num boneco já caído: velocidade extra (m/s) numa junta.
 func empurrar(junta: String,v: Vector3) -> void: antes[junta]-=v/(60.0*PASSOS)
 
+## Quem cai já encostado começa com parte do corpo dentro da parede: afasta o corpo INTEIRO, parado, antes de cair.
+func _desencostar() -> void:
+ for vez in 2:
+  var d:=Vector3.ZERO
+  for n in JUNTAS:
+   var c: Vector3=barrar.call(n,p[n],float(RAIO.get(n,.08)),true)-(p[n] as Vector3)
+   if c.length()>d.length(): d=c
+  if d==Vector3.ZERO: return
+  for n in JUNTAS: p[n]+=d; antes[n]+=d
+
 func passo(dt: float) -> void:
+ if tempo==0.0 and barrar.is_valid(): _desencostar()
  tempo+=dt
  var h:=dt/PASSOS
  for s in PASSOS:
@@ -100,6 +112,11 @@ func passo(dt: float) -> void:
     if plano:      # braço aberto fecha aos poucos: puxado de uma vez, o corpo saía voando
      var folga: float=maxf(.45,float(aberto[n])-tempo*.8)
      pt.z=clampf(pt.z,linha-folga,linha+folga)
+    if barrar.is_valid():        # parede e pilar, como o chão: resolvidos junto com os ossos (depois, o corpo era arremessado)
+     var fora: Vector3=barrar.call(n,pt,r,k==0)
+     if fora!=pt:
+      var nn: Vector3=(fora-pt).normalized(); pt=fora                  # some só o movimento contra a parede
+      var a2: Vector3=antes[n]; antes[n]=a2+nn*(fora-a2).dot(nn)
     p[n]=pt
  # a coluna fica no plano da luta (virado para o fundo, o corpo sumia de comprido na tela)
   for n in (["Hips","Spine","UpperChest","Head"] if plano else []):

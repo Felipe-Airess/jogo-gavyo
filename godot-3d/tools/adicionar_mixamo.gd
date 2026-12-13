@@ -6,6 +6,9 @@ const ORIGEM:="res://capitulo1/animacoes/mixamo/"
 const DESTINO:="res://capitulo1/animacoes/biblioteca.res"
 ## arquivo → [nome na biblioteca, loop]
 const CLIPES:={
+ "Olhar_Em_Volta":["Olhar_Em_Volta",false],    # espera longa (11 s) olhando para os lados, desarmado
+ "Olhar_Calmo":["Olhar_Calmo",false],          # espera de 7,8 s
+ "Olhar_Nervoso":["Olhar_Nervoso",false],      # espera nervosa de 6,3 s, para quando está com medo
  "Headspin_Start":["Headspin_Start",false],
  "Head_Spinning":["Head_Spinning",true],
  "Headspin_End":["Headspin_End",false],

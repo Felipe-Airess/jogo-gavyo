@@ -218,14 +218,19 @@ func _roteiro() -> float:
      ["UpperChest",20.0,"chute","LeftToes","receiving_a_big_hit_in_the_ribs"],["UpperChest",12.0,"upper_d","RightMiddleProximal","receiving_a_body_hit_by_a_right_uppercut"],
      ["LeftLowerLeg",14.0,"chute_baixo","RightToes","male_reaction_hit_on_the_right_side"],["Hips",12.0,"gancho","RightMiddleProximal","receiving_a_medium_hit_from_a_right_punch"]]
     for c in casos:
+     reac_i=4                          # (5 mod 3 = 2: a volta "de base" do rodízio; ímpar como no teste original)  a 3ª volta do rodízio é a reação "de base"; as outras (r4_*) são variações do lote 1
      var r:=_reacao(c[0],c[1],c[2],c[3],cultista,miguel)
      _confere(r=="luta/r_"+c[4] and LUTA.has_animation(r.trim_prefix("luta/")),"reação de %s em %s com dano %.0f: %s"%[c[2],c[0],c[1],r.trim_prefix("luta/r_")])
+     for volta in 3:                   # todas as variações do rodízio existem na biblioteca
+      reac_i=volta
+      var rv:=_reacao(c[0],c[1],c[2],c[3],cultista,miguel)
+      _confere(LUTA.has_animation(rv.trim_prefix("luta/")),"variação %d de %s existe: %s"%[volta,c[2],rv])
    if _t==300: _preparar(); cultista.position=miguel.position+Vector3(1.4,0,0); vel_x=4.0; _antes=cultista.health; agarrar()
-   if _t==301: _confere(not par.is_empty() and PAR.a=="luta/derrubada_a","correndo, L faz a queda curta (%s)"%PAR.a)
-   if _t==360: _foto("queda-curta-1")
-   if _t==405: _foto("queda-curta-2")
+   if _t==301: _confere(not par.is_empty() and PAR.a=="luta/derrubada_longa_a","correndo, L faz a mesma derrubada (%s)"%PAR.a)
+   if _t==360: _foto("derrubada-correndo-1")
+   if _t==405: _foto("derrubada-correndo-2")
    if _t==480:
-    _confere(par.is_empty() and caido>0.0 and cultista.health<_antes and not "montou" in eventos,"a queda curta derruba, tira vida e não monta (vida %.0f, caído %.1f s)"%[cultista.health,caido])
+    _confere(par.get("fase",0)==1 and "montou" in eventos and cultista.health<_antes,"correndo, derruba e fica por cima (vida %.0f)"%cultista.health)
    if _t==520: _preparar(); _mudar(Estado.ATORDOADO); ferido=.3; socar("rapido")                       # apertou apanhando
    if _t==560: _confere(not golpe.is_empty() or not chegando.is_empty(),"botão apertado enquanto apanha sai logo depois")
    if _t==640: _preparar(); _mudar(Estado.ATORDOADO); ferido=1.2; socar("rapido")                       # cedo demais
@@ -264,7 +269,7 @@ func _roteiro() -> float:
     escalar=true; _preparar()
     var fraco:=_soco_da_vez(); _iniciar("jab"); var d0: float=golpe.dano; var r0: float=golpe.ritmo
     _mudar(Estado.LIVRE); sequencia=12; combo=0; var forte:=_soco_da_vez(); _iniciar("jab")
-    _confere(_nivel()==3 and fraco in NIVEIS[0].socos and forte in NIVEIS[3].socos and golpe.dano>d0*2.0 and golpe.ritmo>r0,"combo alto: golpe mais bruto, forte e rápido (%s %.1f x%.2f → %s %.1f x%.2f)"%[fraco,d0,r0,forte,golpe.dano,golpe.ritmo])
+    _confere(_nivel()==3 and fraco in NIVEIS[0].socos and forte in NIVEIS[3].socos and is_equal_approx(golpe.dano,d0) and golpe.ritmo>r0*1.3 and NIVEIS[3].socos.map(func(n): return SOCOS[n].dano).max()>NIVEIS[0].socos.map(func(n): return SOCOS[n].dano).max()*2.0,"combo alto: mesmo dano por golpe, mais rápido, e golpes mais pesados no repertório (%s %.1f x%.2f → %s %.1f x%.2f)"%[fraco,d0,r0,forte,golpe.dano,golpe.ritmo])
     _preparar(); cultista.position=miguel.position+Vector3(1.25,0,0); _iniciar("jab")
     for i in 60:
      if not golpe.is_empty(): _tick_golpe(1.0/60.0)

@@ -32,6 +32,12 @@ var finishing:=false
 var strides: Dictionary={}
 var foot_clearance:=0.0
 var physical_rate:=1.0
+## Esperas longas com a cabeça virando de leve (Mixamo, 11/12): depois de uns segundos parado, Miguel olha em volta.
+## Com medo usa a nervosa. Qualquer movimento corta o clipe na hora.
+const ESPERAS:=["novo/Olhar_Em_Volta","novo/Olhar_Calmo"]
+const ESPERA_MEDO:="novo/Olhar_Nervoso"
+var parado_ha:=0.0
+var parado_prox:=9.0
 
 func setup(owner_actor: CharacterBody3D) -> void:
  actor=owner_actor
@@ -148,6 +154,9 @@ func _desired_state() -> String:
  return "AndarMedo" if medo else "Andar"
 
 func advance(dt: float) -> void:
+ # andou no meio de uma espera: volta já para a locomoção
+ if not travelling and requested in ESPERAS+[ESPERA_MEDO] and Vector2(actor.velocity.x,actor.velocity.z).length()>.15:
+  travelling=true; finishing=false; requested="guarda"; parado_ha=0.0
  if travelling:
   var flat=Vector2(actor.velocity.x,actor.velocity.z).length()
   for state in LOCOMOTION:
@@ -161,7 +170,13 @@ func advance(dt: float) -> void:
   var desired=_desired_state()
   var current=String(playback.get_current_node())
   if desired=="Descer" and current in ["Descer","DescerB"]: desired=current
-  if current!=desired: playback.travel(desired)
+  # parado de pé há alguns segundos: uma espera diferente, de vez em quando
+  parado_ha=parado_ha+dt if desired in ["Locomocao","ParadoMedo"] and current==desired else 0.0
+  if parado_ha>parado_prox:
+   parado_ha=0.0; parado_prox=randf_range(8.0,14.0)
+   var espera: String=ESPERA_MEDO if desired=="ParadoMedo" else ESPERAS[randi()%ESPERAS.size()]
+   if actor.anim.has_animation(espera): request(espera,1.0); desired=""
+  if desired!="" and current!=desired: playback.travel(desired)
  var before=String(playback.get_current_node())
  tree.advance(dt)
  var after=String(playback.get_current_node())

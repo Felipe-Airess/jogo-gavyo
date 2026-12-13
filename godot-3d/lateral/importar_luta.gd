@@ -100,6 +100,55 @@ const CORTES:={
  "giratorio":["roundhouse_kick",0.55,1.90,false],
  "salto_soco":["flying_knee_punch_combo",0.45,1.75,false],
  "chao_soco":["flying_knee_punch_combo",1.55,2.35,false],   # um soco só
+ "joelho_voador":["flying_knee_punch_combo",0.40,1.30,false],
+ # 11/12 (pasta mixamo3): golpes de boxe, facadas do cultista, pisão e mortes. Instantes medidos quadro a quadro.
+ # Arremesso na parede (12/12): a vítima de "swing_to_crashing_into_a_wall" começa voando alto; cortado no impacto
+ # e com a altura do pulo reduzida (ela sai do chão nas mãos do Miguel, não do teto).
+ "gola_resiste":["being_strangled",9.20,11.80,true],      # seguro pela gola: mãos no pescoço, joelhos cedendo, tentando se soltar
+ "parede_vitima":["mixamo3__swing_to_crashing_into_a_wall",0.80,2.40,false],
+ "costas_nuca":["hit_on_back_of_head",0.0,1.9,false],        # leva na nuca: cambaleia para frente e se recompõe
+ "costas_pesado":["hit_on_the_back",0.0,1.8,false],          # porrada forte nas costas: arqueia e dá uns passos
+ "chute_360":["mixamo2__chutes__aerial_360_degree_front_side_rotation_kick_with_rear_foot",0.50,2.10,false],   # pé D em .83
+ "joelhada_muay":["mixamo2__socos__muay_thai_illegal_knee",0.30,1.50,false],                              # joelho D em .60
+ "haymaker":["hook_punch",0.55,1.85,false],                                                              # mão D em .58
+ "gancho_corpo_forte":["mixamo2__socos__long_hook_punch_to_the_body",0.60,1.95,false],                   # mão E em .60
+ "gancho_traseiro":["mixamo3__boxing_back_hand_hook",0.0,1.35,false],           # mão D em .70
+ "gancho_frontal":["mixamo3__boxing_lead_hand_hook",0.0,1.30,false],            # mão E em .47
+ "upper_frontal":["mixamo3__boxing_lead_hand_uppercut",0.0,1.45,false],         # mão E em .70
+ "cotovelo_passo":["mixamo3__illegal_elbow_rear_arm_with_forward_step",0.0,1.45,false],   # cotovelo D em .67
+ "faca_a":["mixamo3__male_knife_stab_with_the_rear_hand_and_fore_grip",0.0,1.35,false],   # mão D em .60
+ "faca_b":["mixamo3__male_knife_stab_with_lead_hand_and_fore_grip",0.40,1.65,false],      # mão E em .63
+ "faca_c":["mixamo3__static_double_dagger_stab_with_outward_grip",0.80,2.00,false],       # mão D em .57
+ "pisao":["mixamo3__hard_floor_stomp",0.20,1.50,false],                                   # pé D no chão em .73
+ # 11/12 (pasta mixamo4, lote 1): reações em pé por lado, mais mortes e um levantar rápido. Estudados nas tiras de quadros.
+ "r4_grande_esq":["mixamo4__standing_react_large_from_left",0.0,0.0,false],
+ "r4_grande_dir":["mixamo4__standing_react_large_from_right",0.0,0.0,false],
+ "r4_barriga":["mixamo4__standing_react_large_gut",0.0,0.0,false],
+ "r4_pequena_frente":["mixamo4__standing_react_small_from_front",0.0,0.0,false],
+ "r4_pequena_cabeca":["mixamo4__standing_react_small_from_headshot",0.0,0.0,false],
+ "morte_longa":["mixamo4__dying",0.0,0.0,false],
+ "morte_cabeca4":["mixamo4__dying_with_front_impact_to_the_head_and_fall_on_one_knee",0.0,0.0,false],
+ "morte_costas2":["mixamo4__dying_shot_to_back_of_head_falling_on_two_knees",0.0,0.0,false],
+ "morte_peito2":["mixamo4__shot_to_the_chest_falling_backwards",0.0,0.0,false],
+ "morte_tras3":["mixamo4__standing_death_backward_01",0.0,0.0,false],
+ "morte_frente1":["mixamo4__standing_death_forward_01",0.0,0.0,false],
+ "morte_andando":["mixamo4__walking_to_dying",0.0,0.0,false],
+ "levantar_rapido":["mixamo4__standing_up",0.0,0.0,false],
+ # lote 2 (golpes do pacote de melee): cinco golpes, um impacto cada. Instantes do impacto medidos quadro a quadro.
+ "chute_reto_curto":["mixamo4__standing_melee_attack_kick_ver_1",0.30,1.30,false],     # pé D em .47
+ "chute_arco":["mixamo4__standing_melee_attack_kick_ver_2",0.30,1.25,false],           # pé D em .50
+ "chute_empurrao":["mixamo4__standing_melee_kick",0.25,1.20,false],                    # pé D em .48
+ "gancho_esq_largo":["mixamo4__standing_melee_punch",0.25,1.00,false],                 # mão E em .52
+ "direto_esq":["mixamo4__punching",0.00,1.00,false],                                   # mão E em .43
+ "morte_cabeca1":["mixamo3__dying_front_head_impact_to_two_knees",0.0,0.0,false],
+ "morte_cabeca2":["mixamo3__dying_with_front_hit_to_the_head_and_fall_on_one_knee",0.0,0.0,false],
+ "morte_cabeca3":["mixamo3__dying_shot_to_the_head_falling_on_two_knees",0.0,0.0,false],
+ "morte_costas":["mixamo3__death_hit_from_the_back_falling_on_one_knee",0.0,0.0,false],
+ "morte_tras1":["mixamo3__death_falling_backwards",0.0,0.0,false],
+ "morte_tras2":["mixamo3__dying_falling_backward",0.0,0.0,false],
+ "morte_voando":["mixamo3__dying_flying_backward",0.0,0.0,false],
+ "morte_peito":["mixamo3__dying_shot_to_the_chest_falling_on_two_knees",0.0,0.0,false],
+ "morte_parado":["mixamo3__death_from_standing_idle",0.0,0.0,false],  # só a joelhada no ar (D em .50), antes do soco
  "mortal":["flying_shoulder_throw",0.45,2.90,false],
  "fera":["criatura__mutant_swiping",0.45,1.75,false],
  "dele_d":["zumbi__zombie_punching",0.10,1.03,false],
@@ -136,7 +185,14 @@ const POSTURA:={
  "rajada":[GUARDA,.55],"martelo":[GUARDA,.43],"meia_lua":[GUARDA,.48],"pontera":[GUARDA,.40],"bencao":[GUARDA,.42],"armada":[GUARDA,.53],
  "ai_cabeca":[-20.0,-1.0],"ai_corpo":[-20.0,-1.0],
  "ai_fig":[-20.0,-1.0],"ai_cab1":[-20.0,-1.0],"ai_cab2":[-20.0,-1.0],"ai_cab3":[-20.0,-1.0],"ai_corpo1":[-20.0,-1.0],"ai_corpo2":[-20.0,-1.0],"ai_corpo3":[-20.0,-1.0],
- "soco_alto":[GUARDA,.40],"soco_corpo":[GUARDA,.50],"cabecada":[GUARDA,.50],"giratorio":[GUARDA,.45],"salto_soco":[GUARDA,.72],
+ "soco_alto":[GUARDA,.40],"soco_corpo":[GUARDA,.50],"cabecada":[GUARDA,.50],"giratorio":[GUARDA,.45],"salto_soco":[GUARDA,.72],"joelho_voador":[GUARDA,.50],
+ "parede_vitima":[GUARDA,-1.0],"gola_resiste":[GUARDA,-1.0],
+ "costas_nuca":[GUARDA,-1.0],"costas_pesado":[GUARDA,-1.0],
+ "chute_360":[GUARDA,.83],"joelhada_muay":[GUARDA,.60],"haymaker":[GUARDA,.58],"gancho_corpo_forte":[GUARDA,.60],
+ "gancho_traseiro":[GUARDA,.70],"gancho_frontal":[GUARDA,.47],"upper_frontal":[GUARDA,.70],"cotovelo_passo":[GUARDA,.67],"pisao":[GUARDA,.73],
+ "faca_a":[0.0,.60],"faca_b":[0.0,.63],"faca_c":[0.0,.57],
+ "r4_grande_esq":[GUARDA,-1.0],"chute_reto_curto":[GUARDA,.47],"chute_arco":[GUARDA,.50],"chute_empurrao":[GUARDA,.48],"gancho_esq_largo":[GUARDA,.52],"direto_esq":[GUARDA,.43],"r4_grande_dir":[GUARDA,-1.0],"r4_barriga":[GUARDA,-1.0],"r4_pequena_frente":[GUARDA,-1.0],"r4_pequena_cabeca":[GUARDA,-1.0],"levantar_rapido":[GUARDA,-1.0],
+ "morte_cabeca1":[GUARDA,-1.0],"morte_longa":[GUARDA,-1.0],"morte_cabeca4":[GUARDA,-1.0],"morte_costas2":[GUARDA,-1.0],"morte_peito2":[GUARDA,-1.0],"morte_tras3":[GUARDA,-1.0],"morte_frente1":[GUARDA,-1.0],"morte_andando":[GUARDA,-1.0],"morte_cabeca2":[GUARDA,-1.0],"morte_cabeca3":[GUARDA,-1.0],"morte_costas":[GUARDA,-1.0],"morte_tras1":[GUARDA,-1.0],"morte_tras2":[GUARDA,-1.0],"morte_voando":[GUARDA,-1.0],"morte_peito":[GUARDA,-1.0],"morte_parado":[GUARDA,-1.0],
  "chao_soco":[GUARDA,.25],"mortal":[GUARDA,.55],"fera":[GUARDA,.45],"dele_d":[0.0,.57],"dele_e":[0.0,.33],
  "dele_a":[0.0,.63],"dele_b":[0.0,.65],"dele_c":[0.0,.60]}
 var target: Skeleton3D
@@ -186,6 +242,15 @@ func run() -> void:
  library.add_animation("passo_lado_d",pd)
  # andar de costas: clipe próprio (tocar ao contrário fazia a passagem entre animações saltar)
  library.add_animation("andando_tras",inverter(library.get_animation("male_locomotion__walking")))
+ _baixar_pulo(library.get_animation("parede_vitima"),library.get_animation("guarda"),.12)
+ # O Godot cai (sinal 11 em AnimationPlayer.play) quando a biblioteca passa de ~645 clipes. Os que nenhum script usa
+ # vão para uma biblioteca de reserva (luta_reserva.res), carregada só quando alguém precisar: nada é apagado.
+ var reserva:=AnimationLibrary.new()
+ if FileAccess.file_exists("res://lateral/reserva_luta.txt"):
+  for nome in FileAccess.get_file_as_string("res://lateral/reserva_luta.txt").split("\n"):
+   if nome!="" and library.has_animation(nome): reserva.add_animation(nome,library.get_animation(nome)); library.remove_animation(nome)
+ ResourceSaver.save(reserva,"res://lateral/luta_reserva.res",ResourceSaver.FLAG_COMPRESS)
+ print("RESERVA clipes=",reserva.get_animation_list().size())
  var err:=ResourceSaver.save(library,"res://lateral/luta.res",ResourceSaver.FLAG_COMPRESS)
  print("LUTA.RES clipes=",library.get_animation_list().size()," falhas=",falhas," erro=",err)
  model.free(); quit(err)
@@ -352,7 +417,7 @@ func transportar(cena: Node3D,ap: AnimationPlayer) -> Animation:
 ## Pés no chão: os clipes do 2º lote vêm com o quadril ~4 cm mais baixo que os da base (pé atravessava o piso).
 ## Para cada clipe em pé, sobe/desce o quadril até o ponto mais baixo do pé ficar na altura da base (4 cm).
 const CHAO_PE:=0.040
-const NAO_ASSENTAR:=["knock","getting_up","flipping","falling","slip","prone","lying","ground","takedown","slam","strangl","assassin","loser","victim","kip","roll","aerial","jumps","levantar","quedas","pares","stand_up","standing_up","standing_from","crouch","back_leg_sweep","twirl","turn"]
+const NAO_ASSENTAR:=["knock","getting_up","flipping","falling","slip","prone","lying","ground","takedown","slam","strangl","assassin","loser","victim","kip","roll","aerial","jumps","levantar","quedas","pares","stand_up","standing_up","standing_from","crouch","back_leg_sweep","twirl","turn","dying","death","unconscious","crawl","tackle","tripping","crashing","terrified","morte_"]
 func _assentar(library: AnimationLibrary,model: Node3D) -> void:
  var ap:=AnimationPlayer.new(); model.add_child(ap); ap.root_node=ap.get_path_to(model); ap.add_animation_library("t",library)
  var ossos:=["LeftToes","RightToes","LeftFoot","RightFoot"].map(func(n): return target.find_bone(n))
@@ -379,3 +444,16 @@ func _assentar(library: AnimationLibrary,model: Node3D) -> void:
    a.track_set_key_value(hp,i,a.track_get_key_value(hp,i)+Vector3(0,d,0))
   print("ASSENTA ",nome," %+.3f"%d)
  ap.queue_free()
+
+## Edição de clipe: tudo que o quadril sobe acima da altura em pé vira uma fração dela (pulo mais baixo).
+func _baixar_pulo(a: Animation,em_pe: Animation,fracao: float) -> void:
+ var alt:=0.0
+ for t in em_pe.get_track_count():
+  if em_pe.track_get_type(t)==Animation.TYPE_POSITION_3D and String(em_pe.track_get_path(t)).ends_with(":Hips"):
+   alt=(em_pe.track_get_key_value(t,0) as Vector3).y
+ for t in a.get_track_count():
+  if a.track_get_type(t)!=Animation.TYPE_POSITION_3D or not String(a.track_get_path(t)).ends_with(":Hips"): continue
+  for k in a.track_get_key_count(t):
+   var p: Vector3=a.track_get_key_value(t,k)
+   if p.y>alt: p.y=alt+(p.y-alt)*fracao
+   a.track_set_key_value(t,k,p)

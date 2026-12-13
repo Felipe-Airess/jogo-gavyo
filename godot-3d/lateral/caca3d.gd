@@ -25,20 +25,22 @@ func _conferir() -> void:
   for par_ in [["miguel",m,ant_m],["cultista",e,ant_e]]:
    var d: float=(par_[1] as Vector3).distance_to(par_[2])
    if d>.25:
-    var chave:="%s estado=%s cultista=%s mira=%s"%[par_[0],Estado.keys()[estado],Inimigo.keys()[dele],mira]
-    if not teleportes.has(chave): teleportes[chave]=[0,0.0]
+    var chave:="%s estado=%s cultista=%s mira=%s mov=%s ultimo_evento=%s"%[par_[0],Estado.keys()[estado],Inimigo.keys()[dele],mira,mov.tipo,eventos.back() if not eventos.is_empty() else "-"]
+    if not teleportes.has(chave):
+     teleportes[chave]=[0,0.0]
+     print("DETALHE quadro=",n," de=",par_[2]," para=",par_[1]," impulso=",impulso," tropeco=",tropeco," dash_t=",dash_t," corria=",corria," subindo=",subindo," frente_solta=",_frente_solta()," rumo=",rumo," giro=",giro," origem=",origem," levantando=",levantando," arrasto=",arrasto," caido=",caido," cx=",cultista.position," mx=",miguel.position," anim=",tocadores[cultista].current_animation)
     teleportes[chave][0]+=1; teleportes[chave][1]=maxf(teleportes[chave][1],d)
  voltas=v; ant_m=m; ant_e=e
  # golpe que devia pegar
  if espera_golpe>0:
   espera_golpe-=1
   if _acertos_agora()>antes_acertos: espera_golpe=-1
-  elif estado in [Estado.ATORDOADO,Estado.MORTO,Estado.DEFESA,Estado.AGARRAO] or dele in [Inimigo.CAIDO,Inimigo.RECUANDO,Inimigo.NOCAUTEADO,Inimigo.AGARRADO]: espera_golpe=-1; tentados-=1
+  elif estado in [Estado.ATORDOADO,Estado.MORTO,Estado.DEFESA,Estado.AGARRAO,Estado.GOLA,Estado.CARREGANDO,Estado.ESPECIAL,Estado.CENA] or dele in [Inimigo.CAIDO,Inimigo.RECUANDO,Inimigo.NOCAUTEADO,Inimigo.AGARRADO]: espera_golpe=-1; tentados-=1
   elif espera_golpe==0:
    if not falhos.has(contexto): falhos[contexto]=0
    falhos[contexto]+=1
  if n%14==0:
-  match rng.randi()%16:
+  match rng.randi()%32:
    0,1,2,3,4: _apertar("rapido")
    5,6: _apertar("forte")
    7: defender(true)
@@ -49,6 +51,20 @@ func _conferir() -> void:
    13: eixo=Vector2.ZERO
    14: dash([Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)][rng.randi()%4])
    15: corre=not corre
+   16,17: pegar_gola()
+   18: carregar(true)
+   19: carregar(false)
+   20: rolar()
+   21: pular()
+   22: agachar_ou_deslizar()
+   23: if estado==Estado.ESPECIAL and mov.tipo=="agachado": mov.acabar()
+   24: empurrar_ou_investir()
+   25: pular()
+   26,27: finalizar()
+   28: arremessar()
+   29: provocar()
+   30: if rng.randf()<.15: trocar_inimigo(inimigo+1); voltas=-1
+   31: cabeca=maxf(cabeca,CABECA_MAX*.7)
  _eixos_foto=eixo; _corre_foto=corre
  if n>=total:
   var tf:=0

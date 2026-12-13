@@ -46,7 +46,7 @@ func _confere_tudo() -> void:
  var ctx:="miguel=%s cultista=%s golpe=%s vida=%.0f/%.0f"%[e,c,golpe.get("nome","-"),miguel.health,cultista.health]
  desde_m=desde_m+dt if estado==ant_m else 0.0; ant_m=estado
  desde_c=desde_c+dt if dele==ant_c else 0.0; ant_c=dele
- if (estado==Estado.AGARRAO)!=(dele==Inimigo.AGARRADO): _acusa("agarrao_dessincronizado",ctx)
+ if (estado in [Estado.AGARRAO,Estado.GOLA,Estado.CENA])!=(dele==Inimigo.AGARRADO): _acusa("agarrao_dessincronizado",ctx)
  if estado==Estado.GOLPE and golpe.is_empty(): _acusa("golpe_vazio",ctx)
  if estado==Estado.AGARRAO and par.is_empty(): _acusa("par_vazio",ctx)
  if dele==Inimigo.ATACANDO and ataque<0.0: _acusa("ataque_sem_tempo",ctx)

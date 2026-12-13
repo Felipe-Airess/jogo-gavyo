@@ -3,14 +3,14 @@
 ## Suas escolhas
 
 - [ ] Pegar objetos da escola (cadeira, vassoura, extintor), que quebram depois de uns golpes
-- [ ] Segurar pela gola e escolher joelhada, cabeçada ou empurrão
-- [ ] Golpe carregado (segurar o botão): quebra a guarda, mas deixa exposto
-- [ ] Contra-ataque cinematográfico: esquiva no tempo exato deixa o mundo lento
-- [ ] Fúria do Miguel no combo máximo: respiração pesada, som abafado, coração batendo
-- [ ] Câmera lenta no golpe que fecha o combo
-- [ ] Sangue acumulando nas mãos e na camisa do Miguel
-- [ ] Marcas no chão onde ele caiu ou foi arrastado
-- [ ] Cultista tentando fugir desesperado quando está quase apagando
+- [x] Segurar pela gola e escolher joelhada, cabeçada ou empurrão (provisório, em `lateral/gola.gd`)
+- [x] Golpe carregado (segurar U): quebra a guarda; apanhar no meio perde a carga
+- [x] Contra-ataque: esquiva no tempo exato deixa o mundo lento e o próximo botão revida
+- [x] Fúria do Miguel no combo máximo: coração batendo e contorno vermelho (falta respiração pesada e som abafado)
+- [x] Câmera lenta no golpe que fecha o combo
+- [x] Sangue acumulando nas mãos e na camisa do Miguel
+- [x] Marcas no chão que não somem (falta marca de corpo arrastado)
+- [x] Cultista tentando fugir quando está quase apagando
 
 ## Pendências
 
@@ -19,4 +19,4 @@
 - [ ] Par furtivo (atacante e vítima): serve para um finalizador
 - [ ] Miguel novo com os 65 ossos (veio com 49, sem anelar e mínimo)
 - [ ] Testar o capítulo 1 com o Miguel novo
-- [ ] Salvar no git: nada do combate foi commitado
+- [x] Salvar no git (commit local `4e08f98`, antes das adições; as adições ainda não foram salvas)

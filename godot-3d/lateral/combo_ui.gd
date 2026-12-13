@@ -17,16 +17,16 @@ float ruido(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);
 void fragment(){
  vec2 uv=UV;
  vec2 d=(uv-0.5)*vec2(1.0,1.08);
- float borda=smoothstep(0.62-0.26*sujeira, 0.74, length(d));
+ float borda=smoothstep(0.66-0.18*sujeira, 0.78, length(d));
  float n=ruido(uv*vec2(14.0,9.0))*0.65+ruido(uv*vec2(43.0,27.0))*0.35;
- float manchas=smoothstep(0.78-0.34*sujeira, 0.86-0.34*sujeira, n+borda*0.42)*smoothstep(0.30,0.62,length(d));
+ float manchas=smoothstep(0.78-0.34*sujeira, 0.86-0.34*sujeira, n+borda*0.42) *smoothstep(0.42,0.68,length(d));
  float coluna=floor(uv.x*70.0);
  float tem=step(1.0-0.5*sujeira, h(vec2(coluna,3.0)));
  float desce=(0.05+0.30*h(vec2(coluna,7.0)))*sujeira*(0.85+0.15*sin(TIME*0.7+coluna));
  float meio=abs(fract(uv.x*70.0)-0.5);
  float fio=tem*step(meio,0.26)*step(uv.y,desce);
  float gota=tem*smoothstep(0.55,0.35,length(vec2((fract(uv.x*70.0)-0.5),(uv.y-desce)*40.0)));
- float a=max(max(manchas*0.85, max(fio,gota)*0.9), borda*sujeira*(0.55+0.45*pancada));
+ float a=max(max(manchas*0.85, max(fio,gota)*0.9), borda*sujeira*(0.42+0.33*pancada));
  vec3 cor=mix(vec3(0.20,0.0,0.0), vec3(0.55,0.01,0.01), ruido(uv*22.0));
  COLOR=vec4(cor, a*step(0.01,sujeira));
 }
