@@ -34,6 +34,8 @@ var malhas: Array=[]; var aviso_mira: Label
 var chao_y:=0.0
 var mira_cam:=Vector3.ZERO; var frente_fixa:=Vector3.ZERO; var ang_cam:=0.0
 var ajuda_tela: ColorRect
+const ToqueLuta:=preload("res://lateral/toque_luta.gd")
+var toque: CanvasLayer
 var comemorou:=false; var aviso_f: Label; var nome_t:=0.0; var aviso_tipo: Label
 var corria:=false; var arranque:=0.0; var parado_ha:=0.0; var variando:=""; var anterior_y:=0.0
 const FERIDO_VEL:=.65            # machucado, anda e corre a esta fração
@@ -52,6 +54,9 @@ func _ready() -> void:
  for n in capa.get_children():
   if n is Label: n.text="H  comandos"
  _criar_ajuda(capa)
+ if ToqueLuta.precisa():
+  if game.touch!=null: game.touch.release_all(); game.touch.visible=false; game.touch.process_mode=Node.PROCESS_MODE_DISABLED   # os da furtividade
+  toque=ToqueLuta.new(); add_child(toque)
  aviso_mira=Label.new(); aviso_mira.position=Vector2(24,50); aviso_mira.modulate=Color(1,.85,.5,.9); capa.add_child(aviso_mira)
  var tela:=get_viewport().get_visible_rect().size
  aviso_f=Label.new(); aviso_f.position=Vector2(0,tela.y*.76); aviso_f.size=Vector2(tela.x,40); aviso_f.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

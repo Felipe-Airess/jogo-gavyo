@@ -44,6 +44,9 @@ const FOLGA:=.35                  # quanto pode faltar da distância ideal e ain
 const PASSOS:=3.0                 # até esta distância o Miguel anda até o alvo antes de bater
 const VEL_PASSO:=3.0              # m/s dos passos de aproximação
 const JUSTO:=.12                  # erro de distância aceito para começar o golpe
+# Luta no meio da história: o mundo já existe e o cultista é o que pegou o Miguel (ver luta_historia.gd).
+var mundo: Node; var alvo: CharacterBody3D; var lugar_m:=Vector3.ZERO; var lugar_c:=Vector3.ZERO
+var dureza:=1.0                     # multiplica o dano do cultista
 const CORRIGE:=2.6                # m/s: acerto fino durante o golpe (sem deslizar de longe)
 const PASSO_RITMO:=2.6; const PASSO_TRAS_RITMO:=3.0   # velocidade dos passos de boxe (1.0 era o clipe cru, lento)
 const BUFFER:=.32                  # s que um botão apertado cedo fica guardado; depois disso é esquecido
@@ -130,16 +133,21 @@ var pasta:=""
 func _ready() -> void:
  var args:=OS.get_cmdline_user_args()
  if "teste" in args: pasta=args[args.find("teste")+1]; esperto=false; escalar=false
- game=load("res://capitulo1/main.tscn").instantiate(); add_child(game)
- game.qa_mode=true
- game.begin(); game.end_intro()
+ if mundo: game=mundo
+ else:
+  game=load("res://capitulo1/main.tscn").instantiate(); add_child(game)
+  game.qa_mode=true
+  game.begin(); game.end_intro()
  game.set_process(false); game.set_physics_process(false)
  game.hud.visible=false
  var s=game.school
  x_min=s.cel(COLUNAS.x,LINHA).x; x_max=s.cel(COLUNAS.y,LINHA).x; z=s.cel(COLUNAS.x,LINHA).z
- miguel=game.player; cultista=game.enemies[0]
+ miguel=game.player; cultista=alvo if mundo else game.enemies[0]
+ if mundo:
+  lugar_m=miguel.position; lugar_c=cultista.position
+  x_min=lugar_m.x-30.0; x_max=lugar_m.x+30.0; z=lugar_m.z
  for e in game.enemies:
-  if e!=cultista: e.visible=false; e.collision_layer=0; e.position.y=-50
+  if e!=cultista and not mundo: e.visible=false; e.collision_layer=0; e.position.y=-50
  # A luta tem o próprio tocador de animação: o do jogo 3D atrasava a troca de clipe e o punho
  # ainda estava armando no instante do impacto (medido em 05/12).
  for q in [miguel,cultista]:
@@ -156,6 +164,7 @@ func _ready() -> void:
   medidas[nome]=_hits(g).map(func(h): return _calibrar(miguel,g.clipe,h[1],h[0]))
  for nome in DELE: medidas[nome]=_calibrar(cultista,DELE[nome].clipe,DELE[nome].osso,DELE[nome].contato)
  miguel.position=s.cel(56,LINHA,.05); cultista.position=s.cel(59,LINHA,.05)   # à esquerda da árvore (65,24)
+ if mundo: miguel.position=lugar_m; cultista.position=lugar_c                 # na história, onde ele foi pego
  miguel.state="idle"; guardar(); parar(cultista)
  if cultista.warning: cultista.warning.visible=false
  game.low_camera.fov=38.0
@@ -1176,13 +1185,13 @@ func _contato(ponto: Vector3) -> void:
  proximo=""
  if not guarda or fura: _mudar(Estado.LIVRE)
  if guarda and not fura:
-  eventos.append("bloqueio"); miguel.health-=DANO_CULTISTA*NO_BLOQUEIO*float(Dados.INIMIGOS[inimigo].forca); tremor=.4
+  eventos.append("bloqueio"); miguel.health-=DANO_CULTISTA*NO_BLOQUEIO*dureza*float(Dados.INIMIGOS[inimigo].forca); tremor=.4
   game.sound.emit_at("impacto_madeira",ponto)
   tranco(miguel,.22,.18,para,false)
   if def_clipe=="luta/bloqueio": def_clipe=_defesa_para(String(golpe_dele.zona))
   tocar(miguel,def_clipe,1.0,.06)                     # braços fechados na altura do golpe; o recuo curto é o tranco
  else:
-  eventos.append("levou"); miguel.health-=DANO_CULTISTA*float(Dados.INIMIGOS[inimigo].forca); tremor=1.0
+  eventos.append("levou"); miguel.health-=DANO_CULTISTA*dureza*float(Dados.INIMIGOS[inimigo].forca); tremor=1.0
   corpo_miguel.sujar("camisa",5,6.0)
   _apanhou_no_combo()
   game.sound.emit_at("impacto_corpo",ponto,3.0); faisca(ponto,true,signf(miguel.position.x-cultista.position.x)); zoom=.7

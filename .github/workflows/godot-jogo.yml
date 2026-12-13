@@ -1,0 +1,99 @@
+name: Jogo (Windows e Android)
+
+# Gera o .exe (Windows) e o APK (Android) do mesmo commit, para os dois jogarem juntos na mesma rede,
+# e publica na Release "jogo-teste" (página Releases do repositório).
+# Assinatura de TESTE em tools/android/teste.keystore: não serve para loja.
+on:
+  push:
+    branches: [feat/cultistas-17-11]
+    paths:
+      - 'godot-3d/**'
+      - '.github/workflows/godot-jogo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: godot-jogo
+  cancel-in-progress: true
+
+jobs:
+  jogo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot 4.5.1, modelos de exportação e assinatura
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable
+          curl --fail --location --retry 3 "$release/Godot_v4.5.1-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          curl --fail --location --retry 3 "$release/Godot_v4.5.1-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          destino="$HOME/.local/share/godot/export_templates/4.5.1.stable"
+          mkdir -p "$RUNNER_TEMP/godot" "$destino"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/templates.tpz" 'templates/windows_*x86_64*' 'templates/android*' 'templates/version.txt' -d "$RUNNER_TEMP"
+          cp "$RUNNER_TEMP/templates/"* "$destino/"
+          rm -f "$RUNNER_TEMP/templates.tpz"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.5.1-stable_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v4.5.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq apksigner zipalign adb
+          sdk="$HOME/android-sdk"
+          mkdir -p "$sdk/build-tools/34.0.0" "$sdk/platform-tools" "$sdk/platforms/android-34"
+          ln -sf /usr/bin/apksigner "$sdk/build-tools/34.0.0/apksigner"
+          ln -sf /usr/bin/zipalign "$sdk/build-tools/34.0.0/zipalign"
+          ln -sf /usr/bin/adb "$sdk/platform-tools/adb"
+          java_home="${JAVA_HOME_17_X64:-$JAVA_HOME}"
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$sdk"
+          export/android/java_sdk_path = "$java_home"
+          export/android/debug_keystore = "$GITHUB_WORKSPACE/tools/android/teste.keystore"
+          export/android/debug_keystore_user = "gaviao"
+          export/android/debug_keystore_pass = "123456"
+          EOF
+          sed -i 's/^          //' "$HOME/.config/godot/editor_settings-4.5.tres"
+      - name: Importar os arquivos do jogo
+        run: |
+          "$GODOT" --headless --path godot-3d --import >/dev/null 2>&1 || true
+      - name: Conferir os personagens (nada faltando no repositório)
+        run: |
+          set -euo pipefail
+          timeout 600 "$GODOT" --headless --fixed-fps 60 --path godot-3d --script res://lateral/multi/teste_personagens.gd > teste.log 2>&1 || true
+          grep -E "^(PASS |FAIL |RESULTADO)" teste.log || true
+          grep -q "RESULTADO personagens: 0 falhas" teste.log
+      - name: Exportar Windows e Android
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          "$GODOT" --headless --path godot-3d --export-release "Windows (jogo)" ../build/Gaviao.exe
+          "$GODOT" --headless --path godot-3d --export-debug "Android" ../build/gaviao.apk
+          test -s build/Gaviao.exe
+          apksigner verify build/gaviao.apk
+          ls -la build
+      - name: Publicar na Release "jogo-teste"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          curto="${SHA::7}"
+          (cd build && zip -q -9 Gaviao-Windows.zip Gaviao.exe)
+          cp build/gaviao.apk build/Gaviao-Android.apk
+          cat > notas.txt <<EOF
+          Gavião, versão de teste (commit $curto).
+
+          Windows: baixe Gaviao-Windows.zip, extraia e abra Gaviao.exe. Se o Windows avisar, "Mais informações" > "Executar assim mesmo".
+          Android: baixe Gaviao-Android.apk no celular e instale (permita instalar apps desconhecidos para o navegador).
+
+          Dois jogadores: os dois na mesma rede Wi-Fi e com a MESMA versão. Um cria a sala (aparece o IP), o outro entra com o IP.
+          EOF
+          sed -i 's/^          //' notas.txt
+          gh release delete jogo-teste --cleanup-tag -y 2>/dev/null || true
+          gh release create jogo-teste build/Gaviao-Windows.zip build/Gaviao-Android.apk \
+            --target "$SHA" --prerelease --title "Gavião · Windows e Android · $curto" --notes-file notas.txt

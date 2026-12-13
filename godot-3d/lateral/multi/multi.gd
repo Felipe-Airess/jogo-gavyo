@@ -29,6 +29,8 @@ func _ready() -> void:
 	multiplayer.connection_failed.connect(func(): _diz("Não achei a sala. Confira o IP e se os dois estão na mesma rede."); _menu_ligado(true))
 	multiplayer.server_disconnected.connect(func(): _saiu(1))
 	_montar_menu()
+	Input.emulate_mouse_from_touch = true      # botões e campo de IP por toque; na luta os controles desligam
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var a := OS.get_cmdline_user_args()
 	if "auto" in a:
 		var i := a.find("auto")

@@ -1152,8 +1152,37 @@ func _enemy_contact(e: CharacterBody3D) -> void:
   e.hit_once=true
   combat_stats["enemy_hits"]+=1
 
+# ---------------------------------------------------------------- luta ao ser pego
+const LUTA_HISTORIA:="res://lateral/luta_historia.gd"
+var luta: Node; var luta_pendente:=false
+var luta_forcada:=false            # testes: liga a luta mesmo sem ser a cena principal
+
+## Só numa partida de verdade: os testes do capítulo carregam o jogo como filho e seguem com as setas.
+func luta_disponivel() -> bool: return luta_forcada or get_tree().current_scene==self
+
+func _comecar_luta(e: CharacterBody3D) -> void:
+ luta_pendente=false
+ if luta!=null or not is_instance_valid(e) or player.dead: return
+ set_process_input(false); set_process_unhandled_input(false)
+ luta=load(LUTA_HISTORIA).new()
+ luta.mundo=self; luta.alvo=e
+ luta.acabou.connect(_fim_da_luta.bind(e))
+ add_child(luta)
+
+func _fim_da_luta(venceu: bool,e: CharacterBody3D) -> void:
+ luta=null
+ escape_advantage_until=elapsed+4.0
+ enemy_turn=null; turn_cooldown=2.0
+ if venceu:
+  e.dead=true; e.down=true; e.velocity=Vector3.ZERO; e.collision_layer=0
+  player.state="idle"; player.velocity=Vector3.ZERO; player.play("guarda")
+  hud.say("[PROVISÓRIO] Ele caiu. Sai daqui.",3.0)
+ else:
+  player.dead=true; player.velocity=Vector3.ZERO
+  _cena_morte(e)
+
 func _grab_player(e: CharacterBody3D) -> bool:
- if walk_mode: return false
+ if walk_mode or luta!=null or luta_pendente: return false
  if escape.active or escape_blackout>0 or player.dead or player.hidden or paused: return false
  if elapsed<escape_advantage_until or e.dead or e.down or e.state=="escape_stunned": return false
  if phase not in ["investigate","chase"]: return false
@@ -1173,6 +1202,11 @@ func _grab_player(e: CharacterBody3D) -> bool:
  recording=false; peek_door=null; tool_active.clear(); mouse_held=false
  if touch!=null: touch.release_all()
  _crouch(false)
+ # Cultista comum: em vez do desafio das setas, é luta (o perseguidor continua como antes).
+ if not e.pursuer and luta_disponivel():
+  _comecar_luta.call_deferred(e)
+  luta_pendente=true
+  return true
  e.attack_target=null; e.strike_yaw_bias=0; e.velocity=Vector3.ZERO
  enemy_turn=null; turn_cooldown=1.0
  e.state="grab_hold"; e.clock=0; e.face(player.position)

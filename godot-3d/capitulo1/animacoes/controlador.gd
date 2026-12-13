@@ -154,6 +154,7 @@ func _desired_state() -> String:
  return "AndarMedo" if medo else "Andar"
 
 func advance(dt: float) -> void:
+ if not tree.active: return        # nocauteado numa luta: a pose é do corpo caído
  # andou no meio de uma espera: volta já para a locomoção
  if not travelling and requested in ESPERAS+[ESPERA_MEDO] and Vector2(actor.velocity.x,actor.velocity.z).length()>.15:
   travelling=true; finishing=false; requested="guarda"; parado_ha=0.0
