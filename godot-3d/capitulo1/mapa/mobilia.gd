@@ -23,6 +23,9 @@ const MODELOS:={
  "monitor":["moveis/computerScreen.glb",.48],
  "teclado":["moveis/computerKeyboard.glb",.42],
  "lixeira":["moveis/trashcan.glb",.38],
+ "sanitario":["moveis/toilet.glb",.49],
+ "lavatorio":["moveis/bathroomSink.glb",.55],
+ "gavetas":["moveis/sideTableDrawers.glb",.62],
  "fogao":["moveis/kitchenStove.glb",.9],
  "pia":["moveis/kitchenSink.glb",.9],
  "armario_cozinha":["moveis/kitchenCabinetDrawer.glb",.9],
@@ -30,7 +33,7 @@ const MODELOS:={
  "microondas":["moveis/kitchenMicrowave.glb",.5],
  "sofa_refeitorio":["res://capitulo1/assets/modelos/refeitorio/kit_sofa.glb",2.0],
  "sofa":["moveis/loungeSofa.glb",2.0],
- "banco":["moveis/bench.glb",1.2],
+ "banco":["moveis/bench.glb",.88],
  "caixa":["moveis/cardboardBoxClosed.glb",.5],
  "caixa_aberta":["moveis/cardboardBoxOpen.glb",.7],
  "planta":["moveis/pottedPlant.glb",.4],
@@ -73,11 +76,16 @@ func montar(owner_game: Node3D) -> void:
   if nome in ["Cozinha"]: _cozinha(nome,r)
   elif nome.substr(0,1).is_valid_int() or nome=="Informática 1": _aula(nome,r)
   elif nome in ADMIN: _admin(nome,r,false)
-  elif nome=="Sala dos professores": _admin(nome,r,true)
+  elif nome in ["Sala dos professores","Sala de reuniões"]: _admin(nome,r,true)
+  elif nome=="Arquivo escolar": _arquivo(r)
+  elif nome.begins_with("Banheiro"): _banheiro(r)
+  elif nome.begins_with("Laboratório Informática") or nome=="Laboratório de hardware": _informatica(nome,r)
+  elif nome in ["Laboratório de enfermagem","Laboratório de química"]: _bancadas(nome,r)
+  elif nome in ["Laboratório de contabilidade","Sala de música"]: _oficina(nome,r)
   elif nome=="Materiais de esportes" and not escola.DEPOSITO.ativo(): _deposito(nome,r)
   elif nome=="Estoque da cozinha": _deposito(nome,r)
+ _livros()
  _palco()
- _barricada()
  _rua()
  _commit()
 
@@ -92,20 +100,6 @@ func _palco() -> void:
  if escola.REFEITORIO.ativo():
   var tam: Vector3=_modelo(chave)["tam"]
   escola.REFEITORIO.vincular_sofa(escola,AABB(sofa_at-Vector3(tam.x*.5,0,tam.z*.5),tam))
-
-## Barricada de carteiras no corredor de cima (level design 10/11): a parede
-## da grade (superior.txt, linha 27) ganha um monte de carteiras e cadeiras na
-## frente, empilhadas tortas, para ler como entulho e não como fim de corredor.
-const BARRICADA:=[Vector2(87,27),Vector2(88,27),Vector2(89,27)]
-func _barricada() -> void:
- var y: float=escola.LEVEL
- var giros:=[.3,-.5,1.2,2.6,-1.9,.9]
- var k:=0
- for c in BARRICADA:
-  for lado in [.75,-.75]:   # dos dois lados da parede
-   var p: Vector3=escola.cel(c.x,c.y+lado,y)
-   por("carteira_conjunto",p,giros[k%giros.size()]); k+=1
-   if k%2==0: por("carteira_conjunto",p+Vector3(.15,.78,0),giros[(k+2)%giros.size()]+PI); k+=1
 
 ## Rua do lado de fora do portão 1 (Felipe, 09/11): postes de luz amarela,
 ## carros estacionados e casas atrás do muro do fundo.
@@ -277,15 +271,20 @@ func _aula(nome: String,r: Dictionary) -> void:
  for lado in [0,1,2,3]:
   if not lado in com_porta: frente=lado; break
  if frente<0: frente=0
+ if nome in ["1 Contabilidade","1 Enfermagem"]: frente=0
+ if nome in ["2 Informática","3 Contabilidade"]: frente=3
  # Direção "para a lousa" e eixos da sala.
  var para_lousa: Vector3=[Vector3(0,0,-1),Vector3(0,0,1),Vector3(-1,0,0),Vector3(1,0,0)][frente]
  var lateral:=Vector3(absf(para_lousa.z),0,absf(para_lousa.x))
  var centro:=Vector3(a.get_center().x,y,a.get_center().y)
  var meia_prof: float=(a.size.y if frente<2 else a.size.x)*.5
  var meia_larg: float=(a.size.x if frente<2 else a.size.y)*.5
- var parede: Vector3=centro+para_lousa*(meia_prof+.48)
+ var parede: Vector3=centro+para_lousa*(meia_prof+.95)
  var yaw:=atan2(para_lousa.x,para_lousa.z)   # modelo olha para +z → vira para a lousa
- _lousa(parede,para_lousa,minf(3.6,meia_larg*1.3))
+ # Afastar a lousa da porta na mesma parede. A sala da senha já tem quadro.
+ if nome in ["1 Contabilidade","1 Enfermagem"]:
+  parede.x+=(-1.0 if nome=="1 Enfermagem" else 1.0)
+ if nome!="3 Enfermagem": _lousa(parede,para_lousa,minf(3.6,meia_larg*1.3))
  var prof: Vector3=centro+para_lousa*(meia_prof-1.1)
  if livre(prof,.7): por("mesa_professor",prof,yaw+PI,true)
  # Carteiras: de 2,4 m da lousa até 0,9 m da parede do fundo.
@@ -346,6 +345,7 @@ func _admin(nome: String,r: Dictionary,professores: bool) -> void:
  var a:=_area(r); var y: float=r["floor"]
  var centro:=Vector3(a.get_center().x,y,a.get_center().y)
  if professores:
+  _mural(Vector3(centro.x,y+1.62,a.position.y-.95),nome=="Sala de reuniões")
   for dx in [-1.0,1.0]:
    var p:=centro+Vector3(dx*.85,0,0)
    if livre(p,.9): por("mesa",p,0.0,true)
@@ -359,7 +359,7 @@ func _admin(nome: String,r: Dictionary,professores: bool) -> void:
    var p:=Vector3(x,y,a.position.y+1.6)
    if livre(p,.8):
     por("mesa_professor",p,PI,true)
-    por("monitor",p+Vector3(0,.75,-.1),0.0)
+    _computador(p)
     por("cadeira",p+Vector3(0,0,.7),0.0)
    x+=2.4
  # Estantes ao longo da parede do fundo.
@@ -370,6 +370,138 @@ func _admin(nome: String,r: Dictionary,professores: bool) -> void:
   x2+=1.6
  var lx:=Vector3(a.end.x-.4,y,a.position.y+.4)
  if livre(lx,.3): por("lixeira",lx,0.0)
+
+# Parede norte sem portas. O quadro de reuniões tem linhas e o mural recebe avisos.
+func _mural(p: Vector3,reuniao: bool) -> void:
+ var metal:=Color(.26,.32,.31)
+ var papel:=Color(.82,.81,.72)
+ _caixa(p,Vector3(3.1,1.27,.06),metal)
+ _caixa(p+Vector3.BACK*.038,Vector3(3,1.17,.025),papel if reuniao else Color(.44,.29,.18))
+ if reuniao:
+  for i in 5: _caixa(p+Vector3((i-2)*.48,0,.054),Vector3(.013,1.06,.005),metal)
+  for i in 4: _caixa(p+Vector3(0,(i-1.5)*.22,.054),Vector3(2.89,.012,.005),metal)
+ else:
+  for i in 7:
+   var folha:=p+Vector3((i-3)*.39,.23 if i%2==0 else -.18,.057)
+   _caixa(folha,Vector3(.33,.46,.008),papel)
+   for j in 4: _caixa(folha+Vector3(0,.13-.065*j,.006),Vector3(.22,.016,.004),metal)
+
+func _computador(p: Vector3,giro:=0.0) -> void:
+ var tampo:=p+Vector3.UP*float(_modelo("mesa_professor")["tam"].y)
+ por("monitor",tampo+Vector3.FORWARD.rotated(Vector3.UP,giro)*.15,giro)
+ por("teclado",tampo+Vector3.BACK.rotated(Vector3.UP,giro)*.14,giro)
+
+func _informatica(nome: String,r: Dictionary) -> void:
+ var a:=_area(r)
+ # As portas ficam a leste. Manter o meio das paredes norte e sul livre para os dutos.
+ for lado in [-1,1]:
+  var z: float=a.position.y+.1 if lado<0 else a.end.y-.1
+  for i in 2:
+   var p:=Vector3(a.position.x+.54+i*1.58,r["floor"],z)
+   if not livre(p,.78): continue
+   var giro:=PI if lado<0 else 0.0
+   var cor:=Color(.79,.79,.72) if nome=="Laboratório de hardware" else Color(0,0,0,0)
+   por("mesa_professor",p,giro,true,cor)
+   _computador(p,giro-PI)
+   por("cadeira",p-Vector3.BACK*lado*.8,giro)
+ if nome=="Laboratório de hardware":
+  var canto:=Vector3(a.end.x,r["floor"],a.end.y-1.7)
+  if livre(canto,.65): por("gavetas",canto,-PI*.5,true)
+
+func _bancadas(nome: String,r: Dictionary) -> void:
+ var a:=_area(r)
+ var norte:=a.end.y-.13 if nome=="Laboratório de química" else a.position.y+.12
+ var x:=a.get_center().x
+ var quimica:=nome=="Laboratório de química"
+ for lado in [-1,1]:
+  var p:=Vector3(x+lado*(1.32 if quimica else .84),r["floor"],norte)
+  if not livre(p,.8): continue
+  por("mesa",p,0,true,Color(.46,.53,.53))
+  var base:=p+Vector3.UP*float(_modelo("mesa")["tam"].y)
+  for i in 3:
+   var h:=.16+i*.035
+   var frasco:=base+Vector3((i-1)*.18,h*.5,0)
+   _caixa(frasco,Vector3(.1,h,.1),Color(.38,.56,.52) if quimica else Color(.82,.81,.72))
+   _caixa(frasco+Vector3.UP*(h*.5+.015),Vector3(.065,.03,.065),Color(.20,.21,.22))
+ if not quimica:
+  var maca:=Vector3(x-1.3,r["floor"],a.end.y-.6)
+  if livre(maca,1.0):
+   por("mesa",maca,0,true)
+   var topo:=maca+Vector3.UP*float(_modelo("mesa")["tam"].y)
+   _caixa(topo+Vector3.UP*.07,Vector3(1.88,.14,.84),Color(.29,.52,.49))
+   _caixa(topo+Vector3(-.64,.2,0),Vector3(.38,.12,.65),Color(.82,.81,.72))
+
+func _banheiro(r: Dictionary) -> void:
+ var a:=_area(r)
+ var y: float=r["floor"]
+ var x:=a.end.x+.59
+ if a.size.y<2:
+  por("sanitario",Vector3(x,y,a.get_center().y+.48),-PI*.5,true)
+  por("lavatorio",Vector3(x+.15,y,a.get_center().y-.48),-PI*.5,true)
+  return
+ for i in 2:
+  var pia:=Vector3(x+.15,y,a.position.y+1.4+i*1.18)
+  por("lavatorio",pia,-PI*.5,true)
+  _caixa(pia+Vector3(.21,1.55,0),Vector3(.04,.76,.74),Color(.42,.54,.56))
+ for i in 3:
+  var p:=Vector3(x,y,a.end.y-.24-i*1.6)
+  por("sanitario",p,-PI*.5,true)
+  var divisoria:=p+Vector3(-.5,1.04,-.8)
+  var tam:=Vector3(1.75,1.85,.065)
+  _caixa(divisoria,tam,Color(.37,.47,.44))
+  escola._solido(divisoria-tam*.5,divisoria+tam*.5,"Divisoria")
+
+## Ala leste: equipamentos junto à parede norte, circulação livre pelo centro.
+func _oficina(nome: String,r: Dictionary) -> void:
+ var a:=_area(r)
+ var musica:=nome=="Sala de música"
+ for i in 3:
+  var p:=Vector3(a.end.x-1.0-i*1.8,r["floor"],a.position.y+.55)
+  if not livre(p,.85): continue
+  if musica and i!=0:
+   por("banco",p,0,true)
+   continue
+  por("mesa_professor",p,PI,true)
+  var tampo:=p+Vector3.UP*float(_modelo("mesa_professor")["tam"].y)
+  if musica: por("radio",tampo,0)
+  else: _computador(p)
+  if not musica: por("cadeira",p+Vector3.BACK*.75,PI)
+
+## As faixas originais da biblioteca continuam como fundo das lombadas.
+func _livros() -> void:
+ if game.biblioteca==null: return
+ var cores:=[Color(.19,.31,.28),Color(.44,.22,.16),Color(.53,.44,.28),Color(.22,.25,.33)]
+ for estante in game.biblioteca.estantes:
+  var centro: Vector3=estante.position
+  var comprimento: float=game.biblioteca.rect.size.y-2.0
+  var quantidade:=floori((comprimento-.2)/.15)
+  for i in quantidade:
+   for j in 3:
+    var n:=absi(int(centro.x))*17+i*11+j*7
+    if n%9==0: continue
+    var h:=.24+.017*(n%6)
+    var p:=Vector3(centro.x,.29+.5*j+h*.5,centro.z+(i-(quantidade-1)*.5)*.15)
+    _caixa(p,Vector3(.64,h,.138),cores[(n/3)%4])
+
+## Estantes no lado oposto à porta. O eixo central leva à nota no fundo.
+func _arquivo(r: Dictionary) -> void:
+ var a:=_area(r)
+ for i in 4:
+  var p:=Vector3(a.position.x-.55,r["floor"],a.position.y+.71+i*1.8)
+  if not livre(p,.7): continue
+  por("estante",p,PI*.5,true)
+  # Pastas nas três prateleiras do modelo bookcaseClosedWide.
+  var cores:=[Color(.22,.34,.31),Color(.56,.39,.24),Color(.29,.33,.44)]
+  for j in 3:
+   for k in 9:
+    if (i*5+j*3+k)%7<2: continue
+    var h:=.24+.025*((i+j+k)%3)
+    var base:=p+Vector3(.025,.125+.42*j,.137*(k-4))
+    _caixa(base+Vector3.UP*h*.5,Vector3(.30,h,.125),cores[(i+j+k/3)%3])
+    _caixa(base+Vector3(.152,h*.64,0),Vector3(.006,.065,.085),Color(.78,.75,.62))
+ for i in 3:
+  var p:=Vector3(a.end.x-.55-i*.65,r["floor"],a.position.y+.5)
+  if livre(p,.4): por("caixa_aberta" if i==0 else "caixa",p,0,true)
 
 ## Depósitos (salinha de materiais, estoque): caixas encostadas e um banco.
 func _deposito(nome: String,r: Dictionary) -> void:

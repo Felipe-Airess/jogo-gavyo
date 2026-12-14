@@ -25,7 +25,7 @@ static var _mats: Dictionary={}
 ## o nome das áreas abertas se espalha pelos vãos e não é confiável.
 static func tipo(nome: String,piso: String,sala: bool) -> String:
  if sala:
-  if nome in ["Cozinha","Estoque da cozinha"] or nome.begins_with("Banheiro"): return "azulejo_todo"
+  if nome in ["Cozinha","Estoque da cozinha","Laboratório de química","Laboratório de hardware"] or nome.begins_with("Banheiro"): return "azulejo_todo"
   if nome.substr(0,1).is_valid_int() or nome=="Informática 1": return "aula"
   return "reboco"
  if nome in ["Pátio de química","Corredor da escada"]: return "azulejo_verde"
@@ -256,7 +256,7 @@ static func chao_da_entrada(coluna: int) -> String:
  if coluna<=76: return "mato"
  return "passarela_verde" if coluna<=80 else "areia"
 ## Piso das salas (Felipe, 30/11): granilite em todas, menos estas duas, de azulejo.
-const SALAS_AZULEJO:=["2 Contabilidade","2 Enfermagem"]
+const SALAS_AZULEJO:=["2 Contabilidade","2 Enfermagem","Laboratório de hardware"]
 ## Azulejo (Felipe, 30/11): as duas salas acima, banheiros, cozinha e o corredor de cima.
 static func piso_azulejo(nome: String,andar: int) -> bool:
  if nome in SALAS_AZULEJO or nome.begins_with("Banheiro") or nome in ["Cozinha","Estoque da cozinha"]: return true
@@ -305,6 +305,16 @@ static func _pisos_do_andar(escola: Node3D,grupos: Dictionary,andar: int) -> voi
    if nome!="": mat=material(nome)
    else: nome="kit_"+String(PISO_KIT.get(g.piso(ref.x,ref.y),"cimento")); mat=KIT.material(nome.substr(4))
    if externo: mat=escola._luar(mat)
+   elif nome=="quadra":
+    # Luar indireto sob a cobertura, mais fraco que no pátio aberto.
+    if not _mats.has("quadra_coberta"):
+     var coberta: StandardMaterial3D=mat.duplicate()
+     coberta.emission_enabled=true
+     coberta.emission_operator=BaseMaterial3D.EMISSION_OP_MULTIPLY
+     coberta.emission=Color(.28,.34,.48)
+     coberta.emission_texture=coberta.albedo_texture
+     _mats["quadra_coberta"]=coberta
+    mat=_mats["quadra_coberta"]
    # Calçada (Felipe, 30/11): 15 cm acima, azulejo, com a borda (espelho) onde não encosta em parede.
    var calcada: bool=andar==0 and na_calcada(v)
    if calcada: nome="piso_foto"; mat=material(nome)

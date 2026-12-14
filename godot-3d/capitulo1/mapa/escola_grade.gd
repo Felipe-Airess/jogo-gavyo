@@ -1,8 +1,7 @@
 extends "res://prototipo/school.gd"
 ## Escola do capítulo 1 montada a partir das grades em texto
 ## (capitulo1/mapa/terreo.txt e superior.txt, 1 caractere = 1 m) com o kit
-## modular (kit.gd) num GridMap. Estado atual: BLOQUEIO CINZA para aprovação de
-## Felipe; materiais e objetos de decoração só depois de aprovado.
+## modular (kit.gd) num GridMap. Os acabamentos visuais preservam a grade.
 ##
 ## Visual: GridMap (peças do kit). Colisão: caixas mescladas geradas da mesma
 ## grade (a IA monta a grade de rotas a partir de caixas; poucas caixas longas
@@ -118,6 +117,7 @@ func build(owner_game: Node3D) -> void:
  _escadinha_palco()
  # Arte (Felipe, 09/11): revestimento das paredes por ambiente.
  REVESTIMENTO.montar(self,visual_mesclado)
+ preload("res://capitulo1/mapa/identidade.gd").montar(self)
  _calcadas()
  _marcas()
  _ritual()
@@ -173,6 +173,7 @@ func _mesclar_visual() -> void:
    var externo: bool=gm==telhados or (gm==pisos and cell.y==0 and _cobertura(andares[0],cell.x,cell.z)=="")
    for i in mesh.get_surface_count():
     var mat=mesh.surface_get_material(i)
+    if mat is Material and mat.resource_name in ["blockout_copa","blockout_tronco"]: continue
     if so_forro and not (mat is Material and mat.resource_name=="blockout_teto"): continue
     # Coluna solta: desenhada pelo revestimento (azulejo + verde, 30/11).
     if gm==mapa and mat is Material and mat.resource_name=="blockout_coluna" and REVESTIMENTO.coluna_propria(self,cell.x,cell.z,cell.y): continue
@@ -917,7 +918,9 @@ func _porta(n: int,seq: Dictionary) -> void:
  for lado in lados:
   var nome: String=ambiente_celula[n].get(lado[0],"")
   if nome!="" and rooms.has(nome) and rooms[nome]["sala"]:
-   titulo=nome; normal=lado[1]; break
+   titulo=nome; normal=lado[1]
+   # Na ligação interna, a folha abre para a sala de reuniões.
+   if nome!="Sala dos professores": break
  var at:=Vector3(meio.x+ORIGEM.x,n*LEVEL,meio.z+ORIGEM.z)
  var door=load("res://capitulo1/porta_som.gd").new()
  add_child(door)
@@ -1079,11 +1082,15 @@ func sign_at(text: String,at: Vector3,yaw:=0.0) -> void:
  label.rotation_degrees.y=yaw
  label.font=load("res://prototipo/interface.ttf")
  label.font_size=32
- label.pixel_size=.004
+ label.pixel_size=.005
+ label.outline_size=2
  label.modulate=Color(.92,.92,.86)
  label.double_sided=false
  var normal=Vector3(sin(deg_to_rad(yaw)),0,cos(deg_to_rad(yaw)))
- var plate=box(Vector3(clampf(text.length()*.075,.7,3.6),.28,.025),at-normal*.018,"metal",false)
+ var largura: float=label.font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,32).x
+ label.pixel_size=minf(label.pixel_size,3.4/maxf(largura,1.0))
+ var plate=box(Vector3(maxf(.8,largura*label.pixel_size+.20),.32,.025),at-normal*.018,"metal",false)
+ plate.get_child(0).material_override=REVESTIMENTO.material("porta_verde")
  plate.rotation_degrees.y=yaw
  add_child(label)
 

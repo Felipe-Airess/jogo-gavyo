@@ -5,7 +5,7 @@ const TEXT_PATH="res://capitulo1/textos/objetivos.json"
 const BAG_KEYS: Array[String]=["chave_secretaria","chave_coordenacao","chave_professores"]
 ## "chave" (cozinha): gancho sobre o fogão industrial (roteiro, decisão de 11/11).
 const PLACES={
- "chave_secretaria":[Vector2(85,51),0], "chave_coordenacao":[Vector2(66,37),0],
+ "chave_secretaria":[Vector2(87,57),0], "chave_coordenacao":[Vector2(66,37),0],
  "chave_professores":[Vector2(9,53),0],
  "chave":[Vector2(102,36),0], "finalizador":[Vector2(10,7),0],
  "nota_1":[Vector2(98,31),0], "nota_2":[Vector2(49,36),0],

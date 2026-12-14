@@ -452,8 +452,7 @@ func _porta_rapida(door: Node3D,handle: Vector3) -> void:
  if not door.opened: door.swing=1.65 if (player.position-door.global_position).dot(door.normal)>0 else -1.65
  get_tree().create_timer(PORTA_GESTO).timeout.connect(func(): if is_instance_valid(door) and not door.moving: door.toggle())
 
-## Sala dos professores sem a chave: um bilhete manda para o vestiário da
-## quadra (level design 10/11: leva o jogador à metade oeste da escola).
+## Sem a chave, o bilhete orienta o jogador até o fundo da quadra.
 var bilhete_lido:=false
 func _bilhete_professores() -> void:
  if bilhete_lido or phase!="investigate" or objectives==null: return

@@ -88,7 +88,7 @@ static func fontes(escola: Node3D) -> Array:
   var n=escola.get_node_or_null(nome)
   if n!=null: nos.append_array(n.get_children())
  for mi in nos:
-  if not mi is MeshInstance3D or mi.mesh==null or not mi.visible: continue
+  if not mi is MeshInstance3D or mi.mesh==null or not mi.visible or mi.mesh.get_surface_count()==0: continue
   var mat: Material=mi.mesh.surface_get_material(0)
   if not mat is BaseMaterial3D or mat.emission_enabled or mat.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED: continue
   var bb: AABB=mi.global_transform*mi.get_aabb()
